@@ -3,9 +3,10 @@
 Local-first, version-controlled backlogs (Standard sec 7.1). Two files, plus this index:
 
 - **[enhancements.md](enhancements.md)** - features, fixes and refinements to components that already
-  exist. 86 items, `E1` through `E86`.
+  exist. 101 items, `E1` through `E101`.
 - **[new-components.md](new-components.md)** - proposals to ADD a skill, command, subagent, hook or
-  chain. 5 items, `N1` through `N5`, each with a recorded why-gate verdict.
+  chain. 7 items, `N1` through `N7`, each with a recorded why-gate verdict or, for N6 and N7, a
+  verdict waiting on the maintainer.
 
 This is committed maintainer governance, not published documentation. `docs/internal/` is never
 routed to the site by design, so nothing here appears at
@@ -100,20 +101,38 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**9 items depend on nothing and can start today.** Derived from each item's own
-`Depends on` field rather than asserted, and regenerated whenever an item closes.
+**21 items depend on nothing and can start today.** Derived from each item's own
+`Depends on` field rather than asserted, and regenerated whenever an item closes. E80, E82, E85 and
+E86 change what a shipped skill reports, so each needs a version move and a paid re-measure before
+it ships, and E94's measurement needs a paid run.
 
 | ID | Item | Size | Release |
 |---|---|---|---|
-| E38 | Measure critique-accessibility's location fix on id-poor markup | S | v0.3.0 |
+| E38 | Measure critique-accessibility's location fix on id-poor markup | S | unscheduled |
 | E42 | Reconcile 'frozen with a JSON Schema' against 'freezes at v1.0' | S | unscheduled |
+| E49 | Write one real tutorial for the empty Diataxis Tutorials quadrant | M | unscheduled |
 | E51 | Give the precision and corpus-provenance limitations a retirement path or an explicit 'accepted' | S | unscheduled |
 | E59 | Verify what the marketplace consumes the homepage field for | S | unscheduled |
 | E79 | Decide whether SKILL.md's top-level checks and rubric_sources keys should move for portability | M | unscheduled |
-| E80 | Decide whether the output bound should rank scripted findings ahead of judged ones | M | unscheduled |
+| E80 | Decide whether the output bound should rank scripted findings ahead of judged ones (ruled 2026-11-26; build next) | M | unscheduled |
 | E82 | critique-clarity's scripted lane reads markdown tables as prose | M | unscheduled |
 | E85 | critique-accessibility reads a `background:` shorthand holding `var()` as no background | S | unscheduled |
 | E86 | critique-microcopy grades a document that is not in its format | M | unscheduled |
+| E87 | Gate exit codes collide with usage and read errors | S | unscheduled |
+| E88 | Read-side encoding: inputs are assumed to be UTF-8 | S | unscheduled |
+| E90 | critique-clarity and critique-microcopy slow down sharply on large inputs | S | unscheduled |
+| E91 | Move the code the seven scripted lanes copy into skills/_shared | M | unscheduled |
+| E94 | Band the false-positive rate on clean artifacts | M | unscheduled |
+| E95 | The bench's scorer and generator split markdown blocks differently | S | unscheduled |
+| E96 | Bench ergonomics: per-cell duration, a cost estimate, narrower runs, and a stale manifest | M | unscheduled |
+| E97 | A readable gate report for CI | M | unscheduled |
+| E98 | Build the version-bump script the version manifest promises | S | unscheduled |
+| E99 | A helper for writing disposition logs | S | unscheduled |
+| E101 | Guard the claims SECURITY.md and CONTRIBUTING.md make by hand | S | unscheduled |
+
+Not ready, and why: E89 (a lane passes the gate on input it never assessed) needs a contract ruling,
+E92 and E93 (the HTML scorer's anchors) need a ruling that a rescore may move published figures,
+and E100 (a Windows CI leg) waits on E87 and E88.
 
 With S-07's AC-4 closed, every criterion in that spec passes and
 [ADR 0034](../decisions/0034-v0.1.x-exit-gate-declaration.md)'s two named conditions for calling
