@@ -729,3 +729,124 @@ def test_gate_exits_two_for_a_severity_3_finding_at_default_threshold(tmp_path, 
     code = checks.main([str(target), "--gate"])
 
     assert code == 2
+
+
+# ---------------------------------------------------------------------------
+# E82: non-prose markdown is not read as prose (skills/_shared/prose.py)
+# ---------------------------------------------------------------------------
+
+NONPROSE_BAIT = """---
+title: Notes
+note: The draft was reviewed by legal. It shall not be sent in order to avoid delay.
+---
+
+<!-- The figures were not verified. It shall be reviewed in order to be approved. -->
+
+Hi team,
+
+# Release Update
+
+**What this release does.**
+
+The crew checks the meter log every morning. You may return the vehicle after your shift.
+
+**Who gets it.** The crew receives the update first and the depot follows later in the week.
+
+| Group | Note |
+|---|---|
+| Crew | It is not uncommon for a first run to fail. |
+| Depot | Runs were not tested on very large logs. |
+
+- Update the app before Monday.
+- Report any failure to the desk.
+- Do not forget the log name.
+
+```yaml
+shall: be_delayed
+status: was_reviewed_by_the_team
+```
+
+---
+
+[1]: https://example.com/exports
+
+Thanks,
+Maria
+"""
+
+
+def test_non_prose_constructs_draw_no_findings():
+    assert checks.check(_artifact(NONPROSE_BAIT)) == []
+
+
+def test_real_prose_findings_survive_next_to_non_prose_constructs():
+    text = NONPROSE_BAIT.replace(
+        "The crew checks the meter log every morning.",
+        "The meter log is reviewed by the crew in order to save time.",
+    )
+    findings = checks.check(_artifact(text))
+
+    assert _criteria(findings) == ["PLAIN-ACTIVE", "PLAIN-CONCISE"]
+    assert all(f.location == "Release Update, paragraph 1" for f in findings)
+
+
+def test_a_table_is_not_a_paragraph_or_a_long_sentence():
+    row = "| " + " | ".join(["a long cell with many words in it"] * 6) + " |"
+    text = f"# T\n\nIntro sentence here.\n\n| h | h | h | h | h | h |\n|---|---|---|---|---|---|\n{row}\n{row}\n"
+    assert checks.check(_artifact(text)) == []
+
+
+def test_run_in_label_is_not_read_as_the_opening_sentence():
+    text = (
+        "# T\n\n**What this release does.** The export saves time for the export team. "
+        "The export team reports the export results each week. The export results guide the next export.\n"
+    )
+    assert _of(checks.check(_artifact(text)), "PLAIN-PARAGRAPH") == []
+
+
+def test_list_items_are_separate_units_not_one_long_sentence_and_draw_no_transition_finding():
+    items = "\n".join(f"- Item number {n} stays short." for n in range(1, 9))
+    findings = checks.check(_artifact(f"# T\n\nIntro sentence here.\n\n{items}\n"))
+    assert findings == []
+
+
+def test_a_list_item_is_still_read_by_sentence_level_criteria_with_its_own_location():
+    text = "# T\n\nIntro sentence here.\n\n- Update the app.\n- The report was written by the team.\n"
+    findings = checks.check(_artifact(text))
+
+    assert _criteria(findings) == ["PLAIN-ACTIVE"]
+    assert findings[0].location == "T, list item 2"
+    assert findings[0].evidence == "The report was written by the team."
+
+
+def test_paragraph_numbers_skip_tables_lists_and_code():
+    text = (
+        "# T\n\nFirst paragraph here.\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n- item\n\n```\ncode\n```\n\n"
+        "The second report was written by the team.\n"
+    )
+    findings = checks.check(_artifact(text))
+    assert [f.location for f in findings if f.criterion == "PLAIN-ACTIVE"] == ["T, paragraph 2"]
+
+
+def test_golden_05_matches_the_scripted_lane():
+    golden = json.loads(
+        (_REPO_ROOT / "skills/critique-clarity/examples/golden-05.json").read_text(encoding="utf-8")
+    )
+    artifact = _REPO_ROOT / golden["artifact"]
+    result = checks.check(
+        Artifact(
+            path=golden["artifact"],
+            text=artifact.read_bytes().decode("utf-8"),
+            sha256="0" * 64,
+            disk_path=artifact,
+        )
+    )
+    expected = golden["expected_envelope"]["findings"]
+    assert sorted((f.criterion, f.location, f.evidence) for f in result) == sorted(
+        (f["criterion"], f["location"], f["evidence"]) for f in expected
+    )
+    # The constructs the fixture holds must stay silent: every finding sits in a paragraph of the
+    # prose around them, none in the table, list, fence, front matter, comment, link definition or rule.
+    for finding in result:
+        assert "|" not in finding.evidence and "```" not in finding.evidence and "[1]:" not in finding.evidence
+        assert not finding.evidence.startswith(("- ", "---", "Thanks", "Hi team"))

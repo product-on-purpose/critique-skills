@@ -26,6 +26,11 @@ skill.
   is reimplemented; `tests/test_gate.py` asserts function identity, not just equivalent behavior.
 - `runner.py` - `run_scripted_lane()`: the whole body of a skill's `checks.py` `main()`, parameterized
   by that skill's own check function.
+- `prose.py` - `parse_prose_blocks()`, the prose view of a markdown artifact that `critique-clarity`
+  and `critique-argument` both read (E82). It returns headings, paragraphs, list items (each its own
+  unit) and label blocks, and drops front matter, fenced code, HTML comments, link definitions, rules
+  and tables, so a prose criterion never reads them as sentences. Its module docstring records the
+  list-item and run-in-label decisions. `tests/test_prose.py` covers each construct.
 - `stdio.py` - `write_json()`: the one way these modules print JSON to stdout. It writes UTF-8 on
   every platform, because a Windows pipe defaults to cp1252 and a finding quoting a character outside
   it, such as an arrow, crashed the CLI with a traceback (E84, Windows output encoding).
