@@ -36,6 +36,13 @@ evaluate. A bare message is either a plain paragraph (one paragraph is one
 message) or one item of a markdown bullet list (one item is one message);
 either way, the three message-text-only checks (CONSTRUCTIVE, NEUTRAL-TONE,
 PLAIN-LANGUAGE) still run against it in full.
+
+In-format detection (E86). A document is graded only when it is recognizably
+one of the two shapes above; otherwise the lane reports it unreadable: zero
+findings and one message on stderr, the way critique-docs emits nothing for a
+page that declares no mode. See _classify_format for the exact rule. The
+envelope contract has no field for the notice (a contract change is E89's
+job), so the agent relays it in prose, per SKILL.md's protocol.
 """
 
 from __future__ import annotations
@@ -300,6 +307,66 @@ def _parse_messages(text):
     return messages
 
 
+# E86. Bare-mode limits. A "message string" is short UI copy, so a unit longer
+# than this many words is prose, not a message.
+MAX_BARE_MESSAGE_WORDS = 60
+_FENCE_RE = re.compile(r"^\s*(```|~~~)")
+_TABLE_ROW_RE = re.compile(r"^\s*\|.*\|\s*$")
+_LINK_ONLY_ITEM_RE = re.compile(r"^(?:\[[^\]]*\]\([^)]*\)|<?https?://\S+>?)[.,;:]?$")
+
+OUT_OF_FORMAT_NOTICE = (
+    "critique-microcopy: the input is not in the microcopy format (ADR 0018), so the scripted "
+    "lane graded nothing: {reason}. Zero findings here means not evaluated, not passed. Supply "
+    "annotated screens (a heading per screen, then one 'Message: ...' block per message) or a "
+    "plain list of message strings."
+)
+
+
+def _classify_format(text):
+    """Return ('annotated' | 'bare' | 'unreadable', reason). The rule:
+
+    - annotated: at least one block opens with a "Message:" line, exactly
+      what _parse_messages already treats as annotated mode. Prose, lists and
+      fences elsewhere in such a document stay ignored, as before.
+    - bare: no annotated block, and the document has at least one message unit
+      (a bullet item or a paragraph), and no unit is prose, and the document
+      has none of: a fenced code line, a markdown table row, or a bullet item
+      that is only a link or URL (a list of related documents).
+      A unit is prose when it is longer than MAX_BARE_MESSAGE_WORDS words.
+    - unreadable: anything else, with the first reason that applied.
+    """
+    blocks = _split_blocks(text)
+    if any(
+        kind == "body" and content and _FIELD_LINE_RE.match(content[0])
+        for kind, content, _start in blocks
+    ):
+        return "annotated", None
+
+    lines = text.splitlines()
+    if any(_FENCE_RE.match(line) for line in lines):
+        return "unreadable", "it contains a fenced code block and no 'Message:' annotation"
+    if any(_TABLE_ROW_RE.match(line) for line in lines):
+        return "unreadable", "it contains a table and no 'Message:' annotation"
+
+    units = []
+    for kind, content, _start in blocks:
+        if kind == "list":
+            units.extend(item for item in content if item)
+        elif kind == "body":
+            units.append(" ".join(content).strip())
+    units = [unit for unit in units if unit]
+    if not units:
+        return "unreadable", "it contains no 'Message:' annotation and no message strings"
+    if any(_LINK_ONLY_ITEM_RE.match(unit) for unit in units):
+        return "unreadable", "it contains a list of links and no 'Message:' annotation"
+    if any(len(unit.split()) > MAX_BARE_MESSAGE_WORDS for unit in units):
+        return "unreadable", (
+            f"it contains paragraphs longer than {MAX_BARE_MESSAGE_WORDS} words and no "
+            "'Message:' annotation, so it reads as a document, not a list of messages"
+        )
+    return "bare", None
+
+
 def _location(message, suffix=None):
     base = (
         f"{message['heading']}, message {message['index']}"
@@ -475,6 +542,10 @@ def check(artifact):
     """artifact: skills._shared.artifact.Artifact (artifact.path,
     artifact.text, artifact.sha256). Returns RawFindings, unranked and
     unbounded; run_scripted_lane does the rest."""
+    format_kind, reason = _classify_format(artifact.text)
+    if format_kind == "unreadable":
+        print(OUT_OF_FORMAT_NOTICE.format(reason=reason), file=sys.stderr)
+        return []
     findings = []
     for message in _parse_messages(artifact.text):
         findings.extend(_check_constructive(message))
