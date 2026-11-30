@@ -28,7 +28,7 @@ Nothing in it adds a new skill. New components wait on why-gate rulings (Gate G7
 ## Progress (2026-11-30)
 
 The first execution session worked P1 in full and built P2 as far as review allowed. Main moved
-from `f365b78` to `eeac140`, the merge of PR 193.
+from `f365b78` to `5abe72e`, the merge of PR 201.
 
 - **P1, merged (each closed its issue):** E101 (SECURITY and CONTRIBUTING claims,
   [PR 188](https://github.com/product-on-purpose/critique-skills/pull/188)), E98 (version-bump
@@ -38,10 +38,10 @@ from `f365b78` to `eeac140`, the merge of PR 193.
   E108 (Dependabot, [PR 192](https://github.com/product-on-purpose/critique-skills/pull/192)), E95
   (block-parser parity, [PR 193](https://github.com/product-on-purpose/critique-skills/pull/193)).
   Every Windows and Python 3.14 leg passed on its first run, so E100 needed no triage.
-- **P1, open and complete, waiting only on CI:** E107 (stale-promise sweep,
+- **P1, merged later the same day:** E107 (stale-promise sweep,
   [PR 200](https://github.com/product-on-purpose/critique-skills/pull/200)) and E90 (large-input
-  speed, [PR 201](https://github.com/product-on-purpose/critique-skills/pull/201)). Each merges on
-  the merge check's `VERDICT: merge`; whichever merges second needs a rebase for the backlog count.
+  speed, [PR 201](https://github.com/product-on-purpose/critique-skills/pull/201)). With them, every
+  P1 item is on `main`.
 - **P2, built and held:** E85 ([PR 150](https://github.com/product-on-purpose/critique-skills/pull/150),
   still waiting on Gate G1), E80 ([PR 194](https://github.com/product-on-purpose/critique-skills/pull/194),
   ADR 0043) and E86 ([PR 195](https://github.com/product-on-purpose/critique-skills/pull/195)).
