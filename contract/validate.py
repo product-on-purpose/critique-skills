@@ -243,8 +243,9 @@ def document_kind(doc: Any) -> str:
 def load_document(path: str | Path) -> Any:
     """Read and parse a JSON document from disk.
 
-    Raises OSError if the file cannot be read and json.JSONDecodeError if
-    it is not valid JSON; the CLI treats both as usage errors.
+    Raises OSError if the file cannot be read, UnicodeDecodeError if it is
+    not UTF-8, and json.JSONDecodeError if it is not valid JSON; the CLI
+    treats all three as usage errors.
     """
     text = Path(path).read_text(encoding="utf-8")
     return json.loads(text)
@@ -966,6 +967,15 @@ def _main(argv: list[str] | None = None) -> int:
         doc = load_document(args.file)
     except OSError as exc:
         print(f"usage error: cannot read '{args.file}': {exc}", file=sys.stderr)
+        return 4 if args.gate else 1
+    except UnicodeDecodeError as exc:
+        # Before E87 this escaped as a traceback and Python's exit code 1,
+        # which --gate reserves for "a severity-4 finding". A file saved by
+        # Windows PowerShell 5.1's `>` redirect is UTF-16 and lands here.
+        print(
+            f"usage error: '{args.file}' is not UTF-8 text ({exc.reason} at byte {exc.start})",
+            file=sys.stderr,
+        )
         return 4 if args.gate else 1
     except json.JSONDecodeError as exc:
         print(f"usage error: '{args.file}' is not valid JSON: {exc}", file=sys.stderr)

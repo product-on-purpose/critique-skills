@@ -24,8 +24,24 @@ from skills._shared.stdio import write_json
 CheckFn = Callable[[Artifact], Sequence[RawFinding]]
 
 
+class _UsageError(Exception):
+    """An argument error, raised in place of argparse's own exit.
+
+    argparse exits 2 on a bad argument, and 2 is the contract's gate code
+    for "severity-3 findings above the threshold", so a mistyped flag
+    under --gate would read in CI as a real quality failure (E87). Raising
+    instead lets `run_scripted_lane` return 4 under --gate and 1 without,
+    the same convention contract/validate.py's CLI uses.
+    """
+
+
+class _ArgumentParser(argparse.ArgumentParser):
+    def error(self, message: str) -> None:  # type: ignore[override]
+        raise _UsageError(message)
+
+
 def build_parser(skill_name: str) -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
+    parser = _ArgumentParser(
         prog="checks.py",
         description=(
             f"{skill_name} scripted-lane checks: one artifact in, one "
@@ -84,7 +100,22 @@ def run_scripted_lane(
     `sys.exit`.
     """
     parser = build_parser(skill_name)
-    args = parser.parse_args(argv)
+    try:
+        args = parser.parse_args(argv)
+    except _UsageError as exc:
+        print(f"usage error: {exc}", file=sys.stderr)
+        return 4 if _argv_requests_gate(argv) else 1
+
+    if args.threshold is not None and args.threshold < 0:
+        # severity_3_threshold is a count with a schema minimum of 0. Left
+        # unchecked, a negative value reached the envelope builder and was
+        # reported as "checks.py produced an invalid envelope" (exit 3),
+        # blaming the skill for the caller's argument.
+        print(
+            f"usage error: --threshold must be 0 or greater, got {args.threshold}",
+            file=sys.stderr,
+        )
+        return 4 if args.gate else 1
 
     try:
         artifact = load_artifact(args.artifact, repo_root=args.repo_root)
@@ -121,7 +152,20 @@ def _run(
 ) -> int:
     """The part of `run_scripted_lane` that can need the contract validator."""
 
-    raw_findings = list(check_fn(artifact))
+    try:
+        raw_findings = list(check_fn(artifact))
+    except MissingDependencyError:
+        raise
+    except Exception as exc:  # noqa: BLE001  (any check bug, reported as one line)
+        # A check function that raises is a bug in the skill, the same class
+        # as an invalid envelope below, so it takes the same code: 3 under
+        # --gate. Without this, the exception escaped as a traceback and
+        # Python's own exit code 1, which --gate reserves for severity 4.
+        print(
+            f"internal error: {skill_name} checks raised {type(exc).__name__}: {exc}",
+            file=sys.stderr,
+        )
+        return 3 if args.gate else 1
 
     timestamp = (now or _utc_now)().strftime("%Y-%m-%dT%H:%M:%SZ")
     threshold = args.threshold if args.threshold is not None else 0
@@ -157,3 +201,11 @@ def _run(
 
 def _utc_now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+def _argv_requests_gate(argv: Sequence[str] | None) -> bool:
+    """Best-effort check for --gate in raw argv, used only to pick the exit
+    code when argument parsing itself has already failed. Mirrors
+    contract/validate.py's helper of the same name."""
+    tokens = list(argv) if argv is not None else sys.argv[1:]
+    return "--gate" in tokens

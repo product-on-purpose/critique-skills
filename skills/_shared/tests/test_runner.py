@@ -232,3 +232,56 @@ def test_same_artifact_twice_produces_identical_findings_and_summary(tmp_path, m
 
     assert first["findings"] == second["findings"]
     assert first["summary"] == second["summary"]
+
+
+def _call(target, *extra, check_fn=_clean_check):
+    return run_scripted_lane(
+        skill_name="critique-toy",
+        skill_version="0.1.0",
+        rubrics=["TOY"],
+        check_fn=check_fn,
+        argv=[str(target), *extra],
+        now=FIXED_NOW,
+    )
+
+
+def test_unknown_flag_is_exit_4_under_gate_and_1_without(tmp_path, monkeypatch, capsys):
+    """E87: argparse exits 2 on a bad argument, and 2 is the gate code for
+    "severity-3 findings above the threshold", so a typo read in CI as a
+    real quality failure. A usage error is 4 under --gate."""
+    target = _write_artifact(tmp_path)
+    monkeypatch.chdir(tmp_path)
+
+    assert _call(target, "--gate", "--bogus") == 4
+    assert capsys.readouterr().err.startswith("usage error:")
+    assert _call(target, "--bogus") == 1
+
+
+def test_negative_threshold_is_a_usage_error_not_an_internal_one(tmp_path, monkeypatch, capsys):
+    """E87: a negative --threshold reached the envelope builder and was
+    reported as "checks.py produced an invalid envelope" (exit 3), blaming
+    the skill for the caller's argument."""
+    target = _write_artifact(tmp_path)
+    monkeypatch.chdir(tmp_path)
+
+    assert _call(target, "--gate", "--threshold", "-1") == 4
+    err = capsys.readouterr().err
+    assert "usage error: --threshold must be 0 or greater" in err
+    assert "internal error" not in err
+
+
+def test_a_check_that_raises_is_exit_3_with_one_line(tmp_path, monkeypatch, capsys):
+    """E87: an exception in a skill's check function escaped as a traceback
+    and Python's exit code 1, the gate code for severity 4. It is a skill
+    bug, the same class as an invalid envelope, so it takes code 3."""
+    target = _write_artifact(tmp_path)
+    monkeypatch.chdir(tmp_path)
+
+    def broken_check(artifact):
+        raise KeyError("missing-rule")
+
+    assert _call(target, "--gate", check_fn=broken_check) == 3
+    err = capsys.readouterr().err
+    assert err.startswith("internal error: critique-toy checks raised KeyError")
+    assert "Traceback" not in err
+    assert _call(target, check_fn=broken_check) == 1
