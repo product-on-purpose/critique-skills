@@ -253,6 +253,8 @@ Judged-lane critique follows a fixed sweep order in every skill:
 
 Verbosity is variance. Runs that emit twenty findings one time and sixty the next cannot be compared. Skills report all severity 3 and 4 findings plus at most five below that threshold, with forced ranking. Suppressed findings are counted in the summary so nothing disappears silently.
 
+Below severity 3, each lane has its own slots. Scripted findings take at most three of the five, and judged findings take the rest, plus any scripted slots left empty. Spare judged slots never pass to scripted findings. The scripted findings an envelope shows therefore never depend on how many judged findings a run produced, and a document with many scripted findings still shows its judged ones. A standalone scripted run shows at most three below severity 3 for the same reason. [ADR 0043](../internal/decisions/0043-output-bound-lane-slots.md) records the ruling and what it trades away.
+
 ### Clean-context critique
 
 Critique runs in a fresh context that has not seen the artifact being authored. A critic that inherits the author's framing inherits the author's blind spots. Where subagents are available, the critic runs as one.
