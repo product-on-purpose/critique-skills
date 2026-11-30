@@ -2780,5 +2780,11 @@ here first, so they enter now. The same Confidence vocabulary applies: **verifie
   reason.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30. Not moot: `gh api
+  .../vulnerability-alerts` returned 204 (alerts on), but no `.github/dependabot.yml` existed and
+  Dependabot security updates are disabled, so no update PR was ever opened.
+  `.github/dependabot.yml` now opens one grouped weekly PR each for `github-actions`, pip, npm at
+  the root and npm in `site/`, at most two open per entry. `TOOLKIT_REF` is a checkout `ref:` input
+  Dependabot cannot read, so it stays a manual bump. Turning on security updates is a repository
+  setting left to the maintainer. SECURITY.md says all of this.
 - **Tracked as:** issue #181 (filed 2026-11-29).
