@@ -5,6 +5,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **The README's install section now says the marketplace pins `v0.3.1`.** The `product-on-purpose` registry re-pinned `critique-skills` to `v0.3.1` (`929cd95`) at registry 1.131.0 ([agent-plugins PR 160](https://github.com/product-on-purpose/agent-plugins/pull/160)), the day it was released, and the line had named `v0.3.0`. The registry's listing description did not move.
+
 ## [0.3.1] - 2026-11-30
 
 A patch release that carries three Windows fixes and a set of release and CI guards to marketplace users, cut on the maintainer's Gate G3 ruling of 2026-11-30 ([v0.4.0 plan](docs/internal/release-plans/plan_v0.4.0/plan.md)). Skills no longer crash on Windows when a finding quotes a non-Latin-1 character (E84), contract documents saved as UTF-16 or piped through a Windows console are read correctly (E88), and a usage error under `--gate` no longer exits with a code that means a quality failure (E87). Large documents check in seconds instead of minutes (E90). No skill version moved, because no skill's findings changed on any input, and no criterion was added, which ROADMAP's patch rule requires. The four skill fixes that do change findings (E80, E82, E85, E86) wait for v0.4.0's re-measure.
