@@ -47,6 +47,9 @@ prioritized ahead of deck**. The order is now:
 (critique-payment-checkout, issue #84) and N3 (critique-dataviz, issue #85). The table above stays
 as the record of 2026-09-14.
 
+**Updated 2026-11-29.** N6 (a `/critique` command) and N7 (critique-requirements) entered from the
+build brainstorm. Both wait on the maintainer's why-gate ruling.
+
 ---
 
 ## N1 - critique-deck (assertion-evidence presentation critique)
@@ -338,3 +341,65 @@ as the record of 2026-09-14.
 - **Tracked as:** issue #84 (filed 2026-10-15).
 - **Status:** proposed 2026-09-25; renamed and scoped 2026-10-15. The research pass launched on
   2026-10-17.
+
+## N6 - A `/critique` command that runs a named skill, or every applicable skill, on a file
+
+- **Proposed name:** `/critique` (a plugin slash command, `commands/critique.md`).
+- **Component type:** command. The plugin ships none today.
+- **Target tier:** convergent (Silver).
+- **Agent-targets:** claude.
+- **Rationale:** a skill is chosen by matching its description, so a person cannot say "run
+  accessibility and forms on this page" and be sure both run. A command takes the skill as an
+  argument: `/critique accessibility page.html`, or `/critique page.html` to run every skill whose
+  artifact claim fits the file. It reuses each skill's existing protocol and the critic delegation,
+  so it adds no new critique. An install self-check (Python version, `jsonschema`, each lane runs),
+  modelled on `scripts/smoke.py`, could ship as a `doctor` mode. Two of the 2026-11-29 brainstorm's
+  five agents proposed this independently.
+- **Why-gate verdict: proposed, not yet ruled.**
+  - Warranted: not applicable. It critiques nothing itself, so it cites no standard, and that should
+    be recorded rather than read as a failure.
+  - Duplication: none. N4's revision loop takes one skill as its input, and nothing fans out across
+    skills.
+  - Measurable: not by the seeded corpus. Its dispatch table gets unit tests with no model call, and
+    its routing gets cases in the existing joint-routing eval sets.
+  - Cost across the catalog: it lowers routing contention, because an explicit skill argument settles
+    what overlapping descriptions cannot.
+- **The open question:** [ADR 0004 (plugin surface: skills and a critic subagent)](../decisions/0004-plugin-surface-skills-and-critic-subagent.md)
+  calls deferring commands "a scope choice, not a rejection", to be added once the surface "has real
+  usage to design commands around". Whether that condition is met is the maintainer's call.
+- **Size:** M, plus an ADR. **Release:** unscheduled.
+- **Blocks:** nothing.
+- **Depends on:** the maintainer's ruling on ADR 0004's condition. E87 (gate exit codes) should land
+  first if the command reports gate results.
+- **Status:** proposed 2026-11-29, from the build brainstorm.
+
+## N7 - critique-requirements (requirement quality, ISO/IEC/IEEE 29148 and EARS)
+
+- **Proposed name:** `critique-requirements`
+- **Component type:** skill.
+- **Target tier:** convergent (Silver).
+- **Agent-targets:** claude, codex.
+- **Rationale:** a requirement can read clearly and still be untestable, compound, missing its
+  actor, or hedged with "as appropriate" and "user-friendly". No shipped skill checks that.
+  Candidate sources: ISO/IEC/IEEE 29148:2018 (requirements engineering, the characteristics of a
+  well-formed requirement), the INCOSE Guide to Writing Requirements, and EARS (Easy Approach to
+  Requirements Syntax; Mavin and others, IEEE RE 2009). **None of these citations has been verified
+  yet**, and ISO 29148 is paywalled, so a research pass must confirm what a free, citable source
+  supports before a registry is drafted.
+- **Why-gate verdict: proposed, not yet ruled.**
+  - Warranted: likely, pending the citation check above.
+  - Duplication: close to `critique-clarity`, but not a duplicate. Clarity judges whether prose
+    reads easily; this judges whether a requirement can be verified, is singular, and names who must
+    do what. Clarity's description would need a boundary clause.
+  - Measurable: yes, as `markdown-prose`, an existing artifact type. Scriptable defects include
+    "and/or", "etc.", escape clauses, vague quantifiers, a missing "shall" or "must", and compound
+    requirements. The judged lane would carry untestable intent.
+  - Cost across the catalog: it contends with `critique-clarity` and `critique-argument` for PRD and
+    spec prose, so both descriptions and the joint-routing eval change.
+- **Size:** L. **Release:** unscheduled.
+- **Blocks:** nothing.
+- **Depends on:** a citation and research pass, then a new `requirements` corpus module and the
+  maintainer's go for a paid k=5 dispatch.
+- **Status:** proposed 2026-11-29, from the build brainstorm. Other new-component ideas from the
+  same pass (`critique-i18n-readiness`, an advisory scripted-lane hook, `critique-changelog`) were not
+  filed and stay in the session's local research notes.
