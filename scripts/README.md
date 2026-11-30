@@ -100,6 +100,9 @@ shared library.
   `{path, match, reason}` entry each, keyed on the phrase rather than a line number; an empty reason
   is an error and an entry that matches nothing is reported as unused. Limit: it reads line by
   line, so a phrase wrapped across two lines is missed.
+- `stale-checkpoints-allowlist.json` - the excused phrases `check-stale-checkpoints.mjs` reads: each
+  entry names one file, the exact phrase, and the reason the phrase is historical rather than a
+  broken promise. It held three entries when E107 shipped.
 - `route-manifest.txt` - the committed baseline `check-route-parity.mjs` diffs against: one line per
   built route. Regenerate with `node scripts/check-route-parity.mjs --update` and commit it in the
   same change as the route removal that made it necessary, with the reason in the message.

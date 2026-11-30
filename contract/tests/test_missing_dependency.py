@@ -130,3 +130,21 @@ def test_importing_the_skill_chain_no_longer_fails_at_import_time(without_jsonsc
     )
     assert proc.returncode == 0, f"import chain must not fail without jsonschema:\n{proc.stderr}"
     assert "ok" in proc.stdout
+
+
+def test_requirements_txt_declares_the_range_the_remedy_installs() -> None:
+    """requirements.txt and the printed remedy must name the same jsonschema range.
+
+    Found when Dependabot's first pip update raised requirements.txt's floor to
+    4.26.0 while the remedy, QUICKSTART.md and all seven SKILL.md files still
+    said 4.20. A user following either one installed a different range than a
+    contributor installing requirements.txt, and nothing noticed.
+    """
+    import re
+
+    declared = [
+        line.strip()
+        for line in (REPO_ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()
+        if re.match(r"\s*jsonschema\b", line)
+    ]
+    assert declared == [EXPECTED_REMEDY.split('"')[1]], declared

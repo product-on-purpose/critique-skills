@@ -1,3 +1,9 @@
+# what-it-is:   the guard on SECURITY.md's claims about what shipped code does
+# what-it-does: parses every shipped Python file under skills/ and contract/ with ast, and fails on a
+#               subprocess or network import, eval, exec, __import__, or an os call that starts a process
+# why:          SECURITY.md promised no network and no subprocess, and nothing checked it after the
+#               page was written (E101)
+# used-by:      python -m pytest (the CI unit-python job)
 """Guards for the claims SECURITY.md makes about shipped code (E101).
 
 SECURITY.md ("What runs, and where") says the scripted lanes and the contract validator import no
