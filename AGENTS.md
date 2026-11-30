@@ -156,7 +156,13 @@ mode (`scripts/tests/README.md` has the current inventory).
 table is not generated, so a version move edits it by hand, along with its anchors.
 
 `npm run gen -- --check` also enforces that every command in the table above appears in this file:
-edit both together, or the `drift` job fails (S-07 CI-pipeline spec, AC-5).
+edit both together, or the `drift` job fails (S-07 CI-pipeline spec, AC-5). It holds
+`CONTRIBUTING.md`'s prose list of CI jobs, between its `ci-jobs` markers, to `ci.yml` the same way,
+so a new job means editing three places: `ci.yml`, this table and that list (E101).
+
+`SECURITY.md`'s claim about what shipped code does is held to the code rather than trusted:
+`scripts/tests/test_shipped_code_claims.py` fails if shipped code under `skills/` or `contract/`
+imports `subprocess` or a network module or calls `eval` or `exec` (E101).
 
 ### Bench (`.github/workflows/bench.yml`)
 
