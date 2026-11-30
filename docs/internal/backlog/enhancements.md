@@ -2496,7 +2496,15 @@ the session's local research notes.
 - **Size:** S. **Release:** unscheduled. **Category:** measurement. **Confidence:** reported.
 - **Blocks:** A corpus that seeds tables, fences or lists
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30. The scorer,
+  `bench/metrics/markdown_blocks.py`, is normative, as `bench/README.md` already said. It now closes
+  a fence only on the opener's character, at least as long as the opener, with nothing after it but
+  whitespace, and an unclosed fence runs to the end. The generator's `bench/generator/blockparse.py`
+  was fixed in three places to match: a block ends at its closing fence, a closing fence may carry
+  trailing whitespace, and a list marker needs a space. `bench/tests/test_block_parser_parity.py`
+  runs both parsers over 45 documents; 17 of its 91 cases failed before. No published figure moved:
+  the corpus still verifies byte-identical, and the variance command with `--committed` reproduces
+  all 288 cell-metrics of `results.json` exactly.
 - **Tracked as:** issue #168 (filed 2026-11-29).
 
 ## E96 - Bench ergonomics: per-cell duration, a cost estimate, narrower runs, and a stale manifest
