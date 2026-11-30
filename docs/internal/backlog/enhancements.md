@@ -2771,7 +2771,16 @@ here first, so they enter now. The same Confidence vocabulary applies: **verifie
   are historical and need the allowlist.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30.
+  `scripts/check-stale-checkpoints.mjs` scans ROADMAP.md, the ADRs, the release plans and
+  `docs/explanation/` for "until", "before" and "not before" followed by `vX.Y(.Z)` or "version
+  X.Y", and warns when that version is at or below `library.json`'s. It runs as a warning-only
+  section of `node scripts/check.mjs` and as `npm run check:stale`; `--strict` exits 1. Its
+  allowlist, `scripts/stale-checkpoints-allowlist.json`, keys on the phrase rather than the line and
+  rejects an empty reason. The first run found three matches, all historical text in an ADR and a
+  release plan, and each is allowlisted with its reason. ROADMAP.md and `docs/explanation/` had
+  none. A phrase wrapped across two lines is missed. Nine tests are in
+  `scripts/tests/check-stale-checkpoints.test.mjs`.
 - **Tracked as:** issue #180 (filed 2026-11-29).
 
 ## E108 - Dependabot for the pinned Actions, pip and npm

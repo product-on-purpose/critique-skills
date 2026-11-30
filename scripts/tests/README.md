@@ -96,6 +96,11 @@ Python half.
   without it exiting the process. Also the edit-link guard's tracked-ness check: a target that exists
   on disk but is gitignored must fail, because an edit link points at GitHub where only tracked files
   exist.
+- `check-stale-checkpoints.test.mjs` - the stale version-promise sweep: a past-due promise warns
+  with path, line, phrase and both versions, a future one does not, "until version X" and a missing
+  patch parse, an allowlisted phrase is excused wherever it sits in the file, an empty-reason entry
+  is an error, an unused entry is reported, `--strict` exits 1 only on an unallowlisted finding, and
+  a missing `library.json` exits 2.
 - `check-readme-figures.test.mjs` - the front-door envelope-count guard: every figure shape it
   claims to cover (prose, the badge value, the badge alt text), the disagreement path, the
   refuse-on-an-empty-tree precondition, a missing document, and a live check that the shipped
