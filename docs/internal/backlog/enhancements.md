@@ -2603,7 +2603,12 @@ the session's local research notes.
 - **Blocks:** Nothing
 - **Depends on:** Nothing now. It waited on E87 (gate exit codes) and E88 (read-side encoding), so
   the new leg would start green, and both closed on 2026-11-29.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30. `unit-python` and
+  `smoke` each run three legs: `ubuntu-latest` and `windows-latest` on Python 3.12, and
+  `ubuntu-latest` on Python 3.14, with bash as the shell on every leg. All six legs passed on their
+  first CI run, so no Windows-only failure needed triage. `ci-ok` still depends on every job, and
+  the required-check count it stands in for grew from fourteen to eighteen. `release.yml` stays on
+  one Linux runner, because a release publishes and does not test platforms.
 - **Tracked as:** issue #173 (filed 2026-11-29).
 
 ## E101 - Guard the claims SECURITY.md and CONTRIBUTING.md make by hand
