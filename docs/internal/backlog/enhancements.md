@@ -2091,8 +2091,9 @@ and the repository did not have.
   the ADR were both read.
 - **Blocks:** Nothing
 - **Depends on:** Nothing
-- **Rank at intake:** unranked (added 2026-11-04). **Status:** open; ruled 2026-11-26, build not
-  started.
+- **Rank at intake:** unranked (added 2026-11-04). **Status:** open; ruled 2026-11-26, built
+  2026-11-30 and held for P3 in PR 194, with ADR 0043. Measuring it found that three scripted
+  slots make 7 planted corpus defects unemittable, which needs a decision before the re-measure.
 - **Ruled 2026-11-26 by the maintainer: give each lane its own slots below severity 3.** The
   ruling rejected two alternatives. Keeping the lane-blind rule fixes neither failure. Ranking
   scripted ahead of judged makes the scripted lane deterministic but guarantees E54's failure,
@@ -2187,7 +2188,8 @@ and the repository did not have.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A fix changes what a shipped skill reports, so it needs a version move
   and a paid re-measure of `critique-clarity`, and of `critique-argument` under the widened scope.
-- **Rank at intake:** unranked (added 2026-11-15). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-15). **Status:** open; built 2026-11-30 as a draft, PR 199, which an adversarial review found eight bugs in
+  (listed in the PR). Rework comes before it is held for P3.
 - **Tracked as:** issue #158 (filed 2026-11-29).
 
 ## E83 - Best-in-class worked examples for every skill
@@ -2260,7 +2262,7 @@ and the repository did not have.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A fix changes what a shipped skill reports, so it needs a version move
   and a re-measure of `critique-accessibility`.
-- **Rank at intake:** unranked (added 2026-11-16). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-16). **Status:** open; built 2026-11-29 and held in PR 150 for Gate G1.
 - **Tracked as:** issue #160 (filed 2026-11-29).
 
 ## E86 - critique-microcopy grades a document that is not in its format
@@ -2281,7 +2283,8 @@ and the repository did not have.
   behaviour; the remedy (refuse, or report unreadable) is the maintainer's call.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A fix changes what a shipped skill reports, so it needs a version move.
-- **Rank at intake:** unranked (added 2026-11-16). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-16). **Status:** open; built 2026-11-30 and held for P3 in PR 195. It reports out-of-format input as
+  unreadable with zero findings, the plan's default; the remedy is still the maintainer's call.
 - **Tracked as:** issue #161 (filed 2026-11-29).
 
 ## Intake: build brainstorm, 2026-11-29

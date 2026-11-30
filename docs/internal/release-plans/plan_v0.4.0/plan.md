@@ -2,7 +2,7 @@
 title: "v0.4.0 execution plan: ship the Windows fixes, correct the skills, re-measure once, then adoption tools"
 type: release-plan
 created: 2026-11-29
-status: ready to execute
+status: in progress (P1 done 2026-11-30; P2 partly held)
 base: main at 470409f
 owner: the maintainer (rulings, paid runs, releases); an agent session (everything else)
 ---
@@ -24,6 +24,39 @@ each has a GitHub issue.
 - The first adoption tools ship: a readable gate report and a disposition helper.
 
 Nothing in it adds a new skill. New components wait on why-gate rulings (Gate G7).
+
+## Progress (2026-11-30)
+
+The first execution session worked P1 in full and built P2 as far as review allowed. Main moved
+from `f365b78` to `eeac140`, the merge of PR 193.
+
+- **P1, merged (each closed its issue):** E101 (SECURITY and CONTRIBUTING claims,
+  [PR 188](https://github.com/product-on-purpose/critique-skills/pull/188)), E98 (version-bump
+  tool, [PR 189](https://github.com/product-on-purpose/critique-skills/pull/189)), E106 (tag must
+  sit on main, [PR 191](https://github.com/product-on-purpose/critique-skills/pull/191)), E100
+  (Windows and Python 3.14 legs, [PR 190](https://github.com/product-on-purpose/critique-skills/pull/190)),
+  E108 (Dependabot, [PR 192](https://github.com/product-on-purpose/critique-skills/pull/192)), E95
+  (block-parser parity, [PR 193](https://github.com/product-on-purpose/critique-skills/pull/193)).
+  Every Windows and Python 3.14 leg passed on its first run, so E100 needed no triage.
+- **P1, open and complete, waiting only on CI:** E107 (stale-promise sweep,
+  [PR 200](https://github.com/product-on-purpose/critique-skills/pull/200)) and E90 (large-input
+  speed, [PR 201](https://github.com/product-on-purpose/critique-skills/pull/201)). Each merges on
+  the merge check's `VERDICT: merge`; whichever merges second needs a rebase for the backlog count.
+- **P2, built and held:** E85 ([PR 150](https://github.com/product-on-purpose/critique-skills/pull/150),
+  still waiting on Gate G1), E80 ([PR 194](https://github.com/product-on-purpose/critique-skills/pull/194),
+  ADR 0043) and E86 ([PR 195](https://github.com/product-on-purpose/critique-skills/pull/195)).
+- **P2, not ready:** E82 is a draft, [PR 199](https://github.com/product-on-purpose/critique-skills/pull/199).
+  An adversarial review found eight bugs, among them evidence that is not an exact quote and
+  paragraph anchors that drift from the bench's parser. The PR lists them, and the rework comes
+  before it can be held.
+- **P2, deferred:** E91 (shared lane code). It edits the same `checks.py` files the held E85, E82
+  and E86 branches edit, so merging it now would make them all conflict. It follows P3.
+- **New before Gate G2:** E80's three scripted slots make 7 planted corpus defects, which the
+  scripted lane detects today, unemittable. ADR 0043 lists them and the two ways to handle it
+  (re-plan five corpus artifacts, or accept and state the drop), plus a second open question:
+  whether a standalone scripted run should keep five slots.
+- **Dependabot's first PRs** (196 to 198) opened as soon as E108 merged. They are ordinary PRs for
+  the maintainer to merge or close.
 
 ## How to execute this plan
 
