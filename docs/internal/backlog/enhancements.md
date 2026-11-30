@@ -2333,7 +2333,14 @@ the session's local research notes.
   validator; reported for stdin.
 - **Blocks:** E100 (a Windows CI leg)
 - **Depends on:** Nothing. No version moves: in-format UTF-8 input reads the same.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-29. A new
+  `contract/textio.py` reads contract documents as UTF-8, or as UTF-16 when a byte-order mark says
+  so, and reads stdin by bytes instead of through the console code page. The validator,
+  `merge.py` (`--findings` and stdin) and `revision_loop.py` use it. An artifact is still refused
+  when it is UTF-16, because its hash covers its bytes and the critic reads the file itself, but
+  the message now names UTF-16 and says to save as UTF-8. `skills/_shared/tests/test_read_encoding.py`
+  forces `PYTHONIOENCODING=cp1252` on the merge step's stdin; five of its seven tests failed before
+  the change.
 
 ## E89 - A lane passes the gate on input it never assessed
 
@@ -2562,7 +2569,8 @@ the session's local research notes.
 - **Size:** M. **Release:** unscheduled. **Category:** ci. **Confidence:** reported; Windows-only
   test failures may need triage, which is why it is M.
 - **Blocks:** Nothing
-- **Depends on:** E87 (gate exit codes) and E88 (read-side encoding), so the new leg starts green.
+- **Depends on:** Nothing now. It waited on E87 (gate exit codes) and E88 (read-side encoding), so
+  the new leg would start green, and both closed on 2026-11-29.
 - **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
 
 ## E101 - Guard the claims SECURITY.md and CONTRIBUTING.md make by hand

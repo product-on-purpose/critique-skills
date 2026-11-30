@@ -118,7 +118,6 @@ it ships, and E94's measurement needs a paid run.
 | E82 | critique-clarity's scripted lane reads markdown tables as prose | M | unscheduled |
 | E85 | critique-accessibility reads a `background:` shorthand holding `var()` as no background | S | unscheduled |
 | E86 | critique-microcopy grades a document that is not in its format | M | unscheduled |
-| E88 | Read-side encoding: inputs are assumed to be UTF-8 | S | unscheduled |
 | E90 | critique-clarity and critique-microcopy slow down sharply on large inputs | S | unscheduled |
 | E91 | Move the code the seven scripted lanes copy into skills/_shared | M | unscheduled |
 | E94 | Band the false-positive rate on clean artifacts | M | unscheduled |
@@ -127,11 +126,12 @@ it ships, and E94's measurement needs a paid run.
 | E97 | A readable gate report for CI | M | unscheduled |
 | E98 | Build the version-bump script the version manifest promises | S | unscheduled |
 | E99 | A helper for writing disposition logs | S | unscheduled |
+| E100 | Run the user-facing CI jobs on Windows and a second Python version | M | unscheduled |
 | E101 | Guard the claims SECURITY.md and CONTRIBUTING.md make by hand | S | unscheduled |
 
 Not ready, and why: E89 (a lane passes the gate on input it never assessed) needs a contract ruling,
-E92 and E93 (the HTML scorer's anchors) need a ruling that a rescore may move published figures,
-and E100 (a Windows CI leg) waits on E88 (E87 is done).
+and E92 and E93 (the HTML scorer's anchors) need a ruling that a rescore may move published figures.
+E100 (a Windows CI leg) became ready on 2026-11-29, when E87 and E88 closed.
 
 With S-07's AC-4 closed, every criterion in that spec passes and
 [ADR 0034](../decisions/0034-v0.1.x-exit-gate-declaration.md)'s two named conditions for calling

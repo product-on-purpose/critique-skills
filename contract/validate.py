@@ -40,6 +40,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterator
 
+from contract.textio import read_document_text
+
 SCHEMA_PATH = Path(__file__).resolve().parent / "critique-contract.schema.json"
 
 # `jsonschema` is the one third-party runtime dependency this module needs (ADR 0009 permits it;
@@ -243,12 +245,15 @@ def document_kind(doc: Any) -> str:
 def load_document(path: str | Path) -> Any:
     """Read and parse a JSON document from disk.
 
+    UTF-8 is expected, and a UTF-16 file with a byte-order mark (what
+    Windows PowerShell 5.1's `>` redirect writes) is decoded as UTF-16
+    (E88); see contract/textio.py.
+
     Raises OSError if the file cannot be read, UnicodeDecodeError if it is
-    not UTF-8, and json.JSONDecodeError if it is not valid JSON; the CLI
+    neither, and json.JSONDecodeError if it is not valid JSON; the CLI
     treats all three as usage errors.
     """
-    text = Path(path).read_text(encoding="utf-8")
-    return json.loads(text)
+    return json.loads(read_document_text(path))
 
 
 # --------------------------------------------------------------------------
@@ -973,7 +978,8 @@ def _main(argv: list[str] | None = None) -> int:
         # which --gate reserves for "a severity-4 finding". A file saved by
         # Windows PowerShell 5.1's `>` redirect is UTF-16 and lands here.
         print(
-            f"usage error: '{args.file}' is not UTF-8 text ({exc.reason} at byte {exc.start})",
+            f"usage error: '{args.file}' is not UTF-8 text, or UTF-16 with a byte-order mark "
+            f"({exc.reason} at byte {exc.start})",
             file=sys.stderr,
         )
         return 4 if args.gate else 1

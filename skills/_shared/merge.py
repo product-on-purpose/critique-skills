@@ -66,6 +66,7 @@ ROOT = _find_repo_root(Path(__file__).resolve())
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from contract.textio import describe_bom, read_document_text, read_stdin_text  # noqa: E402
 from contract.validate import MissingDependencyError, validate_document  # noqa: E402
 from skills._shared.artifact import Artifact  # noqa: E402
 from skills._shared.envelope import assemble_envelope  # noqa: E402
@@ -408,6 +409,13 @@ def _read_artifact_bytes(artifact: Path) -> tuple[bytes, str]:
         raw = artifact.read_bytes()
     except OSError as exc:
         raise MergeError(f"{artifact}: {exc}") from exc
+    if describe_bom(raw) == "UTF-16":
+        # Refused by name rather than re-encoded: the envelope hashes these exact bytes and the
+        # critic reads the file itself, so the two must agree on one encoding (E88).
+        raise MergeError(
+            f"{artifact} is UTF-16, which Windows PowerShell 5.1's `>` redirect writes; "
+            "save it as UTF-8 and run again"
+        )
     try:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
@@ -530,9 +538,19 @@ def main(argv: list[str] | None = None) -> int:
             if not args.findings.is_file():
                 print(f"merge: --findings {args.findings} does not exist", file=sys.stderr)
                 return 1
-            raw = args.findings.read_text(encoding="utf-8")
+            try:
+                raw = read_document_text(args.findings)
+            except (OSError, UnicodeDecodeError) as exc:
+                raise MergeError(
+                    f"--findings {args.findings} could not be read as UTF-8 or UTF-16 text: {exc}"
+                ) from exc
         else:
-            raw = sys.stdin.read()
+            # Read by bytes, not through the console code page, which is cp1252 on most Windows
+            # installs and garbled every non-ASCII evidence quote piped in (E88).
+            try:
+                raw = read_stdin_text()
+            except UnicodeDecodeError as exc:
+                raise MergeError(f"stdin is not UTF-8 text: {exc}") from exc
             if not raw.strip():
                 # The observed failure: invoked with nothing on stdin, which is easy to do when the
                 # command also has to `cd` to reach this script. Say what to do rather than let a
