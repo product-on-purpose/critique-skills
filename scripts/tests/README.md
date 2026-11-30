@@ -22,6 +22,13 @@ Python half.
   prose file whose two pins disagree with each other, ignores an `actions/checkout` `# vX.Y.Z`
   comment near a real prose pin, fails clearly when a listed JSON or prose file is missing, and the
   usage/`GITHUB_REF_NAME`-fallback paths.
+- `bump-version.test.mjs` - the version-bump tool (E98), run against a temp copy of every manifest
+  file: a real run moves every entry and each reads back as the new version; a dry run lists every
+  entry and writes nothing; the contract version and `library.json`'s skill versions never move;
+  only the version characters change, with CRLF line endings kept; an entry that cannot be rewritten
+  means nothing is written; a write that fails part way restores the files already written; and
+  malformed versions, unknown or misspelled flags (`--dryrun`), and `--root` with no directory are
+  usage errors (exit 2), so a typo can never turn a dry run into a live bump.
 - `version-manifest.test.mjs` - the single version-bearing-file enumeration: shape and completeness
   of `lib/version-manifest.mjs` (three JSON `pointer` entries, two prose `pattern` entries), every
   listed file resolvable on disk, `readEntryVersions()` returning exactly one version per entry

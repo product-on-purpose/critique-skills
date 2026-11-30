@@ -274,10 +274,18 @@ Triggered by pushing a tag matching `v*`. Re-runs every command in the CI table 
 from `main` with that job's recipe. `smoke` runs first, before any `pip install`, because its first
 assertion is the state a new user is in. The workflow then guards
 that the tag equals every version-bearing manifest, listed once in
-`scripts/lib/version-manifest.mjs` so the guard and any future version-bump tool cannot drift apart.
+`scripts/lib/version-manifest.mjs` so the guard and the version-bump tool cannot drift apart.
 That list covers three JSON files and two prose pages that pin the plugin version inline
 (`docs/how-to/gate-in-ci.md`, `examples/recipes/gate-in-ci.md`), the gap PR 102 (the E53 gate
-recipe) recorded. Reproduce the guard locally against the tag you are about to push:
+recipe) recorded. Move every one of them in a release PR with the bump tool (E98), then regenerate
+`INDEX.md`, which shows the version:
+
+```
+node scripts/bump-version.mjs 0.3.1 --dry-run
+```
+
+Drop `--dry-run` to write, then run `npm run gen`. Reproduce the guard locally against the tag you
+are about to push:
 
 ```
 node scripts/check-release-versions.mjs v0.1.0
