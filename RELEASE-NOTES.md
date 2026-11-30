@@ -6,6 +6,45 @@ Curated, user-facing highlights. For the full technical history, see `CHANGELOG.
 
 Nothing yet.
 
+## 0.3.1 - 2026-11-30
+
+**Three Windows fixes, gate exit codes that mean what they say, and large documents checked in seconds.**
+
+This is a patch release. No skill's findings changed on any input, so no skill version moved, and no criterion was added. The skill fixes that do change findings wait for v0.4.0, where each will be re-measured before its version moves.
+
+### If you run the skills on Windows
+
+**Skills no longer crash when a finding quotes a character outside Latin-1.** On a Windows pipe, the scripted runner, the merge step and the revision loop printed through the console's cp1252 encoding, so an arrow or similar character in a quoted finding raised an error, and you got a traceback instead of an envelope. They now write UTF-8 everywhere. Output on Linux and macOS is unchanged.
+
+**Contract documents saved or piped the Windows way are read correctly.** Windows PowerShell 5.1's `>` redirect writes UTF-16, which the validator, `merge.py --findings` and `revision_loop.py` could not read. A pipe into `merge.py` on a Windows console turned `café` into `cafÃ©`. Both now read correctly. An artifact saved as UTF-16 is still refused, because its hash covers its bytes, but the message now names the encoding and how to fix it.
+
+**The worked examples hold on a Windows clone.** Each example artifact checked out with Windows line endings, so the printed `artifact_sha256` did not reproduce. It does now, and every example prints the output its command produces today.
+
+### `--gate` exit codes no longer mistake a usage error for a quality failure
+
+A mistyped flag on any skill's `checks.py --gate` exited 2, which `--gate` uses for "severity-3 findings above the threshold". A file the validator could not decode exited 1, which means "a severity-4 finding". A CI job reading those codes would fail a build for the wrong reason. Both now print one `usage error:` line and exit 4 under `--gate`. A check function that raises is reported as one `internal error:` line with exit code 3 instead of a traceback.
+
+### Large documents check in seconds
+
+On a 1.5 MB document, `critique-microcopy`'s scripted lane took 40 seconds and `critique-clarity`'s took 13. The cause was the contract validator's duplicate check, which compared every pair of findings. It now runs in linear time and accepts and rejects exactly what it did before, so the same documents take about 3 seconds and every output is byte-identical.
+
+### A cross-library recipe, run live
+
+`examples/recipes/cross-library-composition.md` critiques a `pm-skills` product requirements document with `critique-clarity`, then turns your decisions into a revision brief for the document's owner. Its envelope came from one recorded live run, committed unedited with its provenance beside it.
+
+### For contributors and maintainers
+
+- CI runs the unit tests and the fresh-install smoke test on Windows and on Python 3.14, as well as on Linux with Python 3.12.
+- A release fails unless its tag points at a commit on `main`.
+- `node scripts/bump-version.mjs <version>` moves every version-bearing file in one step. This release was the first one cut with it.
+- `node scripts/check.mjs` warns when a document promises something "until" a version that has already shipped.
+- A test holds SECURITY.md's "no network, no subprocess" claim to the shipped code, and `CONTRIBUTING.md`'s list of CI jobs is held to `ci.yml`.
+- Dependabot opens one grouped update PR a week per ecosystem. `requirements.txt` still asks for `jsonschema>=4.20,<5`, the same range every install instruction prints, and a test now holds the two together.
+
+### Still open, stated rather than buried
+
+Four skill fixes are built and held for v0.4.0, because each changes what a skill reports and needs a re-measure first. `critique-clarity` and `critique-argument` still read markdown tables, code blocks and list items as prose (E82). `critique-accessibility` reads a `background:` shorthand holding `var()` as no background (E85). `critique-microcopy` still grades a document that is not in its format (E86). And below severity 3, scripted findings can still crowd judged findings out of the output (E80).
+
 ## 0.3.0 - 2026-11-13
 
 **A revision loop you can run, a merge step that no longer trusts the model's copy of the scripted checks, and five more accessibility criteria.**

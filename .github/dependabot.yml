@@ -30,10 +30,14 @@ updates:
     commit-message:
       prefix: chore(deps)
 
-  # requirements.txt (jsonschema, a range) and requirements-dev.txt (pytest). A range only moves
-  # when a release falls outside it.
+  # requirements.txt (jsonschema, a range) and requirements-dev.txt (pytest).
+  # increase-if-necessary moves a range only when a release falls outside it. The default strategy
+  # raised jsonschema's floor from 4.20 to 4.26.0 in Dependabot's first PR, although nothing needed
+  # 4.26, and left requirements.txt disagreeing with the install command every SKILL.md prints.
+  # contract/tests/test_missing_dependency.py now fails if the two disagree.
   - package-ecosystem: pip
     directory: /
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: weekly
     open-pull-requests-limit: 2
