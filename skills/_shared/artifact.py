@@ -11,6 +11,7 @@ explicit override for the cases where that convention is not followed.
 
 from __future__ import annotations
 
+import codecs
 import hashlib
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -61,6 +62,14 @@ def load_artifact(path: str, *, repo_root: str | Path | None = None) -> Artifact
         raw = disk_path.read_bytes()
     except OSError as exc:
         raise ArtifactError(f"cannot read artifact '{path}': {exc}") from exc
+
+    if raw.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        # Refused by name rather than re-encoded (E88): the sha256 below covers these exact bytes,
+        # and the judged lane's critic reads the file itself, so both lanes must see one encoding.
+        raise ArtifactError(
+            f"artifact '{path}' is UTF-16, which Windows PowerShell 5.1's `>` redirect writes; "
+            "save it as UTF-8 and run again"
+        )
 
     try:
         # utf-8-sig tolerates (and strips) a leading BOM on input while

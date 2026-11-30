@@ -150,11 +150,12 @@ def test_strict_promotes_output_bound_warning_and_fails_gate(tmp_path):
     assert main([path, "--gate", "--strict"]) == 3
 
 
-@pytest.mark.parametrize("encoding", ["utf-16", "cp1252"])
+@pytest.mark.parametrize("encoding", ["cp1252", "utf-16-le"])
 def test_non_utf8_file_is_a_usage_error_not_a_traceback(tmp_path, capsys, encoding):
     """E87: a file that is not UTF-8 raised UnicodeDecodeError out of main(),
-    so Python exited 1, the gate code for "a severity-4 finding". A file
-    saved by Windows PowerShell 5.1's `>` redirect is UTF-16."""
+    so Python exited 1, the gate code for "a severity-4 finding". UTF-16
+    with a byte-order mark is decoded since E88 (test_read_encoding.py);
+    `utf-16-le` here writes no byte-order mark, so it is still refused."""
     envelope = envelope_for(findings_with_severities([1]), gate="pass")
     envelope["findings"][0]["evidence"] = "caf\u00e9 \u00e9t\u00e9"  # bytes cp1252 cannot round-trip as UTF-8
     path = tmp_path / f"{encoding}.json"
