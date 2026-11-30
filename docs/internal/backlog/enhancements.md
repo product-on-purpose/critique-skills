@@ -2393,7 +2393,18 @@ the session's local research notes.
   timings; inferred for the cause.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A pure speed fix needs no version move.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30. The cause was not in
+  either skill. `cProfile` showed the time in `jsonschema`'s pairwise `equal()`: the contract schema
+  puts `uniqueItems: true` on `findings`, and jsonschema compares every pair of objects, so
+  validating thousands of findings was quadratic. `contract/validate.py` now extends the validator
+  with a hash-based `uniqueItems` that answers "all distinct" in linear time and hands any array
+  with a possible duplicate to the stock keyword, so it can never pass an array the stock check
+  fails, and error text is unchanged. Clarity on 1.5 MB went from 12.9 s to 2.1 s, and microcopy
+  from 40 s to 2.7 s; the reported 6.7 MB and 100 s figures were not reproduced. The output of both
+  skills on 89 in-repo artifacts was byte-identical before and after.
+  `contract/tests/test_unique_items_linear.py` checks 17 arrays against the stock keyword and times
+  8000 findings at about 0.03 s, against about 59 s before; two lane-level timing guards at 1.5 MB
+  have a 30 s bound.
 - **Tracked as:** issue #163 (filed 2026-11-29).
 
 ## E91 - Move the code the seven scripted lanes copy into skills/_shared
