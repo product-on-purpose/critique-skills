@@ -103,7 +103,7 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**20 items depend on nothing and can start today.** Derived from each item's own
+**19 items depend on nothing and can start today.** Derived from each item's own
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80, E82, E85 and
 E86 change what a shipped skill reports, so each needs a version move and a paid re-measure before
 it ships, and E94's measurement needs a paid run.
@@ -123,7 +123,6 @@ it ships, and E94's measurement needs a paid run.
 | E90 | critique-clarity and critique-microcopy slow down sharply on large inputs | S | unscheduled |
 | E91 | Move the code the seven scripted lanes copy into skills/_shared | M | unscheduled |
 | E94 | Band the false-positive rate on clean artifacts | M | unscheduled |
-| E95 | The bench's scorer and generator split markdown blocks differently | S | unscheduled |
 | E96 | Bench ergonomics: per-cell duration, a cost estimate, narrower runs, and a stale manifest | M | unscheduled |
 | E97 | A readable gate report for CI | M | unscheduled |
 | E99 | A helper for writing disposition logs | S | unscheduled |
