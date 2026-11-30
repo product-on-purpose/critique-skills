@@ -103,7 +103,7 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**19 items depend on nothing and can start today.** Derived from each item's own
+**18 items depend on nothing and can start today.** Derived from each item's own
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80, E82, E85 and
 E86 change what a shipped skill reports, so each needs a version move and a paid re-measure before
 it ships, and E94's measurement needs a paid run.
@@ -128,7 +128,6 @@ it ships, and E94's measurement needs a paid run.
 | E99 | A helper for writing disposition logs | S | unscheduled |
 | E102 | Measure whether a no-model "template tell" detector scores on the corpus | M | unscheduled |
 | E105 | A baseline (ratchet) gate that fails only on new scripted findings | M | unscheduled |
-| E107 | Sweep for "until" and "before" version promises that are past due | M | unscheduled |
 
 Not ready, and why: E103 (held-out corpus) waits on E102, and E104 (a GitHub Action) waits on
 E97 (readable gate report). E89 (a lane passes the gate on input it never assessed) needs a contract ruling,
