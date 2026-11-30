@@ -28,6 +28,11 @@ shared library.
   and without `--dry-run` it writes. It edits text in place, so formatting and line endings survive,
   and it never touches the contract version or a skill's version. Run `npm run gen` afterwards,
   because the generated `INDEX.md` shows the version. Added by E98.
+- `check-tag-on-main.mjs` - the release guard that the tagged commit is an ancestor of (or equal
+  to) `refs/remotes/origin/main`, and with `--tag` that the checkout is that tag's commit.
+  `release.yml` runs it first, before the suite. It exits 1 when the commit is not on `main`, and 2
+  when git cannot resolve a ref, so a missing `origin/main` fails the release instead of passing
+  it. Added by E106.
 - `audit.mjs` - the CI "audit" job's entry point: `npm audit` at high severity for one tree (the root,
   or `--prefix site`), except advisories `audit-exceptions.json` excuses with a reason and an expiry
   date. An exception that has expired gates again.
