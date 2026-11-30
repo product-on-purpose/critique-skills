@@ -91,6 +91,15 @@ shared library.
   figures is generated and drift-checked while the figures themselves were hand-typed, and six of
   them said 502 while the tree held 541. Runs UNCONDITIONALLY from `check.mjs`, for the same reason
   as the link guard above: tracked prose against a tracked tree, no build needed.
+- `check-stale-checkpoints.mjs` - the sweep for version promises that are past due. Scans
+  `ROADMAP.md`, the ADRs, the release plans and `docs/explanation/` for "until vX.Y", "before vX.Y"
+  and "not before vX.Y" (also "until version X.Y") and warns when the named version is at or below
+  the `version` in `library.json`. A WARNING, not a gate: it exits 0 unless `--strict` is passed,
+  and `check.mjs` runs it as a non-fatal step. Run it alone with `npm run check:stale`. Historical
+  text that names a past version legitimately is excused in `stale-checkpoints-allowlist.json`, one
+  `{path, match, reason}` entry each, keyed on the phrase rather than a line number; an empty reason
+  is an error and an entry that matches nothing is reported as unused. Limit: it reads line by
+  line, so a phrase wrapped across two lines is missed.
 - `route-manifest.txt` - the committed baseline `check-route-parity.mjs` diffs against: one line per
   built route. Regenerate with `node scripts/check-route-parity.mjs --update` and commit it in the
   same change as the route removal that made it necessary, with the reason in the message.

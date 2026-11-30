@@ -237,7 +237,10 @@ That principle, not a taste for round numbers, sets every window below.
 ### The block parser (normative)
 
 Used by `markdown-prose` and `markdown-tree`. The metrics module owns this definition; the
-generator asserts its own addresses against it at build time.
+generator asserts its own addresses against it at build time. The generator's copy
+(`bench/generator/blockparse.py`) is deliberately independent, and `bench/tests/test_block_parser_parity.py`
+checks that the two agree, including the fence rule below: a fence closes only on the opener's
+character at least as long as the opener, and an unclosed fence runs to the end of the document.
 
 A blank line contains only whitespace. Blocks are maximal runs of non-blank lines separated by blank
 lines, except that a fenced code block (opened by ``` or `~~~`) runs to its closing fence regardless
