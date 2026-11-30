@@ -269,7 +269,21 @@ an uncertainty estimate (0.404 on sonnet and 0.357 on haiku, per
 
 ### Release (`.github/workflows/release.yml`)
 
-Triggered by pushing a tag matching `v*`. Re-runs every command in the CI table above except
+Triggered by pushing a tag matching `v*`. Before anything else, it fails unless the tagged commit
+is already on `main` (E106), so a tag pushed from an unmerged branch publishes nothing. The checkout
+uses `fetch-depth: 0`, because a shallow checkout has no history to test that against. Reproduce
+the guard locally, after `git fetch origin`:
+
+```
+node scripts/check-tag-on-main.mjs v0.3.0
+```
+
+The guard catches a tag pushed by mistake. It cannot stop someone with push rights who means to
+bypass it, because a tag runs the `release.yml` of its own commit, and it cannot stop `main` or a
+tag moving after it runs. Those need repository rulesets restricting who may create `v*` tags,
+which are settings the maintainer owns.
+
+It then re-runs every command in the CI table above except
 `build-site`'s. A release publishes no site, and `deploy-pages.yml` already builds and guards the site
 from `main` with that job's recipe. `smoke` runs first, before any `pip install`, because its first
 assertion is the state a new user is in. The workflow then guards

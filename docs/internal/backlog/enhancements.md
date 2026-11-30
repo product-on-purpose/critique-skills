@@ -2731,7 +2731,15 @@ here first, so they enter now. The same Confidence vocabulary applies: **verifie
 - **Size:** S. **Release:** unscheduled. **Category:** ci. **Confidence:** medium.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30.
+  `scripts/check-tag-on-main.mjs --tag "${GITHUB_REF_NAME}"` is `release.yml`'s first guard. It
+  fails unless the checkout is the pushed tag's commit and that commit is an ancestor of
+  `refs/remotes/origin/main`, and the checkout now uses `fetch-depth: 0`. A missing `origin/main`
+  fails rather than passes. Twelve tests run against a real temporary repository. Five of them come
+  from an adversarial review: a tag named `origin/main` cannot stand in for the branch, the CI
+  invocation itself is exercised, and refs starting with `-` are refused. Not covered, and noted in
+  AGENTS.md: a writer who means to bypass it, because a tag runs its own commit's `release.yml`.
+  Repository rulesets on `v*` tags would cover that, and they are the maintainer's setting.
 - **Tracked as:** issue #179 (filed 2026-11-29).
 
 ## E107 - Sweep for "until" and "before" version promises that are past due

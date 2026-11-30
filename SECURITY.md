@@ -82,7 +82,9 @@ Nothing else in this repository makes a network call.
   (ADR 0030 above, which supersedes ADR 0025). Node carries zero. Adding one, in either language,
   needs a decision doc under `docs/internal/decisions/` before it lands.
 - **Releases are tag-triggered and version-guarded.** Pushing a tag matching `v*` runs
-  `release.yml`, which re-runs the full CI suite, then fails the build if the tag does not equal
+  `release.yml`. It first fails unless the tagged commit is already on `main`
+  (`scripts/check-tag-on-main.mjs`), so a tag pushed from an unmerged branch publishes nothing. It
+  then re-runs the full CI suite, and fails the build if the tag does not equal
   every version-bearing manifest listed in `scripts/lib/version-manifest.mjs`
   (`scripts/check-release-versions.mjs`), before extracting that version's section of
   `RELEASE-NOTES.md` for the GitHub Release body (`scripts/extract-release-notes.mjs`).
