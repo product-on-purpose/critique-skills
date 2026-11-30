@@ -101,7 +101,7 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**21 items depend on nothing and can start today.** Derived from each item's own
+**20 items depend on nothing and can start today.** Derived from each item's own
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80, E82, E85 and
 E86 change what a shipped skill reports, so each needs a version move and a paid re-measure before
 it ships, and E94's measurement needs a paid run.
@@ -118,7 +118,6 @@ it ships, and E94's measurement needs a paid run.
 | E82 | critique-clarity's scripted lane reads markdown tables as prose | M | unscheduled |
 | E85 | critique-accessibility reads a `background:` shorthand holding `var()` as no background | S | unscheduled |
 | E86 | critique-microcopy grades a document that is not in its format | M | unscheduled |
-| E87 | Gate exit codes collide with usage and read errors | S | unscheduled |
 | E88 | Read-side encoding: inputs are assumed to be UTF-8 | S | unscheduled |
 | E90 | critique-clarity and critique-microcopy slow down sharply on large inputs | S | unscheduled |
 | E91 | Move the code the seven scripted lanes copy into skills/_shared | M | unscheduled |
@@ -132,7 +131,7 @@ it ships, and E94's measurement needs a paid run.
 
 Not ready, and why: E89 (a lane passes the gate on input it never assessed) needs a contract ruling,
 E92 and E93 (the HTML scorer's anchors) need a ruling that a rescore may move published figures,
-and E100 (a Windows CI leg) waits on E87 and E88.
+and E100 (a Windows CI leg) waits on E88 (E87 is done).
 
 With S-07's AC-4 closed, every criterion in that spec passes and
 [ADR 0034](../decisions/0034-v0.1.x-exit-gate-declaration.md)'s two named conditions for calling

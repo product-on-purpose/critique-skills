@@ -2307,7 +2307,12 @@ the session's local research notes.
 - **Blocks:** E100 (a Windows CI leg), which should start green
 - **Depends on:** Nothing. No shipped skill reports anything different on valid input, so no version
   moves.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-29. `runner.py` raises
+  on a bad argument instead of letting argparse exit 2, rejects a negative `--threshold` as a usage
+  error, and reports a check function that raises as one `internal error` line with code 3. The
+  validator turns a non-UTF-8 file into a usage error (4 under `--gate`, 1 without). Five tests in
+  `skills/_shared/tests/test_runner.py` and `contract/tests/test_gate.py` failed before the change
+  and pass after it. Decoding UTF-16 instead of refusing it is E88's job.
 
 ## E88 - Read-side encoding: inputs are assumed to be UTF-8
 
