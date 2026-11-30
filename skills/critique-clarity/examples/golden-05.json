@@ -1,0 +1,89 @@
+{
+  "kind": "golden",
+  "artifact": "skills/critique-clarity/examples/clarity-golden-05-nonprose-markdown.md",
+  "expected_envelope": {
+    "findings": [
+      {
+        "confidence": "high",
+        "criterion": "PLAIN-PARAGRAPH",
+        "evidence": "The new export feature was built by the platform group last month.",
+        "fix": "Rewrite the opening sentence to state the topic the rest of the paragraph covers.",
+        "id": "F-001",
+        "lane": "scripted",
+        "location": "Export Release Update, paragraph 1",
+        "severity": 3,
+        "violation": "The paragraph's opening sentence shares almost no vocabulary with the rest of the paragraph, so it does not preview the paragraph's actual topic."
+      },
+      {
+        "confidence": "high",
+        "criterion": "PLAIN-ACTIVE",
+        "evidence": "The new export feature was built by the platform group last month.",
+        "fix": "Rewrite the sentence in active voice, naming the actor that performs the action.",
+        "id": "F-002",
+        "lane": "scripted",
+        "location": "Export Release Update, paragraph 1",
+        "severity": 2,
+        "violation": "The sentence uses a be-verb plus past-participle passive construction in a context where the actor is recoverable and worth naming directly."
+      },
+      {
+        "confidence": "high",
+        "criterion": "PLAIN-TRANSITIONS",
+        "evidence": "The rollout schedule is below.",
+        "fix": "Open the paragraph with a transition word that states its relationship to the prior paragraph.",
+        "id": "F-003",
+        "lane": "scripted",
+        "location": "Export Release Update, paragraph 3",
+        "severity": 2,
+        "violation": "The paragraph opens with none of the fixed transition words, so the reader is not told how it relates to the paragraph before it."
+      },
+      {
+        "confidence": "high",
+        "criterion": "PLAIN-TRANSITIONS",
+        "evidence": "What you need to do:",
+        "fix": "Open the paragraph with a transition word that states its relationship to the prior paragraph.",
+        "id": "F-004",
+        "lane": "scripted",
+        "location": "Export Release Update, paragraph 4",
+        "severity": 2,
+        "violation": "The paragraph opens with none of the fixed transition words, so the reader is not told how it relates to the paragraph before it."
+      },
+      {
+        "confidence": "high",
+        "criterion": "PLAIN-TRANSITIONS",
+        "evidence": "The platform group will review the first week of results and share...",
+        "fix": "Open the paragraph with a transition word that states its relationship to the prior paragraph.",
+        "id": "F-005",
+        "lane": "scripted",
+        "location": "Export Release Update, paragraph 5",
+        "severity": 2,
+        "violation": "The paragraph opens with none of the fixed transition words, so the reader is not told how it relates to the paragraph before it."
+      }
+    ],
+    "run": {
+      "artifact": "skills/critique-clarity/examples/clarity-golden-05-nonprose-markdown.md",
+      "artifact_sha256": "daafd6f8d697ac73093d3b4054fdf390707f9c1580e9b973c7fac2f8c144d566",
+      "contract_version": "1.1.0",
+      "model": "none",
+      "rubrics": [
+        "PLAIN",
+        "WILLIAMS"
+      ],
+      "skill": "critique-clarity",
+      "skill_version": "0.1.1",
+      "timestamp": "2026-11-30T12:00:00Z"
+    },
+    "summary": {
+      "by_severity": {
+        "0": 0,
+        "1": 0,
+        "2": 4,
+        "3": 1,
+        "4": 0
+      },
+      "gate": "fail",
+      "severity_3_threshold": 0,
+      "suppressed_count": 0
+    }
+  },
+  "note": "clarity-golden-05-nonprose-markdown.md is a short release email that carries every markdown construct the scripted lane must not read as prose: YAML front matter whose note line holds a passive, a shall and a wordy phrase, an HTML comment holding a passive, a salutation, a bold label standing alone, a run-in bold label, a table whose cells hold negations and a passive, a bullet list with no transition words, a fenced code block with a shall and a passive, a thematic break, a link reference definition and a sign-off. None of those draws a finding, because skills/_shared/prose.py drops them or reads them as labels or list items (E82). The findings that remain are the real prose around them: the passive opening sentence, the opening sentence of the first paragraph that shares no vocabulary with the rest, and three paragraphs that open without a transition word. Before E82, the same file drew 23 findings (15 at severity 3 among the 20 shown), from the table, the list, the code fence, the front matter, the link definition and the sign-off."
+}
