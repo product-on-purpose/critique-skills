@@ -103,7 +103,7 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**22 items depend on nothing and can start today.** Derived from each item's own
+**21 items depend on nothing and can start today.** Derived from each item's own
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80, E82, E85 and
 E86 change what a shipped skill reports, so each needs a version move and a paid re-measure before
 it ships, and E94's measurement needs a paid run.
@@ -127,7 +127,6 @@ it ships, and E94's measurement needs a paid run.
 | E96 | Bench ergonomics: per-cell duration, a cost estimate, narrower runs, and a stale manifest | M | unscheduled |
 | E97 | A readable gate report for CI | M | unscheduled |
 | E99 | A helper for writing disposition logs | S | unscheduled |
-| E100 | Run the user-facing CI jobs on Windows and a second Python version | M | unscheduled |
 | E102 | Measure whether a no-model "template tell" detector scores on the corpus | M | unscheduled |
 | E105 | A baseline (ratchet) gate that fails only on new scripted findings | M | unscheduled |
 | E107 | Sweep for "until" and "before" version promises that are past due | M | unscheduled |
@@ -136,7 +135,7 @@ it ships, and E94's measurement needs a paid run.
 Not ready, and why: E103 (held-out corpus) waits on E102, and E104 (a GitHub Action) waits on
 E97 (readable gate report). E89 (a lane passes the gate on input it never assessed) needs a contract ruling,
 and E92 and E93 (the HTML scorer's anchors) need a ruling that a rescore may move published figures.
-E100 (a Windows CI leg) became ready on 2026-11-29, when E87 and E88 closed.
+E100 (a Windows CI leg) became ready on 2026-11-29, when E87 and E88 closed, and was done on 2026-11-30.
 
 With S-07's AC-4 closed, every criterion in that spec passes and
 [ADR 0034](../decisions/0034-v0.1.x-exit-gate-declaration.md)'s two named conditions for calling

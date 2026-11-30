@@ -88,7 +88,8 @@ the root tree and the site tree are separate dependency graphs and only one of t
 checked. Every command below is exactly what the workflow runs and reproduces the same result
 locally. A tenth job, `ci-ok`, runs no command and
 is described under the table. Node matrix: `22.12.0` and `24`. Python:
-`3.12`. See `docs/internal/release-plans/plan_v0.1.0/S-07_ci-pipeline/spec.md` for the acceptance
+`3.12`. `unit-python` and `smoke` also run on `windows-latest` and on Python `3.14`, three legs each, because
+the maintainer works on Windows and E84 (the Windows output crash) shipped past a Linux-only CI (E100). See `docs/internal/release-plans/plan_v0.1.0/S-07_ci-pipeline/spec.md` for the acceptance
 criteria and `docs/internal/decisions/0011-gate-wiring-toolkit-wrapper.md` for the toolkit-checkout
 prerequisite `npm run check` and `npm run gen -- --check` share.
 
@@ -107,7 +108,7 @@ prerequisite `npm run check` and `npm run gen -- --check` share.
 **`ci-ok` is the only check branch protection on `main` requires, and it is the one job in the
 file that checks nothing about this repository.** It depends on the nine above and reports whether
 they passed. It exists because every other job reports a matrix-expanded name (`conformance (Node
-24)`), so requiring them directly means naming all fourteen, and bumping the Node matrix strands the
+24)`), so requiring them directly means naming all eighteen, and bumping the Node matrix strands the
 old names: branch protection waits forever for a context nothing emits, and every pull request
 blocks on a check that cannot report. One stable name lets the matrix change without anyone
 remembering to edit a setting that lives outside the repository. Two properties make it real rather
