@@ -467,11 +467,21 @@ def _resolve_color(node, prop, rules, default):
     return default
 
 
+_UNRESOLVABLE_BACKGROUND_RE = re.compile(r"\bvar\(|gradient\(", re.I)
+
+
 def _resolve_background(node, rules, default):
     """Walk-up resolution for `background-color` (not CSS-inherited,
     but painted backgrounds show through a transparent element to
     whatever is behind it, which this models by continuing the walk on
-    `transparent`/absent and stopping on any other declared value)."""
+    `transparent`/absent and stopping on any other declared value).
+
+    A `background:` shorthand whose color this file cannot parse (a CSS
+    variable or a gradient) stops the walk with None, "cannot
+    determine", exactly as the longhand `background-color: var(--x)`
+    already did. Before E85 the shorthand yielded no color token, so the
+    walk continued to the page default and reported white text on white
+    at a false 1.00:1."""
     n = node
     while n is not None:
         raw = _find_declared(n, "background-color", rules)
@@ -479,6 +489,8 @@ def _resolve_background(node, rules, default):
         if source is None:
             shorthand = _find_declared(n, "background", rules)
             source = _extract_color_token(shorthand) if shorthand else None
+            if source is None and shorthand and _UNRESOLVABLE_BACKGROUND_RE.search(shorthand):
+                return None
         if source is not None:
             lowered = source.strip().lower()
             if lowered in _TRANSPARENT_KEYWORDS:

@@ -1,0 +1,44 @@
+{
+  "kind": "golden",
+  "artifact": "skills/critique-accessibility/examples/artifacts/golden-07.html",
+  "expected_envelope": {
+    "findings": [
+      {
+        "confidence": "high",
+        "criterion": "WCAG-1.4.3",
+        "evidence": "text color #b0b0b0 on background #ffffff, contrast ratio 2.17:1",
+        "fix": "Darken the text or lighten the background until the ratio reaches at least 4.5:1.",
+        "id": "F-001",
+        "lane": "scripted",
+        "location": "\"html > body > main > ul > li:nth-of-type(3) > span\", <span> element, text 'Not yet rated', line 20",
+        "severity": 3,
+        "violation": "Contrast ratio 2.17:1 is below the 4.5:1 AA minimum for normal text."
+      }
+    ],
+    "run": {
+      "artifact": "skills/critique-accessibility/examples/artifacts/golden-07.html",
+      "artifact_sha256": "bf34a8aaf32c7fff5d77d6977f0fcbb8e78c1140dc6f31b84c2427f316742702",
+      "contract_version": "1.1.0",
+      "model": "none",
+      "rubrics": [
+        "WCAG"
+      ],
+      "skill": "critique-accessibility",
+      "skill_version": "0.2.0",
+      "timestamp": "2026-11-29T12:00:00Z"
+    },
+    "summary": {
+      "by_severity": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0
+      },
+      "gate": "fail",
+      "severity_3_threshold": 0,
+      "suppressed_count": 0
+    }
+  },
+  "note": "E85 (a background: shorthand holding var() read as no background). Three badges carry white or grey text. Two take their background from a background: shorthand whose value is a CSS variable, which this lane cannot resolve, so WCAG-1.4.3 is skipped for them, exactly as it is for background-color: var(--x). Before E85 the shorthand yielded no color token, the walk reached the page default, and both were reported as #ffffff on #ffffff at a false 1.00:1. The third badge declares a literal #ffffff background with #b0b0b0 text, 2.17:1, which is a real severity-3 failure and is the only finding. This envelope is the scripted lane's own output (model none); the judged lane would still need to weigh the two variable backgrounds, which the scripted lane cannot see."
+}
