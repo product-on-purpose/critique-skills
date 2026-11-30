@@ -47,8 +47,9 @@ prioritized ahead of deck**. The order is now:
 (critique-payment-checkout, issue #84) and N3 (critique-dataviz, issue #85). The table above stays
 as the record of 2026-09-14.
 
-**Updated 2026-11-29.** N6 (a `/critique` command) and N7 (critique-requirements) entered from the
-build brainstorm. Both wait on the maintainer's why-gate ruling.
+**Updated 2026-11-29.** N6 (a `/critique` command), N7 (critique-requirements), N8
+(critique-i18n-readiness), N9 (an advisory scripted-lane hook) and N10 (critique-changelog) entered
+from the build brainstorm. All five wait on the maintainer's why-gate ruling.
 
 ---
 
@@ -372,6 +373,7 @@ build brainstorm. Both wait on the maintainer's why-gate ruling.
 - **Depends on:** the maintainer's ruling on ADR 0004's condition. E87 (gate exit codes) should land
   first if the command reports gate results.
 - **Status:** proposed 2026-11-29, from the build brainstorm.
+- **Tracked as:** issue #182 (filed 2026-11-29).
 
 ## N7 - critique-requirements (requirement quality, ISO/IEC/IEEE 29148 and EARS)
 
@@ -400,6 +402,74 @@ build brainstorm. Both wait on the maintainer's why-gate ruling.
 - **Blocks:** nothing.
 - **Depends on:** a citation and research pass, then a new `requirements` corpus module and the
   maintainer's go for a paid k=5 dispatch.
-- **Status:** proposed 2026-11-29, from the build brainstorm. Other new-component ideas from the
-  same pass (`critique-i18n-readiness`, an advisory scripted-lane hook, `critique-changelog`) were not
-  filed and stay in the session's local research notes.
+- **Status:** proposed 2026-11-29, from the build brainstorm. The pass's other component ideas
+  entered the same day as N8 to N10, when the maintainer asked for an issue for every build
+  candidate.
+- **Tracked as:** issue #183 (filed 2026-11-29).
+
+## N8 - critique-i18n-readiness (translatability, W3C Internationalization guidance)
+
+- **Proposed name:** `critique-i18n-readiness`
+- **Component type:** skill.
+- **Target tier:** convergent (Silver).
+- **Agent-targets:** claude, codex.
+- **Rationale:** UI text that reads well in one language can still break in translation: sentences
+  assembled from fragments, hard-coded plurals, embedded date and number formats, fixed-width
+  labels, and markup with no `lang` or `dir`. No shipped skill checks translatability.
+  `critique-microcopy` judges wording, and `critique-accessibility` checks only `lang` (WCAG 3.1.1).
+  Candidate sources: W3C Internationalization techniques and best practices, Unicode CLDR plural
+  rules, and Unicode MessageFormat 2. **None of these citations has been verified.**
+- **Why-gate verdict: proposed, not yet ruled.** Warranted, pending the citation check. Not a
+  duplicate, given the boundary above. Measurable as `string-list` and `html`, both existing types,
+  with a mostly scriptable defect set. Contends with `critique-microcopy` for UI strings, whose
+  description would need a boundary clause.
+- **Size:** L. **Release:** unscheduled.
+- **Blocks:** nothing.
+- **Depends on:** a citation and research pass, a new corpus module, and a paid k=5 dispatch on the
+  maintainer's go.
+- **Status:** proposed 2026-11-29, from the build brainstorm.
+- **Tracked as:** issue #184 (filed 2026-11-29).
+
+## N9 - An advisory hook that runs the scripted lanes after an edit
+
+- **Proposed name:** a PostToolUse hook in `hooks/hooks.json`.
+- **Component type:** hook. The plugin ships none today.
+- **Target tier:** the plugin stays at convergent; see the cost below.
+- **Agent-targets:** claude.
+- **Rationale:** a skill runs only when invoked. A hook on `Write` and `Edit` could run the matching
+  skill's scripted lane, deterministic and with no model call, on an edited `.html` or `.md` file,
+  and surface any severity 3 or 4 finding as hook output while the author is still working.
+- **Why-gate verdict: proposed, not yet ruled.**
+  - Warranted: not applicable. It delivers the existing scripted lanes and critiques nothing new.
+  - Duplication: none. The CI recipe covers a consumer's pipeline, not the edit loop.
+  - Measurable: by hook-script unit tests, not by the seeded corpus.
+  - Cost: shipping any hook makes Gold check G1 (hook documentation) apply, which reopens the
+    2026-11-13 ruling to keep `tier: convergent`. It must stay advisory and never rewrite a file,
+    which is ROADMAP's no-auto-fix commitment.
+- **Size:** M. **Release:** unscheduled.
+- **Blocks:** nothing.
+- **Depends on:** the maintainer's ruling on the tier consequence, and evidence of demand, which is
+  unproven.
+- **Status:** proposed 2026-11-29, from the build brainstorm.
+- **Tracked as:** issue #185 (filed 2026-11-29).
+
+## N10 - critique-changelog (Keep a Changelog)
+
+- **Proposed name:** `critique-changelog`
+- **Component type:** skill.
+- **Target tier:** convergent (Silver).
+- **Agent-targets:** claude, codex.
+- **Rationale:** a changelog has a published format: change-type sections, reverse chronological
+  order, ISO dates, an Unreleased section, and a link per version. Candidate sources: Keep a
+  Changelog 1.1.0 and Semantic Versioning 2.0.0. **Neither citation has been re-verified for this
+  entry**, though this repository's own CHANGELOG cites both.
+- **Why-gate verdict: proposed, not yet ruled, and the weakest of the pass.** Warranted and not a
+  duplicate (`critique-docs` applies Diataxis, which does not cover release documents). Measurable
+  as `markdown-prose`, with the highest scriptable share of any candidate. Low routing contention.
+  The open question is value: most of its criteria are what a linter does, and the audience is
+  narrow. Folding it into a wider release-documents skill is the alternative to weigh.
+- **Size:** M. **Release:** unscheduled.
+- **Blocks:** nothing.
+- **Depends on:** the maintainer's ruling on whether it is worth a skill at all.
+- **Status:** proposed 2026-11-29, from the build brainstorm.
+- **Tracked as:** issue #186 (filed 2026-11-29).

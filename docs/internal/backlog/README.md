@@ -3,10 +3,12 @@
 Local-first, version-controlled backlogs (Standard sec 7.1). Two files, plus this index:
 
 - **[enhancements.md](enhancements.md)** - features, fixes and refinements to components that already
-  exist. 101 items, `E1` through `E101`.
+  exist. 108 items, `E1` through `E108`.
 - **[new-components.md](new-components.md)** - proposals to ADD a skill, command, subagent, hook or
-  chain. 7 items, `N1` through `N7`, each with a recorded why-gate verdict or, for N6 and N7, a
+  chain. 10 items, `N1` through `N10`, each with a recorded why-gate verdict or, for N6 to N10, a
   verdict waiting on the maintainer.
+- **The working order** for the open builds is the
+  [v0.4.0 plan](../release-plans/plan_v0.4.0/plan.md), and every open build has a GitHub issue.
 
 This is committed maintainer governance, not published documentation. `docs/internal/` is never
 routed to the site by design, so nothing here appears at
@@ -101,7 +103,7 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**20 items depend on nothing and can start today.** Derived from each item's own
+**25 items depend on nothing and can start today.** Derived from each item's own
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80, E82, E85 and
 E86 change what a shipped skill reports, so each needs a version move and a paid re-measure before
 it ships, and E94's measurement needs a paid run.
@@ -128,8 +130,14 @@ it ships, and E94's measurement needs a paid run.
 | E99 | A helper for writing disposition logs | S | unscheduled |
 | E100 | Run the user-facing CI jobs on Windows and a second Python version | M | unscheduled |
 | E101 | Guard the claims SECURITY.md and CONTRIBUTING.md make by hand | S | unscheduled |
+| E102 | Measure whether a no-model "template tell" detector scores on the corpus | M | unscheduled |
+| E105 | A baseline (ratchet) gate that fails only on new scripted findings | M | unscheduled |
+| E106 | A release guard that requires the tag to sit on main | S | unscheduled |
+| E107 | Sweep for "until" and "before" version promises that are past due | M | unscheduled |
+| E108 | Dependabot for the pinned Actions, pip and npm | S | unscheduled |
 
-Not ready, and why: E89 (a lane passes the gate on input it never assessed) needs a contract ruling,
+Not ready, and why: E103 (held-out corpus) waits on E102, and E104 (a GitHub Action) waits on
+E97 (readable gate report). E89 (a lane passes the gate on input it never assessed) needs a contract ruling,
 and E92 and E93 (the HTML scorer's anchors) need a ruling that a rescore may move published figures.
 E100 (a Windows CI leg) became ready on 2026-11-29, when E87 and E88 closed.
 
