@@ -165,6 +165,11 @@ so a new job means editing three places: `ci.yml`, this table and that list (E10
 `scripts/tests/test_shipped_code_claims.py` fails if shipped code under `skills/` or `contract/`
 imports `subprocess` or a network module or calls `eval` or `exec` (E101).
 
+`node scripts/check.mjs` ends with a warning-only section, also `npm run check:stale`, that lists
+any "until vX", "before vX" or "not before vX" phrase in ROADMAP.md, the ADRs, the release plans or
+`docs/explanation/` whose version has already shipped (E107). It never fails the gate; `--strict`
+does. Historical text goes in `scripts/stale-checkpoints-allowlist.json`, each entry with a reason.
+
 ### Bench (`.github/workflows/bench.yml`)
 
 `workflow_dispatch` only; never runs on push or PR (judged-lane runs cost money and are

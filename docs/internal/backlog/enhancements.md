@@ -2091,8 +2091,9 @@ and the repository did not have.
   the ADR were both read.
 - **Blocks:** Nothing
 - **Depends on:** Nothing
-- **Rank at intake:** unranked (added 2026-11-04). **Status:** open; ruled 2026-11-26, build not
-  started.
+- **Rank at intake:** unranked (added 2026-11-04). **Status:** open; ruled 2026-11-26, built
+  2026-11-30 and held for P3 in PR 194, with ADR 0043. Measuring it found that three scripted
+  slots make 7 planted corpus defects unemittable, which needs a decision before the re-measure.
 - **Ruled 2026-11-26 by the maintainer: give each lane its own slots below severity 3.** The
   ruling rejected two alternatives. Keeping the lane-blind rule fixes neither failure. Ranking
   scripted ahead of judged makes the scripted lane deterministic but guarantees E54's failure,
@@ -2187,7 +2188,8 @@ and the repository did not have.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A fix changes what a shipped skill reports, so it needs a version move
   and a paid re-measure of `critique-clarity`, and of `critique-argument` under the widened scope.
-- **Rank at intake:** unranked (added 2026-11-15). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-15). **Status:** open; built 2026-11-30 as a draft, PR 199, which an adversarial review found eight bugs in
+  (listed in the PR). Rework comes before it is held for P3.
 - **Tracked as:** issue #158 (filed 2026-11-29).
 
 ## E83 - Best-in-class worked examples for every skill
@@ -2260,7 +2262,7 @@ and the repository did not have.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A fix changes what a shipped skill reports, so it needs a version move
   and a re-measure of `critique-accessibility`.
-- **Rank at intake:** unranked (added 2026-11-16). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-16). **Status:** open; built 2026-11-29 and held in PR 150 for Gate G1.
 - **Tracked as:** issue #160 (filed 2026-11-29).
 
 ## E86 - critique-microcopy grades a document that is not in its format
@@ -2281,7 +2283,8 @@ and the repository did not have.
   behaviour; the remedy (refuse, or report unreadable) is the maintainer's call.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A fix changes what a shipped skill reports, so it needs a version move.
-- **Rank at intake:** unranked (added 2026-11-16). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-16). **Status:** open; built 2026-11-30 and held for P3 in PR 195. It reports out-of-format input as
+  unreadable with zero findings, the plan's default; the remedy is still the maintainer's call.
 - **Tracked as:** issue #161 (filed 2026-11-29).
 
 ## Intake: build brainstorm, 2026-11-29
@@ -2393,7 +2396,18 @@ the session's local research notes.
   timings; inferred for the cause.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A pure speed fix needs no version move.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30. The cause was not in
+  either skill. `cProfile` showed the time in `jsonschema`'s pairwise `equal()`: the contract schema
+  puts `uniqueItems: true` on `findings`, and jsonschema compares every pair of objects, so
+  validating thousands of findings was quadratic. `contract/validate.py` now extends the validator
+  with a hash-based `uniqueItems` that answers "all distinct" in linear time and hands any array
+  with a possible duplicate to the stock keyword, so it can never pass an array the stock check
+  fails, and error text is unchanged. Clarity on 1.5 MB went from 12.9 s to 2.1 s, and microcopy
+  from 40 s to 2.7 s; the reported 6.7 MB and 100 s figures were not reproduced. The output of both
+  skills on 89 in-repo artifacts was byte-identical before and after.
+  `contract/tests/test_unique_items_linear.py` checks 17 arrays against the stock keyword and times
+  8000 findings at about 0.03 s, against about 59 s before; two lane-level timing guards at 1.5 MB
+  have a 30 s bound.
 - **Tracked as:** issue #163 (filed 2026-11-29).
 
 ## E91 - Move the code the seven scripted lanes copy into skills/_shared
@@ -2496,7 +2510,15 @@ the session's local research notes.
 - **Size:** S. **Release:** unscheduled. **Category:** measurement. **Confidence:** reported.
 - **Blocks:** A corpus that seeds tables, fences or lists
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30. The scorer,
+  `bench/metrics/markdown_blocks.py`, is normative, as `bench/README.md` already said. It now closes
+  a fence only on the opener's character, at least as long as the opener, with nothing after it but
+  whitespace, and an unclosed fence runs to the end. The generator's `bench/generator/blockparse.py`
+  was fixed in three places to match: a block ends at its closing fence, a closing fence may carry
+  trailing whitespace, and a list marker needs a space. `bench/tests/test_block_parser_parity.py`
+  runs both parsers over 45 documents; 17 of its 91 cases failed before. No published figure moved:
+  the corpus still verifies byte-identical, and the variance command with `--committed` reproduces
+  all 288 cell-metrics of `results.json` exactly.
 - **Tracked as:** issue #168 (filed 2026-11-29).
 
 ## E96 - Bench ergonomics: per-cell duration, a cost estimate, narrower runs, and a stale manifest
@@ -2763,7 +2785,16 @@ here first, so they enter now. The same Confidence vocabulary applies: **verifie
   are historical and need the allowlist.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30.
+  `scripts/check-stale-checkpoints.mjs` scans ROADMAP.md, the ADRs, the release plans and
+  `docs/explanation/` for "until", "before" and "not before" followed by `vX.Y(.Z)` or "version
+  X.Y", and warns when that version is at or below `library.json`'s. It runs as a warning-only
+  section of `node scripts/check.mjs` and as `npm run check:stale`; `--strict` exits 1. Its
+  allowlist, `scripts/stale-checkpoints-allowlist.json`, keys on the phrase rather than the line and
+  rejects an empty reason. The first run found three matches, all historical text in an ADR and a
+  release plan, and each is allowlisted with its reason. ROADMAP.md and `docs/explanation/` had
+  none. A phrase wrapped across two lines is missed. Nine tests are in
+  `scripts/tests/check-stale-checkpoints.test.mjs`.
 - **Tracked as:** issue #180 (filed 2026-11-29).
 
 ## E108 - Dependabot for the pinned Actions, pip and npm
