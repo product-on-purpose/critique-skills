@@ -11,7 +11,8 @@
 //               documents every command
 //               .github/workflows/ci.yml runs, marked "# doc-check" (S-07 CI-pipeline spec, AC-5),
 //               checks that ci.yml's aggregate gate job still depends on every job in the file,
-//               and checks that release.yml re-runs every ci.yml command it does not exclude by name.
+//               checks that release.yml re-runs every ci.yml command it does not exclude by name,
+//               and checks that CONTRIBUTING.md's job list names every ci.yml job (E101).
 // why:          library.json is the single source of truth; regenerating deterministically from it
 //               keeps the manifest and INDEX.md diff-free instead of hand-edited in parallel and
 //               drifting. --check is the "drift" job's one command (S-07): CI must never
@@ -33,6 +34,7 @@ import { checkIndexDrift, writeIndex } from "./gen-index.mjs";
 import { checkCatalogDrift } from "./gen-readme-catalog.mjs";
 import { checkCiGate } from "./lib/ci-gate.mjs";
 import { checkReleaseParity } from "./lib/release-parity.mjs";
+import { checkContributingJobs } from "./lib/contributing-jobs.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
@@ -193,6 +195,23 @@ function checkReleaseParityCoverage() {
   return { ok: result.ok, messages: result.messages.map((m) => `gen --check: ${m}`) };
 }
 
+/**
+ * CONTRIBUTING.md names the CI jobs in prose, between ci-jobs markers. It once named 7 of 9 while
+ * AGENTS.md's guarded table named all of them (E101), so it is checked the same way.
+ */
+function checkContributingJobsCoverage() {
+  const ciPath = resolve(ROOT, ".github", "workflows", "ci.yml");
+  const contributingPath = resolve(ROOT, "CONTRIBUTING.md");
+  if (!existsSync(ciPath) || !existsSync(contributingPath)) {
+    return {
+      ok: true,
+      messages: ["gen --check: ci.yml or CONTRIBUTING.md not found; skipping the CONTRIBUTING job-list check."],
+    };
+  }
+  const result = checkContributingJobs(readFileSync(ciPath, "utf8"), readFileSync(contributingPath, "utf8"));
+  return { ok: result.ok, messages: result.messages.map((m) => `gen --check: ${m}`) };
+}
+
 const args = process.argv.slice(2);
 
 if (args.includes("--check")) {
@@ -204,6 +223,7 @@ if (args.includes("--check")) {
     checkAgentsDocCoverage(),
     checkCiGateCoverage(),
     checkReleaseParityCoverage(),
+    checkContributingJobsCoverage(),
   ];
   let ok = true;
   for (const r of results) {

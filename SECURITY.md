@@ -26,8 +26,9 @@ Checking out this repository does not execute anything on its own. A skill's scr
 contract validator are local, stdlib-plus-one-dependency Python: each reads the artifact file (or
 inline content) and the skill's own reference files, and writes only its own findings or validation
 output to stdout. Neither imports `subprocess`, network modules, or `eval`/`exec`; `skills/` and
-`contract/` contain none of those calls, verified directly against this checkout before writing this
-page.
+`contract/` contain none of those calls. A test holds this sentence to the code on every pull request:
+`scripts/tests/test_shipped_code_claims.py` parses every shipped Python file under those two
+directories, tests excluded, and fails on any such import or call.
 
 The `critique-critic` subagent runs with `Read` and `Bash` only, and its `Bash` use is exactly two
 things: invoking a skill's own `scripts/checks.py` against the supplied artifact, and validating the

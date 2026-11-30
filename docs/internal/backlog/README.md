@@ -103,7 +103,7 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**25 items depend on nothing and can start today.** Derived from each item's own
+**24 items depend on nothing and can start today.** Derived from each item's own
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80, E82, E85 and
 E86 change what a shipped skill reports, so each needs a version move and a paid re-measure before
 it ships, and E94's measurement needs a paid run.
@@ -129,7 +129,6 @@ it ships, and E94's measurement needs a paid run.
 | E98 | Build the version-bump script the version manifest promises | S | unscheduled |
 | E99 | A helper for writing disposition logs | S | unscheduled |
 | E100 | Run the user-facing CI jobs on Windows and a second Python version | M | unscheduled |
-| E101 | Guard the claims SECURITY.md and CONTRIBUTING.md make by hand | S | unscheduled |
 | E102 | Measure whether a no-model "template tell" detector scores on the corpus | M | unscheduled |
 | E105 | A baseline (ratchet) gate that fails only on new scripted findings | M | unscheduled |
 | E106 | A release guard that requires the tag to sit on main | S | unscheduled |

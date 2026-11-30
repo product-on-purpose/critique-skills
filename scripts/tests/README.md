@@ -42,11 +42,16 @@ Python half.
 - `gen-plugin-manifest.test.mjs` - the native-manifest generator wrapper's `--check` (the "drift" CI
   job's entry point): the same toolkit-not-found and toolkit-available smoke coverage as
   `gen-index.test.mjs`, checking all six of its documented check sections print and that its exit
-  code is consistent with them.
+  code is consistent with them. It now expects seven sections, the seventh being the CONTRIBUTING.md
+  job list (E101).
 - `release-parity.test.mjs` - `lib/release-parity.mjs`, the drift check's sixth section: the
   committed `release.yml` re-runs every `ci.yml` command outside the jobs it excludes by name, a
   release that drops one fails naming the command and its job, and an excluded job's command alone
   missing passes. Added by E29 (release.yml's re-run parity).
+- `contributing-jobs.test.mjs` - `lib/contributing-jobs.mjs`, the drift check's seventh section:
+  the committed `CONTRIBUTING.md` names every `ci.yml` job apart from `ci-ok`, and the check fails
+  on a missing job, an extra name, or missing markers. Added by E101 (guard SECURITY.md and
+  CONTRIBUTING.md claims), after CONTRIBUTING.md was found naming 7 of the 9 jobs.
 - `gen-index.filter.test.mjs` - unit tests for `lib/gen-index-filter.mjs`'s `dropPhantomRows()`
   (the INDEX.md phantom-link filter); not part of this task's scope, documented here for inventory
   completeness only.
@@ -100,3 +105,9 @@ Python half.
   the plugin's conformance surface.
 - `test_smoke_cases.py` - asserts `smoke.py`'s CASES table names every installed skill, each with an
   artifact on disk, so a new skill cannot ship outside the CI `smoke` job.
+- `test_shipped_code_claims.py` - holds SECURITY.md's "What runs, and where" claim to the code. It
+  parses every shipped `.py` file under `skills/` and `contract/` (tests excluded) with `ast` and
+  fails on an import of `subprocess` or a network module, a call to `eval`, `exec` or
+  `__import__`, or an `os` function that starts a process. It also checks that the scan covers the
+  validator and all seven scripted lanes, so it cannot pass vacuously, and that its detector catches
+  each forbidden shape and ignores look-alikes in strings and comments. Added by E101.

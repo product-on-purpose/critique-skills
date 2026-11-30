@@ -2613,7 +2613,13 @@ the session's local research notes.
 - **Size:** S. **Release:** unscheduled. **Category:** ci. **Confidence:** verified for the job list.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30.
+  `scripts/tests/test_shipped_code_claims.py` parses every shipped Python file under `skills/` and
+  `contract/` with `ast` and fails on a `subprocess` or network import, `eval`, `exec`,
+  `__import__`, or an `os` call that starts a process; no violation exists today. A seventh `gen --check` section,
+  `scripts/lib/contributing-jobs.mjs`, holds the job names between new `ci-jobs` markers in
+  `CONTRIBUTING.md` to `ci.yml`; the list now names all nine jobs. The committed-file test failed
+  on the old `CONTRIBUTING.md`.
 - **Tracked as:** issue #174 (filed 2026-11-29).
 
 ## Intake: the rest of the build brainstorm, 2026-11-29
