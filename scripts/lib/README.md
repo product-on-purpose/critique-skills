@@ -11,7 +11,8 @@ Shared helpers for the repo tooling in `scripts/`.
 - `resolve-toolkit.mjs` - finds a local `agent-skills-toolkit` checkout for `check.mjs` and
   `gen-plugin-manifest.mjs` to invoke.
 - `version-manifest.mjs` - the single enumeration of every version-bearing file in this repo,
-  consumed by `check-release-versions.mjs` and any future version-bump tooling.
+  consumed by `check-release-versions.mjs` (the release guard) and `bump-version.mjs` (the
+  version-bump tool, E98), so the two always agree about which files carry the version.
 - `ci-gate.mjs` - parses `.github/workflows/ci.yml` and asserts that its `ci-ok` gate job depends on
   every other job in the file and still carries `if: always()`; consumed by
   `gen-plugin-manifest.mjs --check` (the "drift" job). Has no toolkit dependency, so it is

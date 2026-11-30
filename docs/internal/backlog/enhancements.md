@@ -2555,7 +2555,17 @@ the session's local research notes.
 - **Size:** S to M. **Release:** unscheduled. **Category:** tooling. **Confidence:** verified.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30.
+  `scripts/bump-version.mjs <X.Y.Z> [--dry-run]` rewrites every entry in
+  `scripts/lib/version-manifest.mjs` in place: the top-level `version` of each JSON file, and every
+  pin a prose entry's pattern captures. It then reads each entry back. It never touches the contract
+  version or a skill version, and a deep comparison fails the run if any other JSON value moved. In
+  a scratch worktree, a real bump to 0.3.1 followed by `check-release-versions.mjs v0.3.1` passed.
+  That run also showed that `INDEX.md`, which is generated, shows the version, so the tool says to
+  run `npm run gen` next. Eleven tests are in `scripts/tests/bump-version.test.mjs`. Three of them
+  come from an adversarial review: a misspelled flag such as `--dryrun` is a usage error (it had
+  been ignored, which turned a dry run into a live bump), `--root` with no directory is a usage
+  error, and a write that fails part way restores the files already written.
 - **Tracked as:** issue #171 (filed 2026-11-29).
 
 ## E99 - A helper for writing disposition logs

@@ -23,6 +23,11 @@ shared library.
   `npm run gen` and its `--check` drift mode, so it is rarely invoked standalone.
 - `check-release-versions.mjs` - the release tag-vs-manifest version guard; the CI "release" job's
   entry point.
+- `bump-version.mjs` - moves the plugin version in every file `lib/version-manifest.mjs` lists, the
+  same list the release guard reads: `node scripts/bump-version.mjs 0.3.1 --dry-run` prints the plan,
+  and without `--dry-run` it writes. It edits text in place, so formatting and line endings survive,
+  and it never touches the contract version or a skill's version. Run `npm run gen` afterwards,
+  because the generated `INDEX.md` shows the version. Added by E98.
 - `audit.mjs` - the CI "audit" job's entry point: `npm audit` at high severity for one tree (the root,
   or `--prefix site`), except advisories `audit-exceptions.json` excuses with a reason and an expiry
   date. An exception that has expired gates again.
