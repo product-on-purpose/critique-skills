@@ -1509,7 +1509,7 @@ def test_required_optional_one_required_one_optional_is_two_findings_with_no_ins
     assert all("instances" not in f for f in matches)
 
 
-def test_input_font_size_one_stylesheet_rule_over_three_inputs_is_one_finding_with_two_instances(tmp_path, monkeypatch, capsys):
+def test_input_font_size_one_stylesheet_rule_over_three_inputs_is_one_finding_with_two_instances():
     html = (
         '<style>input { font-size: 14px; }</style>'
         '<form>'
@@ -1518,11 +1518,13 @@ def test_input_font_size_one_stylesheet_rule_over_three_inputs_is_one_finding_wi
         '<label for="i3">Email</label><input id="i3" type="email">'
         '</form>'
     )
-    envelope = _run_lane(html, tmp_path, monkeypatch, capsys)
-    matches = [f for f in envelope["findings"] if f["criterion"] == "FORMS-INPUT-FONT-SIZE"]
+    # Read check()'s raw findings, not the envelope: this fixture also trips other criteria below
+    # severity 3, and since E80 the envelope emits at most three scripted findings below severity 3,
+    # so whether this one is emitted depends on the bound, not on the grouping under test.
+    matches = _by_criterion(checks.check(_artifact(html)), "FORMS-INPUT-FONT-SIZE")
     assert len(matches) == 1
-    assert matches[0]["severity"] == 2
-    assert len(matches[0]["instances"]) == 2
+    assert matches[0].severity == 2
+    assert len(matches[0].instances) == 2
 
 
 # ---------------------------------------------------------------------------
