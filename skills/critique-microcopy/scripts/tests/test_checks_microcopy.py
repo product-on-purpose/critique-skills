@@ -677,3 +677,89 @@ def test_full_cli_run_is_deterministic_across_two_runs(tmp_path, monkeypatch):
     assert first["findings"] == second["findings"]
     assert first["summary"] == second["summary"]
     assert first["findings"] != []
+
+
+# --------------------------------------------------------------------------
+# E86: a document that is neither annotated screens nor a string list is
+# reported unreadable (zero findings plus one stderr notice), not graded.
+# --------------------------------------------------------------------------
+
+EDGE_CASES_DOC = """# Campaign edge cases
+
+## Overview
+
+This document describes how the storefront campaign tool behaves when a merchant schedules two
+campaigns that overlap, and what the merchant sees in each situation, in the order the team
+reviewed them during the design sprint last quarter, with the owners of each decision noted below.
+
+## Related documents
+
+- [Campaign scheduling spec](../specs/scheduling.md)
+- [Discount stacking rules](../specs/stacking.md)
+- https://example.com/internal/campaign-faq
+
+## Error contract
+
+```json
+{"error": "CAMPAIGN_OVERLAP", "retryable": false}
+```
+
+| Case | Trigger | Result |
+|---|---|---|
+| Overlap | two active campaigns | the second is rejected |
+
+The scheduler rejects the second campaign.
+"""
+
+
+def _unreadable_notice(text, capsys):
+    findings = checks.check(_artifact(text))
+    return findings, capsys.readouterr().err
+
+
+def test_edge_cases_document_is_unreadable_with_zero_findings_and_a_message(capsys):
+    findings, err = _unreadable_notice(EDGE_CASES_DOC, capsys)
+    assert findings == []
+    assert "not in the microcopy format" in err
+    assert "Zero findings here means not evaluated" in err
+
+
+def test_unreadable_reasons_name_what_was_found(capsys):
+    _, err = _unreadable_notice("# T\n\nSome note.\n\n| a | b |\n|---|---|\n", capsys)
+    assert "table" in err
+    _, err = _unreadable_notice("# T\n\n- [Spec](spec.md)\n- [Other](o.md)\n", capsys)
+    assert "list of links" in err
+    _, err = _unreadable_notice("# T\n\n" + ("word " * 70).strip() + "\n", capsys)
+    assert "longer than 60 words" in err
+
+
+def test_empty_artifact_is_reported_unreadable_with_zero_findings(capsys):
+    findings, err = _unreadable_notice("", capsys)
+    assert findings == []
+    assert "no message strings" in err
+
+
+def test_annotated_and_bare_documents_print_no_notice(capsys):
+    for text in (CLEAN_ANNOTATED, BARE_LIST):
+        checks.check(_artifact(text))
+        assert capsys.readouterr().err == ""
+
+
+def test_one_annotated_message_among_prose_is_still_graded(capsys):
+    text = EDGE_CASES_DOC + "\n## Overlap\n\nMessage: You did not enter a valid email address.\n"
+    findings = checks.check(_artifact(text))
+    assert capsys.readouterr().err == ""
+    assert "NNG-EM-NEUTRAL-TONE" in _criteria(findings)
+
+
+def test_unreadable_document_cli_envelope_is_valid_and_empty(tmp_path, capsys):
+    doc = tmp_path / "edge.md"
+    doc.write_text(EDGE_CASES_DOC, encoding="utf-8")
+    code = run_scripted_lane(
+        skill_name="critique-microcopy", skill_version="0.1.1", rubrics=["NNG"],
+        check_fn=checks.check, argv=[str(doc), "--gate", "--repo-root", str(tmp_path)], now=FIXED_NOW,
+    )
+    captured = capsys.readouterr()
+    assert code == 0
+    assert json.loads(captured.out)["findings"] == []
+    assert "not in the microcopy format" in captured.err

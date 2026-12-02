@@ -123,6 +123,14 @@ field is the clean-context ledger for framing that arrived with the artifact and
 (methodology section 7; schema `$defs/strippedContext`), and an entry there asserts a strip that did
 not happen. An artifact that carries no annotation had nothing stripped from it.
 
+**An input that is neither format is reported, not graded.** If the artifact has no `Message:`
+annotation and is not a plain list of short message strings (it holds a fenced code block, a table, a
+list of links, a paragraph longer than 60 words, or nothing at all), `scripts/checks.py` emits zero
+findings and prints one line to stderr beginning "the input is not in the microcopy format". Zero
+findings there means the scripted lane did not evaluate the input, not that the messages passed. Say
+so to the user, and ask for annotated screens or a list of message strings instead of judging the
+document's prose as if it were copy.
+
 ## Output bounding
 
 Report every severity 3 and 4 finding. Below severity 3, report at most five, ranked, and record how
