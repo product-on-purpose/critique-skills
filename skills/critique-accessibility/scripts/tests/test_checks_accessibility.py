@@ -647,6 +647,59 @@ def test_inherited_background_from_ancestor_is_used():
     assert "#ffffff" in findings[0].evidence
 
 
+@pytest.mark.parametrize(
+    "background",
+    [
+        "background: var(--badge-amber)",
+        "background: var(--badge, #d97706)",
+        "background: linear-gradient(#d97706, #b45309)",
+        "background: no-repeat var(--badge)",
+    ],
+)
+def test_unparseable_background_shorthand_is_cannot_determine(background):
+    """E85: a `background:` shorthand whose color is a variable or a gradient
+    yielded no color token, so the walk reached the page default and reported
+    white text on white at a false 1.00:1. It is now "cannot determine", the
+    same as the longhand `background-color: var(--x)`."""
+    html = f'<p style="color: #ffffff; {background};">Medium confidence</p>'
+    findings = _by_criterion(checks.check(_artifact(html)), "WCAG-1.4.3")
+    assert findings == []
+
+
+def test_unparseable_longhand_background_was_already_cannot_determine():
+    html = '<p style="color: #ffffff; background-color: var(--badge-amber);">Medium confidence</p>'
+    assert _by_criterion(checks.check(_artifact(html)), "WCAG-1.4.3") == []
+
+
+def test_background_shorthand_with_a_literal_color_still_resolves():
+    html = '<p style="color: #b0b0b0; background: #ffffff no-repeat;">Not yet rated</p>'
+    findings = _by_criterion(checks.check(_artifact(html)), "WCAG-1.4.3")
+    assert len(findings) == 1
+    assert "on background #ffffff" in findings[0].evidence
+
+
+def test_a_child_of_a_var_background_is_cannot_determine_not_page_white():
+    """The walk stops at the ancestor that declares the unparseable shorthand;
+    it does not continue to the page default behind it."""
+    html = (
+        '<div style="background: var(--panel);">'
+        '<p style="color: #ffffff;">Body copy on a themed panel.</p>'
+        "</div>"
+    )
+    assert _by_criterion(checks.check(_artifact(html)), "WCAG-1.4.3") == []
+
+
+def test_golden_07_reproduces_its_expected_scripted_findings():
+    """golden-07 is the E85 fixture: two badges on variable backgrounds that are
+    skipped, and one literal low-contrast badge that is the only finding."""
+    golden = json.loads((_REPO_ROOT / "skills/critique-accessibility/examples/golden-07.json").read_text(encoding="utf-8"))
+    html = (_REPO_ROOT / golden["artifact"]).read_text(encoding="utf-8")
+    actual = [(f.criterion, f.severity, f.evidence) for f in checks.check(_artifact(html))]
+    expected = [(f["criterion"], f["severity"], f["evidence"]) for f in golden["expected_envelope"]["findings"]]
+    assert actual == expected
+    assert not any("1.00:1" in evidence for _, _, evidence in actual)
+
+
 # ---------------------------------------------------------------------------
 # WCAG-1.4.4: resize text (viewport zoom)
 # ---------------------------------------------------------------------------
