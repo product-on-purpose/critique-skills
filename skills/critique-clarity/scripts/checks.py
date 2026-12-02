@@ -38,6 +38,7 @@ _REPO_ROOT = _find_repo_root(Path(__file__).resolve())
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+from skills._shared.prose import parse_prose_blocks
 from skills._shared.runner import run_scripted_lane
 from skills._shared.findings import RawFinding
 
@@ -63,41 +64,18 @@ IMPLEMENTED_CRITERIA = frozenset({
 })
 
 # ---------------------------------------------------------------------------
-# Shared parsing helpers. Same minimal markdown block shape as the toy
-# fixture and critique-argument's own checks.py (ATX headings plus
-# contiguous-line paragraphs, blank lines as separators), scoped to this
-# skill's own artifact claim: markdown or plain-text prose documents.
+# Shared parsing helpers. The block view comes from skills/_shared/prose.py,
+# the "prose view" both this skill and critique-argument read (E82): ATX and
+# setext headings, paragraphs, list items (each its own unit) and label
+# blocks, with tables, code, front matter, comments, link definitions and
+# rules dropped. Scoped to this skill's artifact claim: markdown or
+# plain-text prose documents.
 # ---------------------------------------------------------------------------
 
-_HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 _WORD_RE = re.compile(r"\S+")
 
-
-def _parse_blocks(text):
-    blocks = []
-    lines = text.splitlines()
-    i, n = 0, len(lines)
-    while i < n:
-        line = lines[i]
-        if not line.strip():
-            i += 1
-            continue
-        heading_match = _HEADING_RE.match(line)
-        if heading_match:
-            blocks.append({
-                "kind": "heading",
-                "level": len(heading_match.group(1)),
-                "text": heading_match.group(2).strip(),
-            })
-            i += 1
-            continue
-        para_lines = []
-        while i < n and lines[i].strip() and not _HEADING_RE.match(lines[i]):
-            para_lines.append(lines[i])
-            i += 1
-        blocks.append({"kind": "paragraph", "text": " ".join(para_lines).strip()})
-    return blocks
+_parse_blocks = parse_prose_blocks
 
 
 def _split_sentences(text):
@@ -114,34 +92,60 @@ def _first_words(text, count):
     return snippet + ("..." if len(words) > count else "")
 
 
-def _iter_paragraphs(blocks):
-    """Yield (heading_text, paragraph_number, block, first_after_heading)
-    for every paragraph block, in document order. heading_text is the
-    most recently seen heading at any level, or None before the first
-    heading.
+def _walk(blocks, *, include_items):
+    """The one walk behind `_iter_paragraphs` and `_iter_prose`: yield
+    (heading_text, number, block, opens_topic) in document order.
 
-    paragraph_number is **relative to heading_text**: it restarts at 1
-    after every heading, and is a whole-document counter only for the
-    paragraphs that precede the document's first heading (where
-    heading_text is None). See `_location` for why the two cases differ.
+    `number` is the paragraph number **relative to heading_text** for a
+    paragraph: it restarts at 1 after every heading, and is a
+    whole-document counter only for the paragraphs that precede the
+    document's first heading (where heading_text is None). See `_location`
+    for why the two cases differ. List items are not paragraphs and do not
+    advance that counter (bench's normative block parser also reads a list
+    as a non-paragraph block); with include_items a list item is yielded
+    with `number` a string, "list item K", K counting per heading.
 
-    first_after_heading is True for a paragraph immediately following a
-    heading (or starting the document with no heading at all), which is
-    the condition PLAIN-TRANSITIONS and PLAIN-PARAGRAPH's own callers use
-    to know a paragraph is opening a topic rather than continuing one.
+    opens_topic is True for a paragraph immediately following a heading or
+    a label block (a salutation, or a bold line standing alone), for a
+    paragraph that itself opens with a run-in label, and for the first
+    paragraph of the document: the condition PLAIN-TRANSITIONS and
+    PLAIN-PARAGRAPH's own callers use to know a paragraph is opening a
+    topic rather than continuing one.
     """
     heading_text = None
     paragraph_number = 0
-    prev_was_heading_or_start = True
+    item_number = 0
+    opens = True
     for block in blocks:
-        if block["kind"] == "heading":
+        kind = block["kind"]
+        if kind == "heading":
             heading_text = block["text"]
             paragraph_number = 0
-            prev_was_heading_or_start = True
-            continue
-        paragraph_number += 1
-        yield heading_text, paragraph_number, block, prev_was_heading_or_start
-        prev_was_heading_or_start = False
+            item_number = 0
+            opens = True
+        elif kind == "label":
+            opens = True
+        elif kind == "list_item":
+            item_number += 1
+            if include_items:
+                yield heading_text, f"list item {item_number}", block, False
+            opens = False
+        else:
+            paragraph_number += 1
+            yield heading_text, paragraph_number, block, opens or bool(block.get("label"))
+            opens = False
+
+
+def _iter_paragraphs(blocks):
+    """Paragraph blocks only, for the paragraph-level criteria
+    (PLAIN-TRANSITIONS, PLAIN-PARAGRAPH). See `_walk`."""
+    return _walk(blocks, include_items=False)
+
+
+def _iter_prose(blocks):
+    """Paragraphs and list items, each its own unit, for the
+    sentence-level criteria. See `_walk`."""
+    return _walk(blocks, include_items=True)
 
 
 def _location(heading_text, paragraph_number, suffix=None):
@@ -170,7 +174,8 @@ def _location(heading_text, paragraph_number, suffix=None):
     either case the section does not resolve and the number is read as a
     whole-document index. Neither occurs in this skill's corpus segment.
     """
-    base = f"{heading_text}, paragraph {paragraph_number}" if heading_text else f"paragraph {paragraph_number}"
+    unit = f"paragraph {paragraph_number}" if isinstance(paragraph_number, int) else paragraph_number
+    base = f"{heading_text}, {unit}" if heading_text else unit
     return f"{base}, {suffix}" if suffix else base
 
 
@@ -292,7 +297,7 @@ _PASSIVE_RE = re.compile(
 
 def _check_active(blocks):
     findings = []
-    for heading_text, paragraph_number, block, _ in _iter_paragraphs(blocks):
+    for heading_text, paragraph_number, block, _ in _iter_prose(blocks):
         sentences = _split_sentences(block["text"])
         if not sentences:
             continue
@@ -327,7 +332,7 @@ _WORDY_RE = _compile_lexicon(_WORDY_PHRASES)
 
 def _check_concise(blocks):
     findings = []
-    for heading_text, paragraph_number, block, _ in _iter_paragraphs(blocks):
+    for heading_text, paragraph_number, block, _ in _iter_prose(blocks):
         sentences = _split_sentences(block["text"])
         matches = [(s, _WORDY_RE.findall(s)) for s in sentences]
         total_hits = sum(len(m) for _, m in matches)
@@ -368,7 +373,7 @@ _NEGATION_RE = _compile_lexicon(_NEGATION_MARKERS)
 
 def _check_double_negative(blocks):
     findings = []
-    for heading_text, paragraph_number, block, _ in _iter_paragraphs(blocks):
+    for heading_text, paragraph_number, block, _ in _iter_prose(blocks):
         for sentence in _split_sentences(block["text"]):
             hits = _NEGATION_RE.findall(sentence)
             if len(hits) < 2:
@@ -434,7 +439,8 @@ def _check_headings(blocks):
         for later in blocks[index + 1:]:
             if later["kind"] == "heading":
                 break
-            section_words += _word_count(later["text"])
+            if later["kind"] in ("paragraph", "list_item"):
+                section_words += _word_count(later["text"])
         if section_words > _SECTION_LENGTH_SOFT:
             severity = 3 if section_words > _SECTION_LENGTH_HARD else 2
             findings.append(
@@ -472,7 +478,7 @@ def _has_nearby_definition(sentences, index):
 
 def _check_jargon(blocks):
     findings = []
-    for heading_text, paragraph_number, block, _ in _iter_paragraphs(blocks):
+    for heading_text, paragraph_number, block, _ in _iter_prose(blocks):
         sentences = _split_sentences(block["text"])
         qualifying = []
         for i, sentence in enumerate(sentences):
@@ -510,7 +516,7 @@ _STEP_MARKER_RE = re.compile(r"\b(?:first|second|third|fourth|fifth)\b,", re.IGN
 
 def _check_lists(blocks):
     findings = []
-    for heading_text, paragraph_number, block, _ in _iter_paragraphs(blocks):
+    for heading_text, paragraph_number, block, _ in _iter_prose(blocks):
         for sentence in _split_sentences(block["text"]):
             items = _split_series_items(sentence)
             step_markers = len(_STEP_MARKER_RE.findall(sentence))
@@ -556,7 +562,7 @@ def _check_must(artifact, blocks):
     alternates = non_must_statements >= 2 and bool(_MIXING_INDICATOR_RE.search(artifact.text))
     severity = 3 if alternates else 2
     findings = []
-    for heading_text, paragraph_number, block, _ in _iter_paragraphs(blocks):
+    for heading_text, paragraph_number, block, _ in _iter_prose(blocks):
         for sentence in _split_sentences(block["text"]):
             if not _MUST_RE.search(sentence):
                 continue
@@ -594,7 +600,7 @@ _NOMINAL_RE = re.compile(
 
 def _check_nominalization(blocks):
     findings = []
-    for heading_text, paragraph_number, block, _ in _iter_paragraphs(blocks):
+    for heading_text, paragraph_number, block, _ in _iter_prose(blocks):
         sentences = _split_sentences(block["text"])
         hits = [s for s in sentences if _NOMINAL_RE.search(s)]
         if not hits:
@@ -692,7 +698,7 @@ _SUBSTITUTE_RE = _compile_lexicon(_INSTITUTIONAL_SUBSTITUTES)
 
 def _check_pronouns(blocks):
     findings = []
-    for heading_text, paragraph_number, block, _ in _iter_paragraphs(blocks):
+    for heading_text, paragraph_number, block, _ in _iter_prose(blocks):
         sentences = _split_sentences(block["text"])
         hits = [s for s in sentences if _SUBSTITUTE_RE.search(s)]
         if not hits:
@@ -727,7 +733,7 @@ _CLAUSE_MARKER_HARD = 4
 
 def _check_sentence_length(blocks):
     findings = []
-    for heading_text, paragraph_number, block, _ in _iter_paragraphs(blocks):
+    for heading_text, paragraph_number, block, _ in _iter_prose(blocks):
         for sentence in _split_sentences(block["text"]):
             words = _word_count(sentence)
             markers = _subordinate_marker_count(sentence)
@@ -757,7 +763,7 @@ def _check_sentence_length(blocks):
 
 def _check_subject_verb_object(blocks):
     findings = []
-    for heading_text, paragraph_number, block, _ in _iter_paragraphs(blocks):
+    for heading_text, paragraph_number, block, _ in _iter_prose(blocks):
         for sentence in _split_sentences(block["text"]):
             if len(_split_series_items(sentence)) >= 3:
                 continue  # a parallel list, not a subject-verb interruption; PLAIN-LISTS' case
@@ -877,7 +883,7 @@ def _classify_head(item, *, strip_introducer=False):
 
 def _check_parallelism(blocks):
     findings = []
-    for heading_text, paragraph_number, block, _ in _iter_paragraphs(blocks):
+    for heading_text, paragraph_number, block, _ in _iter_prose(blocks):
         for sentence in _split_sentences(block["text"]):
             items = _split_series_items(sentence)
             if len(items) < 2:
@@ -915,7 +921,7 @@ _SHAPE_LENGTH_HARD = 60
 
 def _check_shape(blocks):
     findings = []
-    for heading_text, paragraph_number, block, _ in _iter_paragraphs(blocks):
+    for heading_text, paragraph_number, block, _ in _iter_prose(blocks):
         for sentence in _split_sentences(block["text"]):
             words = _word_count(sentence)
             if words < _SHAPE_LENGTH_SOFT:

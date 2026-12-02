@@ -30,6 +30,7 @@ _REPO_ROOT = _find_repo_root(Path(__file__).resolve())
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+from skills._shared.prose import parse_prose_blocks, prose_text
 from skills._shared.runner import run_scripted_lane
 from skills._shared.findings import RawFinding
 
@@ -77,7 +78,6 @@ CLAIM_MARKER_WORD_THRESHOLD = 300
 HEDGE_DENSITY_FIRE_RATIO = 0.35
 HEDGE_DENSITY_SEVERITY_3_RATIO = 0.50
 
-_HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 # A word is a whitespace-separated token carrying at least one letter or
 # digit. references/TOULMIN.md states TOULMIN-CLAIM-MARKER's threshold in
@@ -108,38 +108,13 @@ _CLAIM_MARKER_RE = _compile_lexicon(CLAIM_MARKERS)
 _HEDGE_RE = _compile_lexicon(HEDGES)
 
 
-def _parse_blocks(text):
-    """A minimal markdown block parser: ATX headings (one to six '#'
-    characters, a space, then text) and paragraphs (contiguous
-    non-blank, non-heading lines, joined with a single space). Blank
-    lines separate blocks and are otherwise discarded. Scoped to what
-    this skill's artifact claim covers (markdown or plain-text
-    argumentative prose), the same shape as the template fixture's own
-    _parse_blocks (docs/internal/skill-template.md, "Wiring
-    scripts/checks.py")."""
-    blocks = []
-    lines = text.splitlines()
-    i, n = 0, len(lines)
-    while i < n:
-        line = lines[i]
-        if not line.strip():
-            i += 1
-            continue
-        heading_match = _HEADING_RE.match(line)
-        if heading_match:
-            blocks.append({
-                "kind": "heading",
-                "level": len(heading_match.group(1)),
-                "text": heading_match.group(2).strip(),
-            })
-            i += 1
-            continue
-        para_lines = []
-        while i < n and lines[i].strip() and not _HEADING_RE.match(lines[i]):
-            para_lines.append(lines[i])
-            i += 1
-        blocks.append({"kind": "paragraph", "text": " ".join(para_lines).strip()})
-    return blocks
+# The block view is skills/_shared/prose.py's "prose view" (E82), shared with
+# critique-clarity: headings, paragraphs and list items, with tables, code
+# fences, front matter, HTML comments, link definitions and rules dropped, so
+# neither the word count nor the hedge ratio reads them as prose. Scoped to
+# what this skill's artifact claim covers (markdown or plain-text
+# argumentative prose).
+_parse_blocks = parse_prose_blocks
 
 
 def _document_location(blocks):
@@ -162,19 +137,18 @@ def _document_location(blocks):
 
 
 def _prose_text(blocks):
-    """Every parsed block's text, joined by a single space: the artifact
-    as a reader reads it, with markdown's own structural tokens gone.
-    `_parse_blocks` has already dropped a heading's leading '#' run and
-    joined a paragraph's hard-wrapped lines, so what is left is words.
+    """Every readable block's text, joined by a single space: the artifact
+    as a reader reads it, with markdown's own structural tokens, tables,
+    code, front matter and comments gone (skills/_shared/prose.py has
+    already dropped them, and joined a paragraph's hard-wrapped lines).
 
     Both criteria below are stated over that, not over the raw source, so
     the lexicon search and the word count read exactly one text and the
     evidence string cannot disagree with the severity band about how long
-    the artifact is. Detection is unaffected by the switch: no marker
-    phrase can hide inside a token `_parse_blocks` strips. Tokens the
-    parser does not strip (list bullets, table pipes) are excluded from
-    the count by _WORD_RE instead."""
-    return " ".join(block["text"] for block in blocks if block["text"])
+    the artifact is. Tokens the view keeps but that are not words (a bare
+    bullet or pipe inside running text) are excluded from the count by
+    _WORD_RE."""
+    return prose_text(blocks)
 
 
 def _word_count(text):
@@ -220,13 +194,13 @@ def _check_claim_marker(artifact, blocks):
 def _check_hedge_density(artifact, blocks):
     """TOULMIN-HEDGE-DENSITY: the ratio of sentences containing at least
     one hedging term to total sentence count, counted over paragraph
-    text only (a heading is not a sentence). Flags when the ratio
+    and list-item text only (a heading is not a sentence). Flags when the ratio
     exceeds 0.35; severity 2 at or below 0.50, severity 3 above it. A
     document with no paragraph sentences has nothing to measure a ratio
     over, so it produces no finding rather than a division by zero."""
     sentences = []
     for block in blocks:
-        if block["kind"] != "paragraph":
+        if block["kind"] not in ("paragraph", "list_item"):
             continue
         sentences.extend(part for part in _SENTENCE_SPLIT_RE.split(block["text"]) if part.strip())
     total = len(sentences)
