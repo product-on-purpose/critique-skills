@@ -557,7 +557,11 @@ def address(doc: HtmlDocument, slot: str, sentence=None) -> Location:
 #    and three judged criteria are planted exactly once each, spread across
 #    the three seeded recipes so that every recipe's below-severity-3
 #    finding count stays well under the five-finding output bound
-#    (skills/_shared/envelope.py's OUTPUT_BOUND_BELOW_SEVERITY_3).
+#    (skills/_shared/envelope.py's OUTPUT_BOUND_BELOW_SEVERITY_3), and no
+#    recipe's scripted lane reports more than three below severity 3, the
+#    scripted slots ADR 0043 (E80) allows. FORMS-SPLIT-ENTITY moved from
+#    forms-003 to forms-002 in the 2026-12-14 corpus re-plan for that reason;
+#    bench/tests/test_corpus_output_budget.py checks both budgets.
 # ---------------------------------------------------------------------------
 
 _SHAPE: dict = {}
@@ -585,6 +589,7 @@ RECIPES = (
             Plant("FORMS-INPUT-FONT-SIZE", Target(section=4, element="org-input"), severity_expected=2),
             Plant("FORMS-INPUT-TYPE", Target(section=5, element="website-input"), severity_expected=2),
             Plant("FORMS-LABEL-POSITION", Target(section=6, element="contacttime-input"), severity_expected=2),
+            Plant("FORMS-SPLIT-ENTITY", Target(section=8, element="given-input"), severity_expected=2),
         ),
     ),
     Recipe(
@@ -598,7 +603,6 @@ RECIPES = (
             Plant("FORMS-PLACEHOLDER-INSTRUCTION", Target(section=5, element="member-input"), severity_expected=3),
             Plant("FORMS-REQUIRED-OPTIONAL", Target(section=6, element="phone2-input"), severity_expected=3),
             Plant("FORMS-RESET-BUTTON", Target(section=7, element="reset-btn"), severity_expected=3),
-            Plant("FORMS-SPLIT-ENTITY", Target(section=8, element="given-input"), severity_expected=2),
             Plant("FORMS-TOUCH-TARGET", Target(section=9, element="viewdetails-btn"), severity_expected=3),
         ),
     ),
