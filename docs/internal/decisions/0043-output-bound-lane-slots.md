@@ -85,20 +85,24 @@ The maintainer ruled both questions this build left open on 2026-12-14. The walk
    judged lane that found nothing below severity 3. Five would need a run-type flag; without one, a
    merged run would flip between five and three scripted findings across repetitions. This affects
    9 of 49 standalone envelopes, as measured on `main` at `f46b532` on 2026-11-30.
-2. **The corpus is re-planned (option A).** Each of the five artifacts listed under Consequences is
-   re-planned to plant at most three scripted-lane defects below severity 3, so no planted defect is
-   unemittable by construction. The re-plan follows the E67 (accessibility expansion) precedent: the
-   old bytes and manifests are frozen under `bench/corpus/_frozen/` so every committed envelope stays
-   scorable, and accessibility-001 is frozen a second time. The output-bound budget, until now only a
-   docstring in `bench/generator/domains/clarity.py`, becomes a generator invariant with the lane
-   split in it. The re-plan calls no model and lands before Gate G2. Its costs: the re-planned
-   artifacts have new `artifact_sha256` values, so they start new cells rather than pooling with
-   earlier run sets, and the generic baseline needs re-running on them in P3.
+2. **The corpus is re-planned (option A), with two new clarity artifacts.** No planted defect may be
+   unemittable by construction. Clarity could not meet that in place: it has 13 scripted plants below
+   severity 3 and only 9 slots across its three seeded artifacts. So the maintainer ruled a second
+   time, the same day, to add `clarity-005` and `clarity-006` rather than drop a plant. The seven
+   plants moved as follows. `WCAG-2.5.3` went to accessibility-003, `FORMS-SPLIT-ENTITY` to
+   forms-002, and `NNG-EM-TIMING` to microcopy-003. `PLAIN-HEADINGS` and `PLAIN-JARGON` went to
+   clarity-005, and `PLAIN-PARAGRAPH` and `PLAIN-PRONOUNS` to clarity-006. Every criterion is still
+   planted once, and the corpus grows from 28 to 30 scored artifacts.
+   Eight artifacts changed bytes. Following the E67 (accessibility expansion) precedent, their old
+   bytes are frozen under `bench/corpus/_frozen/v2/`, and 359 committed envelopes bind to them. The
+   budget is now `bench/tests/test_corpus_output_budget.py`, which runs each skill's scripted lane on
+   every live artifact. The re-plan calls no model and is PR 210, which lands before Gate G2. Its
+   costs are threefold. The changed and new artifacts start new cells rather than pooling with
+   earlier run sets. The generic baseline needs re-running on them in P3. And P3 measures two more
+   clarity artifacts.
 
-The seven defects and five artifacts named under Consequences were measured on 2026-11-30 and not
-re-derived for this ruling. `main` has since taken E95 (bench block-parser parity) and E90
-(large-input speed), neither of which changes a skill's scripted findings; the re-plan re-derives
-them anyway.
+The seven defects and five artifacts named under Consequences were re-derived on 2026-12-14 on
+`main` at `69abb7b`, and again with the held E82, E85 and E86 checks. All four measurements agree.
 
 ## What this decision does not cover
 
