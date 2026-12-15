@@ -13,7 +13,7 @@
   version moves with that re-measure.
 
 - **Status:** Accepted
-- **Date:** ruled 2026-11-26, built and recorded 2026-11-30
+- **Date:** ruled 2026-11-26, built and recorded 2026-11-30, open questions ruled 2026-12-14
 - **Deciders:** Jonathan Prisant (the ruling). Drafted by Claude from the E80 backlog entry, the
   walk record of 2026-11-26, and `skills/_shared/envelope.py` on `main` at `f46b532`.
 
@@ -54,7 +54,8 @@ location, with no lane term, and kept the first five. That fails in two directio
   empty. This follows the ruling as written: spare judged slots never pass to the scripted lane,
   and a scripted run has no judged lane to take them. The gate is unaffected, because
   `summary.by_severity` counts everything found, and `summary.suppressed_count` reports the rest.
-  This reading was not discussed in the walk, so it is listed in Open questions.
+  This reading was not discussed in the 2026-11-26 walk; the maintainer confirmed it on
+  2026-12-14 (see Rulings on the open questions).
 - **Measured recall can fall by construction.** Measured on `main` at `f46b532` with no model call,
   five corpus artifacts carry more than three scripted findings below severity 3. Under three
   scripted slots, 7 planted defects the scripted lane detects today are no longer emitted:
@@ -62,7 +63,9 @@ location, with no lane term, and kept the first five. That fails in two directio
   `PLAIN-PARAGRAPH` and `PLAIN-PRONOUNS` in clarity-002, `FORMS-SPLIT-ENTITY` in forms-003, and
   `NNG-EM-TIMING` in microcopy-001. The corpus generator budgets for five below-severity-3 slots
   (`bench/generator/domains/clarity.py`, "Output bound budget"). A re-measure that ships this
-  bound will report those as misses, which is a corpus-budget effect, not a skill regression.
+  bound would report those as misses, which is a corpus-budget effect, not a skill regression.
+  The maintainer ruled on 2026-12-14 to re-plan these artifacts before the re-measure (see
+  Rulings on the open questions).
 - **Committed example envelopes predate the rule.** Nine of them hold more than three scripted
   findings below severity 3. That covers six goldens: accessibility golden-01, clarity golden-01,
   forms golden-01, 03 and 05, and microcopy golden-01. It also covers `examples/forms/envelope.json`,
@@ -71,15 +74,31 @@ location, with no lane term, and kept the first five. That fails in two directio
   with live output, so no test fails. The live run is evidence and stays as recorded. The others
   are regenerated when this build merges, after the other held skill fixes add their own goldens.
 
-## Open questions for the maintainer
+## Rulings on the open questions (2026-12-14)
 
-1. **A standalone scripted run: three slots, or five?** Three follows the ruling's text and keeps
-   one rule, so a merged envelope's scripted findings equal the standalone envelope's. Five wastes
-   no slots in a CI gate's output, at the cost of that equality. It affects 9 of 49 standalone
-   envelopes measured on `main`.
-2. **The corpus budget.** Re-plan the five corpus artifacts so each plants at most three scripted
-   defects below severity 3, or accept the recall drop and state it with the re-measure. Re-planning
-   changes the corpus, which every skill's figures rest on.
+The maintainer ruled both questions this build left open on 2026-12-14. The walk record is
+`_local/decisions/2026-12-14_walk_e80-lane-slot-rulings.md` (local only).
+
+1. **A standalone scripted run keeps three slots (option A).** One rule holds for every run, so a
+   merged envelope's scripted findings equal the standalone envelope's. Five was not a free choice:
+   `rank_and_bound` sees only the findings list, so it cannot tell a run with no judged lane from a
+   judged lane that found nothing below severity 3. Five would need a run-type flag; without one, a
+   merged run would flip between five and three scripted findings across repetitions. This affects
+   9 of 49 standalone envelopes, as measured on `main` at `f46b532` on 2026-11-30.
+2. **The corpus is re-planned (option A).** Each of the five artifacts listed under Consequences is
+   re-planned to plant at most three scripted-lane defects below severity 3, so no planted defect is
+   unemittable by construction. The re-plan follows the E67 (accessibility expansion) precedent: the
+   old bytes and manifests are frozen under `bench/corpus/_frozen/` so every committed envelope stays
+   scorable, and accessibility-001 is frozen a second time. The output-bound budget, until now only a
+   docstring in `bench/generator/domains/clarity.py`, becomes a generator invariant with the lane
+   split in it. The re-plan calls no model and lands before Gate G2. Its costs: the re-planned
+   artifacts have new `artifact_sha256` values, so they start new cells rather than pooling with
+   earlier run sets, and the generic baseline needs re-running on them in P3.
+
+The seven defects and five artifacts named under Consequences were measured on 2026-11-30 and not
+re-derived for this ruling. `main` has since taken E95 (bench block-parser parity) and E90
+(large-input speed), neither of which changes a skill's scripted findings; the re-plan re-derives
+them anyway.
 
 ## What this decision does not cover
 
