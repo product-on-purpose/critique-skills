@@ -12,7 +12,7 @@ Full-time employees who have completed 90 days of continuous service are eligibl
 
 However, employees on an approved leave of absence remain eligible once they return to active status. The stipend clock resumes on their first day back.
 
-In addition, eligibility for the workspace stipend depends on several details the reviewer checks one at a time. The workspace must sit inside the employee's primary residence for the stipend to apply. A workspace located in a shared coworking space does not qualify for the stipend under this section. A workspace used only occasionally for calls does not meet the bar the stipend policy sets. The reviewer confirms the workspace address matches the address already on file with payroll. A workspace shared with a roommate can still qualify if the desk area belongs to the employee alone. The stipend covers only the equipment placed inside that confirmed workspace, nothing located elsewhere in the home. A workspace that changes address during the benefit year needs a fresh confirmation before the stipend continues. The reviewer logs every workspace confirmation in the same shared tracking sheet the benefits team maintains. A workspace confirmation from more than one year ago no longer satisfies the stipend requirement on its own.
+In addition, eligibility applies only to a dedicated home workspace the employee personally uses. Shared or communal spaces do not qualify under this policy.
 
 ## How to Apply
 
@@ -42,7 +42,7 @@ Also, unused stipend amounts do not roll over to the next benefit year.
 
 ## Restrictions and Exceptions
 
-The applicant must keep the equipment in good working condition and this office may ask for a brief photo check once a year.
+You must keep your equipment in good working condition and we may ask for a brief photo check once a year.
 
 Similarly, the policy applies to one device per category per employee whenever the benefits team confirms that the role genuinely requires a second device because fieldwork regularly takes the employee away from the single fixed desk that the standard equipment list assumes every applicant has for the whole benefit year while the finance office tracks the second device against the same annual amount that the equipment catalog publishes for each category.
 
