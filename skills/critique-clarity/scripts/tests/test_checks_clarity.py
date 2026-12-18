@@ -831,7 +831,7 @@ def test_a_list_item_is_still_read_by_sentence_level_criteria_with_its_own_locat
     findings = checks.check(_artifact(text))
 
     assert _criteria(findings) == ["PLAIN-ACTIVE"]
-    assert findings[0].location == "T, list item 2, line 6"
+    assert findings[0].location == "T, list item 2"
     assert findings[0].evidence == "The report was written by the team."
 
 

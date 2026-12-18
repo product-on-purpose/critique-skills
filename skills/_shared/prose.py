@@ -72,12 +72,14 @@ paragraph, which produced a 43-word "sentence" out of an email's four bullets an
 PLAIN-TRANSITIONS because no bullet opens with a transition word. Neither is a defect of the artifact.
 A list item is still prose: a bullet can hold a passive verb, a double negative or a 60-word sentence.
 So list items are read by sentence-level criteria, one item at a time, and never by paragraph-level
-criteria (opening sentence, transitions, paragraph length). A nested item is its own unit. Lazy
-continuation lines join the item they continue. A later paragraph of the item, after a blank line and
-indented to the item's content, is a unit of its own marked `continues`: the item number stays the
-same, and each unit stays one run of lines that bench's scorer reads as one block, so a location that
-names the unit's first line finds its text. A task-list checkbox (`[ ]`, `[x]`) is not part of the
-text.
+criteria (opening sentence, transitions, paragraph length). A nested item is its own unit. Continuation
+lines join the item they continue: lazy lines, and lines after a blank line indented to the item's
+content. A task-list checkbox (`[ ]`, `[x]`) is not part of the text.
+
+bench's scorer has no anchor for a list item: it finds "Heading, list item K" by the heading alone. So
+a list item under a heading the scorer cannot find by title (shorter than four characters, or shared
+with another heading) has a location the scorer cannot resolve. A line number does not help, because
+the scorer reads "line N" only when the line falls in a paragraph block.
 
 ## Decision: labels
 
@@ -421,14 +423,11 @@ def parse_prose_blocks(text):
         if item is None:
             return
         pieces = item["unit"].pieces
-        item_continues = item.get("continues", False)
         item = None
         body, positions = _assemble(pieces, offsets)
         if not body:
             return
         block = {"kind": "list_item", "text": body, "_pos": positions}
-        if item_continues:
-            block["continues"] = True
         label, body_start = _split_label(body)
         if label is not None and body_start < len(body):
             block["label"] = label
@@ -507,11 +506,9 @@ def parse_prose_blocks(text):
                 after_blank = start_item(index, vis, cols, lead_chars + bullet.end())
                 continue
             if in_container and (after_blank or item is not None):
-                if item is None or after_blank:
-                    # A later paragraph of the item, or text after a dropped fence or code block: a new
-                    # unit of the same item, so each unit is one run of lines with no blank between.
-                    flush_item()
-                    item = {"unit": _Unit(), "indent": container, "continues": True}
+                if item is None:
+                    # The item continues after a dropped fence or code block, as a new unit.
+                    item = {"unit": _Unit(), "indent": container}
                 item["unit"].add(index, vis, cols, 0)
                 after_blank = False
                 continue

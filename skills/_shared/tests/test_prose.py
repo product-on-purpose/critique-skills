@@ -117,11 +117,7 @@ def test_each_list_item_is_its_own_unit():
 
 def test_loose_list_item_continuation_and_end_of_list():
     text = "- Item one.\n\n  Still item one.\n\nParagraph after.\n"
-    assert _kinds(text) == [
-        ("list_item", "Item one."), ("list_item", "Still item one."), ("paragraph", "Paragraph after."),
-    ]
-    continues = [b.get("continues", False) for b in parse_prose_blocks(text) if b["kind"] == "list_item"]
-    assert continues == [False, True]
+    assert _kinds(text) == [("list_item", "Item one. Still item one."), ("paragraph", "Paragraph after.")]
 
 
 def test_task_list_checkboxes_are_dropped_from_item_text():
@@ -437,7 +433,7 @@ def test_r2_dashes_around_lines_that_are_not_all_yaml_are_not_front_matter():
 
 def test_r2_a_tab_continuing_a_list_item_is_not_code():
     assert _kinds("- Item.\n\n  \tThe report was written.\n") == [
-        ("list_item", "Item."), ("list_item", "The report was written."),
+        ("list_item", "Item. The report was written."),
     ]
 
 

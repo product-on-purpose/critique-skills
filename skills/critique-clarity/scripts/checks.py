@@ -104,9 +104,8 @@ def _walk(blocks, *, include_items):
     the scorer does not read as a paragraph (one glued to a list or a
     heading with no blank line between) is named by its line instead,
     "line N". A list item is not a paragraph; with include_items it is
-    yielded with `number` the string "list item K, line N", K counting
-    per heading and N its first line, so it resolves even under a heading
-    the scorer cannot find by title.
+    yielded with `number` the string "list item K", K counting per
+    heading.
 
     opens_topic is True for a paragraph immediately following a heading
     or a label (a salutation, or a bold line standing alone), for a
@@ -125,10 +124,9 @@ def _walk(blocks, *, include_items):
         elif kind == "label":
             opens = True
         elif kind == "list_item":
-            if not block.get("continues"):
-                item_number += 1
+            item_number += 1
             if include_items:
-                yield _section(block), f"list item {item_number}, line {block['line_start']}", block, False
+                yield _section(block), f"list item {item_number}", block, False
             opens = False
         else:
             number = block["paragraph"] if block["paragraph"] is not None else f"line {block['line_start']}"

@@ -197,17 +197,25 @@ def test_every_location_resolves_to_text_holding_the_evidence(name, text, skill,
         return
     doc = parse_markdown(text)
     want = normalize(quoted)
+    resolved = resolve(doc, location)
     line_match = re.search(r"\bline (\d+)\b", location)
     if line_match:
+        # A reader finds the line; the scorer reads "line N" only inside a paragraph block, so it finds
+        # the section, which must hold the evidence too.
         pos = doc.block_at_line(int(line_match.group(1)))
         assert pos is not None, f"{location!r} names no block"
         assert want in normalize(doc.blocks[pos].text), f"{location!r} does not hold the evidence"
-        return
-    resolved = resolve(doc, location)
-    if "list item" in location:
-        if "," not in location:
-            return  # a list item before the first heading names no section
-        assert resolved.section_title_norm is not None, f"{location!r} names no section the scorer finds"
+    if line_match or "list item" in location:
+        section = re.split(r", (?:line|list item) \d+", location)[0]
+        if section == location or not re.search(r", (?:line|list item) \d+$", location):
+            return  # no section named: a line or list item before the first heading
+        if resolved.section_title_norm is None:
+            # Known limit: the scorer finds this section by title alone, and cannot find this one.
+            blocks = parse_prose_blocks(text)
+            assert not any(b.get("section") == section and b.get("section_resolves") for b in blocks), (
+                f"{location!r}: the view says the scorer finds {section!r}, but it does not"
+            )
+            return
         span = _section_span(doc, resolved.section_title_norm, text.split("\n"))
         assert span is not None
         section_text = "\n".join(text.split("\n")[span[0] - 1:span[1]])
