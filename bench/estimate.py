@@ -227,7 +227,7 @@ def format_estimate(result: Estimate) -> list[str]:
         lines.append(f"bench: estimate {skill} {tier}: {count} cell(s), about {_duration(seconds)} ({basis})")
     lines.append(
         f"bench: estimate total: about {_duration(result.total_seconds)} of cells run one after another. "
-        f"One dispatch per skill and tier runs them in parallel, so the longest takes about "
+        f"Dispatched as one run per skill and tier, all at once, the longest would take about "
         f"{_duration(result.longest_group_seconds)}."
     )
     if result.without_history:
