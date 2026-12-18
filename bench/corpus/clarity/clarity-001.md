@@ -30,7 +30,7 @@ However, an incomplete request pauses the timeline until the missing item arrive
 
 ## Required Documentation
 
-The manager approves items pursuant to internal discretion, notwithstanding the standard review checklist.
+Employees keep proof of purchase for every stipend item. A photo of the receipt is enough for most requests.
 
 Additionally, employees must retain receipts for one year after the purchase date.
 
@@ -56,7 +56,7 @@ Also, you submit the request in the portal. You track its status there until the
 
 Completing the request begins with confirming eligibility, and uploading the receipt.
 
-## Overview
+## Special Cases
 
 The benefits team publishes the reimbursement log after every open enrollment period. Staff can request a printed copy from the benefits team at any time.
 
