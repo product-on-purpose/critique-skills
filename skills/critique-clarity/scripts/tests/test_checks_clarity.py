@@ -293,6 +293,20 @@ def test_must_shall_with_no_mixing_is_severity_2():
     assert findings[0].severity == 2
 
 
+def test_must_severity_counts_only_prose_not_a_comment_or_code():
+    """E82 rework, finding 8 of the first review: PLAIN-MUST counted shall and
+    must over the raw file, so a comment or a code block could raise the
+    severity of a finding whose own sentence it never quoted."""
+    text = (
+        "# T\n\n## S\n\nThe crew shall file the report by noon each day.\n\n"
+        "<!-- The crew shall sign it. The crew must archive it. -->\n\n"
+        "```\nThe service shall retry and must log.\n```\n"
+    )
+    findings = _of(checks.check(_artifact(text)), "PLAIN-MUST")
+    assert len(findings) == 1
+    assert findings[0].severity == 2
+
+
 def test_must_single_shall_in_an_otherwise_must_consistent_document_is_severity_2():
     """references/PLAIN.md's own severity 2 anchor: one shall in a document
     that otherwise uses must, with the obligation still clear from
@@ -787,7 +801,9 @@ def test_real_prose_findings_survive_next_to_non_prose_constructs():
     findings = checks.check(_artifact(text))
 
     assert _criteria(findings) == ["PLAIN-ACTIVE", "PLAIN-CONCISE"]
-    assert all(f.location == "Release Update, paragraph 1" for f in findings)
+    # The bold label line is paragraph 1 to bench's block parser, so the scorer
+    # finds this sentence in paragraph 2 (E82 rework, finding 3).
+    assert all(f.location == "Release Update, paragraph 2" for f in findings)
 
 
 def test_a_table_is_not_a_paragraph_or_a_long_sentence():

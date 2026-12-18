@@ -6,9 +6,20 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
-from skills._shared.prose import parse_prose_blocks, prose_text
+from bench.metrics.markdown_blocks import parse_blocks
+from skills._shared.prose import (
+    _bench_layout,
+    opens_after_label,
+    parse_prose_blocks,
+    prose_text,
+    quote,
+    quote_fragment,
+    quote_words,
+)
 
 
 def _kinds(text):
@@ -123,33 +134,42 @@ def test_a_wrapped_line_starting_with_a_year_is_not_an_ordered_list():
     ]
 
 
-def test_run_in_label_is_stripped_and_recorded():
+def test_run_in_label_stays_in_the_text_and_is_recorded():
+    """Finding 7 of the first review: removing a label erased a sentence. The label now stays in
+    `text`; `body_start` marks where the body begins."""
     blocks = parse_prose_blocks("**What this release does.** It adds export. It is fast.\n")
-    assert blocks[0]["kind"] == "paragraph"
-    assert blocks[0]["text"] == "It adds export. It is fast."
-    assert blocks[0]["label"] == "What this release does."
+    block = blocks[0]
+    assert block["kind"] == "paragraph"
+    assert block["text"] == "**What this release does.** It adds export. It is fast."
+    assert block["label"] == "What this release does."
+    assert block["text"][block["body_start"]:] == "It adds export. It is fast."
 
 
 def test_run_in_label_with_colon_outside_the_bold_span():
-    blocks = parse_prose_blocks("**Note**: It adds export.\n")
-    assert blocks[0]["text"] == "It adds export." and blocks[0]["label"] == "Note"
+    block = parse_prose_blocks("**Note**: It adds export.\n")[0]
+    assert block["label"] == "Note"
+    assert block["text"][block["body_start"]:] == "It adds export."
 
 
-def test_label_on_its_own_line_is_a_label_block_with_no_prose():
+def test_label_on_its_own_line_is_prose_that_opens_the_next_paragraph():
     blocks = parse_prose_blocks("**What this release does.**\n\nIt adds export.\n")
-    assert [(b["kind"], b["text"]) for b in blocks] == [("label", ""), ("paragraph", "It adds export.")]
-    assert prose_text(blocks) == "It adds export."
+    assert [(b["kind"], b["text"]) for b in blocks] == [
+        ("paragraph", "**What this release does.**"), ("paragraph", "It adds export."),
+    ]
+    assert blocks[0]["label_line"] is True
+    assert opens_after_label(blocks[1]) and not opens_after_label(blocks[0])
 
 
-def test_label_line_joined_to_the_next_line_reads_the_next_line():
-    blocks = parse_prose_blocks("**Why.**\nBecause it is faster.\n")
-    assert blocks[0]["kind"] == "paragraph" and blocks[0]["text"] == "Because it is faster."
+def test_label_line_joined_to_the_next_line_has_a_body():
+    block = parse_prose_blocks("**Why.**\nBecause it is faster.\n")[0]
+    assert block["kind"] == "paragraph"
+    assert block["text"][block["body_start"]:] == "Because it is faster."
 
 
-def test_list_item_run_in_label_is_stripped():
-    blocks = parse_prose_blocks("- **Speed.** Exports finish in seconds.\n")
-    assert blocks[0]["kind"] == "list_item"
-    assert blocks[0]["text"] == "Exports finish in seconds." and blocks[0]["label"] == "Speed."
+def test_list_item_run_in_label_stays_in_the_text():
+    block = parse_prose_blocks("- **Speed.** Exports finish in seconds.\n")[0]
+    assert block["kind"] == "list_item"
+    assert block["text"] == "**Speed.** Exports finish in seconds." and block["label"] == "Speed."
 
 
 def test_salutation_and_sign_off_are_not_prose():
@@ -179,3 +199,180 @@ def test_empty_and_whitespace_input():
 def test_prose_text_joins_headings_paragraphs_and_items():
     blocks = parse_prose_blocks("# Head\n\nBody one.\n\n- Item.\n")
     assert prose_text(blocks) == "Head Body one. Item."
+
+
+# ---------------------------------------------------------------------------
+# Findings of the first adversarial review (PR 199), one group each
+# ---------------------------------------------------------------------------
+
+
+def test_finding_1_a_quote_across_an_inline_comment_keeps_the_comment():
+    """The prose view does not read the comment, but a quote of the sentence is what the file holds."""
+    block = parse_prose_blocks("The report was <!-- hidden -->written.\n")[0]
+    assert "hidden" not in block["text"]
+    assert quote_fragment(block, block["text"]) == "The report was <!-- hidden -->written."
+
+
+def test_finding_2_a_quote_of_wrapped_text_joins_the_lines_with_one_space():
+    """`contract.evidence` compares quotations with whitespace collapsed, so this is an exact quote."""
+    block = parse_prose_blocks("Save the file in\n order to proceed.\n")[0]
+    assert quote_fragment(block, "Save the file in order to proceed.") == "Save the file in order to proceed."
+
+
+def test_quote_words_quotes_the_first_words_from_the_source():
+    block = parse_prose_blocks("One two\n   three <!-- x --> four five.\n")[0]
+    assert quote_words(block, 3) == "One two three..."
+    assert quote_words(block, 10) == "One two three <!-- x --> four five."
+
+
+def test_quote_covers_a_list_item_continuation():
+    block = parse_prose_blocks("- Second item\n  wrapped here.\n")[0]
+    assert quote(block, 0, len(block["text"])) == "Second item wrapped here."
+
+
+def test_finding_3_paragraph_numbers_count_what_the_scorer_counts():
+    """bench counts front matter, a lone rule and a link definition as paragraphs."""
+    text = (
+        "---\ntitle: x\n---\n\n# Release notes\n\n[1]: https://example.com\n\n---\n\n"
+        "First prose.\n\nSecond prose.\n"
+    )
+    paragraphs = [b for b in parse_prose_blocks(text) if b["kind"] == "paragraph"]
+    assert [(b["text"], b["section"], b["paragraph"]) for b in paragraphs] == [
+        ("First prose.", "Release notes", 3), ("Second prose.", "Release notes", 4),
+    ]
+
+
+def test_finding_3_a_short_heading_numbers_from_the_top_of_the_file():
+    """The scorer finds a section only by a title of four or more characters."""
+    blocks = parse_prose_blocks("Intro.\n\n# FAQ\n\nFirst.\n")
+    first = [b for b in blocks if b["text"] == "First."][0]
+    assert first["section"] == "FAQ" and first["section_resolves"] is False and first["paragraph"] == 2
+
+
+def test_finding_3_a_paragraph_glued_to_a_list_has_no_paragraph_number():
+    blocks = parse_prose_blocks("# Plan\n\n- An item.\nGlued line.\n\nNext paragraph.\n")
+    numbers = {b["text"]: b["paragraph"] for b in blocks if b["kind"] in ("paragraph", "list_item")}
+    assert numbers["Next paragraph."] == 1
+
+
+def test_finding_4_a_fence_inside_a_list_item_is_dropped_and_the_item_continues():
+    text = (
+        "- Step one:\n\n  ```\n  The shall was written.\n\n  still code\n  ```\n\n"
+        "  The rest of step one.\n\nAfter the list.\n"
+    )
+    assert _kinds(text) == [
+        ("list_item", "Step one:"), ("list_item", "The rest of step one."), ("paragraph", "After the list."),
+    ]
+
+
+def test_finding_4_an_unclosed_fence_inside_a_list_item_ends_with_the_item():
+    text = "- Step one:\n\n  ```\n  code\n\nAfter the list.\n"
+    assert _kinds(text) == [("list_item", "Step one:"), ("paragraph", "After the list.")]
+
+
+def test_finding_4_a_nested_item_is_its_own_unit():
+    text = "- Parent item.\n    - Child item.\n  - Sibling-level child.\n"
+    assert _kinds(text) == [
+        ("list_item", "Parent item."), ("list_item", "Child item."), ("list_item", "Sibling-level child."),
+    ]
+
+
+def test_finding_4_indented_code_inside_a_list_item_is_dropped():
+    text = "- Item.\n\n      code line\n\nAfter.\n"
+    assert _kinds(text) == [("list_item", "Item."), ("paragraph", "After.")]
+
+
+def test_finding_5_dashes_around_prose_are_not_front_matter():
+    blocks = parse_prose_blocks("---\nThe intro was written.\n---\n\nBody.\n")
+    assert "The intro was written." in prose_text(blocks)
+    assert _kinds("---\nThe intro was written.\n---\n\nBody.\n") == [
+        ("heading", "The intro was written."), ("paragraph", "Body."),
+    ]
+
+
+def test_finding_5_a_short_setext_underline_is_a_heading_not_text():
+    assert _kinds("Title\n-\n\nBody.\n") == [("heading", "Title"), ("paragraph", "Body.")]
+    assert _kinds("Title\n--\n\nBody.\n") == [("heading", "Title"), ("paragraph", "Body.")]
+
+
+def test_finding_6_a_line_starting_with_a_pipe_is_prose_without_a_delimiter_row():
+    text = "| this line starts with a pipe.\nIt is not a table.\n"
+    assert _kinds(text) == [("paragraph", "| this line starts with a pipe. It is not a table.")]
+
+
+def test_finding_6_a_table_stops_at_a_heading():
+    text = "| A | B |\n|---|---|\n| 1 | 2 |\n## Findings\n\nBody.\n"
+    assert _kinds(text) == [("heading", "Findings"), ("paragraph", "Body.")]
+
+
+def test_finding_6_a_delimiter_row_with_a_different_cell_count_is_not_a_table():
+    text = "A | B | C\n--|--\n"
+    assert _kinds(text) != []
+
+
+def test_finding_7_a_bold_sentence_alone_stays_prose():
+    assert _kinds("**It was written.**\n\nMore.\n") == [("paragraph", "**It was written.**"), ("paragraph", "More.")]
+    assert "It was written." in prose_text(parse_prose_blocks("**It was written.**\n"))
+
+
+def test_finding_7_a_sentence_starting_with_thanks_stays_prose():
+    text = "Thanks to automation, the export runs nightly.\n\nIt works.\n"
+    assert _kinds(text) == [
+        ("paragraph", "Thanks to automation, the export runs nightly."), ("paragraph", "It works."),
+    ]
+    assert _kinds("Thanks to automation.\n") == [("paragraph", "Thanks to automation.")]
+
+
+def test_finding_7_a_sign_off_before_more_prose_stays_prose():
+    text = "Thanks,\nMaria\n\nThe export shipped.\n"
+    assert _kinds(text) == [("paragraph", "Thanks, Maria"), ("paragraph", "The export shipped.")]
+
+
+def test_a_closing_sign_off_and_a_name_paragraph_are_dropped():
+    assert _kinds("The export shipped.\n\nBest regards,\n\nMaria\n") == [("paragraph", "The export shipped.")]
+
+
+def test_a_salutation_after_an_email_header_line_is_still_a_salutation():
+    """E83's email extract opens with `**Subject**: ...`, then the greeting."""
+    blocks = parse_prose_blocks("**Subject**: Resurface got better\n\nHi beta users,\n\nQuick note.\n")
+    assert [b["kind"] for b in blocks] == ["paragraph", "label", "paragraph"]
+    assert opens_after_label(blocks[2])
+
+
+def test_a_salutation_after_prose_stays_prose():
+    assert _kinds("The export shipped.\n\nHi team,\n") == [
+        ("paragraph", "The export shipped."), ("paragraph", "Hi team,"),
+    ]
+
+
+# ---------------------------------------------------------------------------
+# The copy of bench's block rule stays equal to the original
+# ---------------------------------------------------------------------------
+
+_REPO = Path(__file__).resolve().parents[3]
+
+_PARITY_SAMPLES = [
+    "",
+    "# T\n\nPara.\n",
+    "Title\n---\n\nPara.\n",
+    "Title\n===\nmore\n",
+    "```\ncode\n\nmore\n```\n\nAfter.\n",
+    "~~~\nunclosed\n",
+    "    indented\n\n\tTabbed\n",
+    "- list\n- more\n\n1) ordered\n\n> quote\n\n| a |\n\n<div>\n",
+    "---\ntitle: x\n---\n\n### Closed ###\n\n#\n\n####### seven\n",
+    "a\r\nb\r\n\r\nc\r\n",
+]
+
+
+def _parity_texts():
+    texts = list(_PARITY_SAMPLES)
+    for pattern in ("bench/corpus/*/*.md", "skills/critique-*/examples/*.md"):
+        texts.extend(p.read_text(encoding="utf-8") for p in sorted(_REPO.glob(pattern)))
+    return texts
+
+
+@pytest.mark.parametrize("text", _parity_texts())
+def test_bench_layout_equals_bench_parse_blocks(text):
+    original = [(b.kind, b.line_start, b.line_end, b.level, b.title) for b in parse_blocks(text)]
+    assert _bench_layout(text) == original

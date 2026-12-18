@@ -38,7 +38,13 @@ _REPO_ROOT = _find_repo_root(Path(__file__).resolve())
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from skills._shared.prose import parse_prose_blocks
+from skills._shared.prose import (
+    opens_after_label,
+    parse_prose_blocks,
+    prose_text,
+    quote_fragment,
+    quote_words,
+)
 from skills._shared.runner import run_scripted_lane
 from skills._shared.findings import RawFinding
 
@@ -86,41 +92,33 @@ def _word_count(text):
     return len(_WORD_RE.findall(text))
 
 
-def _first_words(text, count):
-    words = _WORD_RE.findall(text)
-    snippet = " ".join(words[:count])
-    return snippet + ("..." if len(words) > count else "")
-
-
 def _walk(blocks, *, include_items):
     """The one walk behind `_iter_paragraphs` and `_iter_prose`: yield
-    (heading_text, number, block, opens_topic) in document order.
+    (section, number, block, opens_topic) in document order.
 
-    `number` is the paragraph number **relative to heading_text** for a
-    paragraph: it restarts at 1 after every heading, and is a
-    whole-document counter only for the paragraphs that precede the
-    document's first heading (where heading_text is None). See `_location`
-    for why the two cases differ. List items are not paragraphs and do not
-    advance that counter (bench's normative block parser also reads a list
-    as a non-paragraph block); with include_items a list item is yielded
-    with `number` a string, "list item K", K counting per heading.
+    `section` and `number` are where the scorer finds the block
+    (skills/_shared/prose.py, "Locations"): `section` is the nearest
+    heading before it in bench's normative block parse, and `number` is
+    its paragraph number counted from that heading, or from the top of the
+    file when the scorer cannot find the heading by its title. A paragraph
+    the scorer does not read as a paragraph (one glued to a list or a
+    heading with no blank line between) is named by its line instead,
+    "line N". A list item is not a paragraph; with include_items it is
+    yielded with `number` the string "list item K", K counting per
+    heading.
 
-    opens_topic is True for a paragraph immediately following a heading or
-    a label block (a salutation, or a bold line standing alone), for a
-    paragraph that itself opens with a run-in label, and for the first
-    paragraph of the document: the condition PLAIN-TRANSITIONS and
-    PLAIN-PARAGRAPH's own callers use to know a paragraph is opening a
-    topic rather than continuing one.
+    opens_topic is True for a paragraph immediately following a heading
+    or a label (a salutation, or a bold line standing alone), for a
+    paragraph that is itself a label line or opens with a run-in label,
+    and for the first paragraph of the document: the condition
+    PLAIN-TRANSITIONS and PLAIN-PARAGRAPH's own callers use to know a
+    paragraph is opening a topic rather than continuing one.
     """
-    heading_text = None
-    paragraph_number = 0
     item_number = 0
     opens = True
     for block in blocks:
         kind = block["kind"]
         if kind == "heading":
-            heading_text = block["text"]
-            paragraph_number = 0
             item_number = 0
             opens = True
         elif kind == "label":
@@ -128,12 +126,35 @@ def _walk(blocks, *, include_items):
         elif kind == "list_item":
             item_number += 1
             if include_items:
-                yield heading_text, f"list item {item_number}", block, False
+                yield _section(block), f"list item {item_number}", block, False
             opens = False
         else:
-            paragraph_number += 1
-            yield heading_text, paragraph_number, block, opens or bool(block.get("label"))
+            number = block["paragraph"] if block["paragraph"] is not None else f"line {block['line_start']}"
+            yield (
+                _section(block),
+                number,
+                block,
+                opens or bool(block.get("label")) or opens_after_label(block),
+            )
             opens = False
+
+
+def _section(block):
+    """The section name a location carries: the heading the scorer finds
+    the block under, or None before the first heading."""
+    return block.get("section") or None
+
+
+def _quote(block, fragment):
+    """`fragment` (a sentence or part of one, taken from block["text"])
+    as an exact quote of the artifact: skills/_shared/prose.py's
+    quote_fragment."""
+    return quote_fragment(block, fragment)
+
+
+def _body(block):
+    """A paragraph's text after its run-in label, if it has one."""
+    return block["text"][block.get("body_start", 0):]
 
 
 def _iter_paragraphs(blocks):
@@ -311,7 +332,7 @@ def _check_active(blocks):
                     criterion="PLAIN-ACTIVE",
                     severity=severity,
                     location=_location(heading_text, paragraph_number),
-                    evidence=sentence,
+                    evidence=_quote(block, sentence),
                     violation=(
                         "The sentence uses a be-verb plus past-participle passive construction "
                         "in a context where the actor is recoverable and worth naming directly."
@@ -347,7 +368,7 @@ def _check_concise(blocks):
                     criterion="PLAIN-CONCISE",
                     severity=severity,
                     location=_location(heading_text, paragraph_number),
-                    evidence=sentence,
+                    evidence=_quote(block, sentence),
                     violation=(
                         "The sentence uses a wordy construction from the fixed wordy-phrase list "
                         "that a shorter equivalent would carry with no loss of meaning."
@@ -384,7 +405,7 @@ def _check_double_negative(blocks):
                     criterion="PLAIN-DOUBLE-NEGATIVE",
                     severity=severity,
                     location=_location(heading_text, paragraph_number),
-                    evidence=sentence,
+                    evidence=_quote(block, sentence),
                     violation=(
                         f"{len(hits)} negation markers from the fixed negation list co-occur in "
                         "one clause, so the reader has to work out the statement's logical sign "
@@ -496,7 +517,7 @@ def _check_jargon(blocks):
                     criterion="PLAIN-JARGON",
                     severity=severity,
                     location=_location(heading_text, paragraph_number),
-                    evidence=sentence,
+                    evidence=_quote(block, sentence),
                     violation=(
                         "The sentence uses a legal or foreign-language jargon term from the fixed "
                         "list with no plain-language definition in the same or the following sentence."
@@ -528,7 +549,7 @@ def _check_lists(blocks):
                     criterion="PLAIN-LISTS",
                     severity=severity,
                     location=_location(heading_text, paragraph_number),
-                    evidence=sentence,
+                    evidence=_quote(block, sentence),
                     violation=(
                         "The sentence embeds three or more comma- or semicolon-separated parallel "
                         "items inline rather than presenting them as a formatted list."
@@ -558,8 +579,12 @@ def _check_must(artifact, blocks):
     # somewhere before this escalates. Escalating on the mere presence of
     # must anywhere in the document, which an earlier revision did, turned
     # the severity 2 anchor's own scenario into a severity 3 finding.
-    non_must_statements = len(_MUST_RE.findall(artifact.text))
-    alternates = non_must_statements >= 2 and bool(_MIXING_INDICATOR_RE.search(artifact.text))
+    # Counted over the prose view (headings, paragraphs and list items),
+    # the same text the findings come from, so a shall inside a comment,
+    # a table or a code block cannot raise the severity (E82).
+    prose = prose_text(blocks)
+    non_must_statements = len(_MUST_RE.findall(prose))
+    alternates = non_must_statements >= 2 and bool(_MIXING_INDICATOR_RE.search(prose))
     severity = 3 if alternates else 2
     findings = []
     for heading_text, paragraph_number, block, _ in _iter_prose(blocks):
@@ -571,7 +596,7 @@ def _check_must(artifact, blocks):
                     criterion="PLAIN-MUST",
                     severity=severity,
                     location=_location(heading_text, paragraph_number),
-                    evidence=sentence,
+                    evidence=_quote(block, sentence),
                     violation=(
                         "The sentence states a binding requirement using shall or an indirect "
                         "requirement phrasing instead of must."
@@ -613,7 +638,7 @@ def _check_nominalization(blocks):
                     criterion="PLAIN-NOMINALIZATION",
                     severity=severity,
                     location=_location(heading_text, paragraph_number),
-                    evidence=sentence,
+                    evidence=_quote(block, sentence),
                     violation=(
                         f"The action is buried inside the noun {match.group(1)!r}, carried by a "
                         "generic support verb, instead of stated as the sentence's own main verb."
@@ -645,7 +670,7 @@ def _significant_words(text):
 def _check_paragraph(blocks):
     findings = []
     for heading_text, paragraph_number, block, _ in _iter_paragraphs(blocks):
-        text = block["text"]
+        text = _body(block)
         sentences = _split_sentences(text)
         if not sentences:
             continue
@@ -666,7 +691,7 @@ def _check_paragraph(blocks):
                     criterion="PLAIN-PARAGRAPH",
                     severity=3,
                     location=_location(heading_text, paragraph_number),
-                    evidence=sentences[0],
+                    evidence=quote_fragment(block, sentences[0], block.get("body_start", 0)),
                     violation=(
                         "The paragraph's opening sentence shares almost no vocabulary with the "
                         "rest of the paragraph, so it does not preview the paragraph's actual topic."
@@ -710,7 +735,7 @@ def _check_pronouns(blocks):
                     criterion="PLAIN-PRONOUNS",
                     severity=severity,
                     location=_location(heading_text, paragraph_number),
-                    evidence=sentence,
+                    evidence=_quote(block, sentence),
                     violation=(
                         "The sentence routes the reader or the writer's organization through a "
                         "third-person institutional substitute instead of direct address."
@@ -745,7 +770,7 @@ def _check_sentence_length(blocks):
                     criterion="PLAIN-SENTENCE-LENGTH",
                     severity=severity,
                     location=_location(heading_text, paragraph_number),
-                    evidence=f"{words}-word sentence, {markers} subordinate-clause markers: {sentence}",
+                    evidence=f"{words}-word sentence, {markers} subordinate-clause markers: {_quote(block, sentence)}",
                     violation=(
                         f"The sentence runs to {words} words with {markers} subordinate-clause "
                         "markers, longer than the reader can hold in mind on a single pass."
@@ -776,7 +801,7 @@ def _check_subject_verb_object(blocks):
                     criterion="PLAIN-SUBJECT-VERB-OBJECT",
                     severity=severity,
                     location=_location(heading_text, paragraph_number),
-                    evidence=sentence,
+                    evidence=_quote(block, sentence),
                     violation=(
                         f"{num_asides} comma-set-off clause(s) totalling {interior_words} words "
                         "intervene between the sentence's apparent subject and its verb."
@@ -819,7 +844,7 @@ def _check_transitions(blocks):
                     criterion="PLAIN-TRANSITIONS",
                     severity=severity,
                     location=_location(heading_text, paragraph_number),
-                    evidence=_first_words(block["text"], 12),
+                    evidence=quote_words(block, 12),
                     violation=(
                         "The paragraph opens with none of the fixed transition words, so the "
                         "reader is not told how it relates to the paragraph before it."
@@ -900,7 +925,7 @@ def _check_parallelism(blocks):
                     criterion="WILLIAMS-PARALLELISM",
                     severity=severity,
                     location=_location(heading_text, paragraph_number),
-                    evidence=sentence,
+                    evidence=_quote(block, sentence),
                     violation=(
                         f"The series' {len(items)} items mix grammatical forms ({', '.join(classes)}) "
                         "at their head words instead of sharing one form."
@@ -938,7 +963,7 @@ def _check_shape(blocks):
                     criterion="WILLIAMS-SHAPE",
                     severity=severity,
                     location=_location(heading_text, paragraph_number),
-                    evidence=f"{words}-word sentence: {sentence}",
+                    evidence=f"{words}-word sentence: {_quote(block, sentence)}",
                     violation=(
                         f"At {words} words, with {num_asides} comma-set-off clause(s) and "
                         f"{markers} subordinate-clause marker(s), the sentence stacks interruptions "

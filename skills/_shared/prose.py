@@ -1,6 +1,7 @@
 # what-it-is:   the shared "prose view" of a markdown artifact (E82)
 # what-it-does: splits markdown text into heading, paragraph, list-item and label blocks, dropping the
-#               constructs a prose criterion must not read as prose
+#               constructs a prose criterion must not read as prose, and maps every block back to the
+#               source so evidence is an exact quote and a location resolves where the scorer looks
 # why:          clarity and argument each carried a copy of a parser that read table rows, code,
 #               front matter, comments and list items as sentences and paragraphs
 # used-by:      skills/critique-clarity/scripts/checks.py, skills/critique-argument/scripts/checks.py
@@ -10,28 +11,59 @@
 is a dict with these keys:
 
 - `kind`: `"heading"`, `"paragraph"`, `"list_item"` or `"label"`.
-- `text`: the block's prose. Hard-wrapped lines are joined with one space, as the old parsers did.
-- `line_start`, `line_end`: 1-based inclusive line numbers in the ORIGINAL file, so a caller can still
-  point at the right place. Stripping never shifts them, because nothing is rewritten: constructs are
-  skipped line by line, not cut out of a copy of the text.
+- `text`: the block's prose, the visible text of each source line stripped and joined with one space
+  (the old parsers' hard-wrap join). An inline HTML comment is not part of `text`, so no criterion reads
+  it.
+- `line_start`, `line_end`: 1-based inclusive line numbers in the original file, counted the way
+  bench's normative parser counts them (`text.split("\\n")`).
 - `level`: the heading level, present only on a heading.
-- `label`: the run-in label text (without its bold markers) when a paragraph or list item opened with
-  one, else absent.
+- `label`, `body_start`: present when a paragraph or list item opens with a run-in label
+  (`**What this release does.** It adds export.`). `label` is the label's text without its bold
+  markers; `text[body_start:]` is the body after it. The label stays in `text`, so a sentence-level
+  criterion still reads it; paragraph-level criteria read the body.
+- `section`, `paragraph`: where the scorer finds this block. `section` is the title of the nearest
+  heading before it in bench's normative block parse, or None. `paragraph` is the block's paragraph
+  number counted from that heading (or from the top of the file when `section` is None), or None
+  when the scorer does not read this block's first line as part of a paragraph. `section_resolves`
+  says whether the scorer can find `section` by its title (see "Locations").
 
-Every `text` is a substring of the original artifact with only line breaks and the leading run-in
-label removed, so a finding that quotes it is still an exact quote of the artifact (apart from the
-hard-wrap join the old parsers already did).
+## Quotes
+
+`quote(block, start, end)` returns the source text behind `block["text"][start:end]`: the exact span of
+the original file, with each line break and the indentation around it written as one space. A
+sentence that runs across an inline comment is quoted with the comment in it, because that is what
+the file holds. `quote_fragment(block, fragment)` does the same for the first occurrence of a
+substring of `text`. Every quote therefore passes `contract.evidence`'s quotation test, which compares
+whitespace-collapsed text.
+
+## Locations
+
+bench (`bench/metrics/markdown_blocks.py`) resolves "Heading, paragraph N" by splitting the file into
+blank-line-separated blocks and counting the paragraph blocks under that heading. It counts some
+blocks this view drops (front matter, a lone rule, a link definition, a bold label line) and does not
+count some it keeps (a list, a block opened by a table row). `_bench_layout` is a copy of that rule, so
+a paragraph number here always names the block the scorer will look in. The copy lives here because a
+benchmark cell runs the plugin without `bench/`; `skills/_shared/tests/test_prose.py` holds it equal
+to the original. The scorer finds a section only by a title of at least four characters that no other
+heading shares (`bench/metrics/resolve_markdown.py`); for any other title it reads the number as a
+whole-file count, so `paragraph` is then the whole-file count too.
 
 ## What is dropped (never reaches a prose criterion)
 
-YAML front matter (a `---` first line to the next `---` or `...`), fenced code (backtick or tilde, the
-CommonMark close rule: a closing fence of the same character, at least as long as the opener, with
-nothing after it; an unclosed fence runs to the end of the file), indented code after a blank line,
-HTML comments (single- or multi-line, also inline), link reference definitions (`[1]: https://...`),
-thematic breaks (`---`, `***`, `___`), tables (a header row plus a delimiter row, or any line that
-starts with `|`, up to the next blank line), a lone salutation line (`Hi team,`) and a closing
-sign-off (`Thanks,` and an optional name). A line of the form `Title` over `===` or `---` is a
-setext heading, as in CommonMark.
+- YAML front matter: a `---` first line, a closing `---` or `...`, and a first content line shaped
+  like a key (`title: ...`). Anything else between two `---` lines is prose and rules.
+- Fenced code (backtick or tilde, CommonMark's close rule, an unclosed fence runs to the end of its
+  container), including a fence inside a list item, which opens and closes at the item's indentation.
+- Indented code after a blank line, and indented code inside a list item.
+- HTML comments (single-line, multi-line and inline).
+- Link reference definitions (`[1]: https://...`), where one may start (not inside a paragraph).
+- Thematic breaks (`---`, `***`, `___`). A paragraph over `===` or `---` (any length) is a setext
+  heading, checked before the rule, as in CommonMark.
+- Tables: a header row with a pipe over a delimiter row with the same number of cells, then its rows,
+  up to a blank line or the start of another block. A line that merely starts with a pipe is prose.
+- A lone salutation line (`Hi team,`) before any prose (an email header line such as
+  `**Subject**: ...` does not count as prose), and a closing sign-off (`Thanks,` and an optional
+  name) after the last prose.
 
 ## Decision: list items
 
@@ -40,45 +72,46 @@ paragraph, which produced a 43-word "sentence" out of an email's four bullets an
 PLAIN-TRANSITIONS because no bullet opens with a transition word. Neither is a defect of the artifact.
 A list item is still prose: a bullet can hold a passive verb, a double negative or a 60-word sentence.
 So list items are read by sentence-level criteria, one item at a time, and never by paragraph-level
-criteria (opening sentence, transitions, paragraph length). They are also not counted as paragraphs,
-which matches bench's normative block parser (`bench/metrics/markdown_blocks.py`, where a list is an
-"other" block) and keeps "paragraph N" in a finding's location meaning what the scorer means by it.
-Nested items are separate units; continuation lines (lazy or indented, including after a blank line)
-join the item they continue. A task-list checkbox (`[ ]`, `[x]`) is dropped from the text.
+criteria (opening sentence, transitions, paragraph length). A nested item is its own unit. Continuation
+lines join the item they continue: lazy lines, and lines after a blank line indented to the item's
+content. A task-list checkbox (`[ ]`, `[x]`) is not part of the text.
 
-## Decision: run-in labels
+## Decision: labels
 
-A paragraph or list item that opens with a bold span (`**What this release does.**`) followed by more
-text is a paragraph with a run-in label: the label is removed from `text` and recorded under `label`,
-so the paragraph's opening sentence is its real first sentence. The bold span must end in `.` or `:`
-inside or directly after the markers, so ordinary emphasis (`**Important** news arrived`) stays in the
-text. A paragraph that consists of the bold span alone is a `"label"` block: it carries no prose, but it
-behaves like a heading for "what opens a topic", so the paragraph after it is an opener. A salutation
-is also a `"label"` block, for the same reason. The caller decides what an opener means; clarity
-exempts a paragraph that follows a label, or carries one, from PLAIN-TRANSITIONS.
+A paragraph or list item that opens with a bold span ending in `.` or `:` (inside the markers or just
+after them) has a run-in label. A paragraph that is a bold span alone (`**Summary**`,
+`**It was written.**`) is a label line: a paragraph with `label_line` set and an empty body. No label
+is ever removed from `text`, so no sentence is erased; the label only changes what opens a topic. A
+label line opens a topic like a heading, so the paragraph after it is an opener
+(`opens_after_label`). A lone salutation before any prose is a `"label"` block, the one block kind that
+carries no prose. The caller decides what an opener means; clarity exempts a label line, a paragraph
+with a run-in label, and a paragraph after a label from PLAIN-TRANSITIONS, and reads a paragraph's
+opening sentence from its body.
 
 ## Known limits
 
-This is a line-based scanner, not a CommonMark parser. It does not read blockquotes (a `>` line stays in
-the text, as before), raw HTML blocks other than comments, or footnote definitions. An ordinary line
-that happens to look like a salutation or sign-off closed by a name is dropped. Bench's parser counts
-front matter, a lone rule and a link definition as paragraphs; this view does not, so for an artifact
-holding one of those, a "paragraph N" here can be lower than the scorer's N.
+This is a line-based scanner, not a CommonMark parser. It does not read blockquotes (a `>` line stays
+in the text, as before), raw HTML blocks other than comments, or footnote definitions. A tab counts as
+four columns of indentation wherever indentation matters.
 """
 
 from __future__ import annotations
 
 import re
+import unicodedata
+
+# ---------------------------------------------------------------------------
+# The prose scanner
+# ---------------------------------------------------------------------------
 
 _ATX_HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 _FENCE_OPEN_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 _THEMATIC_BREAK_RE = re.compile(r"^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$")
 _SETEXT_RE = re.compile(r"^ {0,3}(=+|-+)[ \t]*$")
 _LINK_DEF_RE = re.compile(r"^ {0,3}\[[^\]\n]+\]:[ \t]*\S")
-_BULLET_RE = re.compile(r"^( {0,3})([-*+]|\d{1,9}[.)])(?:[ \t]+|$)(.*)$")
+_BULLET_RE = re.compile(r"^([-*+]|\d{1,9}[.)])(?:[ \t]+|$)")
 _TABLE_DELIM_RE = re.compile(r"^ {0,3}\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$")
-_TABLE_ROW_START_RE = re.compile(r"^ {0,3}\|")
-_INDENTED_CODE_RE = re.compile(r"^(?: {4}|\t)")
+_FRONT_MATTER_KEY_RE = re.compile(r"^[A-Za-z0-9_\"'][^:]{0,80}:(?:[ \t]|$)")
 _TASK_BOX_RE = re.compile(r"^\[[ xX]\][ \t]+")
 _RUN_IN_LABEL_RE = re.compile(
     r"^(?:\*\*|__)(?P<label>[^*_\n]{1,100}?)(?:\*\*|__)(?P<after>[ \t]*[:.]?)[ \t]*(?P<rest>.*)$",
@@ -88,272 +121,631 @@ _SALUTATION_RE = re.compile(
     r"^(?:hi|hello|hey|dear|greetings|good\s+(?:morning|afternoon|evening))\b[^.!?\n]{0,60}[,:!]$",
     re.IGNORECASE,
 )
+# The sign-off word is matched in any case; a name after it must be capitalized, so a sentence such as
+# "Thanks to automation." never reads as a sign-off.
 _SIGN_OFF_RE = re.compile(
-    r"^(?:thanks|thank\s+you|many\s+thanks|with\s+thanks|best|best\s+regards|kind\s+regards|"
+    r"^(?i:thanks|thank\s+you|many\s+thanks|with\s+thanks|best|best\s+regards|kind\s+regards|"
     r"warm\s+regards|warmest\s+regards|regards|cheers|sincerely|yours\s+sincerely|yours\s+truly|"
-    r"warmly|cordially|all\s+the\s+best|take\s+care)\b[ \t]*[,.!]*[ \t]*"
-    r"(?:[A-Z][\w'’.-]*(?:[ \t]+[A-Z][\w'’.-]*){0,2})?$",
-    re.IGNORECASE,
+    r"warmly|cordially|all\s+the\s+best|take\s+care)[ \t]*[,.!]*"
+    r"(?:[ \t]+[A-Z][\w'’.-]*(?:[ \t]+[A-Z][\w'’.-]*){0,2})?$"
 )
 _NAME_LINE_RE = re.compile(r"^[A-Z][\w'’.-]*(?:[ \t]+[A-Z][\w'’.-]*){0,2}$")
+_LINE_BREAK_RUN_RE = re.compile(r"[ \t]*\r?\n[ \t]*")
 _COMMENT_OPEN = "<!--"
 _COMMENT_CLOSE = "-->"
 
 
-def _strip_comments(line, in_comment):
-    """Remove HTML comment spans from one line. Returns (remaining_line, in_comment_after).
+def _visible(line, in_comment):
+    """The line with HTML comment spans removed, as (visible_text, raw_columns, in_comment_after).
 
-    An unclosed comment swallows the rest of the line and every following line until a line holding
-    the closer, as CommonMark's HTML block type 2 does."""
-    out = []
+    raw_columns[k] is the column in `line` that visible_text[k] came from. An unclosed comment swallows
+    the rest of the line and every following line until a line holding the closer, as CommonMark's
+    HTML block type 2 does."""
+    vis = []
+    cols = []
     pos = 0
-    while pos < len(line):
+    n = len(line)
+    while pos < n:
         if in_comment:
             end = line.find(_COMMENT_CLOSE, pos)
             if end < 0:
-                return "".join(out), True
+                break
             pos = end + len(_COMMENT_CLOSE)
             in_comment = False
             continue
         start = line.find(_COMMENT_OPEN, pos)
+        stop = n if start < 0 else start
+        vis.append(line[pos:stop])
+        cols.extend(range(pos, stop))
         if start < 0:
-            out.append(line[pos:])
             break
-        out.append(line[pos:start])
         pos = start + len(_COMMENT_OPEN)
         in_comment = True
-    return "".join(out), in_comment
+    return "".join(vis), cols, in_comment
 
 
-def _fence_closes(line, fence):
-    """CommonMark's close rule: the same character, at least as many of it as the opener, then only
-    whitespace."""
-    stripped = line.lstrip(" ")
-    if len(line) - len(stripped) > 3 or not stripped.startswith(fence[0]):
+def _indent(text):
+    """Leading indentation in columns, a tab counting as four."""
+    width = 0
+    for ch in text:
+        if ch == " ":
+            width += 1
+        elif ch == "\t":
+            width += 4
+        else:
+            break
+    return width
+
+
+def _strip_indent(text, columns):
+    """`text` with up to `columns` columns of leading indentation removed, and how many characters went."""
+    width = 0
+    k = 0
+    while k < len(text) and width < columns and text[k] in " \t":
+        width += 4 if text[k] == "\t" else 1
+        k += 1
+    return text[k:], k
+
+
+def _fence_closes(text, fence_char, fence_len):
+    """CommonMark's close rule: up to three spaces, the same character at least as many times as the
+    opener, then only whitespace."""
+    stripped = text.lstrip(" ")
+    if len(text) - len(stripped) > 3 or not stripped.startswith(fence_char):
         return False
-    run = len(stripped) - len(stripped.lstrip(fence[0]))
-    return run >= len(fence) and not stripped[run:].strip()
+    run = len(stripped) - len(stripped.lstrip(fence_char))
+    return run >= fence_len and not stripped[run:].strip()
 
 
-def _split_run_in_label(text, *, whole_paragraph):
-    """Return (label, rest). `label` is None when the text does not open with a run-in label."""
+def _table_cells(row):
+    row = row.strip()
+    if row.startswith("|"):
+        row = row[1:]
+    if row.endswith("|") and not row.endswith("\\|"):
+        row = row[:-1]
+    return len(re.split(r"(?<!\\)\|", row))
+
+
+def _is_table_start(header, delimiter):
+    if "|" not in header or not _TABLE_DELIM_RE.match(delimiter):
+        return False
+    if "|" not in delimiter and not header.strip().startswith("|"):
+        # A one-column delimiter without a pipe is a setext underline unless the header is a pipe row.
+        return False
+    return _table_cells(header) == _table_cells(delimiter)
+
+
+def _interrupts_table(vis):
+    stripped = vis.lstrip()
+    return bool(
+        _ATX_HEADING_RE.match(vis)
+        or _FENCE_OPEN_RE.match(vis)
+        or _THEMATIC_BREAK_RE.match(vis)
+        or stripped.startswith(">")
+        or _BULLET_RE.match(stripped)
+    )
+
+
+def _front_matter_end(lines):
+    """Index just past the front matter, or 0 when the file has none: a `---` first line, a closing
+    `---` or `...`, and a first non-blank line between them shaped like a YAML key."""
+    if not lines or lines[0].strip() != "---":
+        return 0
+    for j in range(1, len(lines)):
+        if lines[j].strip() in ("---", "..."):
+            content = [line for line in lines[1:j] if line.strip()]
+            if content and _FRONT_MATTER_KEY_RE.match(content[0].strip()):
+                return j + 1
+            return 0
+    return 0
+
+
+class _Unit:
+    """The source lines behind one block being collected: (line_index, visible_text, raw_columns,
+    content_start) per line, content_start the first visible character that belongs to the block."""
+
+    def __init__(self):
+        self.pieces = []
+
+    def add(self, index, vis, cols, start=0):
+        self.pieces.append((index, vis, cols, start))
+
+    def __bool__(self):
+        return bool(self.pieces)
+
+
+def _assemble(pieces, offsets):
+    """Join the pieces' stripped visible text with one space. Returns (text, positions), positions[k]
+    the offset in the original file of text[k], or -1 for a joining space."""
+    chars = []
+    positions = []
+    for index, vis, cols, start in pieces:
+        segment = vis[start:]
+        lead = len(segment) - len(segment.lstrip())
+        body = segment.strip()
+        if not body:
+            continue
+        if chars:
+            chars.append(" ")
+            positions.append(-1)
+        base = offsets[index]
+        first = start + lead
+        for k, ch in enumerate(body):
+            chars.append(ch)
+            positions.append(base + cols[first + k])
+    return "".join(chars), positions
+
+
+_HEADER_LINE_RE = re.compile(r"^(?:\*\*|__)?(?:subject|to|from|cc|bcc|date|re)(?:\*\*|__)?[ \t]*:", re.IGNORECASE)
+
+
+def _is_header_line(block):
+    """An email header line (`**Subject**: ...`, `To: ...`) before the greeting. A salutation may
+    follow one and still be a salutation."""
+    return block["kind"] == "paragraph" and "\n" not in block["text"] and bool(_HEADER_LINE_RE.match(block["text"]))
+
+
+def _is_salutation(text):
+    return len(text.split()) <= 8 and bool(_SALUTATION_RE.match(text))
+
+
+def _is_sign_off(pieces):
+    texts = [vis[start:].strip() for _, vis, _, start in pieces]
+    texts = [t for t in texts if t]
+    if not 1 <= len(texts) <= 3 or any(len(t.split()) > 6 for t in texts):
+        return False
+    if not _SIGN_OFF_RE.match(texts[0]):
+        return False
+    return all(_NAME_LINE_RE.match(t) for t in texts[1:])
+
+
+def _split_label(text):
+    """Return (label, body_start) for a text opening with a run-in label, else (None, 0). body_start is
+    len(text) when the bold span is the whole text."""
     match = _RUN_IN_LABEL_RE.match(text)
     if not match:
-        return None, text
+        return None, 0
     label = match.group("label").strip()
-    inner_punct = label[-1:] in (".", ":") if label else False
+    if not label:
+        return None, 0
+    inner_punct = label[-1] in ".:!?"
     after = match.group("after").strip()
-    rest = match.group("rest").strip()
-    if not rest:
-        # The bold span is the whole text.
-        return (label, "") if whole_paragraph else (None, text)
+    if not match.group("rest").strip():
+        return label, len(text)
     if inner_punct or after in (".", ":"):
-        return label, rest
-    return None, text
-
-
-def _is_salutation(lines):
-    return len(lines) == 1 and len(lines[0].split()) <= 8 and bool(_SALUTATION_RE.match(lines[0].strip()))
-
-
-def _is_sign_off(lines):
-    if not 1 <= len(lines) <= 3 or any(len(line.split()) > 6 for line in lines):
-        return False
-    if not _SIGN_OFF_RE.match(lines[0].strip()):
-        return False
-    return all(_NAME_LINE_RE.match(line.strip()) for line in lines[1:])
+        return label, match.start("rest")
+    return None, 0
 
 
 def parse_prose_blocks(text):
     """See the module docstring. Returns a list of block dicts in document order."""
-    lines = text.lstrip("﻿").splitlines()
+    source = text
+    raw_lines = text.split("\n")
+    offsets = []
+    position = 0
+    for raw in raw_lines:
+        offsets.append(position)
+        position += len(raw) + 1
+    lines = [raw[:-1] if raw.endswith("\r") else raw for raw in raw_lines]
+    if lines and lines[0].startswith("﻿"):
+        lines[0] = lines[0][1:]
+        offsets[0] += 1
     n = len(lines)
-    blocks = []
 
-    # Front matter: a "---" first line closed by "---" or "...".
-    i = 0
-    if n and lines[0].strip() == "---":
-        for j in range(1, n):
-            if lines[j].strip() in ("---", "..."):
-                i = j + 1
-                break
+    blocks = []
+    pending_sign_offs = []  # indices into blocks of sign-off candidates, settled at the end
+    seen_prose = False
 
     in_comment = False
-    fence = None
-    para = []  # (line_number, text) of the paragraph being collected
-    item = None  # {"lines": [(line_number, text)]} of the list item being collected
-    after_blank = True  # the previous block-level line was blank (or the start)
+    fence = None  # (char, length, container_indent)
+    para = _Unit()
+    item = None  # {"unit": _Unit, "indent": content indent}
+    container = None  # content indent of the list item the following lines may continue
+    after_blank = True
+    previous_was_label_line = False
+
+    def emit(block, pieces):
+        nonlocal seen_prose
+        block["_source"] = source
+        block["line_start"] = pieces[0][0] + 1
+        block["line_end"] = pieces[-1][0] + 1
+        blocks.append(block)
+        if block["kind"] in ("paragraph", "list_item") and not _is_header_line(block):
+            seen_prose = True
+        return block
 
     def flush_para():
         nonlocal para
         if not para:
             return
-        raw_lines = [t for _, t in para]
-        start, end = para[0][0], para[-1][0]
-        para = []
-        stripped = [t.strip() for t in raw_lines]
-        if _is_salutation(stripped):
-            blocks.append({"kind": "label", "text": "", "line_start": start, "line_end": end})
+        pieces = para.pieces
+        para = _Unit()
+        body, positions = _assemble(pieces, offsets)
+        if not body:
             return
-        if _is_sign_off(stripped):
+        if not seen_prose and len(pieces) == 1 and _is_salutation(body):
+            emit({"kind": "label", "text": "", "_pos": []}, pieces)
             return
-        joined = " ".join(stripped).strip()
-        label, rest = _split_run_in_label(joined, whole_paragraph=True)
-        if label is not None and not rest:
-            blocks.append({"kind": "label", "text": "", "line_start": start, "line_end": end, "label": label})
-            return
-        block = {"kind": "paragraph", "text": rest, "line_start": start, "line_end": end}
-        if label is not None:
+        block = {"kind": "paragraph", "text": body, "_pos": positions}
+        if _is_sign_off(pieces):
+            block["_sign_off"] = True
+        label, body_start = _split_label(body)
+        if label is not None and body_start == len(body):
+            # A bold span alone: a label line. It stays prose, so no sentence is ever erased, and it
+            # opens a topic like a heading does.
             block["label"] = label
-        blocks.append(block)
+            block["body_start"] = body_start
+            block["label_line"] = True
+        elif label is not None:
+            block["label"] = label
+            block["body_start"] = body_start
+        emit(block, pieces)
+        if block.get("_sign_off"):
+            pending_sign_offs.append(len(blocks) - 1)
 
     def flush_item():
         nonlocal item
         if item is None:
             return
-        parts = item
+        pieces = item["unit"].pieces
         item = None
-        joined = " ".join(t.strip() for _, t in parts).strip()
-        joined = _TASK_BOX_RE.sub("", joined)
-        label, rest = _split_run_in_label(joined, whole_paragraph=False)
-        if label is not None:
-            joined = rest
-        if not joined:
+        body, positions = _assemble(pieces, offsets)
+        if not body:
             return
-        block = {"kind": "list_item", "text": joined, "line_start": parts[0][0], "line_end": parts[-1][0]}
-        if label is not None:
+        block = {"kind": "list_item", "text": body, "_pos": positions}
+        label, body_start = _split_label(body)
+        if label is not None and body_start < len(body):
             block["label"] = label
-        blocks.append(block)
+            block["body_start"] = body_start
+        emit(block, pieces)
 
     def flush_all():
         flush_para()
         flush_item()
 
+    def start_item(index, vis, cols, content_col):
+        nonlocal item, container
+        flush_all()
+        box = _TASK_BOX_RE.match(vis[content_col:])
+        start = content_col + (box.end() if box else 0)
+        unit = _Unit()
+        unit.add(index, vis, cols, start)
+        indent = len(vis[:content_col].expandtabs(4))
+        item = {"unit": unit, "indent": indent}
+        container = indent
+
+    i = _front_matter_end(lines)
     while i < n:
-        number = i + 1
-        line = lines[i]
+        index = i
+        raw = lines[i]
         i += 1
 
         if fence is not None:
-            if _fence_closes(line, fence):
+            char, length, fence_indent = fence
+            if fence_indent and raw.strip() and _indent(raw) < fence_indent:
+                # A line outside the list item ends the item, and with it a fence it never closed.
+                fence = None
+                container = None
+                after_blank = True
+                i -= 1
+                continue
+            inner, _ = _strip_indent(raw, fence_indent)
+            if _fence_closes(inner, char, length):
                 fence = None
             continue
 
-        before_comment = in_comment
-        line, in_comment = _strip_comments(line, in_comment)
-        had_comment = before_comment or in_comment or _COMMENT_OPEN in lines[number - 1]
-        if had_comment and not line.strip():
-            # A comment-only line separates blocks like a blank line.
+        vis, cols, in_comment = _visible(raw, in_comment)
+        if not vis.strip():
+            # A blank line, or a line holding only a comment, separates blocks.
             flush_para()
             after_blank = True
             continue
 
-        if not line.strip():
-            flush_para()
-            after_blank = True
-            continue
+        indent = _indent(vis)
+        stripped_vis = vis.lstrip(" \t")
+        lead_chars = len(vis) - len(stripped_vis)
 
-        # A fence opener (backtick info strings may not hold a backtick).
-        fence_match = _FENCE_OPEN_RE.match(line)
-        if fence_match and not (fence_match.group(1)[0] == "`" and "`" in fence_match.group(2)):
-            flush_all()
-            fence = fence_match.group(1)
-            after_blank = True
-            continue
-
-        # Indented code after a blank line, unless it continues a list item.
-        if after_blank and not para and _INDENTED_CODE_RE.match(line):
-            if item is not None:
-                item.append((number, line))
-            continue
-
-        if item is not None and after_blank and not _BULLET_RE.match(line):
-            # After a blank line, an indented line continues a loose list item; anything else ends it.
-            if line.startswith("  ") and not _ATX_HEADING_RE.match(line):
-                item.append((number, line))
+        # Inside a list item's container: a fence, indented code, a nested item or a continuation.
+        if container is not None and not para:
+            in_container = indent >= container
+            if in_container:
+                inner, removed = _strip_indent(vis, container)
+                fence_match = _FENCE_OPEN_RE.match(inner)
+                if fence_match and not (fence_match.group(1)[0] == "`" and "`" in fence_match.group(2)):
+                    flush_item()
+                    fence = (fence_match.group(1)[0], len(fence_match.group(1)), container)
+                    after_blank = True
+                    continue
+                if after_blank and _indent(inner) >= 4:
+                    flush_item()  # indented code inside the item
+                    continue
+            bullet = None if _THEMATIC_BREAK_RE.match(vis) else _BULLET_RE.match(stripped_vis)
+            if bullet and stripped_vis[bullet.end():].strip() and (in_container or indent <= 3):
+                start_item(index, vis, cols, lead_chars + bullet.end())
                 after_blank = False
                 continue
-            flush_item()
+            if in_container and (after_blank or item is not None):
+                if item is None:
+                    # The item continues after a dropped fence or code block, as a new unit.
+                    item = {"unit": _Unit(), "indent": container}
+                item["unit"].add(index, vis, cols, 0)
+                after_blank = False
+                continue
+            if after_blank:
+                flush_item()
+                container = None
 
-        # Thematic break (checked before bullets, since "* * *" and "- - -" are rules).
-        if _THEMATIC_BREAK_RE.match(line):
-            if para and _SETEXT_RE.match(line):
-                # A paragraph over "---" or "===" is a setext heading.
-                text_ = " ".join(t.strip() for _, t in para)
-                level = 1 if line.strip().startswith("=") else 2
-                blocks.append({
-                    "kind": "heading", "level": level, "text": text_,
-                    "line_start": para[0][0], "line_end": number,
-                })
-                para = []
-            else:
-                flush_all()
-            after_blank = True
-            continue
-        if para and re.match(r"^ {0,3}=+[ \t]*$", line):
-            text_ = " ".join(t.strip() for _, t in para)
-            blocks.append({
-                "kind": "heading", "level": 1, "text": text_,
-                "line_start": para[0][0], "line_end": number,
-            })
-            para = []
+        # A fence opener (a backtick info string may not hold a backtick).
+        fence_match = _FENCE_OPEN_RE.match(vis)
+        if fence_match and not (fence_match.group(1)[0] == "`" and "`" in fence_match.group(2)):
+            flush_all()
+            container = None
+            fence = (fence_match.group(1)[0], len(fence_match.group(1)), 0)
             after_blank = True
             continue
 
-        heading_match = _ATX_HEADING_RE.match(line)
+        # Indented code after a blank line.
+        if after_blank and not para and indent >= 4:
+            continue
+
+        # A setext underline under a paragraph, before any rule or bullet reading of the same line.
+        if para and _SETEXT_RE.match(vis):
+            pieces = para.pieces
+            para = _Unit()
+            heading_text, positions = _assemble(pieces, offsets)
+            level = 1 if vis.strip().startswith("=") else 2
+            block = {"kind": "heading", "level": level, "text": heading_text, "_pos": positions}
+            emit(block, pieces)
+            block["line_end"] = index + 1
+            after_blank = True
+            continue
+
+        if _THEMATIC_BREAK_RE.match(vis):
+            flush_all()
+            container = None
+            after_blank = True
+            continue
+
+        heading_match = _ATX_HEADING_RE.match(vis)
         if heading_match:
             flush_all()
-            blocks.append({
-                "kind": "heading",
-                "level": len(heading_match.group(1)),
-                "text": heading_match.group(2).strip(),
-                "line_start": number,
-                "line_end": number,
-            })
+            container = None
+            unit = _Unit()
+            unit.add(index, vis, cols, heading_match.start(2))
+            heading_text, positions = _assemble(unit.pieces, offsets)
+            emit({"kind": "heading", "level": len(heading_match.group(1)), "text": heading_text,
+                  "_pos": positions}, unit.pieces)
             after_blank = False
             continue
 
         # Link reference definitions cannot interrupt a paragraph.
-        if not para and _LINK_DEF_RE.match(line):
+        if not para and _LINK_DEF_RE.match(vis):
             flush_item()
+            container = None
             after_blank = False
             continue
 
-        # Tables: a header row over a delimiter row, or any line starting with a pipe.
-        is_table_start = bool(_TABLE_ROW_START_RE.match(line)) or (
-            "|" in line and i < n and _TABLE_DELIM_RE.match(lines[i]) and "|" in (line + lines[i])
-        )
-        if is_table_start:
+        # A table: a header row over a delimiter row with the same number of cells.
+        if i < n and _is_table_start(vis, lines[i]):
             flush_all()
-            while i < n and lines[i].strip():
+            container = None
+            i += 1
+            while i < n and lines[i].strip() and not _interrupts_table(lines[i]):
                 i += 1
             after_blank = True
             continue
 
-        bullet = _BULLET_RE.match(line)
-        if bullet and bullet.group(3).strip():
-            marker = bullet.group(2)
+        bullet = _BULLET_RE.match(stripped_vis) if indent <= 3 else None
+        if bullet and stripped_vis[bullet.end():].strip():
+            marker = bullet.group(1)
             interrupts = not para or not marker[0].isdigit() or marker.rstrip(".)") == "1"
             if interrupts:
-                flush_all()
-                item = [(number, bullet.group(3))]
+                start_item(index, vis, cols, lead_chars + bullet.end())
                 after_blank = False
                 continue
 
         if item is not None and not para:
             # Lazy continuation of the current list item.
-            item.append((number, line))
+            item["unit"].add(index, vis, cols, 0)
             after_blank = False
             continue
 
-        para.append((number, line))
+        if after_blank:
+            container = None
+        para.add(index, vis, cols, 0)
         after_blank = False
 
     flush_all()
-    return blocks
+
+    # A sign-off is dropped only in closing position: nothing but sign-offs and name lines after it.
+    drop = set()
+    for position_ in reversed(range(len(blocks))):
+        block = blocks[position_]
+        if block["kind"] == "heading":
+            break
+        if block.get("_sign_off"):
+            drop.add(position_)
+            continue
+        if block["kind"] == "paragraph" and _NAME_LINE_RE.match(block["text"]) and position_ - 1 >= 0 \
+                and (blocks[position_ - 1].get("_sign_off") or position_ - 1 in drop):
+            drop.add(position_)
+            continue
+        if block["kind"] in ("paragraph", "list_item"):
+            break
+    kept = [b for k, b in enumerate(blocks) if k not in drop]
+    for block in kept:
+        block.pop("_sign_off", None)
+
+    # Mark each label line's successor as an opener.
+    for k, block in enumerate(kept[:-1]):
+        if block["kind"] == "label" or block.get("label_line"):
+            kept[k + 1]["_after_label"] = True
+
+    _anchor(kept, source)
+    return kept
 
 
 def prose_text(blocks):
     """Every readable block's text joined by one space: headings, paragraphs and list items. A label
     block carries no prose and is skipped."""
     return " ".join(b["text"] for b in blocks if b["kind"] != "label" and b["text"])
+
+
+def opens_after_label(block):
+    """True when the block directly follows a label line (a salutation, or a bold line standing alone)."""
+    return bool(block.get("_after_label"))
+
+
+# ---------------------------------------------------------------------------
+# Quotes
+# ---------------------------------------------------------------------------
+
+
+def quote(block, start, end):
+    """The source text behind block["text"][start:end], line breaks and their indentation written as
+    one space. See the module docstring."""
+    positions = [p for p in block.get("_pos", [])[start:end] if p >= 0]
+    if not positions:
+        return block["text"][start:end].strip()
+    raw = block["_source"][positions[0]:positions[-1] + 1]
+    return _LINE_BREAK_RUN_RE.sub(" ", raw).strip()
+
+
+def quote_fragment(block, fragment, start=0):
+    """`quote` for the first occurrence of `fragment` in block["text"] at or after `start`."""
+    at = block["text"].find(fragment, start)
+    if at < 0:
+        return fragment
+    return quote(block, at, at + len(fragment))
+
+
+def quote_words(block, count, start=0):
+    """The first `count` words of block["text"][start:] as a source quote, with "..." when more follow."""
+    words = list(re.finditer(r"\S+", block["text"][start:]))
+    if not words:
+        return ""
+    last = words[min(count, len(words)) - 1]
+    snippet = quote(block, start + words[0].start(), start + last.end())
+    return snippet + ("..." if len(words) > count else "")
+
+
+# ---------------------------------------------------------------------------
+# Locations: a copy of bench's normative block rule (bench/metrics/markdown_blocks.py)
+# ---------------------------------------------------------------------------
+
+_B_FENCE = re.compile(r"^ {0,3}(```|~~~)")
+_B_INDENTED_CODE = re.compile(r"^(?: {4}|\t)")
+_B_ATX_HEADING = re.compile(r"^(#{1,6})(?:\s+(.*?)\s*#*\s*)?$")
+_B_LIST = re.compile(r"^(?:[-*+] |[0-9]+[.)] )")
+_B_BLOCKQUOTE = re.compile(r"^>")
+_B_TABLE_ROW = re.compile(r"^\|")
+_B_HTML_BLOCK = re.compile(r"^<[A-Za-z!/]")
+_B_SETEXT_UNDERLINE = re.compile(r"^(=+|-+)\s*$")
+_B_LEADING_SPACES = re.compile(r"^( {0,3})(.*)$", re.S)
+
+
+def _bench_classify(block_lines):
+    first = block_lines[0]
+    if _B_INDENTED_CODE.match(first):
+        return "other", None, None
+    m = _B_LEADING_SPACES.match(first)
+    rest = m.group(2) if m else first
+    atx = _B_ATX_HEADING.match(rest)
+    if atx:
+        return "heading", len(atx.group(1)), (atx.group(2) or "").strip()
+    if (_B_LIST.match(rest) or _B_BLOCKQUOTE.match(rest) or _B_FENCE.match(first)
+            or _B_TABLE_ROW.match(rest) or _B_HTML_BLOCK.match(rest)):
+        return "other", None, None
+    if len(block_lines) == 2 and block_lines[0].strip() and _B_SETEXT_UNDERLINE.match(block_lines[1]):
+        level = 1 if block_lines[1].lstrip().startswith("=") else 2
+        return "heading", level, block_lines[0].strip()
+    return "paragraph", None, None
+
+
+def _bench_layout(text):
+    """bench's `parse_blocks`, as a list of (kind, line_start, line_end, level, title) with 1-based
+    inclusive lines. Kept identical to the original by test_prose.py."""
+    raw_lines = text.split("\n")
+    n = len(raw_lines)
+    out = []
+    i = 0
+    while i < n:
+        if raw_lines[i].strip() == "":
+            i += 1
+            continue
+        start = i
+        if _B_FENCE.match(raw_lines[i]):
+            j = i + 1
+            closed_at = None
+            while j < n:
+                if _B_FENCE.match(raw_lines[j]):
+                    closed_at = j
+                    break
+                j += 1
+            end = closed_at if closed_at is not None else n - 1
+            i = end + 1
+        else:
+            j = i
+            while j < n and raw_lines[j].strip() != "":
+                j += 1
+            end = j - 1
+            i = j
+        kind, level, title = _bench_classify(tuple(raw_lines[start:end + 1]))
+        out.append((kind, start + 1, end + 1, level, title))
+    return out
+
+
+def _normalize_heading(text):
+    """bench/metrics/text_util.py's normalize_heading."""
+    t = unicodedata.normalize("NFC", text).casefold()
+    t = re.sub(r"\s+", " ", t).strip()
+    return t.rstrip(".,:;!?")
+
+
+def _anchor(blocks, source):
+    """Set each block's `section`, `section_resolves` and `paragraph` from bench's block rule."""
+    layout = _bench_layout(source)
+    titles = [_normalize_heading(title or "") for kind, _, _, _, title in layout if kind == "heading"]
+    counts = {}
+    for title in titles:
+        counts[title] = counts.get(title, 0) + 1
+
+    # Per bench block: (section title, resolves, paragraph number) where the number is relative to the
+    # section when the scorer can find the section, else a whole-file count.
+    info = []
+    section = None
+    resolves = False
+    relative = 0
+    absolute = 0
+    for kind, line_start, line_end, level, title in layout:
+        if kind == "heading":
+            section = title or ""
+            norm = _normalize_heading(section)
+            resolves = len(norm) >= 4 and counts.get(norm, 0) == 1
+            relative = 0
+            info.append((line_start, line_end, section, resolves, None))
+            continue
+        number = None
+        if kind == "paragraph":
+            relative += 1
+            absolute += 1
+            number = relative if resolves else absolute
+        info.append((line_start, line_end, section, resolves, number))
+
+    for block in blocks:
+        line = block["line_start"]
+        found = None
+        for entry in info:
+            if entry[0] <= line <= entry[1]:
+                found = entry
+                break
+        if found is None:
+            # A block the scorer cannot see (it starts on a line bench reads as blank): name the
+            # nearest section before it.
+            earlier = [e for e in info if e[1] < line]
+            found = earlier[-1] if earlier else (0, 0, None, False, None)
+            found = (found[0], found[1], found[2], found[3], None)
+        _, _, section_title, section_resolves, number = found
+        block["section"] = section_title
+        block["section_resolves"] = section_resolves
+        block["paragraph"] = number
