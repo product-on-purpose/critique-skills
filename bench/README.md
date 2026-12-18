@@ -77,14 +77,15 @@ for exactly that reason; see `bench/corpus/_frozen/README.md`.
 
 ## Corpus design
 
-28 scored artifacts: 24 across the six launch domains and 4 in the `forms` domain, added for
+30 scored artifacts: 26 across the six launch domains and 4 in the `forms` domain, added for
 `critique-forms` (N2), plus 3 unscored `toy` fixtures. Accessibility grew from 4 to 5 artifacts on
 2026-10-27 ([E67 (accessibility expansion)](../docs/internal/backlog/enhancements.md)), when
-`critique-accessibility` added five more WCAG 2.2 AA criteria.
+`critique-accessibility` added five more WCAG 2.2 AA criteria. Clarity grew from 4 to 6 on
+2026-12-14 in the E80 corpus re-plan (output-bound lane slots, see "Output-bound budget" below).
 
 | Domain | Skill | Status | Artifacts | Clean | Artifact type | Namespaces |
 |---|---|---|---|---|---|---|
-| clarity | critique-clarity | core | 4 | 1 | `markdown-prose` | `PLAIN`, `WILLIAMS` |
+| clarity | critique-clarity | core | 6 | 1 | `markdown-prose` | `PLAIN`, `WILLIAMS` |
 | accessibility | critique-accessibility | core | 5 | 1 | `html` | `WCAG` |
 | usability | critique-usability | core | 4 | 1 | `html` | `NNG` |
 | docs | critique-docs | stretch | 4 | 1 | `markdown-tree` | `DIATAXIS` |
@@ -133,6 +134,25 @@ that produced it, and `bench/tests/test_frozen_corpus.py` re-checks the ones tha
 (schema-valid manifest, hash matches its own bytes). It is exempt only from re-verification against
 the current generator, because the current generator no longer produces it; see
 `bench/corpus/_frozen/README.md`.
+
+### Output-bound budget
+
+A skill reports every severity 3 and 4 finding, but at most five below severity 3. ADR 0043
+(output-bound lane slots, which lands with the E80 build in PR 194) gives the scripted lane at most
+three of those five. A planted defect that cannot fit in its lane's slots can never appear in an
+envelope, so it scores as a miss no skill caused. `bench/tests/test_corpus_output_budget.py` holds
+every live seeded artifact to two budgets, by running each skill's own scripted lane on it:
+
+| Budget | Why |
+|---|---|
+| At most 3 scripted findings below severity 3 | The scripted lane's slots. Counted from the lane's real output, so an unplanted finding or a plant that fires twice uses a slot too |
+| Those scripted findings plus the judged-lane plants below severity 3: at most 5 | The whole bound. The judged lane is non-deterministic, so its plants are counted, not its findings |
+
+The generator cannot check these at build time, because it does not run the skills. Before
+2026-12-14, five artifacts broke the first budget and seven correctly detected plants could not be
+emitted. The re-plan moved those plants to recipes with room: two into the new `clarity-005` and
+`clarity-006` each, and one each into `accessibility-003`, `forms-002` and `microcopy-003`. The eight
+changed artifacts' old bytes are frozen under `corpus/_frozen/v2/`.
 
 ### Prerequisites
 

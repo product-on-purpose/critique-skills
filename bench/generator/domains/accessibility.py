@@ -915,7 +915,11 @@ def address(doc: Doc, slot: str, sentence=None) -> Location:
 #    E67 added WCAG-1.3.5 as scripted) plus eight judged-lane criteria
 #    (>=3 required by S-05; E67 added four more) get exactly one planted
 #    instance each, spread across the four seeded recipes so every recipe
-#    stays readable.
+#    stays readable. No recipe's scripted lane reports more than three
+#    findings below severity 3, the scripted slots ADR 0043 (E80) allows;
+#    WCAG-2.5.3 moved from accessibility-001 to accessibility-003 in the
+#    2026-12-14 corpus re-plan for that reason, and bench/tests/
+#    test_corpus_output_budget.py checks it.
 # ---------------------------------------------------------------------------
 
 _SHAPE = {"paragraphs": (2, 1, 2)}
@@ -931,7 +935,6 @@ RECIPES = (
             Plant("WCAG-2.4.1", Target(section=0, element="body"), severity_expected=3),
             Plant("WCAG-2.4.2", Target(section=0, element="head.title"), severity_expected=3),
             Plant("WCAG-2.4.4", Target(section=3, element="s3.link1"), severity_expected=2),
-            Plant("WCAG-2.5.3", Target(section=3, element="s3.form.submit"), severity_expected=2),
             Plant("WCAG-3.1.1", Target(section=0, element="html"), severity_expected=3),
         ),
     ),
@@ -953,6 +956,7 @@ RECIPES = (
         plants=(
             Plant("WCAG-1.3.2", Target(section=3, element="s3.wizard"), severity_expected=3),
             Plant("WCAG-1.4.1", Target(section=3, element="s3.form.phone.label"), severity_expected=2),
+            Plant("WCAG-2.5.3", Target(section=3, element="s3.form.submit"), severity_expected=2),
             Plant("WCAG-3.3.1", Target(section=3, element="s3.form.promo.error"), severity_expected=2),
             Plant("WCAG-4.1.2", Target(section=3, element="s3.customcontrol"), severity_expected=3),
         ),
