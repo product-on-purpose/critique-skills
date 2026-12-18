@@ -72,9 +72,12 @@ paragraph, which produced a 43-word "sentence" out of an email's four bullets an
 PLAIN-TRANSITIONS because no bullet opens with a transition word. Neither is a defect of the artifact.
 A list item is still prose: a bullet can hold a passive verb, a double negative or a 60-word sentence.
 So list items are read by sentence-level criteria, one item at a time, and never by paragraph-level
-criteria (opening sentence, transitions, paragraph length). A nested item is its own unit. Continuation
-lines join the item they continue: lazy lines, and lines after a blank line indented to the item's
-content. A task-list checkbox (`[ ]`, `[x]`) is not part of the text.
+criteria (opening sentence, transitions, paragraph length). A nested item is its own unit. Lazy
+continuation lines join the item they continue. A later paragraph of the item, after a blank line and
+indented to the item's content, is a unit of its own marked `continues`: the item number stays the
+same, and each unit stays one run of lines that bench's scorer reads as one block, so a location that
+names the unit's first line finds its text. A task-list checkbox (`[ ]`, `[x]`) is not part of the
+text.
 
 ## Decision: labels
 
@@ -104,11 +107,18 @@ import unicodedata
 # The prose scanner
 # ---------------------------------------------------------------------------
 
-_ATX_HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
+_ATX_HEADING_RE = re.compile(r"^ {0,3}(#{1,6})\s+(.*)$")
 _FENCE_OPEN_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 _THEMATIC_BREAK_RE = re.compile(r"^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$")
 _SETEXT_RE = re.compile(r"^ {0,3}(=+|-+)[ \t]*$")
-_LINK_DEF_RE = re.compile(r"^ {0,3}\[[^\]\n]+\]:[ \t]*\S")
+# A link reference definition: a label, a destination, and an optional title; nothing else on the
+# line. A title may also stand alone on the next line.
+_LINK_TITLE = r"(?:\"[^\"]*\"|'[^']*'|\([^()]*\))"
+_LINK_DEF_RE = re.compile(
+    r"^ {0,3}\[[^\]\n]+\]:[ \t]*(?:<[^<>\n]*>|[^\s<>]+)(?P<title>[ \t]+" + _LINK_TITLE + r")?[ \t]*$"
+)
+_LINK_TITLE_LINE_RE = re.compile(r"^[ \t]*" + _LINK_TITLE + r"[ \t]*$")
+_CODE_SPAN_RE = re.compile(r"(`+)(?!`)(.+?)(?<!`)\1(?!`)")
 _BULLET_RE = re.compile(r"^([-*+]|\d{1,9}[.)])(?:[ \t]+|$)")
 _TABLE_DELIM_RE = re.compile(r"^ {0,3}\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$")
 _FRONT_MATTER_KEY_RE = re.compile(r"^[A-Za-z0-9_\"'][^:]{0,80}:(?:[ \t]|$)")
@@ -145,6 +155,15 @@ def _visible(line, in_comment):
     cols = []
     pos = 0
     n = len(line)
+    # An opener inside an inline code span is literal text, not a comment.
+    code_spans = [m.span() for m in _CODE_SPAN_RE.finditer(line)]
+
+    def find_open(from_pos):
+        at = line.find(_COMMENT_OPEN, from_pos)
+        while at >= 0 and any(a <= at < b for a, b in code_spans):
+            at = line.find(_COMMENT_OPEN, at + 1)
+        return at
+
     while pos < n:
         if in_comment:
             end = line.find(_COMMENT_CLOSE, pos)
@@ -153,7 +172,7 @@ def _visible(line, in_comment):
             pos = end + len(_COMMENT_CLOSE)
             in_comment = False
             continue
-        start = line.find(_COMMENT_OPEN, pos)
+        start = find_open(pos)
         stop = n if start < 0 else start
         vis.append(line[pos:stop])
         cols.extend(range(pos, stop))
@@ -165,33 +184,37 @@ def _visible(line, in_comment):
 
 
 def _indent(text):
-    """Leading indentation in columns, a tab counting as four."""
+    """Leading indentation in columns, a tab advancing to the next multiple of four (CommonMark's tab
+    stop)."""
     width = 0
     for ch in text:
         if ch == " ":
             width += 1
         elif ch == "\t":
-            width += 4
+            width += 4 - width % 4
         else:
             break
     return width
 
 
-def _strip_indent(text, columns):
-    """`text` with up to `columns` columns of leading indentation removed, and how many characters went."""
-    width = 0
-    k = 0
-    while k < len(text) and width < columns and text[k] in " \t":
-        width += 4 if text[k] == "\t" else 1
-        k += 1
-    return text[k:], k
+def _fence_opener(text):
+    """(char, length) when `text`, after up to three columns of indentation, opens a fence. A backtick
+    fence's info string may not hold a backtick."""
+    if _indent(text) > 3:
+        return None
+    match = _FENCE_OPEN_RE.match(text.lstrip(" \t"))
+    if not match or (match.group(1)[0] == "`" and "`" in match.group(2)):
+        return None
+    return match.group(1)[0], len(match.group(1))
 
 
-def _fence_closes(text, fence_char, fence_len):
-    """CommonMark's close rule: up to three spaces, the same character at least as many times as the
-    opener, then only whitespace."""
-    stripped = text.lstrip(" ")
-    if len(text) - len(stripped) > 3 or not stripped.startswith(fence_char):
+def _fence_closes(text, fence_char, fence_len, container=0):
+    """CommonMark's close rule, relative to the fence's container: up to three columns of indentation,
+    the same character at least as many times as the opener, then only whitespace."""
+    if _indent(text) - container > 3:
+        return False
+    stripped = text.lstrip(" \t")
+    if not stripped.startswith(fence_char):
         return False
     run = len(stripped) - len(stripped.lstrip(fence_char))
     return run >= fence_len and not stripped[run:].strip()
@@ -219,22 +242,32 @@ def _interrupts_table(vis):
     stripped = vis.lstrip()
     return bool(
         _ATX_HEADING_RE.match(vis)
-        or _FENCE_OPEN_RE.match(vis)
+        or _fence_opener(vis)
         or _THEMATIC_BREAK_RE.match(vis)
         or stripped.startswith(">")
         or _BULLET_RE.match(stripped)
     )
 
 
+def _is_front_matter_line(line):
+    """A line YAML front matter can hold: a key, a list entry, a comment, or an indented continuation."""
+    return bool(
+        _FRONT_MATTER_KEY_RE.match(line)
+        or line.startswith((" ", "\t", "- ", "#"))
+        or line.strip() == "-"
+    )
+
+
 def _front_matter_end(lines):
     """Index just past the front matter, or 0 when the file has none: a `---` first line, a closing
-    `---` or `...`, and a first non-blank line between them shaped like a YAML key."""
+    `---` or `...`, a key as the first content line, and every content line shaped like YAML."""
     if not lines or lines[0].strip() != "---":
         return 0
     for j in range(1, len(lines)):
         if lines[j].strip() in ("---", "..."):
             content = [line for line in lines[1:j] if line.strip()]
-            if content and _FRONT_MATTER_KEY_RE.match(content[0].strip()):
+            if (content and _FRONT_MATTER_KEY_RE.match(content[0].strip())
+                    and all(_is_front_matter_line(line) for line in content)):
                 return j + 1
             return 0
     return 0
@@ -388,11 +421,14 @@ def parse_prose_blocks(text):
         if item is None:
             return
         pieces = item["unit"].pieces
+        item_continues = item.get("continues", False)
         item = None
         body, positions = _assemble(pieces, offsets)
         if not body:
             return
         block = {"kind": "list_item", "text": body, "_pos": positions}
+        if item_continues:
+            block["continues"] = True
         label, body_start = _split_label(body)
         if label is not None and body_start < len(body):
             block["label"] = label
@@ -404,15 +440,22 @@ def parse_prose_blocks(text):
         flush_item()
 
     def start_item(index, vis, cols, content_col):
-        nonlocal item, container
+        """Open a list item. Returns True when the item's first line opens a fence instead."""
+        nonlocal item, container, fence, in_comment
         flush_all()
+        indent = len(vis[:content_col].expandtabs(4))
+        container = indent
+        opener = _fence_opener(vis[content_col:])
+        if opener is not None:
+            fence = (opener[0], opener[1], indent)
+            in_comment = False
+            return True
         box = _TASK_BOX_RE.match(vis[content_col:])
         start = content_col + (box.end() if box else 0)
         unit = _Unit()
         unit.add(index, vis, cols, start)
-        indent = len(vis[:content_col].expandtabs(4))
         item = {"unit": unit, "indent": indent}
-        container = indent
+        return False
 
     i = _front_matter_end(lines)
     while i < n:
@@ -429,8 +472,7 @@ def parse_prose_blocks(text):
                 after_blank = True
                 i -= 1
                 continue
-            inner, _ = _strip_indent(raw, fence_indent)
-            if _fence_closes(inner, char, length):
+            if _fence_closes(raw, char, length, fence_indent):
                 fence = None
             continue
 
@@ -447,27 +489,29 @@ def parse_prose_blocks(text):
 
         # Inside a list item's container: a fence, indented code, a nested item or a continuation.
         if container is not None and not para:
-            in_container = indent >= container
+            relative = indent - container
+            in_container = relative >= 0
             if in_container:
-                inner, removed = _strip_indent(vis, container)
-                fence_match = _FENCE_OPEN_RE.match(inner)
-                if fence_match and not (fence_match.group(1)[0] == "`" and "`" in fence_match.group(2)):
+                opener = _fence_opener(stripped_vis) if relative <= 3 else None
+                if opener is not None:
                     flush_item()
-                    fence = (fence_match.group(1)[0], len(fence_match.group(1)), container)
+                    fence = (opener[0], opener[1], container)
+                    in_comment = False  # a comment opener in an info string is literal
                     after_blank = True
                     continue
-                if after_blank and _indent(inner) >= 4:
+                if after_blank and relative >= 4:
                     flush_item()  # indented code inside the item
                     continue
             bullet = None if _THEMATIC_BREAK_RE.match(vis) else _BULLET_RE.match(stripped_vis)
             if bullet and stripped_vis[bullet.end():].strip() and (in_container or indent <= 3):
-                start_item(index, vis, cols, lead_chars + bullet.end())
-                after_blank = False
+                after_blank = start_item(index, vis, cols, lead_chars + bullet.end())
                 continue
             if in_container and (after_blank or item is not None):
-                if item is None:
-                    # The item continues after a dropped fence or code block, as a new unit.
-                    item = {"unit": _Unit(), "indent": container}
+                if item is None or after_blank:
+                    # A later paragraph of the item, or text after a dropped fence or code block: a new
+                    # unit of the same item, so each unit is one run of lines with no blank between.
+                    flush_item()
+                    item = {"unit": _Unit(), "indent": container, "continues": True}
                 item["unit"].add(index, vis, cols, 0)
                 after_blank = False
                 continue
@@ -476,11 +520,12 @@ def parse_prose_blocks(text):
                 container = None
 
         # A fence opener (a backtick info string may not hold a backtick).
-        fence_match = _FENCE_OPEN_RE.match(vis)
-        if fence_match and not (fence_match.group(1)[0] == "`" and "`" in fence_match.group(2)):
+        opener = _fence_opener(vis)
+        if opener is not None:
             flush_all()
             container = None
-            fence = (fence_match.group(1)[0], len(fence_match.group(1)), 0)
+            fence = (opener[0], opener[1], 0)
+            in_comment = False  # a comment opener in an info string is literal
             after_blank = True
             continue
 
@@ -515,13 +560,16 @@ def parse_prose_blocks(text):
             heading_text, positions = _assemble(unit.pieces, offsets)
             emit({"kind": "heading", "level": len(heading_match.group(1)), "text": heading_text,
                   "_pos": positions}, unit.pieces)
-            after_blank = False
+            after_blank = True  # a heading closes its block, so an indented line after it is code
             continue
 
         # Link reference definitions cannot interrupt a paragraph.
-        if not para and _LINK_DEF_RE.match(vis):
+        link_def = _LINK_DEF_RE.match(vis) if not para else None
+        if link_def:
             flush_item()
             container = None
+            if link_def.group("title") is None and i < n and _LINK_TITLE_LINE_RE.match(lines[i]):
+                i += 1
             after_blank = False
             continue
 
@@ -540,8 +588,7 @@ def parse_prose_blocks(text):
             marker = bullet.group(1)
             interrupts = not para or not marker[0].isdigit() or marker.rstrip(".)") == "1"
             if interrupts:
-                start_item(index, vis, cols, lead_chars + bullet.end())
-                after_blank = False
+                after_blank = start_item(index, vis, cols, lead_chars + bullet.end())
                 continue
 
         if item is not None and not para:
@@ -634,6 +681,7 @@ def quote_words(block, count, start=0):
 # ---------------------------------------------------------------------------
 
 _B_FENCE = re.compile(r"^ {0,3}(```|~~~)")
+_B_FENCE_RUN = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 _B_INDENTED_CODE = re.compile(r"^(?: {4}|\t)")
 _B_ATX_HEADING = re.compile(r"^(#{1,6})(?:\s+(.*?)\s*#*\s*)?$")
 _B_LIST = re.compile(r"^(?:[-*+] |[0-9]+[.)] )")
@@ -674,11 +722,15 @@ def _bench_layout(text):
             i += 1
             continue
         start = i
-        if _B_FENCE.match(raw_lines[i]):
+        opener = _B_FENCE_RUN.match(raw_lines[i])
+        if opener:
+            fence_char, fence_len = opener.group(1)[0], len(opener.group(1))
             j = i + 1
             closed_at = None
             while j < n:
-                if _B_FENCE.match(raw_lines[j]):
+                close = _B_FENCE_RUN.match(raw_lines[j])
+                if (close and close.group(1)[0] == fence_char and len(close.group(1)) >= fence_len
+                        and raw_lines[j][close.end():].strip(" \t") == ""):
                     closed_at = j
                     break
                 j += 1

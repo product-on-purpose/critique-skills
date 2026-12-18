@@ -77,6 +77,29 @@ ADVERSARIAL = {
     "glued-paragraph": (
         "# Plan\n\n- An item.\nThe paragraph after the list was written by the team.\n"
     ),
+    # The second review's inputs (round 2).
+    "r2-comment-in-heading": "# Over<!-- hidden -->view\n\nThe report was written by the team.\n",
+    "r2-nested-fence-lengths": (
+        "# Notes\n\n````\n```\n\nsample\n````\n\nThe report was written.\n\nThe appendix follows.\n"
+    ),
+    "r2-short-heading-list": "# Q\n\n- The report was written.\n",
+    "r2-glued-heading": "# Notes\nThe report was written.\n",
+    "r2-comment-opener-in-code-span": "Use `<!--` as a marker.\n\nThe report was written.\n",
+    "r2-comment-opener-in-info-string": (
+        "```text <!-- literal\nThe report was written.\n```\n\nThe log was reviewed.\n"
+    ),
+    "r2-fence-on-bullet-line": "- ```text\n  The report was written.\n  ```\n\nThe log was reviewed.\n",
+    "r2-indented-code-after-heading": "# Notes\n    The report was written.\n",
+    "r2-indented-heading-ends-table": (
+        "| A | B |\n| --- | --- |\n  ## Findings\nThe report was written.\n"
+    ),
+    "r2-bad-fence-in-table": "| A | B |\n| --- | --- |\n```bad`info | The report was written.\n",
+    "r2-invalid-link-definition": "[ref]: /help The report was written.\n",
+    "r2-link-title-next-line": "[ref]: /help\n  \"The report was written.\"\n",
+    "r2-dashes-around-mixed-prose": (
+        "---\nNotes: The report was written.\nThe log was reviewed.\n\n---\n\nActual body.\n"
+    ),
+    "r2-tab-in-list-continuation": "- Item.\n\n  \tThe report was written.\n",
 }
 
 
@@ -250,8 +273,13 @@ _CONSTRUCT_RE = re.compile(
 )
 
 
+# A heading with text on the very next line: bench reads the pair as one heading block, so that text
+# has no paragraph number for the scorer and the view names it by line, a deliberate change from main.
+_GLUED_HEADING_RE = re.compile(r"^ {0,3}#{1,6}[ \t].*\n[ \t]*\S", re.MULTILINE)
+
+
 def _is_ordinary(text):
-    if _CONSTRUCT_RE.search(text):
+    if _CONSTRUCT_RE.search(text) or _GLUED_HEADING_RE.search(text):
         return False
     blocks = parse_prose_blocks(text)
     return all(b["kind"] in ("heading", "paragraph") for b in blocks)

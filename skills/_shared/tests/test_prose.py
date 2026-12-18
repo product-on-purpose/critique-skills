@@ -117,7 +117,11 @@ def test_each_list_item_is_its_own_unit():
 
 def test_loose_list_item_continuation_and_end_of_list():
     text = "- Item one.\n\n  Still item one.\n\nParagraph after.\n"
-    assert _kinds(text) == [("list_item", "Item one. Still item one."), ("paragraph", "Paragraph after.")]
+    assert _kinds(text) == [
+        ("list_item", "Item one."), ("list_item", "Still item one."), ("paragraph", "Paragraph after."),
+    ]
+    continues = [b.get("continues", False) for b in parse_prose_blocks(text) if b["kind"] == "list_item"]
+    assert continues == [False, True]
 
 
 def test_task_list_checkboxes_are_dropped_from_item_text():
@@ -362,6 +366,9 @@ _PARITY_SAMPLES = [
     "- list\n- more\n\n1) ordered\n\n> quote\n\n| a |\n\n<div>\n",
     "---\ntitle: x\n---\n\n### Closed ###\n\n#\n\n####### seven\n",
     "a\r\nb\r\n\r\nc\r\n",
+    "# Notes\n\n````\n```\n\nsample\n````\n\nAfter.\n",
+    "~~~~\n~~~\n~~~~~\n\nAfter.\n",
+    "```\n~~~\n```\n",
 ]
 
 
@@ -376,3 +383,65 @@ def _parity_texts():
 def test_bench_layout_equals_bench_parse_blocks(text):
     original = [(b.kind, b.line_start, b.line_end, b.level, b.title) for b in parse_blocks(text)]
     assert _bench_layout(text) == original
+
+
+# ---------------------------------------------------------------------------
+# The second review's inputs (round 2)
+# ---------------------------------------------------------------------------
+
+
+def test_r2_a_comment_opener_inside_a_code_span_is_literal():
+    assert _kinds("Use `<!--` as a marker.\n\nThe report was written.\n") == [
+        ("paragraph", "Use `<!--` as a marker."), ("paragraph", "The report was written."),
+    ]
+
+
+def test_r2_a_comment_opener_in_a_fence_info_string_does_not_swallow_the_file():
+    text = "```text <!-- literal\nThe report was written.\n```\n\nThe log was reviewed.\n"
+    assert _kinds(text) == [("paragraph", "The log was reviewed.")]
+
+
+def test_r2_a_fence_on_the_bullet_line_is_code():
+    text = "- ```text\n  The report was written.\n  ```\n\nThe log was reviewed.\n"
+    assert _kinds(text) == [("paragraph", "The log was reviewed.")]
+
+
+def test_r2_an_indented_line_after_a_heading_is_code():
+    assert _kinds("# Notes\n    The report was written.\n") == [("heading", "Notes")]
+
+
+def test_r2_an_indented_heading_ends_a_table():
+    text = "| A | B |\n| --- | --- |\n  ## Findings\nThe report was written.\n"
+    assert _kinds(text) == [("heading", "Findings"), ("paragraph", "The report was written.")]
+
+
+def test_r2_an_invalid_fence_line_stays_a_table_row():
+    assert _kinds("| A | B |\n| --- | --- |\n```bad`info | The report was written.\n") == []
+
+
+def test_r2_text_after_a_link_destination_is_not_a_definition():
+    assert _kinds("[ref]: /help The report was written.\n") == [
+        ("paragraph", "[ref]: /help The report was written."),
+    ]
+
+
+def test_r2_a_link_title_on_the_next_line_belongs_to_the_definition():
+    assert _kinds('[ref]: /help\n  "The report was written."\n\nBody.\n') == [("paragraph", "Body.")]
+
+
+def test_r2_dashes_around_lines_that_are_not_all_yaml_are_not_front_matter():
+    text = "---\nNotes: The report was written.\nThe log was reviewed.\n\n---\n\nActual body.\n"
+    kept = prose_text(parse_prose_blocks(text))
+    assert "The report was written." in kept and "The log was reviewed." in kept
+
+
+def test_r2_a_tab_continuing_a_list_item_is_not_code():
+    assert _kinds("- Item.\n\n  \tThe report was written.\n") == [
+        ("list_item", "Item."), ("list_item", "The report was written."),
+    ]
+
+
+def test_r2_paragraph_numbers_follow_the_fence_rule_of_e95():
+    text = "# Notes\n\n````\n```\n\nsample\n````\n\nThe report was written.\n\nThe appendix follows.\n"
+    numbers = {b["text"]: b["paragraph"] for b in parse_prose_blocks(text) if b["kind"] == "paragraph"}
+    assert numbers == {"The report was written.": 1, "The appendix follows.": 2}
