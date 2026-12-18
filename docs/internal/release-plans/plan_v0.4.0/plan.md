@@ -2,7 +2,7 @@
 title: "v0.4.0 execution plan: ship the Windows fixes, correct the skills, re-measure once, then adoption tools"
 type: release-plan
 created: 2026-11-29
-status: in progress (P1 done 2026-11-30; P2 partly held)
+status: in progress (P1 done and v0.3.1 cut 2026-11-30; P2 built 2026-12-18, held for G1 and P3)
 base: main at 470409f
 owner: the maintainer (rulings, paid runs, releases); an agent session (everything else)
 ---
@@ -24,6 +24,33 @@ each has a GitHub issue.
 - The first adoption tools ship: a readable gate report and a disposition helper.
 
 Nothing in it adds a new skill. New components wait on why-gate rulings (Gate G7).
+
+## Progress (2026-12-18)
+
+Every P2 skill fix is now built. E85 waits on Gate G1, and the other three wait on P3. Main is at
+`4ab3b89`, the merge of PR 210.
+
+- **v0.3.1 is released.** Gate G3 was ruled A, and v0.3.1 was cut on 2026-11-30
+  ([PR 203](https://github.com/product-on-purpose/critique-skills/pull/203)), carrying E84, E87, E88
+  and the P1 guards to marketplace users. The marketplace pins it, and the README says so
+  ([PR 205](https://github.com/product-on-purpose/critique-skills/pull/205)). P4 is done for v0.3.1.
+  v0.4.0 is the next release.
+- **E80's corpus question is answered.** On 2026-12-14 the maintainer ruled to re-plan the corpus,
+  to keep three scripted slots in a standalone scripted run, and to add two new clarity artifacts
+  rather than drop a plant. [PR 210](https://github.com/product-on-purpose/critique-skills/pull/210)
+  moved seven plants so every one fits the three slots. The corpus grows from 28 to 30 scored
+  artifacts, so P3 covers two more clarity artifacts. The old bytes are frozen under
+  `bench/corpus/_frozen/v2/`, and no published figure moved. ADR 0043 is still on E80's held branch,
+  [PR 194](https://github.com/product-on-purpose/critique-skills/pull/194).
+- **E82 is reworked and held.** [PR 199](https://github.com/product-on-purpose/critique-skills/pull/199)
+  fixes the first review's eight findings and nine of the eleven a second review confirmed; the PR
+  records the other two as known limits. Three invariant tests now check every finding's evidence and
+  location through the bench's own resolver. Its CI passes, including the Windows legs.
+- **Dependencies:** Dependabot's PRs 196 to 198 and 204 are merged, and
+  [PR 211](https://github.com/product-on-purpose/critique-skills/pull/211) fixed a `dompurify`
+  advisory in the site lockfile.
+- **Next:** E96's free parts (P3, step 1), then Gate G2 with E96's cost estimate in hand. Gate G1
+  for E85 is still open.
 
 ## Progress (2026-11-30)
 
@@ -143,9 +170,9 @@ run the skill's scripted lane on every `git ls-files 'bench/corpus/**'` artifact
 | Order | Item | Issue | Notes |
 |---|---|---|---|
 | 1 | E85 (`var()` background) | [#160](https://github.com/product-on-purpose/critique-skills/issues/160) | Built: [PR 150](https://github.com/product-on-purpose/critique-skills/pull/150). Merge per G1 |
-| 2 | E82 (non-prose markdown read as prose, widened) | [#158](https://github.com/product-on-purpose/critique-skills/issues/158) | Build the shared prose-view helper in `skills/_shared/` and use it from clarity and argument. A golden fixture holds a table, run-in labels, a salutation, a list, a code fence, front matter, an HTML comment, a link definition and a rule. Re-run E83's pre-screen email extract and record the before and after counts |
-| 3 | E86 (microcopy grades out-of-format input) | [#161](https://github.com/product-on-purpose/critique-skills/issues/161) | The remedy, refuse or report unreadable, is the maintainer's call. Default to "report unreadable with zero findings and a clear message", and say so in the PR. If G4 has been answered, use E89's mechanism |
-| 4 | E80 (output-bound lane slots, ruled 2026-11-26) | [#157](https://github.com/product-on-purpose/critique-skills/issues/157) | Change `rank_and_bound` in `skills/_shared/envelope.py` (3 scripted slots, judged gets the rest, judged spare never flows back). Check `contract/validate.py`'s copy of the bound. Update `test_envelope.py` |
+| 2 | E82 (non-prose markdown read as prose, widened) | [#158](https://github.com/product-on-purpose/critique-skills/issues/158) | Built and held: [PR 199](https://github.com/product-on-purpose/critique-skills/pull/199). Build the shared prose-view helper in `skills/_shared/` and use it from clarity and argument. A golden fixture holds a table, run-in labels, a salutation, a list, a code fence, front matter, an HTML comment, a link definition and a rule. Re-run E83's pre-screen email extract and record the before and after counts |
+| 3 | E86 (microcopy grades out-of-format input) | [#161](https://github.com/product-on-purpose/critique-skills/issues/161) | Built and held: [PR 195](https://github.com/product-on-purpose/critique-skills/pull/195). The remedy, refuse or report unreadable, is the maintainer's call. Default to "report unreadable with zero findings and a clear message", and say so in the PR. If G4 has been answered, use E89's mechanism |
+| 4 | E80 (output-bound lane slots, ruled 2026-11-26) | [#157](https://github.com/product-on-purpose/critique-skills/issues/157) | Built and held: [PR 194](https://github.com/product-on-purpose/critique-skills/pull/194); corpus re-planned to fit, [PR 210](https://github.com/product-on-purpose/critique-skills/pull/210). Change `rank_and_bound` in `skills/_shared/envelope.py` (3 scripted slots, judged gets the rest, judged spare never flows back). Check `contract/validate.py`'s copy of the bound. Update `test_envelope.py` |
 | 5 | E91 (shared lane code), after E82 | [#164](https://github.com/product-on-purpose/critique-skills/issues/164) | Byte-identical output on every golden and example, in staged PRs. This one merges on the merge check, because output does not change. Test forms for E85's bug while the CSS code is in hand |
 
 ### P3. One shared paid re-measure (needs Gate G2)
