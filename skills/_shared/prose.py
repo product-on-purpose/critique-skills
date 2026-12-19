@@ -475,6 +475,19 @@ def parse_prose_blocks(text):
                 fence = None
             continue
 
+        # Indented code is recognized on the raw line, before comment spans are read, so a literal
+        # `<!--` in code cannot open a comment that swallows the prose after it. Code is four columns
+        # past the enclosing list item's content, or past the margin outside any item.
+        if not in_comment and after_blank and not para and raw.strip():
+            raw_indent = _indent(raw)
+            base = container if container is not None and raw_indent >= container else 0
+            if raw_indent - base >= 4:
+                if container is not None:
+                    flush_item()  # code inside the item, or code that ends it
+                    if not base:
+                        container = None
+                continue
+
         vis, cols, in_comment = _visible(raw, in_comment)
         if not vis.strip():
             # A blank line, or a line holding only a comment, separates blocks.

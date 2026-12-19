@@ -397,6 +397,24 @@ def test_r2_a_comment_opener_in_a_fence_info_string_does_not_swallow_the_file():
     assert _kinds(text) == [("paragraph", "The log was reviewed.")]
 
 
+@pytest.mark.parametrize(
+    "code",
+    [
+        '    x = "<!--"\n',  # the review's own example
+        "    <!--\n",  # an opener that leaves the visible line blank
+        '- Item text.\n\n      x = "<!--"\n',  # indented code inside a list item
+    ],
+)
+def test_r3_a_comment_opener_inside_indented_code_does_not_swallow_the_file(code):
+    kinds = _kinds(f"{code}\nThe report was written.\n")
+    assert kinds[-1] == ("paragraph", "The report was written."), kinds
+
+
+def test_r3_an_indented_line_inside_an_open_comment_stays_comment():
+    text = "<!-- a note\n\n    still the note -->\n\nThe report was written.\n"
+    assert _kinds(text) == [("paragraph", "The report was written.")]
+
+
 def test_r2_a_fence_on_the_bullet_line_is_code():
     text = "- ```text\n  The report was written.\n  ```\n\nThe log was reviewed.\n"
     assert _kinds(text) == [("paragraph", "The log was reviewed.")]
