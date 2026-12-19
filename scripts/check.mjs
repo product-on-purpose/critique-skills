@@ -25,6 +25,7 @@ import { resolveToolkit, toolkitCandidates, TOOLKIT_REPO_URL } from "./lib/resol
 import { checkSite } from "./check-site.mjs";
 import { checkReadmeLinks } from "./check-readme-links.mjs";
 import { checkReadmeFigures } from "./check-readme-figures.mjs";
+import { main as checkStaleCheckpoints } from "./check-stale-checkpoints.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, ".."); // this repo's root, cwd-independent
@@ -83,5 +84,10 @@ if (!args.includes("--skip-site")) {
     );
   }
 }
+
+// The stale version-promise sweep (E107) is a WARNING, not a gate: its exit status is deliberately
+// left out of the process exit below. Run `npm run check:stale -- --strict` to make it fail.
+console.log("\n=== Stale version promises (warning only) ===");
+checkStaleCheckpoints([]);
 
 process.exit(toolkitStatus || readmeStatus || figuresStatus || siteStatus);

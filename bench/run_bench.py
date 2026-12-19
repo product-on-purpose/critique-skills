@@ -51,6 +51,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -73,6 +74,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from bench.baseline.postprocess import BASELINE_SKILL, postprocess as baseline_postprocess  # noqa: E402
+from bench.estimate import DURATION_SUFFIX, estimate, format_estimate, load_history  # noqa: E402
 from bench.metrics.__main__ import ScoreError, build_results  # noqa: E402
 from contract.validate import validate_document  # noqa: E402
 # Only CONTRACT_VERSION: since ADR 0030's fidelity half the skill does its own ranking, bounding
@@ -84,6 +86,7 @@ LIBRARY_JSON = ROOT / "library.json"
 DEFAULT_CORPUS_DIR = ROOT / "bench" / "corpus"
 DEFAULT_OUT_DIR = ROOT / "bench" / "results" / "runs"
 DEFAULT_MANIFEST_PATH = ROOT / "bench" / "results" / "measurement-manifest.json"
+DEFAULT_RESULTS_DIR = ROOT / "bench" / "results"
 BASELINE_PROMPT_PATH = ROOT / "bench" / "baseline" / "prompt.txt"
 DEFAULT_MAX_TOKENS = 8192
 # Wall-clock ceiling for one `claude -p` invocation. An agentic skill run is not a single model
@@ -277,6 +280,40 @@ def discover_skill_artifacts(corpus_dir: Path, skill: str) -> list[ArtifactRef]:
     return refs
 
 
+def _split_list(raw: str | None) -> list[str]:
+    return [item.strip() for item in (raw or "").split(",") if item.strip()]
+
+
+def select_artifacts(
+    artifacts: Sequence[ArtifactRef], *, artifact_ids: Sequence[str] = (), criteria: Sequence[str] = ()
+) -> list[ArtifactRef]:
+    """The artifacts a narrowed run keeps (E96). `artifact_ids` keeps only the named artifacts, by
+    id (`clarity-005`). `criteria` keeps only artifacts that plant a defect under one of the named
+    criteria, which leaves out every clean control, because a control plants nothing. Both empty
+    keeps everything; both given keeps an artifact only if it passes both."""
+    kept = list(artifacts)
+    if artifact_ids:
+        wanted = set(artifact_ids)
+        kept = [a for a in kept if a.artifact_id in wanted]
+    if criteria:
+        wanted_criteria = set(criteria)
+        kept = [a for a in kept if wanted_criteria & set(a.planted_criteria)]
+    return kept
+
+
+def unknown_filter_values(
+    skills: Sequence[str], corpus_dir: Path, *, artifact_ids: Sequence[str] = (), criteria: Sequence[str] = ()
+) -> list[str]:
+    """Filter values that match nothing in the selected skills' corpora. A typo in a filter would
+    otherwise plan a smaller grid than intended without saying so."""
+    artifacts = [a for skill in skills for a in discover_skill_artifacts(corpus_dir, skill)]
+    known_ids = {a.artifact_id for a in artifacts}
+    known_criteria = {c for a in artifacts for c in a.planted_criteria}
+    return [f"artifact {a}" for a in artifact_ids if a not in known_ids] + [
+        f"criterion {c}" for c in criteria if c not in known_criteria
+    ]
+
+
 def plan_grid(
     skills: Sequence[str],
     tiers: Sequence[Tier],
@@ -285,15 +322,21 @@ def plan_grid(
     corpus_dir: Path,
     out_dir: Path,
     include_baseline: bool = True,
+    artifact_ids: Sequence[str] = (),
+    criteria: Sequence[str] = (),
 ) -> list[GridCell]:
-    """The full (skill, artifact, tier, k) grid, plus a baseline cell alongside every skill cell
-    unless `include_baseline` is False. Deterministic order: skills sorted, artifacts sorted (as
-    `discover_skill_artifacts` already returns them), tiers in the order `resolve_tiers` gave
-    them, run index ascending, skill cell before its paired baseline cell.
+    """The (skill, artifact, tier, k) grid, plus a baseline cell alongside every skill cell
+    unless `include_baseline` is False, over the artifacts `select_artifacts` keeps. Deterministic
+    order: skills sorted, artifacts sorted (as `discover_skill_artifacts` already returns them),
+    tiers in the order `resolve_tiers` gave them, run index ascending, skill cell before its
+    paired baseline cell.
     """
     cells: list[GridCell] = []
     for skill in sorted(skills):
-        for artifact in discover_skill_artifacts(corpus_dir, skill):
+        artifacts = select_artifacts(
+            discover_skill_artifacts(corpus_dir, skill), artifact_ids=artifact_ids, criteria=criteria
+        )
+        for artifact in artifacts:
             for tier in tiers:
                 for run_index in range(1, k + 1):
                     cells.append(
@@ -1095,6 +1138,13 @@ def attempts_path(out_path: Path) -> Path:
     return out_path.with_name(out_path.name + ".attempts.txt")
 
 
+def duration_path(out_path: Path) -> Path:
+    """Where a cell's wall time goes, in seconds: `haiku-r4.json.duration.txt` (E96). Written for a
+    failed cell too, because a failure still spends the time. It ends in .txt for the same reason
+    refused_text_path does: every envelope reader walks *.json."""
+    return out_path.with_name(out_path.name + DURATION_SUFFIX)
+
+
 @dataclass
 class CellResult:
     cell: GridCell
@@ -1103,6 +1153,8 @@ class CellResult:
     # How many CLI calls a skill cell made (E81). None for a baseline cell, and for a skill cell that
     # failed before or outside the CLI call, such as a sha256 mismatch or a stray write.
     attempts: int | None = None
+    # The cell's wall time in seconds, staging and every retry included (E96).
+    duration_seconds: float | None = None
 
 
 def execute_grid(
@@ -1113,8 +1165,10 @@ def execute_grid(
     max_tokens: int = DEFAULT_MAX_TOKENS,
     severity_3_threshold: int = 0,
     now_fn: Callable[[], str] | None = None,
+    clock: Callable[[], float] = time.monotonic,
 ) -> list[CellResult]:
-    """Execute every cell, writing a contract-valid envelope for each one that succeeds. A cell
+    """Execute every cell, writing a contract-valid envelope for each one that succeeds, and every
+    cell's wall time to duration_path() whether it succeeds or not (E96). A cell
     that fails (a bad scripted-lane exit, an unparseable judged response, a schema-invalid
     assembled envelope) is recorded as a failure and does not stop the rest of the grid: a
     harness that aborts on the first bad cell throws away every good run that ran before it.
@@ -1126,55 +1180,78 @@ def execute_grid(
     results: list[CellResult] = []
 
     for cell in cells:
-        try:
-            if cell.condition == "skill":
-                if cell.skill not in frontmatter_cache:
-                    frontmatter_cache[cell.skill] = load_skill_frontmatter(cell.skill, repo_root=repo_root)
-                envelope, raw_text, attempts = _execute_skill_cell_with_text(
-                    cell,
-                    client=client,
-                    repo_root=repo_root,
-                    frontmatter=frontmatter_cache[cell.skill],
-                    now_fn=now_fn,
-                    severity_3_threshold=severity_3_threshold,
-                )
-                validation = validate_document(envelope)
-                if not validation.ok:
-                    raise ContractInvalidError(
-                        f"assembled envelope is not contract-valid: {validation.errors[0]}",
-                        raw_text=raw_text,
-                        attempts=attempts,
-                    )
-                _write_json(cell.out_path, envelope)
-                _write_text(attempts_path(cell.out_path), str(attempts))
-                results.append(CellResult(cell=cell, ok=True, attempts=attempts))
-                continue
-            else:
-                envelope, raw_text = execute_baseline_cell(
-                    cell, client=client, repo_root=repo_root, max_tokens=max_tokens, now_fn=now_fn
-                )
-                validation = validate_document(envelope)
-                if not validation.ok:
-                    raise ContractInvalidError(
-                        f"baseline envelope is not contract-valid: {validation.errors[0]}",
-                        raw_text=raw_text,
-                    )
-                _write_json(cell.out_path, envelope)
-                _write_text(cell.out_path.with_name(cell.out_path.name + ".raw.txt"), raw_text)
-            results.append(CellResult(cell=cell, ok=True))
-        except Exception as exc:  # a harness must keep going and report, never crash the whole grid on one bad cell
-            raw_text = getattr(exc, "raw_text", None)
-            if raw_text:
-                # The suffix ends in .txt, never .json: every reader that discovers envelopes
-                # (bench.metrics, contract/validate_envelopes.py, bench.variance) walks *.json, so
-                # a refused run's text can never be scored or counted as one.
-                _write_text(refused_text_path(cell.out_path), f"{exc}\n\n{raw_text}")
-            attempts = getattr(exc, "attempts", None)
-            if attempts is not None:
-                _write_text(attempts_path(cell.out_path), str(attempts))
-            results.append(CellResult(cell=cell, ok=False, detail=str(exc), attempts=attempts))
+        started = clock()
+        before = len(results)
+        _execute_one(cell, results, client=client, repo_root=repo_root, max_tokens=max_tokens,
+                     severity_3_threshold=severity_3_threshold, now_fn=now_fn,
+                     frontmatter_cache=frontmatter_cache)
+        seconds = round(clock() - started, 1)
+        if len(results) > before:
+            results[-1].duration_seconds = seconds
+        _write_text(duration_path(cell.out_path), f"{seconds:.1f}")
 
     return results
+
+
+def _execute_one(
+    cell: GridCell,
+    results: list[CellResult],
+    *,
+    client: Any,
+    repo_root: Path,
+    max_tokens: int,
+    severity_3_threshold: int,
+    now_fn: Callable[[], str],
+    frontmatter_cache: dict[str, dict[str, Any]],
+) -> None:
+    """One cell of execute_grid, appending its CellResult to `results`."""
+    try:
+        if cell.condition == "skill":
+            if cell.skill not in frontmatter_cache:
+                frontmatter_cache[cell.skill] = load_skill_frontmatter(cell.skill, repo_root=repo_root)
+            envelope, raw_text, attempts = _execute_skill_cell_with_text(
+                cell,
+                client=client,
+                repo_root=repo_root,
+                frontmatter=frontmatter_cache[cell.skill],
+                now_fn=now_fn,
+                severity_3_threshold=severity_3_threshold,
+            )
+            validation = validate_document(envelope)
+            if not validation.ok:
+                raise ContractInvalidError(
+                    f"assembled envelope is not contract-valid: {validation.errors[0]}",
+                    raw_text=raw_text,
+                    attempts=attempts,
+                )
+            _write_json(cell.out_path, envelope)
+            _write_text(attempts_path(cell.out_path), str(attempts))
+            results.append(CellResult(cell=cell, ok=True, attempts=attempts))
+            return
+        else:
+            envelope, raw_text = execute_baseline_cell(
+                cell, client=client, repo_root=repo_root, max_tokens=max_tokens, now_fn=now_fn
+            )
+            validation = validate_document(envelope)
+            if not validation.ok:
+                raise ContractInvalidError(
+                    f"baseline envelope is not contract-valid: {validation.errors[0]}",
+                    raw_text=raw_text,
+                )
+            _write_json(cell.out_path, envelope)
+            _write_text(cell.out_path.with_name(cell.out_path.name + ".raw.txt"), raw_text)
+        results.append(CellResult(cell=cell, ok=True))
+    except Exception as exc:  # a harness must keep going and report, never crash the whole grid on one bad cell
+        raw_text = getattr(exc, "raw_text", None)
+        if raw_text:
+            # The suffix ends in .txt, never .json: every reader that discovers envelopes
+            # (bench.metrics, contract/validate_envelopes.py, bench.variance) walks *.json, so
+            # a refused run's text can never be scored or counted as one.
+            _write_text(refused_text_path(cell.out_path), f"{exc}\n\n{raw_text}")
+        attempts = getattr(exc, "attempts", None)
+        if attempts is not None:
+            _write_text(attempts_path(cell.out_path), str(attempts))
+        results.append(CellResult(cell=cell, ok=False, detail=str(exc), attempts=attempts))
 
 
 def attempt_summary(results: Sequence[CellResult]) -> list[str]:
@@ -1355,6 +1432,8 @@ def provenance_text(
     k: int,
     commit: str | None,
     tree_clean: bool | None,
+    artifact_ids: Sequence[str] = (),
+    criteria: Sequence[str] = (),
 ) -> str:
     """The body of PROVENANCE_FILENAME: one `key: value` line per fact, stable across runs so two
     run directories can be compared with a plain diff."""
@@ -1371,6 +1450,12 @@ def provenance_text(
         f"tiers: {', '.join(f'{t.alias}={t.model_id}' for t in tiers)}",
         f"k: {k}",
     ]
+    # A narrowed run says so, so its envelopes are never pooled as a full grid's (E96). A full run
+    # writes neither line, which keeps its provenance identical to one from before the filters.
+    if artifact_ids:
+        lines.append(f"artifacts_filter: {', '.join(artifact_ids)}")
+    if criteria:
+        lines.append(f"criteria_filter: {', '.join(criteria)}")
     return "\n".join(lines) + "\n"
 
 
@@ -1397,7 +1482,8 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Print the exact planned grid and exit; no model call, no secret required.",
+        help="Print the exact planned grid and a wall-time estimate from committed runs, and exit; "
+        "no model call, no secret required.",
     )
     parser.add_argument(
         "--out-dir",
@@ -1410,6 +1496,17 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         "--manifest",
         default=str(DEFAULT_MANIFEST_PATH),
         help="Pinned-tier manifest (default bench/results/measurement-manifest.json).",
+    )
+    parser.add_argument(
+        "--artifacts",
+        default="",
+        help="Comma-separated artifact ids (clarity-005) to run; blank runs every artifact of each skill.",
+    )
+    parser.add_argument(
+        "--criteria",
+        default="",
+        help="Comma-separated criterion ids; runs only artifacts that plant a defect under one of them, "
+        "so no clean control runs. Blank applies no criterion filter.",
     )
     parser.add_argument("--no-baseline", action="store_true", help="Skip the frozen-baseline condition.")
     parser.add_argument(
@@ -1477,14 +1574,30 @@ def main(argv: list[str] | None = None) -> int:
 
     corpus_dir = Path(args.corpus)
     out_dir = Path(args.out_dir)
+    artifact_ids = _split_list(args.artifacts)
+    criteria = _split_list(args.criteria)
+    unknown = unknown_filter_values(selected, corpus_dir, artifact_ids=artifact_ids, criteria=criteria)
+    if unknown:
+        print(f"bench: no selected skill's corpus has {', '.join(unknown)}", file=sys.stderr)
+        return 2
     cells = plan_grid(
-        selected, tiers, args.k, corpus_dir=corpus_dir, out_dir=out_dir, include_baseline=not args.no_baseline
+        selected,
+        tiers,
+        args.k,
+        corpus_dir=corpus_dir,
+        out_dir=out_dir,
+        include_baseline=not args.no_baseline,
+        artifact_ids=artifact_ids,
+        criteria=criteria,
     )
 
     for line in format_grid(cells):
         print(line)
 
     if args.dry_run:
+        aliases = {t.model_id: t.alias for t in resolve_tiers(manifest.get("models", []), "")}
+        for line in format_estimate(estimate(cells, load_history(DEFAULT_RESULTS_DIR, aliases=aliases))):
+            print(line)
         return 0
 
     # A live run needs the Claude Code CLI, not an API key (ADR 0030). Checked here rather than at
@@ -1516,7 +1629,14 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
     _write_provenance(
-        out_dir, started_at=_utc_now_iso(), cli_version=cli_version, skills=selected, tiers=tiers, k=args.k
+        out_dir,
+        started_at=_utc_now_iso(),
+        cli_version=cli_version,
+        skills=selected,
+        tiers=tiers,
+        k=args.k,
+        artifact_ids=artifact_ids,
+        criteria=criteria,
     )
 
     try:
@@ -1571,7 +1691,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     run_set = args.run_set or f"bench-{_utc_now_iso()[:10]}"
-    results_out = Path(args.results_out) if args.results_out else out_dir.parent / "results.json"
+    if args.results_out:
+        results_out = Path(args.results_out)
+    elif artifact_ids or criteria:
+        # A narrowed run scores only part of the grid. Its default, the parent of --out-dir, is
+        # bench/results/results.json for any run directory under bench/results/, and a partial score
+        # written there would replace the published figures (E96).
+        results_out = out_dir / "results.json"
+    else:
+        results_out = out_dir.parent / "results.json"
     try:
         scored = build_results(corpus_dir, out_dir, run_set=run_set, generated_at=_utc_now_iso(), repo_root=ROOT)
     except (ScoreError, OSError) as exc:

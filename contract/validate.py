@@ -116,6 +116,45 @@ def load_schema() -> dict[str, Any]:
         return json.load(handle)
 
 
+def _unique_key(value: Any) -> Any:
+    """A hashable key that is equal for exactly the values JSON Schema
+    treats as equal: ``True`` is not ``1``, ``1`` is ``1.0``, and objects
+    compare by content regardless of key order."""
+    if isinstance(value, bool):
+        return ("b", value)
+    if isinstance(value, (int, float)):
+        return ("n", value)
+    if isinstance(value, list):
+        return ("l", tuple(_unique_key(item) for item in value))
+    if isinstance(value, dict):
+        return ("d", frozenset((key, _unique_key(item)) for key, item in value.items()))
+    return ("s", value)
+
+
+def _validator_class(base: Any) -> Any:
+    """``base`` with a linear ``uniqueItems`` (E90).
+
+    jsonschema's own check sorts the array and, when its items are objects,
+    falls back to comparing every pair, which is quadratic. An envelope with
+    thousands of findings spent most of its run there. The linear check
+    answers "all unique" itself; when it finds a duplicate it hands the
+    array to the original keyword, so the error text is unchanged.
+    """
+    original = base.VALIDATORS["uniqueItems"]
+
+    def unique_items(validator: Any, unique: Any, instance: Any, schema: Any) -> Iterator[Any]:
+        if unique and validator.is_type(instance, "array"):
+            try:
+                seen = {_unique_key(item) for item in instance}
+            except TypeError:
+                seen = None
+            if seen is not None and len(seen) == len(instance):
+                return
+        yield from original(validator, unique, instance, schema)
+
+    return _jsonschema().validators.extend(base, {"uniqueItems": unique_items})
+
+
 @lru_cache(maxsize=1)
 def _root_validator() -> jsonschema.Draft202012Validator:
     """A validator for the schema root (envelope or disposition log, per
@@ -123,7 +162,7 @@ def _root_validator() -> jsonschema.Draft202012Validator:
     jsonschema = _jsonschema()
     schema = load_schema()
     jsonschema.Draft202012Validator.check_schema(schema)
-    return jsonschema.Draft202012Validator(schema)
+    return _validator_class(jsonschema.Draft202012Validator)(schema)
 
 
 @lru_cache(maxsize=1)
@@ -138,7 +177,7 @@ def _finding_validator() -> jsonschema.Draft202012Validator:
     jsonschema = _jsonschema()
     schema = load_schema()
     finding_schema = {"$ref": "#/$defs/finding", "$defs": schema["$defs"]}
-    return jsonschema.Draft202012Validator(finding_schema)
+    return _validator_class(jsonschema.Draft202012Validator)(finding_schema)
 
 
 # --------------------------------------------------------------------------

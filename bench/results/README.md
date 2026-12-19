@@ -68,6 +68,8 @@ came from.
 - The calibration iteration: [ADR 0027 (accessibility location-emission calibration)](../../docs/internal/decisions/0027-accessibility-location-emission-calibration.md)
 - The post-calibration verdict: [ADR 0028 (accessibility clears AC-6 on re-measurement)](../../docs/internal/decisions/0028-post-calibration-verdict-accessibility-clears-ac-6.md)
 - The `critique-forms` ship verdict: [ADR 0037 (critique-forms 0.1.0 ships)](../../docs/internal/decisions/0037-critique-forms-ship-verdict.md)
+- Figures a newer version carries from the version that measured them: [`../carried-forward.json`](../carried-forward.json) and
+  [ADR 0044 (carry scores forward when the benchmark sees no change)](../../docs/internal/decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)
 - Measurement basis: [`measurement-manifest.json`](measurement-manifest.json) and
   [ADR 0023 (v0.1.0 measurement basis)](../../docs/internal/decisions/0023-v0.1.0-measurement-basis-two-pinned-tiers-k5.md)
 - Consistency floor: [ADR 0022 (consistency floor: 0.309, overall lane)](../../docs/internal/decisions/0022-consistency-floor-overall-lane-min-core.md),

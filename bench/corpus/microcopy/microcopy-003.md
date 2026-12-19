@@ -26,7 +26,7 @@ Message: Sync is paused while this device is on a metered connection, so syncing
 Placement: in the notification list, directly under the sync status row
 Container: inline
 Signal: bold text at the top of the notification list, icon
-Fires: on-focus
+Fires: mid-keystroke
 Predictable mistake: no
 Input on resubmission: not-applicable
 Suggested fix: selectable, offers a resume now action inside the notification

@@ -74,7 +74,7 @@ should not):
     "model": "none",
     "rubrics": ["TOULMIN"],
     "skill": "critique-argument",
-    "skill_version": "0.1.1",
+    "skill_version": "0.1.2",
     "timestamp": "2026-08-02T14:35:06Z"
   },
   "summary": {

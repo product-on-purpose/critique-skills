@@ -2,7 +2,7 @@
 title: "v0.4.0 execution plan: ship the Windows fixes, correct the skills, re-measure once, then adoption tools"
 type: release-plan
 created: 2026-11-29
-status: ready to execute
+status: in progress (P1 done and v0.3.1 cut 2026-11-30; E82, E85 and E86 shipped to main 2026-12-18 under ADR 0044; E80 held for the paid re-measure; no release cut yet)
 base: main at 470409f
 owner: the maintainer (rulings, paid runs, releases); an agent session (everything else)
 ---
@@ -24,6 +24,90 @@ each has a GitHub issue.
 - The first adoption tools ship: a readable gate report and a disposition helper.
 
 Nothing in it adds a new skill. New components wait on why-gate rulings (Gate G7).
+
+## Progress (2026-12-18, later)
+
+Three of the four P2 fixes are on `main`, and no release carries them yet. Main is at `5b631a4`, the
+merge of PR 195.
+
+- **Gate G2 was ruled E, which superseded G1.** [ADR 0044](../../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md) lets a version carry its predecessor's
+  measured figures when the scripted output on the measured documents, what the model is given, and
+  the shared scoring pipeline are all unchanged. The mechanism is
+  [PR 215](https://github.com/product-on-purpose/critique-skills/pull/215).
+- **Shipped with carried figures:** E85 as `critique-accessibility` 0.2.1
+  ([PR 150](https://github.com/product-on-purpose/critique-skills/pull/150)), E82 as
+  `critique-clarity` and `critique-argument` 0.1.2
+  ([PR 199](https://github.com/product-on-purpose/critique-skills/pull/199)), and E86 as
+  `critique-microcopy` 0.1.2 by a recorded exception, because its new `SKILL.md` paragraph is read by
+  the model ([PR 195](https://github.com/product-on-purpose/critique-skills/pull/195)).
+- **E80 is the only fix still held.** It changes what every skill shows on the benchmark, so it
+  needs the paid re-measure, and that needs the maintainer's go.
+  [PR 194](https://github.com/product-on-purpose/critique-skills/pull/194) needs its branch updated
+  from `main` first.
+- **E91 is no longer blocked by held branches.** E82, E85 and E86 are merged, so E91 (shared lane
+  code) can start. Its order against E80 is still to decide, because E80 also edits shared code.
+- **Still open:** re-running the cross-library PRD recipe after E82, which the backlog's E82 entry
+  names. It calls a model, so it needs the maintainer's go.
+
+## Progress (2026-12-18)
+
+Every P2 skill fix is now built. E85 waits on Gate G1, and the other three wait on P3. Main is at
+`4ab3b89`, the merge of PR 210.
+
+- **v0.3.1 is released.** Gate G3 was ruled A, and v0.3.1 was cut on 2026-11-30
+  ([PR 203](https://github.com/product-on-purpose/critique-skills/pull/203)), carrying E84, E87, E88
+  and the P1 guards to marketplace users. The marketplace pins it, and the README says so
+  ([PR 205](https://github.com/product-on-purpose/critique-skills/pull/205)). P4 is done for v0.3.1.
+  v0.4.0 is the next release.
+- **E80's corpus question is answered.** On 2026-12-14 the maintainer ruled to re-plan the corpus,
+  to keep three scripted slots in a standalone scripted run, and to add two new clarity artifacts
+  rather than drop a plant. [PR 210](https://github.com/product-on-purpose/critique-skills/pull/210)
+  moved seven plants so every one fits the three slots. The corpus grows from 28 to 30 scored
+  artifacts, so P3 covers two more clarity artifacts. The old bytes are frozen under
+  `bench/corpus/_frozen/v2/`, and no published figure moved. ADR 0043 is still on E80's held branch,
+  [PR 194](https://github.com/product-on-purpose/critique-skills/pull/194).
+- **E82 is reworked and held.** [PR 199](https://github.com/product-on-purpose/critique-skills/pull/199)
+  fixes the first review's eight findings and nine of the eleven a second review confirmed; the PR
+  records the other two as known limits. Three invariant tests now check every finding's evidence and
+  location through the bench's own resolver. Its CI passes, including the Windows legs.
+- **Dependencies:** Dependabot's PRs 196 to 198 and 204 are merged, and
+  [PR 211](https://github.com/product-on-purpose/critique-skills/pull/211) fixed a `dompurify`
+  advisory in the site lockfile.
+- **Next:** E96's free parts (P3, step 1), then Gate G2 with E96's cost estimate in hand. Gate G1
+  for E85 is still open.
+
+## Progress (2026-11-30)
+
+The first execution session worked P1 in full and built P2 as far as review allowed. Main moved
+from `f365b78` to `5abe72e`, the merge of PR 201.
+
+- **P1, merged (each closed its issue):** E101 (SECURITY and CONTRIBUTING claims,
+  [PR 188](https://github.com/product-on-purpose/critique-skills/pull/188)), E98 (version-bump
+  tool, [PR 189](https://github.com/product-on-purpose/critique-skills/pull/189)), E106 (tag must
+  sit on main, [PR 191](https://github.com/product-on-purpose/critique-skills/pull/191)), E100
+  (Windows and Python 3.14 legs, [PR 190](https://github.com/product-on-purpose/critique-skills/pull/190)),
+  E108 (Dependabot, [PR 192](https://github.com/product-on-purpose/critique-skills/pull/192)), E95
+  (block-parser parity, [PR 193](https://github.com/product-on-purpose/critique-skills/pull/193)).
+  Every Windows and Python 3.14 leg passed on its first run, so E100 needed no triage.
+- **P1, merged later the same day:** E107 (stale-promise sweep,
+  [PR 200](https://github.com/product-on-purpose/critique-skills/pull/200)) and E90 (large-input
+  speed, [PR 201](https://github.com/product-on-purpose/critique-skills/pull/201)). With them, every
+  P1 item is on `main`.
+- **P2, built and held:** E85 ([PR 150](https://github.com/product-on-purpose/critique-skills/pull/150),
+  still waiting on Gate G1), E80 ([PR 194](https://github.com/product-on-purpose/critique-skills/pull/194),
+  ADR 0043) and E86 ([PR 195](https://github.com/product-on-purpose/critique-skills/pull/195)).
+- **P2, not ready:** E82 is a draft, [PR 199](https://github.com/product-on-purpose/critique-skills/pull/199).
+  An adversarial review found eight bugs, among them evidence that is not an exact quote and
+  paragraph anchors that drift from the bench's parser. The PR lists them, and the rework comes
+  before it can be held.
+- **P2, deferred:** E91 (shared lane code). It edits the same `checks.py` files the held E85, E82
+  and E86 branches edit, so merging it now would make them all conflict. It follows P3.
+- **New before Gate G2:** E80's three scripted slots make 7 planted corpus defects, which the
+  scripted lane detects today, unemittable. ADR 0043 lists them and the two ways to handle it
+  (re-plan five corpus artifacts, or accept and state the drop), plus a second open question:
+  whether a standalone scripted run should keep five slots.
+- **Dependabot's first PRs** (196 to 198) opened as soon as E108 merged. They are ordinary PRs for
+  the maintainer to merge or close.
 
 ## How to execute this plan
 
@@ -55,9 +139,11 @@ Standing rules:
   that session.** A yes covers only the action it named.
 - **A change to what a shipped skill reports needs a version move.** This covers a prose edit to a
   `SKILL.md` or a `references/` file, and a `checks.py` change whose output on real input differs.
-  Moving a version needs new results in `bench/results/results.json`, because `scripts/gen-site.mjs`
-  shows only active-version cells. A version move therefore travels with the paid re-measure
-  (package P3), unless Gate G1 rules otherwise.
+  Moving a version needs figures for the new version: new results in
+  `bench/results/results.json`, or, since 2026-12-18, figures carried forward from the measured
+  version under [ADR 0044](../../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md),
+  when the scripted output on the measured documents and everything the model is given are
+  unchanged. A version move that fails that test still travels with a paid re-measure.
 - **Never merge or open a PR for `build/e69-gate-on-npm-toolkit`.** It is a backup branch.
 - **Never commit `_local/`.** Give every subagent an explicit model. Put multi-line scripts in a
   file. Pair every reference ID with a readable handle.
@@ -66,9 +152,9 @@ Standing rules:
 
 | Gate | Decision | Options and recommendation | Blocks |
 |---|---|---|---|
-| **G1** | Merge policy for a fix whose measured output is unchanged but whose output on real input differs (E85, [PR 150](https://github.com/product-on-purpose/critique-skills/pull/150)) | **A**, merge with no version move, as E84 did. **B**, hold it for P3's version move. Recommendation: **B**. It keeps the rule "a version label names one behaviour" simple, and P3 already moves the accessibility version, so B costs nothing extra. | E85's merge |
-| **G2** | Go for the shared paid re-measure | Run it once, after E80, E82, E85 and E86 are built and E96's cost estimate exists. Recommendation: yes, at that point, with the estimate in hand. | P3 and every skill version move |
-| **G3** | Release now, or with the skill fixes? | **A**, cut v0.3.1 as soon as P1 lands, carrying E84, E87, E88 and the P1 guards. **B**, wait and ship everything as v0.4.0 after P3. Recommendation: **A**. Three Windows fixes are now waiting, which is a stronger case than E84 alone was when H1 was declined on 2026-11-16, and none of them adds a criterion, which ROADMAP's patch rule requires. | P4 |
+| **G1** | Merge policy for E85 ([PR 150](https://github.com/product-on-purpose/critique-skills/pull/150)) | **Ruled B on 2026-12-18, then superseded the same day by G2's option E**: E85 ships with a version move and carried figures. | Nothing now |
+| **G2** | Go for the shared paid re-measure | **Ruled E on 2026-12-18** ([ADR 0044](../../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)): no re-measure for E82, E85 and E86, whose scripted output on the measured documents is identical, so each ships with a patch version move and carried figures. E80 changes what every skill shows, so it alone still needs a re-measure, about 600 cells and 20 hours by E96's estimate, and that still needs the maintainer's go. | E80 |
+| **G3** | Release now, or with the skill fixes? **Ruled A on 2026-11-30**: v0.3.1 was cut that day. | **A**, cut v0.3.1 as soon as P1 lands, carrying E84, E87, E88 and the P1 guards. **B**, wait and ship everything as v0.4.0 after P3. Recommendation: **A**. Three Windows fixes are now waiting, which is a stronger case than E84 alone was when H1 was declined on 2026-11-16, and none of them adds a criterion, which ROADMAP's patch rule requires. | P4 |
 | **G4** | E89 (lanes that never assessed their input): the contract field | An ADR for contract 1.2.0. The candidate design is an `assessed: false` run field that the gate does not count as a pass. | P5's E89 |
 | **G5** | E92 and E93 (the HTML location scorer): may a rescore with no new model run move published figures? | Recommendation: yes, with every delta stated in the PR and in `bench/results/README.md`. | P6's E92 and E93 |
 | **G6** | E79 (frontmatter portability for claude.ai) | Rule yes or no. If yes, it becomes a build that rides P3's version moves. | Nothing else |
@@ -100,7 +186,7 @@ None of these changes a skill's findings. Take them in this order:
 
 **Stop point.** If Gate G3 is A, go to P4 after P1, then come back to P2.
 
-### P2. Skill fixes, built and held (needs Gate G1 for E85; the rest hold for P3)
+### P2. Skill fixes (E82, E85 and E86 ship under ADR 0044; E80 holds for a re-measure)
 
 Build each one fully, with tests and a golden fixture, then open its PR **unmerged**, labelled in the
 PR body "held for P3's version move". Before opening each PR, run the corpus comparison E85 used:
@@ -109,28 +195,31 @@ run the skill's scripted lane on every `git ls-files 'bench/corpus/**'` artifact
 
 | Order | Item | Issue | Notes |
 |---|---|---|---|
-| 1 | E85 (`var()` background) | [#160](https://github.com/product-on-purpose/critique-skills/issues/160) | Built: [PR 150](https://github.com/product-on-purpose/critique-skills/pull/150). Merge per G1 |
-| 2 | E82 (non-prose markdown read as prose, widened) | [#158](https://github.com/product-on-purpose/critique-skills/issues/158) | Build the shared prose-view helper in `skills/_shared/` and use it from clarity and argument. A golden fixture holds a table, run-in labels, a salutation, a list, a code fence, front matter, an HTML comment, a link definition and a rule. Re-run E83's pre-screen email extract and record the before and after counts |
-| 3 | E86 (microcopy grades out-of-format input) | [#161](https://github.com/product-on-purpose/critique-skills/issues/161) | The remedy, refuse or report unreadable, is the maintainer's call. Default to "report unreadable with zero findings and a clear message", and say so in the PR. If G4 has been answered, use E89's mechanism |
-| 4 | E80 (output-bound lane slots, ruled 2026-11-26) | [#157](https://github.com/product-on-purpose/critique-skills/issues/157) | Change `rank_and_bound` in `skills/_shared/envelope.py` (3 scripted slots, judged gets the rest, judged spare never flows back). Check `contract/validate.py`'s copy of the bound. Update `test_envelope.py` |
+| 1 | E85 (`var()` background) | [#160](https://github.com/product-on-purpose/critique-skills/issues/160) | **Shipped 2026-12-18** as `critique-accessibility` 0.2.1, carrying 0.2.0's figures under [ADR 0044](../../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md): [PR 150](https://github.com/product-on-purpose/critique-skills/pull/150). Merge per G1 |
+| 2 | E82 (non-prose markdown read as prose, widened) | [#158](https://github.com/product-on-purpose/critique-skills/issues/158) | **Shipped 2026-12-18** as `critique-clarity` and `critique-argument` 0.1.2, carrying 0.1.1's figures under [ADR 0044](../../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md): [PR 199](https://github.com/product-on-purpose/critique-skills/pull/199). Build the shared prose-view helper in `skills/_shared/` and use it from clarity and argument. A golden fixture holds a table, run-in labels, a salutation, a list, a code fence, front matter, an HTML comment, a link definition and a rule. Re-run E83's pre-screen email extract and record the before and after counts |
+| 3 | E86 (microcopy grades out-of-format input) | [#161](https://github.com/product-on-purpose/critique-skills/issues/161) | **Shipped 2026-12-18** as `critique-microcopy` 0.1.2, carrying 0.1.1's figures under [ADR 0044](../../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md) by a recorded exception: [PR 195](https://github.com/product-on-purpose/critique-skills/pull/195). The remedy, refuse or report unreadable, is the maintainer's call. Default to "report unreadable with zero findings and a clear message", and say so in the PR. If G4 has been answered, use E89's mechanism |
+| 4 | E80 (output-bound lane slots, ruled 2026-11-26) | [#157](https://github.com/product-on-purpose/critique-skills/issues/157) | Built and held: [PR 194](https://github.com/product-on-purpose/critique-skills/pull/194); corpus re-planned to fit, [PR 210](https://github.com/product-on-purpose/critique-skills/pull/210). Change `rank_and_bound` in `skills/_shared/envelope.py` (3 scripted slots, judged gets the rest, judged spare never flows back). Check `contract/validate.py`'s copy of the bound. Update `test_envelope.py` |
 | 5 | E91 (shared lane code), after E82 | [#164](https://github.com/product-on-purpose/critique-skills/issues/164) | Byte-identical output on every golden and example, in staged PRs. This one merges on the merge check, because output does not change. Test forms for E85's bug while the CSS code is in hand |
 
-### P3. One shared paid re-measure (needs Gate G2)
+### P3. One shared paid re-measure (needs Gate G2; since 2026-12-18 it covers E80 only)
 
 1. **E96 first** ([#169](https://github.com/product-on-purpose/critique-skills/issues/169)), free
    parts only: per-cell duration, the `--dry-run` estimate, `--artifacts` and `--criteria` filters
    (`--skills` already exists), and the stale `measurement-manifest.json` with its guard. Merge it on the merge check.
-2. Put the estimate in front of the maintainer and ask for Gate G2. The re-measure covers every skill
-   whose output changes: accessibility (E85, and E80), clarity and argument (E82, and E80), microcopy
-   (E86, and E80), and through E80 every skill, because E80 changes the bound for all seven. Expect a
-   full grid, both tiers, k=5. Name a fresh `--out-dir` and dispatch through `bench.yml`.
+2. Put the estimate in front of the maintainer and ask for Gate G2. **Ruled E on 2026-12-18**: E82,
+   E85 and E86 shipped with carried figures, so the re-measure is now for E80 alone. E80 changes the
+   bound for all seven skills, so it is still a full grid, both tiers, k=5, about 600 cells and 20
+   hours by E96's estimate. Name a fresh `--out-dir` and dispatch through `bench.yml`, and only on
+   the maintainer's go.
 3. **After the run:**
-   - Merge the held P2 PRs in order.
-   - Move each skill's version, and edit the README skill shelf and its anchors by hand.
+   - Merge E80's PR. The other P2 PRs are already merged.
+   - Move each skill's version, and edit the README skill shelf and its anchors by hand. Remove every
+     entry from `bench/carried-forward.json`, because the new run measures each version directly.
    - Add the run set to the variance command in `AGENTS.md`, regenerate `bench/results/results.json`
      and `bench/results/variance.json`, and check the consistency floors in ADR 0038.
-   - Land the `metadata.chain` frontmatter key with each version move, as the 2026-11-13 D6 ruling
-     says.
+   - Land the `metadata.chain` frontmatter key with the next measured version move, as the
+     2026-11-13 D6 ruling says. Adding it with a carried move would change what the model is given
+     ([ADR 0044](../../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)).
    - If G6 was ruled yes, E79's key move rides here too.
 4. **E83 phase 4** ([#159](https://github.com/product-on-purpose/critique-skills/issues/159)), the 7
    paid Sonnet flagship runs. It needs its own go, and it can share the dispatch day.

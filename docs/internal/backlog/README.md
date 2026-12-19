@@ -103,10 +103,13 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**23 items depend on nothing and can start today.** Derived from each item's own
-`Depends on` field rather than asserted, and regenerated whenever an item closes. E80, E82, E85 and
-E86 change what a shipped skill reports, so each needs a version move and a paid re-measure before
-it ships, and E94's measurement needs a paid run.
+**13 items depend on nothing and can start today.** Derived from each item's own
+`Depends on` field rather than asserted, and regenerated whenever an item closes. E80 changes what
+every shipped skill reports on the benchmark, so it needs a version move and a paid re-measure
+before it ships. A fix whose benchmark output is unchanged ships with a version move that carries
+its predecessor's figures instead
+([ADR 0044](../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)). E94's
+measurement needs a paid run.
 
 | ID | Item | Size | Release |
 |---|---|---|---|
@@ -117,27 +120,17 @@ it ships, and E94's measurement needs a paid run.
 | E59 | Verify what the marketplace consumes the homepage field for | S | unscheduled |
 | E79 | Decide whether SKILL.md's top-level checks and rubric_sources keys should move for portability | M | unscheduled |
 | E80 | Decide whether the output bound should rank scripted findings ahead of judged ones (ruled 2026-11-26; build next) | M | unscheduled |
-| E82 | critique-clarity's scripted lane reads markdown tables as prose | M | unscheduled |
-| E85 | critique-accessibility reads a `background:` shorthand holding `var()` as no background | S | unscheduled |
-| E86 | critique-microcopy grades a document that is not in its format | M | unscheduled |
-| E90 | critique-clarity and critique-microcopy slow down sharply on large inputs | S | unscheduled |
 | E91 | Move the code the seven scripted lanes copy into skills/_shared | M | unscheduled |
 | E94 | Band the false-positive rate on clean artifacts | M | unscheduled |
-| E95 | The bench's scorer and generator split markdown blocks differently | S | unscheduled |
-| E96 | Bench ergonomics: per-cell duration, a cost estimate, narrower runs, and a stale manifest | M | unscheduled |
 | E97 | A readable gate report for CI | M | unscheduled |
 | E99 | A helper for writing disposition logs | S | unscheduled |
-| E100 | Run the user-facing CI jobs on Windows and a second Python version | M | unscheduled |
 | E102 | Measure whether a no-model "template tell" detector scores on the corpus | M | unscheduled |
 | E105 | A baseline (ratchet) gate that fails only on new scripted findings | M | unscheduled |
-| E106 | A release guard that requires the tag to sit on main | S | unscheduled |
-| E107 | Sweep for "until" and "before" version promises that are past due | M | unscheduled |
-| E108 | Dependabot for the pinned Actions, pip and npm | S | unscheduled |
 
 Not ready, and why: E103 (held-out corpus) waits on E102, and E104 (a GitHub Action) waits on
 E97 (readable gate report). E89 (a lane passes the gate on input it never assessed) needs a contract ruling,
 and E92 and E93 (the HTML scorer's anchors) need a ruling that a rescore may move published figures.
-E100 (a Windows CI leg) became ready on 2026-11-29, when E87 and E88 closed.
+E100 (a Windows CI leg) became ready on 2026-11-29, when E87 and E88 closed, and was done on 2026-11-30.
 
 With S-07's AC-4 closed, every criterion in that spec passes and
 [ADR 0034](../decisions/0034-v0.1.x-exit-gate-declaration.md)'s two named conditions for calling

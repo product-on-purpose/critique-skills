@@ -430,6 +430,30 @@ def test_scoreboard_shows_only_the_shipped_version() -> None:
     assert "baseline-generic" not in rendered
 
 
+def test_scoreboard_labels_a_carried_version_with_its_measured_one() -> None:
+    """ADR 0044: a version that carries 0.1.1's figures shows them, and says so in its row."""
+    from bench.report import render_scoreboard
+
+    entries = _scoreboard_results()["entries"]
+    carried = [{"skill": "critique-shipped", "version": "0.1.2", "measured_version": "0.1.1"}]
+    rendered = render_scoreboard(entries, {"critique-shipped": "0.1.2"}, carried)
+    assert rendered == render_scoreboard(entries, {"critique-shipped": "0.1.1"}).replace(
+        "`critique-shipped` 0.1.1", "`critique-shipped` 0.1.2 (measured on 0.1.1)"
+    )
+    assert "No shipped skill" in render_scoreboard(entries, {"critique-shipped": "0.1.2"})
+
+
+def test_scoreboard_names_a_carry_by_exception() -> None:
+    """ADR 0044: a carry the maintainer accepted despite a change to what the model is given says so."""
+    from bench.report import render_scoreboard
+
+    carried = [
+        {"skill": "critique-shipped", "version": "0.1.2", "measured_version": "0.1.1", "exception": "SKILL.md changed."}
+    ]
+    rendered = render_scoreboard(_scoreboard_results()["entries"], {"critique-shipped": "0.1.2"}, carried)
+    assert "`critique-shipped` 0.1.2 (measured on 0.1.1, carried by exception)" in rendered
+
+
 def test_scoreboard_verdict_reuses_the_dominance_rule() -> None:
     """The scoreboard and the full grid must not disagree about whether a skill
     passed a tier, so the verdict column is computed by _dominance_verdict."""

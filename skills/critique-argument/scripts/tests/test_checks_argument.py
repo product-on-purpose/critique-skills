@@ -450,3 +450,40 @@ def test_gate_exits_zero_for_a_clean_artifact(tmp_path, monkeypatch):
     code = checks.main([str(target), "--gate"])
 
     assert code == 0
+
+
+# ---------------------------------------------------------------------------
+# E82: the word count and the hedge ratio read the prose view, not raw markdown
+# ---------------------------------------------------------------------------
+
+
+def test_code_fences_comments_front_matter_and_tables_are_not_counted_as_words():
+    filler = "word " * 400
+    text = (
+        "---\ntitle: x\nnote: " + filler + "\n---\n\n# T\n\nA short claim stands here.\n\n"
+        "<!-- " + filler + " -->\n\n```\n" + filler + "\n```\n\n"
+        "| a | b |\n|---|---|\n| " + filler + " | b |\n"
+    )
+    findings = checks.check(_artifact(text))
+
+    assert _criteria(findings) == ["TOULMIN-CLAIM-MARKER"]
+    assert findings[0].severity == 2
+    assert findings[0].evidence == "0 conclusion-marker phrases found across 6 words."
+
+
+def test_a_marker_phrase_inside_a_code_fence_does_not_count_as_the_conclusion():
+    text = "# T\n\nA short claim stands here.\n\n```\ntherefore we recommend this\n```\n"
+    assert _criteria(checks.check(_artifact(text))) == ["TOULMIN-CLAIM-MARKER"]
+
+
+def test_hedges_in_a_table_do_not_raise_the_hedge_ratio():
+    text = (
+        "# T\n\nTherefore the crew ships on Monday. The depot ships on Tuesday.\n\n"
+        "| a | b |\n|---|---|\n| may | might |\n| could | perhaps |\n"
+    )
+    assert checks.check(_artifact(text)) == []
+
+
+def test_list_items_count_as_sentences_for_the_hedge_ratio():
+    text = "# T\n\nTherefore the crew ships.\n\n- It may ship late.\n- It might ship early.\n"
+    assert _criteria(checks.check(_artifact(text))) == ["TOULMIN-HEDGE-DENSITY"]

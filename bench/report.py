@@ -21,7 +21,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 START_MARKER = "<!-- bench-results:start -->"
 END_MARKER = "<!-- bench-results:end -->"
@@ -481,7 +481,9 @@ def _active_versions(library_path: Path) -> dict[str, str]:
     }
 
 
-def render_scoreboard(entries: list[dict[str, Any]], active: dict[str, str]) -> str:
+def render_scoreboard(
+    entries: list[dict[str, Any]], active: dict[str, str], carried: Sequence[dict[str, Any]] = ()
+) -> str:
     """One row per shipped skill: location-level recall and precision on
     each pinned tier, plus the baseline verdict.
 
@@ -495,14 +497,20 @@ def render_scoreboard(entries: list[dict[str, Any]], active: dict[str, str]) -> 
     and the full grid cannot disagree about whether a skill passed a
     tier: recall alone is not a pass, and a row that wins recall while
     losing precision reads as a mixed non-pass rather than a win.
+
+    A version ADR 0044 carries forward shows its measured version's figures,
+    and its row names that version, so a carried figure is never unlabelled.
     """
+    from bench.carry_forward import score_versions
+
+    scored = score_versions(active, list(carried))
     by_skill: dict[str, dict[str, dict[str, Any]]] = {}
 
     for (domain, model), skills in _by_domain_model(entries).items():
         for skill_name, skill_version, run_set in skills:
             if skill_name == BASELINE_SKILL:
                 continue
-            if active.get(skill_name) != skill_version:
+            if scored.get(skill_name) != skill_version:
                 continue
             tier = _tier_label(model)
             if tier in by_skill.get(skill_name, {}):
@@ -533,6 +541,10 @@ def render_scoreboard(entries: list[dict[str, Any]], active: dict[str, str]) -> 
     for skill_name in sorted(by_skill):
         cells = by_skill[skill_name]
         version = active[skill_name]
+        if scored[skill_name] != version:
+            carry = next((e for e in carried if e["skill"] == skill_name and e["version"] == version), {})
+            by_exception = ", carried by exception" if carry.get("exception") else ""
+            version = f"{version} (measured on {scored[skill_name]}{by_exception})"
         recalls = []
         precisions = []
         verdicts: dict[str, str] = {}
@@ -591,7 +603,9 @@ def _summarize_verdicts(verdicts: dict[str, str], tiers: list[str]) -> str:
     return ", ".join(parts)
 
 
-def render_scoreboard_block(results: dict[str, Any], active: dict[str, str]) -> str:
+def render_scoreboard_block(
+    results: dict[str, Any], active: dict[str, str], carried: Sequence[dict[str, Any]] = ()
+) -> str:
     """The full marker-to-marker text a scoreboard target should hold."""
     # Published tables report the overall lane, which is what every committed figure has always
     # meant. Files written before results_version 1.2.0 carry no lane field at all; treating a
@@ -606,7 +620,7 @@ def render_scoreboard_block(results: dict[str, Any], active: dict[str, str]) -> 
                 "`bench/results/results.json` and regenerate. -->"
             ),
             "",
-            render_scoreboard(entries, active),
+            render_scoreboard(entries, active, carried),
             "",
             (
                 f"_Location-level, shipped versions only, run set `{run_set}`. "
@@ -671,6 +685,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         "--library", type=Path, default=Path("library.json"), help="library.json naming the shipped skills"
     )
     scoreboard_cmd.add_argument(
+        "--carried",
+        type=Path,
+        default=Path("bench/carried-forward.json"),
+        help="Versions that carry an earlier version's figures (ADR 0044); a missing file carries none",
+    )
+    scoreboard_cmd.add_argument(
         "--check", action="store_true", help="Compare against --target instead of writing; exit 1 on drift."
     )
     return parser
@@ -707,7 +727,12 @@ def main(argv: list[str] | None = None) -> int:
         except json.JSONDecodeError as exc:
             print(f"usage error: {args.library} is not valid JSON: {exc}", file=sys.stderr)
             return 1
-        block = render_scoreboard_block(results, active)
+        carried = (
+            json.loads(args.carried.read_text(encoding="utf-8")).get("entries", [])
+            if args.carried.exists()
+            else []
+        )
+        block = render_scoreboard_block(results, active, carried)
         splicer = splice_scoreboard
     else:
         block = render_block(results)

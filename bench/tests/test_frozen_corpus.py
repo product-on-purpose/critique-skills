@@ -1,12 +1,13 @@
-"""Integrity tests for bench/corpus/_frozen/: the pre-E67 accessibility snapshot kept so that
-already-committed run envelopes bound to the old accessibility bytes stay scorable.
+"""Integrity tests for bench/corpus/_frozen/: the pre-E67 accessibility snapshot (v1) and the
+pre-E80-re-plan snapshot of eight artifacts in four domains (v2), kept so that
+already-committed run envelopes bound to the old bytes stay scorable.
 
 See bench/corpus/_frozen/README.md for why this directory exists, what it holds, and which
 committed run sets bind to it. No test here regenerates or edits anything under _frozen/; that
 directory's whole point is to never change. `FROZEN_FILE_SHA256` pins each frozen manifest's and
-each frozen html's own file hash to a literal, on top of `test_frozen_manifest_artifact_hashes_to_
+each frozen artifact's own file hash to a literal, on top of `test_frozen_manifest_artifact_hashes_to_
 its_recorded_sha`'s check that a manifest's `artifact_sha256` field matches its artifact's bytes: a
-silent edit to a manifest's description or severity, or to an html file's content, changes neither
+silent edit to a manifest's description or severity, or to an artifact's content, changes neither
 `artifact_sha256` nor `artifact` and so passes every other test in this file, but it changes the
 file's own hash and fails here.
 """
@@ -27,9 +28,12 @@ FROZEN_DIR = CORPUS_DIR / "_frozen"
 RESULTS_DIR = REPO_ROOT / "bench" / "results"
 
 FROZEN_MANIFEST_PATHS = sorted(FROZEN_DIR.rglob("*.manifest.json"))
-FROZEN_HTML_PATHS = sorted(FROZEN_DIR.rglob("*.html"))
+# Every frozen artifact, whatever its extension: v1 froze only html, v2 also froze markdown.
+FROZEN_ARTIFACT_PATHS = sorted(
+    p for p in FROZEN_DIR.rglob("*") if p.is_file() and p.suffix in (".html", ".md") and p.name != "README.md"
+)
 
-# Literal sha256 of every frozen manifest and every frozen html, computed once against the
+# Literal sha256 of every frozen manifest and every frozen artifact, computed once against the
 # committed bytes and pinned here so a silent edit to either (a changed description, a changed
 # severity, a reworded defect) fails this test even though it may leave `artifact_sha256` and
 # `artifact` untouched. Recomputing these after a deliberate change to a frozen file is a
@@ -43,6 +47,23 @@ FROZEN_FILE_SHA256 = {
     "v1/accessibility/accessibility-003.manifest.json": "8721b44985432b8caad1dd959b1ce9449b81dd812c3b53b894a0e157e1b1324e",
     "v1/accessibility/accessibility-004.html": "393fe58fac52d6953cd372944cd352ef9181df5c42ae778bd6d17214acb080c7",
     "v1/accessibility/accessibility-004.manifest.json": "a5ab580752f1900d52cbf330c1511a6c49e8ac2204afa069a3463e9a0545c07a",
+    # v2: the eight artifacts the E80 corpus re-plan (ADR 0043) changed, frozen 2026-12-14.
+    "v2/accessibility/accessibility-001.html": "9077f0b4d4061075fc6497a8cd5b91b94b2af4f536abadbd41a62d9f86cd85d2",
+    "v2/accessibility/accessibility-001.manifest.json": "ff7c12892af62e4f84a54562b40eae0f3995a1a17dbc25ff0fade83625a7e532",
+    "v2/accessibility/accessibility-003.html": "7518497ec47bc70bca9021d0ed190bdfb2f04532e6ef68cc37b662d769e87516",
+    "v2/accessibility/accessibility-003.manifest.json": "eedaa6643e889cf1355a7d371a09485a8766fa333e1a9ed5ad79ac26aa9517ad",
+    "v2/clarity/clarity-001.manifest.json": "05b4f3b1b65e37bd9ade2ef552e8fde939bf42b948de845e872f49af31dd8970",
+    "v2/clarity/clarity-001.md": "32ee3fed58b3e9b931565041a2e195dade8e2d19c9e9172fe28b38bdb5f6ef2c",
+    "v2/clarity/clarity-002.manifest.json": "7966277e4bbfe696e024adb215a08368a01278a68d60276a88d7baa00e21ecfc",
+    "v2/clarity/clarity-002.md": "7fd910197f585ef10416cde2ed6b94fa48de539377a1082d82e29ccee509e6df",
+    "v2/forms/forms-002.html": "e39d0a6e9175987711e114d2ce5edd568205f5aecafb2d271246e6036a16457f",
+    "v2/forms/forms-002.manifest.json": "3ac7b0783408f904664b86d08c3a54ee9c3db602caf5b5760578abc12a9a7f89",
+    "v2/forms/forms-003.html": "df62d7b38659529bf26df03102d3e7969a1c47b7c66e72bc8d3cf208f082bc1f",
+    "v2/forms/forms-003.manifest.json": "a27729ad0372d7856b7009dc0040199dd4131a901c589eede90a167eddbaac91",
+    "v2/microcopy/microcopy-001.manifest.json": "6f9041f79ab7df823be2d5190d27a097d1cf2aff7b45f7f54cb79a164b7eff10",
+    "v2/microcopy/microcopy-001.md": "0580399008ca4517da0a1b1f620180b68a4cfb24e596be279a5f782cde325fc7",
+    "v2/microcopy/microcopy-003.manifest.json": "ee7417e55e49c74637f973c3792856353345caaabd99ffa36d4e104def6bae32",
+    "v2/microcopy/microcopy-003.md": "e9b64055b86fe1ab966f96bb9fe0f79445ede21bc0c18a28c6c9326aaa325f59",
 }
 
 # Every directory under bench/results/ that holds committed run envelopes, by the same "runs*"
@@ -65,12 +86,13 @@ def test_frozen_directory_is_not_empty():
     assert FROZEN_MANIFEST_PATHS, "expected at least one frozen manifest under bench/corpus/_frozen/"
 
 
-def test_frozen_file_pins_cover_exactly_the_discovered_manifests_and_htmls():
-    """Guards FROZEN_FILE_SHA256 itself: an added or removed frozen manifest or html, which
-    bench/corpus/_frozen/README.md's "The rule" says should never happen, fails here rather
-    than silently being skipped by the parametrized test below."""
+def test_frozen_file_pins_cover_exactly_the_discovered_manifests_and_artifacts():
+    """Guards FROZEN_FILE_SHA256 itself: an added or removed frozen manifest or artifact, which
+    bench/corpus/_frozen/README.md's "The rule" says should never happen outside a new frozen
+    version directory, fails here rather than silently being skipped by the parametrized test
+    below."""
     discovered = {
-        p.relative_to(FROZEN_DIR).as_posix() for p in (*FROZEN_MANIFEST_PATHS, *FROZEN_HTML_PATHS)
+        p.relative_to(FROZEN_DIR).as_posix() for p in (*FROZEN_MANIFEST_PATHS, *FROZEN_ARTIFACT_PATHS)
     }
     assert discovered == set(FROZEN_FILE_SHA256)
 
@@ -79,8 +101,8 @@ def test_frozen_file_pins_cover_exactly_the_discovered_manifests_and_htmls():
     "rel_path", sorted(FROZEN_FILE_SHA256), ids=lambda p: p
 )
 def test_frozen_file_hash_matches_its_pinned_literal(rel_path):
-    """Pins each frozen manifest's and each frozen html's own file hash, so a silent edit to a
-    manifest's description or severity, or to an html file's content, fails here even when it
+    """Pins each frozen manifest's and each frozen artifact's own file hash, so a silent edit to a
+    manifest's description or severity, or to an artifact's content, fails here even when it
     leaves `artifact_sha256` and `artifact` untouched (see the module docstring)."""
     digest = hashlib.sha256((FROZEN_DIR / rel_path).read_bytes()).hexdigest()
     assert digest == FROZEN_FILE_SHA256[rel_path]

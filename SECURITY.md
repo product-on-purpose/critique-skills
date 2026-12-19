@@ -74,6 +74,11 @@ Nothing else in this repository makes a network call.
   the toolkit this repository's conformance gate wraps rather than vendors
   ([ADR 0011](docs/internal/decisions/0011-gate-wiring-toolkit-wrapper.md)), is checked out at a
   pinned commit (`TOOLKIT_REF`), bumped deliberately rather than tracked against a moving branch.
+- **Dependabot proposes the bumps; a person merges them.** `.github/dependabot.yml` opens one
+  grouped update PR a week for the pinned Actions, the Python requirements, the root npm package
+  and the documentation site (E108). It merges nothing. `TOOLKIT_REF` is outside its reach, because
+  it is a checkout `ref:` input, so that pin stays a manual bump. Vulnerability alerts are on for
+  this repository; Dependabot security updates, a separate setting, are off.
 - **Third-party runtime dependencies require their own ADR**
   ([ADR 0009](docs/internal/decisions/0009-python-node-toolchain-split.md): "any third-party
   dependency requiring its own ADR justification"). Python currently carries exactly one:
@@ -82,7 +87,9 @@ Nothing else in this repository makes a network call.
   (ADR 0030 above, which supersedes ADR 0025). Node carries zero. Adding one, in either language,
   needs a decision doc under `docs/internal/decisions/` before it lands.
 - **Releases are tag-triggered and version-guarded.** Pushing a tag matching `v*` runs
-  `release.yml`, which re-runs the full CI suite, then fails the build if the tag does not equal
+  `release.yml`. It first fails unless the tagged commit is already on `main`
+  (`scripts/check-tag-on-main.mjs`), so a tag pushed from an unmerged branch publishes nothing. It
+  then re-runs the full CI suite, and fails the build if the tag does not equal
   every version-bearing manifest listed in `scripts/lib/version-manifest.mjs`
   (`scripts/check-release-versions.mjs`), before extracting that version's section of
   `RELEASE-NOTES.md` for the GitHub Release body (`scripts/extract-release-notes.mjs`).

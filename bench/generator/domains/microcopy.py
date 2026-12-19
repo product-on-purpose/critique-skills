@@ -1022,6 +1022,11 @@ def address(doc, slot, sentence=None):
 # --- 6. Recipes. Four artifacts, one of them clean. All fourteen criteria are planted across ----
 #        the three seeded recipes; no recipe repeats a criterion within one section. -------------
 #
+# No recipe's scripted lane may report more than three findings below severity 3, the scripted
+# slots ADR 0043 (E80, output-bound lane slots) allows. NNG-EM-TIMING moved from microcopy-001 to
+# microcopy-003 in the 2026-12-14 corpus re-plan for that reason; bench/tests/
+# test_corpus_output_budget.py checks it.
+#
 # A Plant's own severity_expected is the recipe's declaration of what it believes it is planting.
 # The value that actually reaches the manifest is the one the injector returns on the composition
 # it sees, which is the honest number and the one bench/README.md records as unscored in v0.1. The
@@ -1037,7 +1042,6 @@ RECIPES = (
             Plant("NNG-EM-CONSTRUCTIVE", Target(section=1, block=1), severity_expected=2),
             Plant("NNG-EM-NOT-COLOR-ONLY", Target(section=1, block=2), severity_expected=2),
             Plant("NNG-EM-SPECIFIC", Target(section=2, block=1), severity_expected=3),
-            Plant("NNG-EM-TIMING", Target(section=2, block=2), severity_expected=2),
             Plant("NNG-EM-NEUTRAL-TONE", Target(section=3, block=1), severity_expected=3),
             Plant("NNG-EM-PRESERVE-INPUT", Target(section=3, block=2), severity_expected=2),
         ),
@@ -1067,6 +1071,7 @@ RECIPES = (
             # step) reachable here.
             Plant("NNG-EM-CONSTRUCTIVE", Target(section=1, block=1), severity_expected=3),
             Plant("NNG-EM-SALIENT", Target(section=1, block=2), severity_expected=3),
+            Plant("NNG-EM-TIMING", Target(section=2, block=1), severity_expected=2),
         ),
     ),
     Recipe(
