@@ -1,0 +1,84 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-CONSISTENT-TERMS",
+      "evidence": "Line 14 uses 'workspace stipend' but line 11 uses 'equipment stipend' and the title is 'Home-Office Equipment Stipend Policy'. The conditions that follow describe workspace requirements, creating confusion about whether the stipend covers workspace itself or equipment placed within workspace.",
+      "fix": "Replace 'workspace stipend' with 'equipment stipend' or clarify: 'the stipend for equipment in your workspace'. Consistently use 'equipment stipend' throughout to avoid conflating the allowance (for equipment) with the location (workspace).",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Line 14",
+      "severity": 2,
+      "violation": "The term 'workspace stipend' contradicts earlier consistent use of 'equipment stipend' and conflates the stipend allowance with the workspace location."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-ORGANIZE",
+      "evidence": "Sections 8-13 (Terminology Notes, Request Steps, Special Cases, Program Coordination, Review Responsibility, Questions and Updates) describe internal team workflows and administrative processes (how Finance and Payroll handle stipend items, program coordination mechanics, budget tracking) rather than following the employee reader's question sequence.",
+      "fix": "Reorganize sections to follow the employee's actual task flow: eligibility → how to apply → documentation requirements → timeline → reimbursement amount → restrictions. Move sections 8-13 to an appendix labeled 'Program Administration' or similar.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Sections 8-13 (Terminology Notes through Questions and Updates)",
+      "severity": 2,
+      "violation": "The document's later sections describe internal organizational processes rather than following the reader's actual workflow sequence."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-PARAGRAPH",
+      "evidence": "165 words in one paragraph.",
+      "fix": "Split the paragraph so each part covers one topic.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "Eligibility, paragraph 3",
+      "severity": 2,
+      "violation": "The paragraph exceeds the 150-word scannability threshold."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-PRONOUNS",
+      "evidence": "The applicant must keep the equipment in good working condition and this office may ask for a brief photo check once a year.",
+      "fix": "Address the reader as you and the writer's organization as we.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "Restrictions and Exceptions, paragraph 1",
+      "severity": 2,
+      "violation": "The sentence routes the reader or the writer's organization through a third-person institutional substitute instead of direct address."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-CHARACTER-ACTION",
+      "evidence": "Line 11: 'The stipend covers one claim per employee per benefit year' uses stipend (abstract) as subject. Line 29: 'an incomplete request pauses the timeline' uses request (abstract) as subject. Line 39: 'The stipend pays up to 500 dollars per benefit year' uses stipend as subject. Each abstracts away the real actor (the organization, the employee, the system) in favor of a programmatic concept.",
+      "fix": "Name the real actor: Line 11: 'You are eligible for one claim per employee per benefit year.' Line 29: 'If your request is incomplete, we pause the approval timeline until we receive the missing information.' Line 39: 'We reimburse up to 500 dollars per benefit year.'",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Lines 11, 29, 39",
+      "severity": 2,
+      "violation": "Multiple sentences use abstract nouns (stipend, request, timeline) as grammatical subjects instead of naming the real-world actors (organization, employee) performing the actions."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/clarity/clarity-006.md",
+    "artifact_sha256": "2e35689d70cf3a2ab32bd6d3fd6aa4346597d81c21e2c8ac9027f0c0a406fd2c",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "PLAIN",
+      "WILLIAMS"
+    ],
+    "skill": "critique-clarity",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-19T23:40:44Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 6,
+      "3": 0,
+      "4": 0
+    },
+    "gate": "pass",
+    "severity_3_threshold": 0,
+    "suppressed_count": 1
+  }
+}
