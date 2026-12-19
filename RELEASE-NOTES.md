@@ -6,6 +6,33 @@ Curated, user-facing highlights. For the full technical history, see `CHANGELOG.
 
 Nothing yet.
 
+## 0.3.2 - 2026-12-18
+
+**Three scripted checks stop reporting things the document does not hold.**
+
+This is a patch release. Four skill versions move, each because a scripted check now reports differently on some real input. No criterion was added.
+
+### `critique-accessibility` 0.2.1: no contrast verdict against a background it cannot see
+
+An element whose `background:` shorthand held a CSS variable or a gradient was measured against the page's default white, so white text could be reported at a contrast ratio of 1.00:1. The scripted lane now treats that background as one it cannot determine, as it already did for `background-color: var(...)`, and leaves the element to the judged lane.
+
+### `critique-clarity` and `critique-argument` 0.1.2: tables and code are no longer graded as prose
+
+Both skills now read one shared prose view of a markdown document. Front matter, code blocks, HTML comments, link definitions, rules and tables are left out, and list items are read one at a time. Every finding still quotes the source exactly and points to where it is. On a product requirements document with tables, the findings shown fell from 29 to 15.
+
+### `critique-microcopy` 0.1.2: input in the wrong format is reported, not graded
+
+A document that is neither annotated screens nor a list of short message strings now gets no findings and a one-line notice saying it was not evaluated. The skill asks for annotated screens or a list of messages instead of grading a document's prose as if it were interface copy.
+
+### What the published figures mean for these versions
+
+Re-measuring these four skills would have reproduced identical scripted output on every benchmark document, so their published figures are carried forward from the version that measured them and labelled with that version on the site and in the README. A test re-checks, on every change, that the scripted output on those documents, what the model is given, and the shared scoring pipeline are all unchanged ([ADR 0044](docs/internal/decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)). `critique-microcopy`'s carry is marked as an exception, because its new instruction is text the model reads; it never applies to the benchmark's documents.
+
+### For contributors and maintainers
+
+- A bench dry run prints how long the grid will take, and `--artifacts` and `--criteria` narrow a run to named items (E96).
+- The bench corpus was re-planned so every planted defect fits the scripted lane's three slots, ahead of E80; no published figure moved.
+
 ## 0.3.1 - 2026-11-30
 
 **Three Windows fixes, gate exit codes that mean what they say, and large documents checked in seconds.**
