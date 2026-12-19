@@ -2262,7 +2262,10 @@ and the repository did not have.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A fix changes what a shipped skill reports, so it needs a version move
   and a re-measure of `critique-accessibility`.
-- **Rank at intake:** unranked (added 2026-11-16). **Status:** open; built 2026-11-29 and held in PR 150 for Gate G1.
+- **Rank at intake:** unranked (added 2026-11-16). **Status:** closed 2026-12-18. Merged in PR 150
+  with `critique-accessibility` moved to 0.2.1, which carries 0.2.0's measured figures under ADR
+  0044 (carry scores forward when the benchmark sees no change): the scripted output on the five
+  documents 0.2.0 was scored on is identical, and nothing the model is given changed.
 - **Tracked as:** issue #160 (filed 2026-11-29).
 
 ## E86 - critique-microcopy grades a document that is not in its format
