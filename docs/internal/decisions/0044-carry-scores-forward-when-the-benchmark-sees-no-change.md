@@ -61,12 +61,18 @@ benchmark scores. Its re-measure would carry information.
    things for every entry:
    - It recomputes the scripted lane's fingerprint on the measured documents and compares it with
      the recorded one. The documents are found by the `run.artifact_sha256` values in the committed
-     envelopes, and each hash is located in the live or frozen corpus.
+     envelopes, and each hash is located in the live or frozen corpus. The fingerprint covers both
+     the raw findings, which the merge step pools with the judged lane, and what the output bound
+     keeps of them, which `checks.py` prints.
    - It hashes what the model is given and compares that with the recorded value.
+   - It hashes the shared scoring pipeline, `skills/_shared/merge.py`, `envelope.py` and
+     `findings.py`, and compares that with the recorded value. A change there can move a scored
+     figure without moving any skill's own output. E80's lane slots are one: on 2026-12-18 its
+     branch fails this check while passing the other two.
    - It checks that the entry names the active version.
 
-   If a later change alters either fingerprint, the test fails. The version then needs a
-   re-measure, or the entry has to go.
+   If a later change alters any fingerprint, the test fails. The version then needs a re-measure,
+   or the entry has to go.
 4. **An exception is recorded, never implied.** Where the maintainer accepts a change to what the
    model is given, the entry carries an `exception` field saying what changed and why it was
    accepted. The displayed label then reads "carried by exception".
@@ -80,14 +86,30 @@ benchmark scores. Its re-measure would carry information.
 | `critique-clarity` | 0.1.2 | 0.1.1 | identical on all 4 | none |
 | `critique-microcopy` | 0.1.2 | 0.1.1 | identical on all 4 | E86 adds one paragraph to `SKILL.md` |
 
-The fingerprints were computed on 2026-12-18 twice: once with `main`'s code at `a9f019a`, and once
-with each fix's branch code. The two agreed for every skill.
+The scripted fingerprints were computed on 2026-12-18 twice: once with `main`'s code at
+`a9f019a`, and once with each fix's branch code. The two agreed for every skill. The bounded
+output and the pipeline fingerprint were added the same day, after the merges, and recorded from
+`main` at `5b631a4`, where no fix had touched the pipeline files.
 
 **E86's exception, accepted on 2026-12-18.** E86 adds a paragraph to `critique-microcopy`'s
 `SKILL.md`. The paragraph tells the model to report an input that is in neither microcopy format
 instead of grading it. The model reads that paragraph on every run, so condition 2 does not hold.
 On the benchmark's documents the paragraph's trigger never fires: E86's corpus comparison found 0
 of 8 documents classed as unreadable. The maintainer accepted the carry with that caveat stated.
+
+## What the guard does not see
+
+- **Pipeline changes made before the carry.** The pipeline fingerprint is recorded on the carry
+  date, so it guards from then on. Between the 2026-10-28 measurement and the first carry, three
+  changes touched those files without a re-measure: E84 (UTF-8 output on a Windows pipe), E88
+  (UTF-16 input) and the contract 1.1.0 build. Every skill's published figures already rest on
+  those changes moving no scored output, carried or not, and a carried version inherits that
+  premise unchanged.
+- **The judged lane's run-to-run variance.** A re-measure would draw new samples from the model,
+  and its figures would move within the bands in `bench/results/variance.json`. A carry keeps the
+  measured sample. That is the point of it, not a gap.
+- **A change to the scoring code itself.** A change under `bench/metrics/` rescores every skill,
+  carried or not, and is a rescore decision of its own.
 
 ## Consequences
 

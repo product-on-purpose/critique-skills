@@ -103,22 +103,46 @@ def run_script_checks(skill: str, artifact: Any, *, repo_root: Path = ROOT) -> l
 
 
 def scripted_fingerprint(skill: str, documents: list[Path], *, repo_root: Path = ROOT) -> str:
-    """sha256 over the scripted lane's raw, unbounded findings on each document, in a canonical
-    form: the document's hash, then its findings as sorted JSON. The path is left out, so a
-    document that later moves under `_frozen/` keeps its fingerprint."""
+    """sha256 over the scripted lane's output on each document, in a canonical form: the
+    document's hash, its raw findings as sorted JSON, then what the output bound keeps of them, in
+    order, with the suppressed count. The raw findings are what `merge.py` pools with the judged
+    lane; the bounded list is what `checks.py` prints. Hashing both means a change to the bound
+    moves the fingerprint even when no raw finding changes. The path is left out, so a document
+    that later moves under `_frozen/` keeps its fingerprint."""
     from skills._shared.artifact import Artifact
+    from skills._shared.envelope import rank_and_bound
 
     digest = hashlib.sha256()
     for path in documents:
         raw = path.read_bytes()
         sha = hashlib.sha256(raw).hexdigest()
         artifact = Artifact(path=path.name, text=raw.decode("utf-8-sig"), sha256=sha, disk_path=path)
-        findings = sorted(
-            (asdict(f) for f in run_script_checks(skill, artifact, repo_root=repo_root)),
-            key=lambda f: json.dumps(f, sort_keys=True),
-        )
+        raw_findings = list(run_script_checks(skill, artifact, repo_root=repo_root))
+        findings = sorted((asdict(f) for f in raw_findings), key=lambda f: json.dumps(f, sort_keys=True))
+        kept, suppressed = rank_and_bound(raw_findings)
+        bounded = {"kept": [asdict(f) for f in kept], "suppressed": suppressed}
         digest.update(sha.encode("ascii"))
         digest.update(json.dumps(findings, sort_keys=True, ensure_ascii=False).encode("utf-8"))
+        digest.update(json.dumps(bounded, sort_keys=True, ensure_ascii=False).encode("utf-8"))
+    return digest.hexdigest()
+
+
+# The shared files that turn lane output into a scored envelope: the merge step that pools the two
+# lanes, the bound and id assignment, and the finding shape. A change here can move a scored figure
+# without moving any skill's own output (E80 is one), so ADR 0044 records their hash per entry.
+PIPELINE_FILES = (
+    Path("skills") / "_shared" / "merge.py",
+    Path("skills") / "_shared" / "envelope.py",
+    Path("skills") / "_shared" / "findings.py",
+)
+
+
+def pipeline_fingerprint(*, repo_root: Path = ROOT) -> str:
+    """sha256 over the shared scoring pipeline's source, line endings normalized."""
+    digest = hashlib.sha256()
+    for rel in PIPELINE_FILES:
+        text = (repo_root / rel).read_text(encoding="utf-8").replace("\r\n", "\n")
+        digest.update(rel.as_posix().encode("utf-8") + b"\0" + text.encode("utf-8") + b"\0")
     return digest.hexdigest()
 
 
@@ -183,9 +207,13 @@ def main(argv: list[str] | None = None) -> int:
     fp.add_argument("measured_version")
     mi = sub.add_parser("model-inputs", help="Print the fingerprint of what the model is given for a skill.")
     mi.add_argument("skill")
+    sub.add_parser("pipeline", help="Print the fingerprint of the shared scoring pipeline.")
     args = parser.parse_args(argv)
     if args.command == "model-inputs":
         print(model_inputs_fingerprint(args.skill))
+        return 0
+    if args.command == "pipeline":
+        print(pipeline_fingerprint())
         return 0
     try:
         documents = measured_documents(args.skill, args.measured_version)

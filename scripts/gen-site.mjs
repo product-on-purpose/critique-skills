@@ -1433,7 +1433,7 @@ function generateReceiptsExplorer(results, activeVersions, routes, carried = [])
     "",
     "## The floors",
     "",
-    `The worst measured cell for each metric, over this library's **active** skill versions only: ${active.length} cells, baseline and superseded versions excluded. A floor computed over a version nobody can install describes software that no longer exists.`,
+    `The worst measured cell for each metric, over the figures this library's **shipped** skill versions show: ${active.length} cells, baseline and superseded versions excluded. A floor computed over a version nobody can install describes software that no longer exists. Where a shipped version carries the figures of the version that measured them ([ADR 0044](${CARRY_ADR})), the floor uses those figures and names the measured version.`,
     "",
     "| Metric | Worst measured | Counts | Where |",
     "|---|---|---|---|",
