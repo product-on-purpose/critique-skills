@@ -2289,8 +2289,11 @@ and the repository did not have.
   behaviour; the remedy (refuse, or report unreadable) is the maintainer's call.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A fix changes what a shipped skill reports, so it needs a version move.
-- **Rank at intake:** unranked (added 2026-11-16). **Status:** open; built 2026-11-30 and held for P3 in PR 195. It reports out-of-format input as
-  unreadable with zero findings, the plan's default; the remedy is still the maintainer's call.
+- **Rank at intake:** unranked (added 2026-11-16). **Status:** closed 2026-12-18. Merged in PR 195
+  with `critique-microcopy` moved to 0.1.2, which carries 0.1.1's measured figures under ADR 0044
+  (carry scores forward when the benchmark sees no change) by a recorded exception: the scripted
+  output on the four documents 0.1.1 was scored on is identical, but the new SKILL.md paragraph
+  changes what the model is given. Its trigger never fires on those documents.
 - **Tracked as:** issue #161 (filed 2026-11-29).
 
 ## Intake: build brainstorm, 2026-11-29

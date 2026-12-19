@@ -2,7 +2,7 @@
 name: critique-microcopy
 description: "Reviews error messages, empty states, and other short microcopy strings, including screens annotated with placement, container, timing, and behavior context, against NN/g's error-message guidelines: plain language, specificity, constructive next steps, neutral tone, and recovery grace. Judges the message text itself, not the surrounding screen's flow, controls, or confirmation behavior (critique-usability covers that), or a form's field types, autofill, and required-field marking (critique-forms covers that). Use when the user asks for a review, feedback, a second opinion, a red-line pass, or a quality check on error copy, empty-state copy, form validation messages, or other short UI text before it ships."
 metadata:
-  version: 0.1.1
+  version: 0.1.2
 license: Apache-2.0
 rubric_sources:
   - id: NNG-EM
@@ -122,6 +122,14 @@ so a reader knows the sweep was partial and why. Do **not** record it in `run.st
 field is the clean-context ledger for framing that arrived with the artifact and was disregarded
 (methodology section 7; schema `$defs/strippedContext`), and an entry there asserts a strip that did
 not happen. An artifact that carries no annotation had nothing stripped from it.
+
+**An input that is neither format is reported, not graded.** If the artifact has no `Message:`
+annotation and is not a plain list of short message strings (it holds a fenced code block, a table, a
+list of links, a paragraph longer than 60 words, or nothing at all), `scripts/checks.py` emits zero
+findings and prints one line to stderr beginning "the input is not in the microcopy format". Zero
+findings there means the scripted lane did not evaluate the input, not that the messages passed. Say
+so to the user, and ask for annotated screens or a list of message strings instead of judging the
+document's prose as if it were copy.
 
 ## Output bounding
 
