@@ -53,7 +53,7 @@ From the repository root:
 python skills/critique-usability/scripts/checks.py examples/usability/artifact.md
 ```
 
-This is what that command printed on 2026-11-15, at skill version 0.1.1 and contract 1.1.0:
+This is what that command printed on 2026-12-19, at skill version 0.1.2 and contract 1.1.0:
 
 ```json
 {
@@ -77,7 +77,7 @@ This is what that command printed on 2026-11-15, at skill version 0.1.1 and cont
     "model": "none",
     "rubrics": ["NNG"],
     "skill": "critique-usability",
-    "skill_version": "0.1.1",
+    "skill_version": "0.1.2",
     "timestamp": "2026-08-02T14:34:07Z"
   },
   "summary": {
