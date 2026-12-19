@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The endpoint_url field accepts an HTTPS URL that receives the webhook payload for each triggered alert.\"",
+      "fix": "Clarify the HTTP method, for example: \"The endpoint_url field accepts an HTTPS URL that receives a POST request with the webhook payload for each triggered alert.\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "endpoint_url section",
+      "severity": 3,
+      "violation": "The HTTP method is not specified, leaving it ambiguous whether POST, PUT, or another method is used."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The retry_policy field accepts one of none, linear, or exponential, and the default value is exponential.\"",
+      "fix": "Add definitions for each strategy, such as \"linear increases retry delays by a fixed interval, while exponential doubles the delay between successive attempts.\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "retry_policy section",
+      "severity": 3,
+      "violation": "The retry strategies are listed but not defined; readers cannot understand the practical difference between linear and exponential retries."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The signing_secret field accepts a string used to verify the payload signature on receipt.\"",
+      "fix": "Add a concrete example, such as \"Compare the HMAC-SHA256 hash of the payload with the signature provided in the X-Webhook-Signature header.\"",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "signing_secret section",
+      "severity": 3,
+      "violation": "The documentation does not explain how to use the signing_secret to verify the signature (e.g., which algorithm, where the signature appears in the request, or how to compare it)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Only three fields are documented with one-sentence descriptions each.",
+      "fix": "Add a requirements table (e.g., required/optional/conditional) and include a sample JSON payload structure.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Document structure",
+      "severity": 3,
+      "violation": "There is no indication of which fields are required and which are optional, nor are there examples of what the webhook payload contains."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The retry_policy field accepts one of none, linear, or exponential, and the default value is exponential.\"",
+      "fix": "Specify retry limits and intervals, such as \"exponential backoff: 5 max retries with 1s, 2s, 4s, 8s, 16s intervals.\"",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "retry_policy section",
+      "severity": 3,
+      "violation": "The maximum number of retries and timeout intervals are not documented, so users cannot predict retry behavior."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-004.md",
+    "artifact_sha256": "7f41536ab3c3f7bc93a3dde86b8e81cee5dab0339f2b1d472e9222a20b42d7ae",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T21:49:31Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

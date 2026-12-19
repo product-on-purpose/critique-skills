@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The endpoint_url field accepts an HTTPS URL that receives the webhook payload for each triggered alert.\"",
+      "fix": "Add \"The webhook is delivered using the HTTP POST method\" or specify the actual method.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "endpoint_url section",
+      "severity": 3,
+      "violation": "Does not specify which HTTP method will be used to deliver the webhook."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The signing_secret field accepts a string used to verify the payload signature on receipt.\"",
+      "fix": "Add details such as \"The payload signature is computed using HMAC-SHA256 and transmitted in the X-Webhook-Signature header.\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "signing_secret section",
+      "severity": 3,
+      "violation": "Does not explain the signature algorithm, the header name containing the signature, or how to perform the verification."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The retry_policy field accepts one of none, linear, or exponential, and the default value is exponential.\"",
+      "fix": "Add definitions such as \"linear: retry at fixed intervals; exponential: retry with exponentially increasing intervals; none: attempt delivery only once.\"",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "retry_policy section",
+      "severity": 3,
+      "violation": "Does not define what \"linear\" and \"exponential\" mean, including retry intervals or maximum attempts, nor does it explain the behavior when set to \"none\"."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "The document lists endpoint_url, signing_secret, and retry_policy without indicating their status.",
+      "fix": "Add a column or note indicating the required/optional status of each field.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Document scope",
+      "severity": 3,
+      "violation": "Does not specify which fields are required and which are optional."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-004.md",
+    "artifact_sha256": "7f41536ab3c3f7bc93a3dde86b8e81cee5dab0339f2b1d472e9222a20b42d7ae",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T21:46:44Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"## endpoint_url\", \"## signing_secret\", \"## retry_policy\"",
+      "fix": "Use backticks in headers and descriptions: `## endpoint_url`, and in the descriptions write \"The `endpoint_url` field accepts...\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Section headers for endpoint_url, signing_secret, retry_policy",
+      "severity": 3,
+      "violation": "Field names are not formatted as code, making them harder to distinguish as technical identifiers from surrounding prose."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"accepts one of none, linear, or exponential\"",
+      "fix": "Explain each strategy: \"one of `none` (no retries), `linear` (fixed delay between retries), or `exponential` (increasing delay between retries)\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "retry_policy description",
+      "severity": 3,
+      "violation": "The retry strategy values are not explained - a reader doesn't know what \"linear\" or \"exponential\" mean in terms of actual timing or retry counts."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"accepts a string used to verify the payload signature on receipt\"",
+      "fix": "Add details: \"used to verify the HMAC-SHA256 signature included in the `X-Signature` header of each request\"",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "signing_secret description",
+      "severity": 3,
+      "violation": "The description does not explain the algorithm, where the signature appears in the request, or how to verify it - essential information for implementing webhook verification."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"receives the webhook payload for each triggered alert\"",
+      "fix": "Clarify the scope: either rename the reference to \"Alert webhook delivery reference\" or generalize to \"receives the webhook payload for each event\"",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "endpoint_url description",
+      "severity": 3,
+      "violation": "The phrase \"triggered alert\" is specific but the document is titled \"Webhook delivery reference,\" implying broader scope; this creates ambiguity about whether this is alert-specific or general."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-004.md",
+    "artifact_sha256": "7f41536ab3c3f7bc93a3dde86b8e81cee5dab0339f2b1d472e9222a20b42d7ae",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T21:47:58Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}
