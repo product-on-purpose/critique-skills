@@ -2161,8 +2161,9 @@ and the repository did not have.
   whose scripted lane fires on every table produces findings a reader has to reject one by one, and
   severity-3 false positives fail a CI gate on documents that are not unclear.
 - **Evidence:** `examples/recipes/cross-library-composition.md` and its
-  `cross-library-prd/envelope.json` (findings F-001, F-007, F-012, F-013, F-015, F-024, F-025,
-  F-026). The scripted lane reproduces them with no model call: `python scripts/checks.py
+  `cross-library-prd/envelope.json` as committed on 2026-11-15 (findings F-001, F-007, F-012,
+  F-013, F-015, F-024, F-025, F-026; that envelope was replaced by the 2026-12-19 re-run and is in
+  git history before it). The scripted lane reproduces them with no model call: `python scripts/checks.py
   --repo-root ../../examples/recipes/cross-library-prd ../../examples/recipes/cross-library-prd/prd.md`
   from `skills/critique-clarity/`. No file in `bench/corpus/` or `skills/critique-clarity/examples/`
   contains a markdown table delimiter row (`|---`, checked 2026-11-15), which is why measurement never
@@ -2192,7 +2193,8 @@ and the repository did not have.
   with `critique-clarity` and `critique-argument` moved to 0.1.2, each carrying its 0.1.1 measured
   figures under ADR 0044 (carry scores forward when the benchmark sees no change): the scripted
   output on the documents 0.1.1 was scored on (four for clarity, three for argument) is identical,
-  and nothing the model is given changed.
+  and nothing the model is given changed. The recipe was re-run live on 2026-12-19 at 0.1.2: 15
+  findings shown instead of 29, and none quotes a table.
 - **Tracked as:** issue #158 (filed 2026-11-29).
 
 ## E83 - Best-in-class worked examples for every skill

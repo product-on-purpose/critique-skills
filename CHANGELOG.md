@@ -7,6 +7,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **The cross-library recipe is re-run after E82.** `examples/recipes/cross-library-composition.md`'s one
+  live `critique-clarity` run was repeated on 2026-12-19 at 0.1.2, on the maintainer's go, with the
+  benchmark harness's transport on `claude-sonnet-5`. It shows 15 findings instead of 29, and none of
+  them quotes a table, where 8 did. The judged lane's 5 findings are still all suppressed by the
+  output bound, which is E80's case. The disposition log is re-authored for the new finding IDs and
+  the revision brief regenerated; the first run's numbers stay in the recipe's text.
+
 - **The README's install section now says the marketplace pins `v0.3.2`.** The `product-on-purpose` registry re-pinned `critique-skills` to `v0.3.2` (`c2eb6b5`) at registry 1.137.0 ([agent-plugins PR 166](https://github.com/product-on-purpose/agent-plugins/pull/166)), the day after it was released, and the line had named `v0.3.1`. The registry's listing description did not move, because it names no skill version.
 
 ## [0.3.2] - 2026-12-18
