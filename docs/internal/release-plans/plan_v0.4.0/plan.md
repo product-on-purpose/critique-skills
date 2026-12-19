@@ -115,9 +115,11 @@ Standing rules:
   that session.** A yes covers only the action it named.
 - **A change to what a shipped skill reports needs a version move.** This covers a prose edit to a
   `SKILL.md` or a `references/` file, and a `checks.py` change whose output on real input differs.
-  Moving a version needs new results in `bench/results/results.json`, because `scripts/gen-site.mjs`
-  shows only active-version cells. A version move therefore travels with the paid re-measure
-  (package P3), unless Gate G1 rules otherwise.
+  Moving a version needs figures for the new version: new results in
+  `bench/results/results.json`, or, since 2026-12-18, figures carried forward from the measured
+  version under [ADR 0044](../../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md),
+  when the scripted output on the measured documents and everything the model is given are
+  unchanged. A version move that fails that test still travels with a paid re-measure.
 - **Never merge or open a PR for `build/e69-gate-on-npm-toolkit`.** It is a backup branch.
 - **Never commit `_local/`.** Give every subagent an explicit model. Put multi-line scripts in a
   file. Pair every reference ID with a readable handle.
@@ -126,8 +128,8 @@ Standing rules:
 
 | Gate | Decision | Options and recommendation | Blocks |
 |---|---|---|---|
-| **G1** | Merge policy for a fix whose measured output is unchanged but whose output on real input differs (E85, [PR 150](https://github.com/product-on-purpose/critique-skills/pull/150)) | **A**, merge with no version move, as E84 did. **B**, hold it for P3's version move. Recommendation: **B**. It keeps the rule "a version label names one behaviour" simple, and P3 already moves the accessibility version, so B costs nothing extra. | E85's merge |
-| **G2** | Go for the shared paid re-measure | Run it once, after E80, E82, E85 and E86 are built and E96's cost estimate exists. Recommendation: yes, at that point, with the estimate in hand. | P3 and every skill version move |
+| **G1** | Merge policy for E85 ([PR 150](https://github.com/product-on-purpose/critique-skills/pull/150)) | **Ruled B on 2026-12-18, then superseded the same day by G2's option E**: E85 ships with a version move and carried figures. | Nothing now |
+| **G2** | Go for the shared paid re-measure | **Ruled E on 2026-12-18** ([ADR 0044](../../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)): no re-measure for E82, E85 and E86, whose scripted output on the measured documents is identical, so each ships with a patch version move and carried figures. E80 changes what every skill shows, so it alone still needs a re-measure, about 600 cells and 20 hours by E96's estimate, and that still needs the maintainer's go. | E80 |
 | **G3** | Release now, or with the skill fixes? **Ruled A on 2026-11-30**: v0.3.1 was cut that day. | **A**, cut v0.3.1 as soon as P1 lands, carrying E84, E87, E88 and the P1 guards. **B**, wait and ship everything as v0.4.0 after P3. Recommendation: **A**. Three Windows fixes are now waiting, which is a stronger case than E84 alone was when H1 was declined on 2026-11-16, and none of them adds a criterion, which ROADMAP's patch rule requires. | P4 |
 | **G4** | E89 (lanes that never assessed their input): the contract field | An ADR for contract 1.2.0. The candidate design is an `assessed: false` run field that the gate does not count as a pass. | P5's E89 |
 | **G5** | E92 and E93 (the HTML location scorer): may a rescore with no new model run move published figures? | Recommendation: yes, with every delta stated in the PR and in `bench/results/README.md`. | P6's E92 and E93 |
@@ -160,7 +162,7 @@ None of these changes a skill's findings. Take them in this order:
 
 **Stop point.** If Gate G3 is A, go to P4 after P1, then come back to P2.
 
-### P2. Skill fixes, built and held (needs Gate G1 for E85; the rest hold for P3)
+### P2. Skill fixes (E82, E85 and E86 ship under ADR 0044; E80 holds for a re-measure)
 
 Build each one fully, with tests and a golden fixture, then open its PR **unmerged**, labelled in the
 PR body "held for P3's version move". Before opening each PR, run the corpus comparison E85 used:
@@ -175,7 +177,7 @@ run the skill's scripted lane on every `git ls-files 'bench/corpus/**'` artifact
 | 4 | E80 (output-bound lane slots, ruled 2026-11-26) | [#157](https://github.com/product-on-purpose/critique-skills/issues/157) | Built and held: [PR 194](https://github.com/product-on-purpose/critique-skills/pull/194); corpus re-planned to fit, [PR 210](https://github.com/product-on-purpose/critique-skills/pull/210). Change `rank_and_bound` in `skills/_shared/envelope.py` (3 scripted slots, judged gets the rest, judged spare never flows back). Check `contract/validate.py`'s copy of the bound. Update `test_envelope.py` |
 | 5 | E91 (shared lane code), after E82 | [#164](https://github.com/product-on-purpose/critique-skills/issues/164) | Byte-identical output on every golden and example, in staged PRs. This one merges on the merge check, because output does not change. Test forms for E85's bug while the CSS code is in hand |
 
-### P3. One shared paid re-measure (needs Gate G2)
+### P3. One shared paid re-measure (needs Gate G2; since 2026-12-18 it covers E80 only)
 
 1. **E96 first** ([#169](https://github.com/product-on-purpose/critique-skills/issues/169)), free
    parts only: per-cell duration, the `--dry-run` estimate, `--artifacts` and `--criteria` filters
@@ -189,8 +191,9 @@ run the skill's scripted lane on every `git ls-files 'bench/corpus/**'` artifact
    - Move each skill's version, and edit the README skill shelf and its anchors by hand.
    - Add the run set to the variance command in `AGENTS.md`, regenerate `bench/results/results.json`
      and `bench/results/variance.json`, and check the consistency floors in ADR 0038.
-   - Land the `metadata.chain` frontmatter key with each version move, as the 2026-11-13 D6 ruling
-     says.
+   - Land the `metadata.chain` frontmatter key with the next measured version move, as the
+     2026-11-13 D6 ruling says. Adding it with a carried move would change what the model is given
+     ([ADR 0044](../../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)).
    - If G6 was ruled yes, E79's key move rides here too.
 4. **E83 phase 4** ([#159](https://github.com/product-on-purpose/critique-skills/issues/159)), the 7
    paid Sonnet flagship runs. It needs its own go, and it can share the dispatch day.
