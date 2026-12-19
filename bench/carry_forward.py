@@ -38,9 +38,6 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from skills._shared.artifact import Artifact  # noqa: E402
-from skills._shared.merge import run_script_checks  # noqa: E402
-
 CARRIED_PATH = ROOT / "bench" / "carried-forward.json"
 RESULTS_DIR = ROOT / "bench" / "results"
 CORPUS_DIR = ROOT / "bench" / "corpus"
@@ -95,10 +92,20 @@ def measured_documents(
     return sorted((index[h] for h in hashes), key=lambda p: p.as_posix())
 
 
+def run_script_checks(skill: str, artifact: Any, *, repo_root: Path = ROOT) -> list[Any]:
+    """The skill's own scripted lane, raw and unbounded. Imported here rather than at module load,
+    so `bench/report.py` can read the carried-forward mapping without importing the skills."""
+    from skills._shared.merge import run_script_checks as run
+
+    return run(skill, artifact, repo_root=repo_root)
+
+
 def scripted_fingerprint(skill: str, documents: list[Path], *, repo_root: Path = ROOT) -> str:
     """sha256 over the scripted lane's raw, unbounded findings on each document, in a canonical
     form: the document's hash, then its findings as sorted JSON. The path is left out, so a
     document that later moves under `_frozen/` keeps its fingerprint."""
+    from skills._shared.artifact import Artifact
+
     digest = hashlib.sha256()
     for path in documents:
         raw = path.read_bytes()
