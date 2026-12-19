@@ -788,7 +788,7 @@ test("the published floors are what the committed evidence says they are", () =>
   // Hard-coded for the same reason as 42/54/96: results.json changes only by a deliberate merge of
   // new run evidence, so a break here is the correct alarm that the site's headline worst-case
   // figures moved and every document quoting them needs re-reading.
-  const active = activeCut(loadResults().entries, activeVersionMap());
+  const active = activeCut(loadResults().entries, scoredVersionMap());
   const worst = (key) => Math.min(...active.map((e) => e[key].value));
   // bench-2026-10-28 (the E73 and E67 re-measure): consistency is critique-argument on haiku;
   // both precision floors are critique-usability on sonnet; recall is critique-usability on haiku.

@@ -26,10 +26,10 @@ freeform opinion. See `library.json` for the authoritative name, version, and ti
 
 - **Skills:** `critique-accessibility` (v0.2.1, 27 of WCAG 2.2's 55 A and AA criteria after E67;
   calibrated at v0.1.1 after P3 measurement, see ADR 0027 and ADR 0028; 0.2.1 carries 0.2.0's
-  measured figures under ADR 0044), `critique-argument`,
-  `critique-clarity`, `critique-docs`, `critique-forms`, `critique-microcopy`, `critique-usability`
-  (v0.1.1 each, the first version measured with E73's merge step running the scripted lane itself)
-  (all `skills/critique-*`, `active`).
+  measured figures under ADR 0044), `critique-argument` and `critique-clarity` (v0.1.2 each,
+  carrying their 0.1.1 figures under ADR 0044), `critique-docs`, `critique-forms`,
+  `critique-microcopy`, `critique-usability` (v0.1.1 each, the first version measured with E73's
+  merge step running the scripted lane itself) (all `skills/critique-*`, `active`).
   `critique-forms` was registered `experimental` until its ship verdict and moved to `active` on
   2026-10-06 (see [ADR 0036](docs/internal/decisions/0036-experimental-status-until-ship-verdict.md)
   and [ADR 0037](docs/internal/decisions/0037-critique-forms-ship-verdict.md)). A skill added after

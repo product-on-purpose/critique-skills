@@ -91,22 +91,22 @@ Reviews HTML pages and fragments (markdown where mappable) for contrast, alt tex
 
 ---
 
-### `critique-argument` · The Toulmin model · v0.1.1
+### `critique-argument` · The Toulmin model · v0.1.2
 
 Reviews argumentative prose (essays, proposals, position papers, recommendation memos, strategy docs, op-eds) for whether claim, grounds, warrant, backing, qualifier, and rebuttal are present, explicit, and actually hold together.
 
 **Try:** `check whether this proposal's argument actually holds together`
-**Not this skill:** prose readability or sentence mechanics, which is [`critique-clarity`](#critique-clarity--federal-plain-language--williams-style--v011).
+**Not this skill:** prose readability or sentence mechanics, which is [`critique-clarity`](#critique-clarity--federal-plain-language--williams-style--v012).
 [SKILL.md](skills/critique-argument/SKILL.md) · [full page](https://product-on-purpose.github.io/critique-skills/skills/critique-argument/)
 
 ---
 
-### `critique-clarity` · Federal Plain Language + Williams' *Style* · v0.1.1
+### `critique-clarity` · Federal Plain Language + Williams' *Style* · v0.1.2
 
 Reviews markdown or plain-text prose for readability, passive voice, sentence length, and nominalization density.
 
 **Try:** `give me a clarity pass on this memo before it goes out`
-**Not this skill:** whether an argument's claim is supported, which is [`critique-argument`](#critique-argument--the-toulmin-model--v011).
+**Not this skill:** whether an argument's claim is supported, which is [`critique-argument`](#critique-argument--the-toulmin-model--v012).
 [SKILL.md](skills/critique-clarity/SKILL.md) · [full page](https://product-on-purpose.github.io/critique-skills/skills/critique-clarity/)
 
 ---
@@ -116,7 +116,7 @@ Reviews markdown or plain-text prose for readability, passive voice, sentence le
 Reviews technical documentation pages and page trees in markdown for tutorial, how-to, reference, and explanation mode fit, plus heading structure, orphaned pages, cross-mode linking, and navigation-list length.
 
 **Try:** `does this documentation page match the mode it claims to be`
-**Not this skill:** prose quality inside a page, which is [`critique-clarity`](#critique-clarity--federal-plain-language--williams-style--v011).
+**Not this skill:** prose quality inside a page, which is [`critique-clarity`](#critique-clarity--federal-plain-language--williams-style--v012).
 [SKILL.md](skills/critique-docs/SKILL.md) · [full page](https://product-on-purpose.github.io/critique-skills/skills/critique-docs/)
 
 ---
@@ -159,8 +159,8 @@ Reviews HTML or markdown UI specs, wireframe write-ups, and page mockups for sys
 | Skill | Reviews | Rubric | Version |
 |---|---|---|---|
 | [`critique-accessibility`](skills/critique-accessibility/SKILL.md) | Reviews HTML pages and fragments (markdown where mappable) against 27 of the 55 WCAG 2.2 Level A and AA success criteria: contrast, alt text, heading hierarchy for screen readers, link text, input purpose, target size, orientation, focus visibility, status messages, and keyboard and screen-reader access. Judges conformance against WCAG, not an interface's general usability, flow, or controls (critique-usability covers that), or how much effort a form's fields cost to fill in on a phone (critique-forms covers that). | WCAG | 0.2.1 |
-| [`critique-argument`](skills/critique-argument/SKILL.md) | Reviews argumentative prose - essays, proposals, position papers, recommendation memos, strategy docs, and op-eds - against the Toulmin model of argument: whether the claim, grounds, warrant, backing, qualifier, and rebuttal are present, explicit, and actually hold together. Judges the argument's structure, not prose readability or sentence mechanics (critique-clarity covers that). | TOULMIN | 0.1.1 |
-| [`critique-clarity`](skills/critique-clarity/SKILL.md) | Reviews markdown or plain-text prose for clarity against the Federal Plain Language Guidelines and Williams' Style: readability, passive voice, sentence length, and nominalization density. Judges sentence- and passage-level readability, not whether an argument's claim is supported or its structure holds together (critique-argument covers that). | PLAIN, WILLIAMS | 0.1.1 |
+| [`critique-argument`](skills/critique-argument/SKILL.md) | Reviews argumentative prose - essays, proposals, position papers, recommendation memos, strategy docs, and op-eds - against the Toulmin model of argument: whether the claim, grounds, warrant, backing, qualifier, and rebuttal are present, explicit, and actually hold together. Judges the argument's structure, not prose readability or sentence mechanics (critique-clarity covers that). | TOULMIN | 0.1.2 |
+| [`critique-clarity`](skills/critique-clarity/SKILL.md) | Reviews markdown or plain-text prose for clarity against the Federal Plain Language Guidelines and Williams' Style: readability, passive voice, sentence length, and nominalization density. Judges sentence- and passage-level readability, not whether an argument's claim is supported or its structure holds together (critique-argument covers that). | PLAIN, WILLIAMS | 0.1.2 |
 | [`critique-docs`](skills/critique-docs/SKILL.md) | Reviews technical documentation pages and page trees written in markdown against the Diataxis framework: tutorial, how-to, reference, and explanation mode fit, plus heading structure, orphaned pages, cross-mode linking, and navigation-list length. | DIATAXIS | 0.1.1 |
 | [`critique-forms`](skills/critique-forms/SKILL.md) | Reviews the usability of HTML forms, meaning how easy they are to complete, especially on a phone: input types and mobile keyboards, autofill tokens, field widths, required and optional marking, password rules, button labels, and layout, against convergent research from Baymard, GOV.UK, web.dev, NN/g and others. Judges the cost of filling the form in from its markup, not WCAG conformance (critique-accessibility covers that), a whole interface's flow against Nielsen's heuristics (critique-usability covers that), or the wording of a form's error and validation messages, even as a list of strings (critique-microcopy covers that). | BAYMARD, GOOGLE, GOVUK, WHATWG, NNGROUP, ZUKO, WROBLEWSKI, SILVER, ALHARBI, PENZO, SPEERO, HUBSPOT, CXL, VENTUREHARBOUR, PASCHAL, DESIGNLAB | 0.1.1 |
 | [`critique-microcopy`](skills/critique-microcopy/SKILL.md) | Reviews error messages, empty states, and other short microcopy strings, including screens annotated with placement, container, timing, and behavior context, against NN/g's error-message guidelines: plain language, specificity, constructive next steps, neutral tone, and recovery grace. Judges the message text itself, not the surrounding screen's flow, controls, or confirmation behavior (critique-usability covers that), or a form's field types, autofill, and required-field marking (critique-forms covers that). | NNG-EM | 0.1.1 |
@@ -183,8 +183,8 @@ Receipts come before the claim, because that is the order that earns trust.
 | Skill | Recall, haiku | Recall, sonnet | Precision, haiku | Precision, sonnet | Versus rubric-free baseline |
 |---|---:|---:|---:|---:|---|
 | `critique-accessibility` 0.2.1 (measured on 0.2.0) | 0.936 | 0.945 | 0.904 | 0.646 | beats on both tiers |
-| `critique-argument` 0.1.1 | 0.800 | 0.850 | 0.582 | 0.493 | beats on both tiers |
-| `critique-clarity` 0.1.1 | 0.800 | 0.940 | 0.580 | 0.514 | beats on both tiers |
+| `critique-argument` 0.1.2 (measured on 0.1.1) | 0.800 | 0.850 | 0.582 | 0.493 | beats on both tiers |
+| `critique-clarity` 0.1.2 (measured on 0.1.1) | 0.800 | 0.940 | 0.580 | 0.514 | beats on both tiers |
 | `critique-docs` 0.1.1 | 0.885 | 1.000 | 0.821 | 0.938 | ties on both tiers |
 | `critique-forms` 0.1.1 | 0.905 | 0.943 | 0.430 | 0.352 | beats on both tiers |
 | `critique-microcopy` 0.1.1 | 0.840 | 0.947 | 0.829 | 0.910 | beats on haiku, no pass on sonnet |
