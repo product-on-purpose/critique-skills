@@ -153,6 +153,21 @@ python bench/run_bench.py --skills all --k 5 --dry-run
 Plans the entire grid and prints every cell it would run, **without calling any model or needing the
 CLI at all**. Useful for checking the wiring after changing a skill or the corpus.
 
+It then prints how long the grid should take, per skill and tier, because a paid dispatch is easier
+to approve with a cost on it (E96, bench ergonomics). The estimate is the median time of each
+(skill, tier, condition) cell in the committed runs: a cell's own `.duration.txt` record where one
+exists, and otherwise the gap between consecutive envelope timestamps in a `runs-dispatch-*`
+directory. Checked against the sixteen 2026-10-28 dispatches, each estimated without its own data,
+the median error was 11% and the total came within 2% of the real 1,215 minutes. The worst single
+dispatch was 80% over, so read one dispatch's figure as a rough guide and the total as the firmer
+one. It is time only: the harness records no token or dollar figure.
+
+To run part of a skill's grid, name artifacts with `--artifacts clarity-005,clarity-006`, or
+criteria with `--criteria PLAIN-JARGON`, which keeps only artifacts that plant a defect under one
+of them and so runs no clean control. A narrowed run records its filters in
+`harness-provenance.txt` and scores into its own `--out-dir`, so it cannot be pooled as, or written
+over, a full grid's results.
+
 ### What is still true about the numbers
 
 The published figures came from a live multi-agent workflow, not from this harness, and
@@ -169,7 +184,8 @@ than the hand-assembled prompt did while the deterministic scripted lane holds s
 ### Invocation
 
 ```
-python bench/run_bench.py [--skills all] [--k 5] [--tiers ""] [--dry-run] [--out-dir PATH]
+python bench/run_bench.py [--skills all] [--k 5] [--tiers ""] [--artifacts IDS] [--criteria IDS]
+                           [--dry-run] [--out-dir PATH]
 ```
 
 | Flag | Meaning |
@@ -177,7 +193,9 @@ python bench/run_bench.py [--skills all] [--k 5] [--tiers ""] [--dry-run] [--out
 | `--skills` | Comma-separated skill names, or `all`. Resolved against `library.json` |
 | `--k` | Repeats per (skill, artifact, tier) cell. The published grid used 5 |
 | `--tiers` | Comma-separated tier aliases. Blank means the pinned tiers from `measurement-manifest.json` |
-| `--dry-run` | Plan and print the grid; import nothing, call nothing, require no key |
+| `--artifacts` | Comma-separated artifact ids. Blank runs every artifact of each selected skill |
+| `--criteria` | Comma-separated criterion ids. Runs only artifacts that plant one of them, so no clean control |
+| `--dry-run` | Plan and print the grid and a time estimate; import nothing, call nothing, require no key |
 | `--out-dir` | Where new records are written. Never implied, always chosen by the caller |
 
 ### Where its inputs come from
@@ -195,7 +213,12 @@ Nothing is hardcoded. The grid is derived from what the repository already decla
 ### Safety properties worth knowing
 
 - **It never touches existing evidence.** `bench/results/runs*/` is immutable. The harness never
-  reads those files and never writes to that directory; new records go to `--out-dir`.
+  writes to those directories; new records go to `--out-dir`. The one reader is `--dry-run`'s time
+  estimate, which reads their envelope timestamps and `.duration.txt` records and changes nothing.
+- **Every cell records its own time.** Beside each envelope path the harness writes
+  `<cell>.json.duration.txt`, the cell's wall time in seconds, staging and retries included. A failed
+  cell gets one too, because a failure still spends the time. Like the `.attempts.txt` record, it
+  ends in `.txt` so no envelope reader counts it.
 - **It never hands the skill the live repository.** Each skill run loads a fresh copy of the plugin
   with no `bench/` and no `examples` directory. The skill under test therefore cannot read an
   answer key, and it cannot write into the repository it is measuring. A run that modifies or

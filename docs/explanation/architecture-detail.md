@@ -103,7 +103,7 @@ that are actually there, how many does a skill recover, and how repeatably?**
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#eef2ff','primaryBorderColor':'#c7d2fe','lineColor':'#6366f1','fontFamily':'system-ui, sans-serif'}}}%%
 flowchart LR
-  gen["bench/generator<br/>deterministic, seeded"]:::det --> corpus["28 artifacts<br/>+ ground-truth manifests"]:::data
+  gen["bench/generator<br/>deterministic, seeded"]:::det --> corpus["30 artifacts<br/>+ ground-truth manifests"]:::data
   corpus --> staging["staging copy<br/>manifests stripped"]:::data
   staging --> runs["measurement grid<br/>k=5, two pinned tiers,<br/>skill + baseline"]:::run
   runs --> env["1,477 run envelopes<br/>immutable"]:::data
@@ -117,7 +117,7 @@ flowchart LR
   classDef out fill:#eef2ff,stroke:#818cf8,color:#312e81
 ```
 
-In text: a deterministic seeded generator produces 28 scored corpus artifacts with ground-truth manifests
+In text: a deterministic seeded generator produces 30 scored corpus artifacts with ground-truth manifests
 recording every planted defect. A staging copy with the manifests stripped is what runners see. The
 measurement grid runs each artifact five times per model tier, in both a skill condition and a
 frozen generic-prompt baseline condition. 1,477 immutable run envelopes are committed across every run

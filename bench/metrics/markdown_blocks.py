@@ -2,12 +2,16 @@
 (normative)"). Used to resolve locations against `markdown-prose` and
 `markdown-tree` artifacts.
 
-This is the scoring side of a contract the generator's own
-`bench/generator/markdown.py` asserts against at build time by re-parsing
-its own rendered output with this same rule (bench/generator/README.md,
-"round-trip check"): the two must never disagree about where a paragraph
-or heading falls. If this file's behavior ever needs to change, the
-generator's copy of the rule needs the same change first.
+This module is the normative definition. `bench/generator/blockparse.py` is a
+deliberately independent re-implementation the generator uses to check its own
+addresses at build time (bench/generator/README.md, "round-trip check"), and
+it must agree with this file on every document. The two are kept separate so
+one bug is unlikely to be mirrored in the other, and
+`bench/tests/test_block_parser_parity.py` is the differential test that stops
+them drifting (E95). A fenced code block follows the CommonMark fence rule: it
+closes only on a line of the same character, at least as long as the opener,
+carrying nothing else but trailing whitespace. If this file's behavior ever
+needs to change, change blockparse.py to match and extend that test.
 """
 
 from __future__ import annotations
@@ -16,6 +20,7 @@ import re
 from dataclasses import dataclass
 
 _FENCE = re.compile(r"^ {0,3}(```|~~~)")
+_FENCE_RUN = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 _INDENTED_CODE = re.compile(r"^(?: {4}|\t)")
 _ATX_HEADING = re.compile(r"^(#{1,6})(?:\s+(.*?)\s*#*\s*)?$")
 _LIST = re.compile(r"^(?:[-*+] |[0-9]+[.)] )")
@@ -79,13 +84,37 @@ def _classify(lines: tuple[str, ...]) -> tuple[str, int | None, str | None]:
     return "paragraph", None, None
 
 
+def _fence_open(line: str) -> tuple[str, int] | None:
+    """(fence_char, run_length) when `line` opens a fenced code block."""
+    m = _FENCE_RUN.match(line)
+    if not m:
+        return None
+    run = m.group(1)
+    return run[0], len(run)
+
+
+def _fence_closes(line: str, fence_char: str, fence_len: int) -> bool:
+    """True when `line` closes a fence opened with `fence_char` x `fence_len`:
+    up to 3 leading spaces, then a run of the same character at least as long
+    as the opener, then only whitespace. A fence-looking line of the other
+    character, a shorter run, or a run followed by text does not close it."""
+    m = _FENCE_RUN.match(line)
+    if not m:
+        return False
+    run = m.group(1)
+    if run[0] != fence_char or len(run) < fence_len:
+        return False
+    return line[m.end():].strip(" \t") == ""
+
+
 def parse_blocks(text: str) -> tuple[Block, ...]:
     """Split `text` into blocks per bench/README.md's normative rule.
 
     Blocks are maximal runs of non-blank lines separated by blank lines,
     except that a fenced code block (opened by ``` or ~~~, after up to 3
     leading spaces) runs to its closing fence regardless of blank lines
-    inside it.
+    inside it. The closing fence must use the opener's character and be at
+    least as long; an unclosed fence runs to the end of the document.
     """
     raw_lines = text.split("\n")
     n = len(raw_lines)
@@ -96,11 +125,13 @@ def parse_blocks(text: str) -> tuple[Block, ...]:
             i += 1
             continue
         start = i
-        if _FENCE.match(raw_lines[i]):
+        opener = _fence_open(raw_lines[i])
+        if opener is not None:
+            fence_char, fence_len = opener
             j = i + 1
             closed_at: int | None = None
             while j < n:
-                if _FENCE.match(raw_lines[j]):
+                if _fence_closes(raw_lines[j], fence_char, fence_len):
                     closed_at = j
                     break
                 j += 1

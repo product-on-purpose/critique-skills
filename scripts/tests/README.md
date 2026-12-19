@@ -16,6 +16,14 @@ Python half.
 - `audit.test.mjs` - the dependency audit's dated exceptions: an unexcused high advisory fails, an
   exception excuses only the advisory it names and gates again on its expiry date, a dependent
   package is not counted as a second advisory, and every committed exception lasts at most 31 days.
+- `check-tag-on-main.test.mjs` - the tag-on-main release guard (E106), against a real temporary git
+  repository with a `main` branch and an unmerged side branch, each tagged: the tag on `main` passes,
+  the tip of `main` passes, the side-branch tag fails, the same tag passes once its branch is merged,
+  and an unresolvable `main` or commit exits 2 rather than passing. Cases from an adversarial
+  review: a tag named `origin/main` cannot stand in for the remote branch, the no-argument call
+  `release.yml` makes fails on a detached checkout of an off-main tag, `--tag` fails when the
+  checkout is not the tagged commit, an annotated tag is peeled, and a ref starting with `-` is
+  refused rather than read as a git option.
 - `check-release-versions.test.mjs` - the release tag-vs-manifest version guard: passes when every
   manifest, including the two prose-pinned files, agrees with the tag, fails (and still reports
   every file) when one disagrees, fails naming both prose files when they are stale, fails on a
@@ -88,6 +96,11 @@ Python half.
   without it exiting the process. Also the edit-link guard's tracked-ness check: a target that exists
   on disk but is gitignored must fail, because an edit link points at GitHub where only tracked files
   exist.
+- `check-stale-checkpoints.test.mjs` - the stale version-promise sweep: a past-due promise warns
+  with path, line, phrase and both versions, a future one does not, "until version X" and a missing
+  patch parse, an allowlisted phrase is excused wherever it sits in the file, an empty-reason entry
+  is an error, an unused entry is reported, `--strict` exits 1 only on an unallowlisted finding, and
+  a missing `library.json` exits 2.
 - `check-readme-figures.test.mjs` - the front-door envelope-count guard: every figure shape it
   claims to cover (prose, the badge value, the badge alt text), the disagreement path, the
   refuse-on-an-empty-tree precondition, a missing document, and a live check that the shipped

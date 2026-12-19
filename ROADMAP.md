@@ -16,7 +16,9 @@ This is a public statement of sequence, not a schedule. It says what shipped, wh
 
 ---
 
-## Now: v0.3.0
+## Now: v0.3.1
+
+v0.3.1 is a patch release. It carries three Windows fixes, gate exit codes that no longer mistake a usage error for a quality failure, and faster checks on large documents. No skill version or criterion changed. The rest of this section describes v0.3.0, which it patches.
 
 v0.3.0 makes the revision loop an invokable workflow, `critique-revision-loop`, and moves the finding contract to 1.1.0. The merge step now runs each skill's scripted checks itself, `critique-accessibility` checks 27 of the 55 WCAG 2.2 Level A and AA criteria, and every skill was re-measured on both pinned tiers before its version moved. `CHANGELOG.md` carries the detail.
 
