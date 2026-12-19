@@ -5,6 +5,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.3.2] - 2026-12-18
+
+A patch release that fixes three scripted checks, cut on the maintainer's go of 2026-12-18. Four skill versions move: `critique-accessibility` to 0.2.1 (E85), `critique-clarity` and `critique-argument` to 0.1.2 (E82), and `critique-microcopy` to 0.1.2 (E86). No criterion was added. Each moved version carries its predecessor's measured figures under [ADR 0044](docs/internal/decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md), because its scripted output on every document the benchmark scored is unchanged; microcopy's carry is a recorded exception, because its new `SKILL.md` paragraph is read by the model. E80 (output-bound lane slots) is not in this release: it changes what every skill shows and waits for a paid re-measure.
+
 ### Added
 
 - **A skill version can carry its predecessor's measured figures when nothing the benchmark sees has changed.** [ADR 0044](docs/internal/decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md), ruled by the maintainer on 2026-12-18. A version move needed a paid re-measure, because the site shows only the shipped version's figures, even when the scripted output on every benchmark document was identical and the re-measure could only reproduce it. A version may now show the measured version's figures, labelled with that version, when two things hold: the scripted output on the exact documents those figures were scored on is unchanged, and nothing the model is given has changed. `bench/carried-forward.json` records each carry with three fingerprints (the scripted output on the measured documents, raw and bounded; what the model is given; and the shared scoring pipeline that builds every scored envelope), `bench/tests/test_carried_forward.py` recomputes them on every CI run, and `scripts/gen-site.mjs` applies the mapping in all three of its version filters. No figure in `results.json` or any envelope changes.
