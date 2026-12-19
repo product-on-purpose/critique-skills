@@ -121,6 +121,28 @@ def test_a_prose_edit_moves_the_model_inputs_fingerprint(tmp_path: Path) -> None
     )
 
 
+def test_the_model_inputs_fingerprint_orders_references_the_same_on_every_platform(tmp_path: Path) -> None:
+    """Case-sensitive string order, so Windows and Linux agree: CI failed on Linux once because
+    Windows sorted `severity-anchors.md` before `WCAG.md` and Linux did not."""
+    import hashlib
+
+    _fake_skill(tmp_path, "Body.")
+    refs = tmp_path / "skills" / "critique-x" / "references"
+    (refs / "R.md").unlink()
+    (refs / "WCAG.md").write_text("Upper.\n", encoding="utf-8")
+    (refs / "severity-anchors.md").write_text("Lower.\n", encoding="utf-8")
+    skill_md = (tmp_path / "skills" / "critique-x" / "SKILL.md").read_text(encoding="utf-8")
+    digest = hashlib.sha256()
+    for name, text in [
+        ("SKILL.md", cf._without_version_line(skill_md)),
+        ("references/WCAG.md", "Upper.\n"),
+        ("references/severity-anchors.md", "Lower.\n"),
+        ("agents/critique-critic.md", "Critic.\n"),
+    ]:
+        digest.update(name.encode("utf-8") + b"\0" + text.encode("utf-8") + b"\0")
+    assert cf.model_inputs_fingerprint("critique-x", repo_root=tmp_path) == digest.hexdigest()
+
+
 def test_the_scripted_fingerprint_depends_on_the_findings(tmp_path: Path, monkeypatch) -> None:
     doc = tmp_path / "a.md"
     doc.write_text("Text.\n", encoding="utf-8")

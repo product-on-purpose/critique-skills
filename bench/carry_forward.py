@@ -146,8 +146,10 @@ def model_inputs_fingerprint(skill: str, *, repo_root: Path = ROOT) -> str:
     parts = [("SKILL.md", _without_version_line((skill_dir / "SKILL.md").read_text(encoding="utf-8")))]
     references = skill_dir / "references"
     if references.is_dir():
-        for path in sorted(p for p in references.rglob("*") if p.is_file()):
-            parts.append((path.relative_to(skill_dir).as_posix(), path.read_text(encoding="utf-8")))
+        # Sorted as POSIX strings, never as Path objects: Windows compares paths case-insensitively,
+        # so `severity-anchors.md` and `WCAG.md` swap places and the fingerprint differs by platform.
+        for rel in sorted(p.relative_to(skill_dir).as_posix() for p in references.rglob("*") if p.is_file()):
+            parts.append((rel, (skill_dir / rel).read_text(encoding="utf-8")))
     parts.append((CRITIC_PATH.as_posix(), (repo_root / CRITIC_PATH).read_text(encoding="utf-8")))
     digest = hashlib.sha256()
     for name, text in parts:
