@@ -30,6 +30,9 @@ import {
   generate,
   loadResults,
   activeCut,
+  scoreVersions,
+  carryFor,
+  loadCarried,
   isBaseline,
   tierOf,
   countText,
@@ -730,6 +733,11 @@ function activeVersionMap() {
   return new Map(loadSkills().map((skill) => [skill.name, skill.version]));
 }
 
+/** The version whose measured figures each shipped skill shows: its own, or a carried one (ADR 0044). */
+function scoredVersionMap() {
+  return scoreVersions(activeVersionMap(), loadCarried());
+}
+
 test("loadResults reads the committed benchmark file and its provenance", () => {
   const results = loadResults();
   // 72 since E63 pooled the seven older dispatch directories (14 overall-lane entries) on 2026-10-29.
@@ -741,7 +749,7 @@ test("loadResults reads the committed benchmark file and its provenance", () => 
 
 test("activeCut drops the baseline and every superseded version, and nothing else", () => {
   const results = loadResults();
-  const active = activeCut(results.entries, activeVersionMap());
+  const active = activeCut(results.entries, scoredVersionMap());
   assert.equal(active.length, 14);
   assert.ok(active.every((e) => !isBaseline(e)), "no baseline row survives the cut");
   // Since bench-2026-10-28 every skill has a superseded version in the dataset. Each must stay
@@ -845,14 +853,24 @@ test("the receipts page carries every measured cell, the data, and the enhancer"
 test("every skill page carries its own active version's measured rows, and no other", () => {
   generate({ quiet: true });
   const results = loadResults();
+  const scored = scoredVersionMap();
+  const carried = loadCarried();
   for (const skill of loadSkills()) {
     const page = readFileSync(
       resolve(REPO_ROOT, `site/src/content/docs${outputPathFor(skill.route)}`),
       "utf8",
     );
+    const measuredVersion = scored.get(skill.name);
     const expected = results.entries.filter(
-      (e) => e.skill === skill.name && e.skill_version === skill.version,
+      (e) => e.skill === skill.name && e.skill_version === measuredVersion,
     );
+    // ADR 0044: a carried version's strip names the version that measured it.
+    if (carryFor(skill.name, activeVersionMap(), carried)) {
+      assert.ok(
+        page.includes(`Measured on version ${measuredVersion}, and carried forward to version ${skill.version}`),
+        `${skill.name} strip does not say its figures were carried`,
+      );
+    }
     assert.ok(expected.length > 0, `${skill.name} has no measured cell`);
     assert.match(page, /## What it measured/, `${skill.name} stat strip`);
     for (const entry of expected) {
@@ -863,7 +881,7 @@ test("every skill page carries its own active version's measured rows, and no ot
     }
     // A page headed v0.1.1 must not carry a v0.1.0 row.
     const superseded = results.entries.filter(
-      (e) => e.skill === skill.name && e.skill_version !== skill.version,
+      (e) => e.skill === skill.name && e.skill_version !== measuredVersion,
     );
     for (const entry of superseded) {
       const strip = page.slice(page.indexOf("## What it measured"), page.indexOf("## Elsewhere"));
@@ -940,4 +958,43 @@ test("the site's own root docs are all routed", () => {
   }
   // README.md is deliberately NOT routed: the landing page is a different document (route map 5.1).
   assert.ok(!routes.has("README.md"), "README.md must not be generated into the site");
+});
+
+
+// ADR 0044: a skill version that carries an earlier version's measured figures.
+
+test("scoreVersions maps a carried skill to its measured version and leaves the rest", () => {
+  const active = new Map([
+    ["critique-a", "0.1.2"],
+    ["critique-b", "0.3.0"],
+  ]);
+  const carried = [
+    { skill: "critique-a", version: "0.1.2", measured_version: "0.1.1" },
+    { skill: "critique-b", version: "0.2.9", measured_version: "0.2.8" },
+  ];
+  const scored = scoreVersions(active, carried);
+  assert.equal(scored.get("critique-a"), "0.1.1");
+  assert.equal(scored.get("critique-b"), "0.3.0", "an entry for a version that does not ship is ignored");
+  assert.equal(active.get("critique-a"), "0.1.2", "the active map is not mutated");
+});
+
+test("carryFor finds only the entry for the version that ships", () => {
+  const active = new Map([["critique-a", "0.1.2"]]);
+  const entry = { skill: "critique-a", version: "0.1.2", measured_version: "0.1.1" };
+  assert.equal(carryFor("critique-a", active, [entry]), entry);
+  assert.equal(carryFor("critique-a", new Map([["critique-a", "0.1.3"]]), [entry]), undefined);
+});
+
+test("activeCut over the carried map keeps the measured version's cells in the floors", () => {
+  const results = loadResults();
+  const active = activeVersionMap();
+  const committed = loadCarried();
+  const scored = scoreVersions(active, committed);
+  // Carry one more skill, on top of whatever the committed file already carries.
+  const [skill, measured] = [...scored.entries()].find(([name]) => !committed.some((e) => e.skill === name));
+  const carried = [...committed, { skill, version: "99.0.0", measured_version: measured }];
+  const moved = new Map(active).set(skill, "99.0.0");
+  const cut = activeCut(results.entries, scoreVersions(moved, carried));
+  assert.ok(cut.some((e) => e.skill === skill && e.skill_version === measured), "carried cells stay in the floors");
+  assert.equal(cut.length, activeCut(results.entries, scored).length);
 });

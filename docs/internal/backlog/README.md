@@ -103,10 +103,13 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**17 items depend on nothing and can start today.** Derived from each item's own
-`Depends on` field rather than asserted, and regenerated whenever an item closes. E80, E82, E85 and
-E86 change what a shipped skill reports, so each needs a version move and a paid re-measure before
-it ships, and E94's measurement needs a paid run.
+**15 items depend on nothing and can start today.** Derived from each item's own
+`Depends on` field rather than asserted, and regenerated whenever an item closes. E80 changes what
+every shipped skill reports on the benchmark, so it needs a version move and a paid re-measure
+before it ships. A fix whose benchmark output is unchanged ships with a version move that carries
+its predecessor's figures instead
+([ADR 0044](../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)). E94's
+measurement needs a paid run.
 
 | ID | Item | Size | Release |
 |---|---|---|---|
@@ -118,11 +121,9 @@ it ships, and E94's measurement needs a paid run.
 | E79 | Decide whether SKILL.md's top-level checks and rubric_sources keys should move for portability | M | unscheduled |
 | E80 | Decide whether the output bound should rank scripted findings ahead of judged ones (ruled 2026-11-26; build next) | M | unscheduled |
 | E82 | critique-clarity's scripted lane reads markdown tables as prose | M | unscheduled |
-| E85 | critique-accessibility reads a `background:` shorthand holding `var()` as no background | S | unscheduled |
 | E86 | critique-microcopy grades a document that is not in its format | M | unscheduled |
 | E91 | Move the code the seven scripted lanes copy into skills/_shared | M | unscheduled |
 | E94 | Band the false-positive rate on clean artifacts | M | unscheduled |
-| E96 | Bench ergonomics: per-cell duration, a cost estimate, narrower runs, and a stale manifest | M | unscheduled |
 | E97 | A readable gate report for CI | M | unscheduled |
 | E99 | A helper for writing disposition logs | S | unscheduled |
 | E102 | Measure whether a no-model "template tell" detector scores on the corpus | M | unscheduled |

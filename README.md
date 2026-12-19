@@ -81,7 +81,7 @@ Every figure below is location-level, both pinned model tiers, k=5, against a se
 <!-- skill-shelf:start -->
 <!-- Hand-authored cards: name, rubric, version, one-line scope, a prompt to try, and the boundary against the sibling skill. NO MEASURED FIGURES LIVE HERE. They are in the generated scoreboard above and on each skill's own page, and a third hand-typed copy is exactly the drift this README is being rebuilt to remove. The real generated skill-catalog pair is kept below, collapsed. -->
 
-### `critique-accessibility` · WCAG 2.2 AA · v0.2.0
+### `critique-accessibility` · WCAG 2.2 AA · v0.2.1
 
 Reviews HTML pages and fragments (markdown where mappable) for contrast, alt text, heading hierarchy, link text, and keyboard and screen-reader access. It checks 27 of WCAG 2.2's 55 Level A and AA success criteria, so a clean report is not a conformance claim.
 
@@ -126,7 +126,7 @@ Reviews technical documentation pages and page trees in markdown for tutorial, h
 Reviews HTML forms for how easy they are to complete, especially on a phone: input types and mobile keyboards, autofill tokens, field widths, required and optional marking, password rules, button labels, and layout.
 
 **Try:** `check how easy this sign-up form is to fill in on a phone`
-**Not this skill:** WCAG conformance, which is [`critique-accessibility`](#critique-accessibility--wcag-22-aa--v020); the wording of error and validation messages, which is [`critique-microcopy`](#critique-microcopy--nng-error-message-guidelines--v011).
+**Not this skill:** WCAG conformance, which is [`critique-accessibility`](#critique-accessibility--wcag-22-aa--v021); the wording of error and validation messages, which is [`critique-microcopy`](#critique-microcopy--nng-error-message-guidelines--v011).
 [SKILL.md](skills/critique-forms/SKILL.md) · [full page](https://product-on-purpose.github.io/critique-skills/skills/critique-forms/)
 
 ---
@@ -146,7 +146,7 @@ Reviews error messages, empty states, and other short microcopy strings for plai
 Reviews HTML or markdown UI specs, wireframe write-ups, and page mockups for system status, user control and exits, consistency, error prevention, recognition over recall, and minimalist design. Static specs and mockups, **not** live running applications.
 
 **Try:** `run a heuristic evaluation on this wireframe spec`
-**Not this skill:** error and empty-state wording, which is [`critique-microcopy`](#critique-microcopy--nng-error-message-guidelines--v011); accessibility conformance, which is [`critique-accessibility`](#critique-accessibility--wcag-22-aa--v020).
+**Not this skill:** error and empty-state wording, which is [`critique-microcopy`](#critique-microcopy--nng-error-message-guidelines--v011); accessibility conformance, which is [`critique-accessibility`](#critique-accessibility--wcag-22-aa--v021).
 [SKILL.md](skills/critique-usability/SKILL.md) · [full page](https://product-on-purpose.github.io/critique-skills/skills/critique-usability/)
 <!-- skill-shelf:end -->
 
@@ -158,7 +158,7 @@ Reviews HTML or markdown UI specs, wireframe write-ups, and page mockups for sys
 
 | Skill | Reviews | Rubric | Version |
 |---|---|---|---|
-| [`critique-accessibility`](skills/critique-accessibility/SKILL.md) | Reviews HTML pages and fragments (markdown where mappable) against 27 of the 55 WCAG 2.2 Level A and AA success criteria: contrast, alt text, heading hierarchy for screen readers, link text, input purpose, target size, orientation, focus visibility, status messages, and keyboard and screen-reader access. Judges conformance against WCAG, not an interface's general usability, flow, or controls (critique-usability covers that), or how much effort a form's fields cost to fill in on a phone (critique-forms covers that). | WCAG | 0.2.0 |
+| [`critique-accessibility`](skills/critique-accessibility/SKILL.md) | Reviews HTML pages and fragments (markdown where mappable) against 27 of the 55 WCAG 2.2 Level A and AA success criteria: contrast, alt text, heading hierarchy for screen readers, link text, input purpose, target size, orientation, focus visibility, status messages, and keyboard and screen-reader access. Judges conformance against WCAG, not an interface's general usability, flow, or controls (critique-usability covers that), or how much effort a form's fields cost to fill in on a phone (critique-forms covers that). | WCAG | 0.2.1 |
 | [`critique-argument`](skills/critique-argument/SKILL.md) | Reviews argumentative prose - essays, proposals, position papers, recommendation memos, strategy docs, and op-eds - against the Toulmin model of argument: whether the claim, grounds, warrant, backing, qualifier, and rebuttal are present, explicit, and actually hold together. Judges the argument's structure, not prose readability or sentence mechanics (critique-clarity covers that). | TOULMIN | 0.1.1 |
 | [`critique-clarity`](skills/critique-clarity/SKILL.md) | Reviews markdown or plain-text prose for clarity against the Federal Plain Language Guidelines and Williams' Style: readability, passive voice, sentence length, and nominalization density. Judges sentence- and passage-level readability, not whether an argument's claim is supported or its structure holds together (critique-argument covers that). | PLAIN, WILLIAMS | 0.1.1 |
 | [`critique-docs`](skills/critique-docs/SKILL.md) | Reviews technical documentation pages and page trees written in markdown against the Diataxis framework: tutorial, how-to, reference, and explanation mode fit, plus heading structure, orphaned pages, cross-mode linking, and navigation-list length. | DIATAXIS | 0.1.1 |
@@ -182,7 +182,7 @@ Receipts come before the claim, because that is the order that earns trust.
 
 | Skill | Recall, haiku | Recall, sonnet | Precision, haiku | Precision, sonnet | Versus rubric-free baseline |
 |---|---:|---:|---:|---:|---|
-| `critique-accessibility` 0.2.0 | 0.936 | 0.945 | 0.904 | 0.646 | beats on both tiers |
+| `critique-accessibility` 0.2.1 (measured on 0.2.0) | 0.936 | 0.945 | 0.904 | 0.646 | beats on both tiers |
 | `critique-argument` 0.1.1 | 0.800 | 0.850 | 0.582 | 0.493 | beats on both tiers |
 | `critique-clarity` 0.1.1 | 0.800 | 0.940 | 0.580 | 0.514 | beats on both tiers |
 | `critique-docs` 0.1.1 | 0.885 | 1.000 | 0.821 | 0.938 | ties on both tiers |

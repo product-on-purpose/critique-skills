@@ -2262,7 +2262,10 @@ and the repository did not have.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A fix changes what a shipped skill reports, so it needs a version move
   and a re-measure of `critique-accessibility`.
-- **Rank at intake:** unranked (added 2026-11-16). **Status:** open; built 2026-11-29 and held in PR 150 for Gate G1.
+- **Rank at intake:** unranked (added 2026-11-16). **Status:** closed 2026-12-18. Merged in PR 150
+  with `critique-accessibility` moved to 0.2.1, which carries 0.2.0's measured figures under ADR
+  0044 (carry scores forward when the benchmark sees no change): the scripted output on the five
+  documents 0.2.0 was scored on is identical, and nothing the model is given changed.
 - **Tracked as:** issue #160 (filed 2026-11-29).
 
 ## E86 - critique-microcopy grades a document that is not in its format
@@ -2540,7 +2543,23 @@ the session's local research notes.
   offers, which is unchecked.
 - **Blocks:** Nothing
 - **Depends on:** Nothing for the free parts. Confirming the CLI's cost fields needs one paid cell.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** free parts done 2026-12-18; the
+  CLI's cost fields stay open, because confirming them needs one paid cell, which P3's re-measure
+  can supply.
+  - Every cell writes `<cell>.json.duration.txt`, failed cells included.
+  - `--dry-run` prints a time estimate from committed history (`bench/estimate.py`): the duration
+    records where they exist, and otherwise the gaps between envelope timestamps in `runs-dispatch-*`
+    directories. Estimating each of the sixteen 2026-10-28 dispatches without its own data gave a
+    median error of 11% and a total within 2% of the real 1,215 minutes.
+  - `--artifacts` and `--criteria` narrow a run. A narrowed run names its filters in its provenance
+    and scores into its own `--out-dir`, so it cannot overwrite `bench/results/results.json`.
+  - **The manifest half was revised, not done as written.** `measurement-manifest.json` is the
+    staging record of p3-2026-07-31, which `bench/corpus/_frozen/README.md` and ADR 0023 cite as left
+    unchanged on purpose, so its date, versions and corpus hash describe that run alone. Its one live
+    field is `models[]`, which `run_bench.py` reads to choose what to call.
+    `bench/tests/test_measurement_manifest.py` holds that field to the model ids of the newest
+    run set in `results.json`. Whether each run set should get its own current manifest is the
+    maintainer's call.
 - **Tracked as:** issue #169 (filed 2026-11-29).
 
 ## E97 - A readable gate report for CI
