@@ -1052,6 +1052,7 @@ and the repository did not have.
 - **Rank at intake:** 38 of 64. **Status:** backlog (recorded 2026-09-11).
 - **Ruled 2026-10-15 by the maintainer:** moves to v0.3.0 at the v0.2.0 cut. The v0.2.0 exit gate,
   re-cut on 2026-09-14, never named this item, and the release does not wait on it.
+- **Tracked as:** issue #151 (filed 2026-11-29).
 
 ## E39 - Record the CLAUDE_CODE_OAUTH_TOKEN retention decision and a rotation procedure
 
@@ -1167,6 +1168,7 @@ and the repository did not have.
   concept on an unmerged branch, which cannot meet a gate condition worded as a measured feature,
   so the condition left the v0.3.0 exit gate and the release became v0.4.0+. The Change and Done
   text above describes the full build, which is what v0.4.0+ would still have to deliver.
+- **Tracked as:** issue #152 (filed 2026-11-29).
 
 ## E46 - Sync the samples-corpus THREAD_PROFILES placeholders from pm-skills
 
@@ -1191,6 +1193,7 @@ and the repository did not have.
 - **Blocks:** Nothing
 - **Depends on:** E1 and E5 (sentinel), 46
 - **Rank at intake:** 47 of 64. **Status:** backlog (recorded 2026-09-11).
+- **Tracked as:** issue #153 (filed 2026-11-29).
 
 ## E48 - Begin disposition telemetry (acceptance rate per criterion)
 
@@ -1205,6 +1208,7 @@ and the repository did not have.
 - **Rank at intake:** 48 of 64. **Status:** backlog (recorded 2026-09-11).
 - **Spec:** [E48's spec (disposition telemetry)](../release-plans/_unassigned/E48_disposition-telemetry/spec.md),
   ruled 2026-10-30, not built.
+- **Tracked as:** issue #154 (filed 2026-11-29).
 
 ## E49 - Write one real tutorial for the empty Diataxis Tutorials quadrant
 
@@ -1361,6 +1365,7 @@ and the repository did not have.
 - **Blocks:** Nothing
 - **Depends on:** Telemetry signal from E48 and later
 - **Rank at intake:** 61 of 64. **Status:** backlog (recorded 2026-09-11).
+- **Tracked as:** issue #155 (filed 2026-11-29).
 
 ## E58 - Scope the remaining domain waves once the survey lands
 
@@ -1397,6 +1402,7 @@ and the repository did not have.
 - **Blocks:** Nothing
 - **Depends on:** The shared family docs preset landing (outside this repo)
 - **Rank at intake:** 64 of 64. **Status:** backlog (recorded 2026-09-11).
+- **Tracked as:** issue #156 (filed 2026-11-29).
 
 ## E61 - Rule the site lockfile version spread against the family baseline
 
@@ -2085,8 +2091,9 @@ and the repository did not have.
   the ADR were both read.
 - **Blocks:** Nothing
 - **Depends on:** Nothing
-- **Rank at intake:** unranked (added 2026-11-04). **Status:** open; ruled 2026-11-26, build not
-  started.
+- **Rank at intake:** unranked (added 2026-11-04). **Status:** open; ruled 2026-11-26, built
+  2026-11-30 and held for P3 in PR 194, with ADR 0043. Measuring it found that three scripted
+  slots make 7 planted corpus defects unemittable, which needs a decision before the re-measure.
 - **Ruled 2026-11-26 by the maintainer: give each lane its own slots below severity 3.** The
   ruling rejected two alternatives. Keeping the lane-blind rule fixes neither failure. Ranking
   scripted ahead of judged makes the scripted lane deterministic but guarantees E54's failure,
@@ -2106,6 +2113,7 @@ and the repository did not have.
   re-measure on both tiers. Each of those needs the maintainer's go. E82 (non-prose markdown read
   as prose) also needs a version move and a re-measure, so the two can share one dispatch, as E73
   and E67 did on 2026-10-28.
+- **Tracked as:** issue #157 (filed 2026-11-29).
 
 ## E81 - Record how many attempts each skill cell took
 
@@ -2180,7 +2188,9 @@ and the repository did not have.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A fix changes what a shipped skill reports, so it needs a version move
   and a paid re-measure of `critique-clarity`, and of `critique-argument` under the widened scope.
-- **Rank at intake:** unranked (added 2026-11-15). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-15). **Status:** open; built 2026-11-30 as a draft, PR 199, which an adversarial review found eight bugs in
+  (listed in the PR). Rework comes before it is held for P3.
+- **Tracked as:** issue #158 (filed 2026-11-29).
 
 ## E83 - Best-in-class worked examples for every skill
 
@@ -2204,6 +2214,7 @@ and the repository did not have.
 - **Rank at intake:** unranked (added 2026-11-15). **Status:** open; phases 1 and 2 done 2026-11-15; phases 3 and 3b done 2026-11-16 for six skills, with microcopy's source and criterion 4 ruled on 2026-11-26, recorded in [E83's pre-screen record](../release-plans/_unassigned/E83_best-in-class-examples/phase-3-prescreen.md).
 - **Plan:** [E83's plan (best-in-class examples)](../release-plans/_unassigned/E83_best-in-class-examples/plan.md),
   drafted 2026-11-15; all eight decisions ruled 2026-11-15, every recommendation accepted.
+- **Tracked as:** issue #159 (filed 2026-11-29).
 
 ## E84 - Scripted lanes crash on Windows when a finding holds a non-cp1252 character
 
@@ -2251,7 +2262,8 @@ and the repository did not have.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A fix changes what a shipped skill reports, so it needs a version move
   and a re-measure of `critique-accessibility`.
-- **Rank at intake:** unranked (added 2026-11-16). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-16). **Status:** open; built 2026-11-29 and held in PR 150 for Gate G1.
+- **Tracked as:** issue #160 (filed 2026-11-29).
 
 ## E86 - critique-microcopy grades a document that is not in its format
 
@@ -2271,7 +2283,9 @@ and the repository did not have.
   behaviour; the remedy (refuse, or report unreadable) is the maintainer's call.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A fix changes what a shipped skill reports, so it needs a version move.
-- **Rank at intake:** unranked (added 2026-11-16). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-16). **Status:** open; built 2026-11-30 and held for P3 in PR 195. It reports out-of-format input as
+  unreadable with zero findings, the plan's default; the remedy is still the maintainer's call.
+- **Tracked as:** issue #161 (filed 2026-11-29).
 
 ## Intake: build brainstorm, 2026-11-29
 
@@ -2333,7 +2347,14 @@ the session's local research notes.
   validator; reported for stdin.
 - **Blocks:** E100 (a Windows CI leg)
 - **Depends on:** Nothing. No version moves: in-format UTF-8 input reads the same.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-29. A new
+  `contract/textio.py` reads contract documents as UTF-8, or as UTF-16 when a byte-order mark says
+  so, and reads stdin by bytes instead of through the console code page. The validator,
+  `merge.py` (`--findings` and stdin) and `revision_loop.py` use it. An artifact is still refused
+  when it is UTF-16, because its hash covers its bytes and the critic reads the file itself, but
+  the message now names UTF-16 and says to save as UTF-8. `skills/_shared/tests/test_read_encoding.py`
+  forces `PYTHONIOENCODING=cp1252` on the merge step's stdin; five of its seven tests failed before
+  the change.
 
 ## E89 - A lane passes the gate on input it never assessed
 
@@ -2356,6 +2377,7 @@ the session's local research notes.
 - **Depends on:** A maintainer ruling on the contract field, through an ADR, because it is a contract
   1.2.0 change. Output on in-format input does not change.
 - **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Tracked as:** issue #162 (filed 2026-11-29).
 
 ## E90 - critique-clarity and critique-microcopy slow down sharply on large inputs
 
@@ -2374,7 +2396,19 @@ the session's local research notes.
   timings; inferred for the cause.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A pure speed fix needs no version move.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30. The cause was not in
+  either skill. `cProfile` showed the time in `jsonschema`'s pairwise `equal()`: the contract schema
+  puts `uniqueItems: true` on `findings`, and jsonschema compares every pair of objects, so
+  validating thousands of findings was quadratic. `contract/validate.py` now extends the validator
+  with a hash-based `uniqueItems` that answers "all distinct" in linear time and hands any array
+  with a possible duplicate to the stock keyword, so it can never pass an array the stock check
+  fails, and error text is unchanged. Clarity on 1.5 MB went from 12.9 s to 2.1 s, and microcopy
+  from 40 s to 2.7 s; the reported 6.7 MB and 100 s figures were not reproduced. The output of both
+  skills on 89 in-repo artifacts was byte-identical before and after.
+  `contract/tests/test_unique_items_linear.py` checks 17 arrays against the stock keyword and times
+  8000 findings at about 0.03 s, against about 59 s before; two lane-level timing guards at 1.5 MB
+  have a 30 s bound.
+- **Tracked as:** issue #163 (filed 2026-11-29).
 
 ## E91 - Move the code the seven scripted lanes copy into skills/_shared
 
@@ -2396,6 +2430,7 @@ the session's local research notes.
 - **Depends on:** Nothing. No version moves if output is byte-identical. E82's shared prose-view
   helper covers the `_parse_blocks` copies, so do E82 first or together.
 - **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Tracked as:** issue #164 (filed 2026-11-29).
 
 ## E92 - The bench's HTML location scorer cannot read line-number anchors
 
@@ -2418,6 +2453,7 @@ the session's local research notes.
 - **Depends on:** A maintainer ruling that published location figures may move through a rescore
   with no new model run. No paid run is needed.
 - **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Tracked as:** issue #165 (filed 2026-11-29).
 
 ## E93 - The HTML scorer credits a location for a bare word that happens to be an element id
 
@@ -2436,6 +2472,7 @@ the session's local research notes.
 - **Blocks:** Nothing
 - **Depends on:** The same ruling as E92. Do both in one rescore.
 - **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Tracked as:** issue #166 (filed 2026-11-29).
 
 ## E94 - Band the false-positive rate on clean artifacts
 
@@ -2455,6 +2492,7 @@ the session's local research notes.
 - **Depends on:** Nothing to build. The measurement needs a small paid run, which needs the
   maintainer's go. New corpus artifacts leave every existing cell's figures unchanged.
 - **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Tracked as:** issue #167 (filed 2026-11-29).
 
 ## E95 - The bench's scorer and generator split markdown blocks differently
 
@@ -2472,7 +2510,16 @@ the session's local research notes.
 - **Size:** S. **Release:** unscheduled. **Category:** measurement. **Confidence:** reported.
 - **Blocks:** A corpus that seeds tables, fences or lists
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30. The scorer,
+  `bench/metrics/markdown_blocks.py`, is normative, as `bench/README.md` already said. It now closes
+  a fence only on the opener's character, at least as long as the opener, with nothing after it but
+  whitespace, and an unclosed fence runs to the end. The generator's `bench/generator/blockparse.py`
+  was fixed in three places to match: a block ends at its closing fence, a closing fence may carry
+  trailing whitespace, and a list marker needs a space. `bench/tests/test_block_parser_parity.py`
+  runs both parsers over 45 documents; 17 of its 91 cases failed before. No published figure moved:
+  the corpus still verifies byte-identical, and the variance command with `--committed` reproduces
+  all 288 cell-metrics of `results.json` exactly.
+- **Tracked as:** issue #168 (filed 2026-11-29).
 
 ## E96 - Bench ergonomics: per-cell duration, a cost estimate, narrower runs, and a stale manifest
 
@@ -2493,7 +2540,24 @@ the session's local research notes.
   offers, which is unchecked.
 - **Blocks:** Nothing
 - **Depends on:** Nothing for the free parts. Confirming the CLI's cost fields needs one paid cell.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** free parts done 2026-12-18; the
+  CLI's cost fields stay open, because confirming them needs one paid cell, which P3's re-measure
+  can supply.
+  - Every cell writes `<cell>.json.duration.txt`, failed cells included.
+  - `--dry-run` prints a time estimate from committed history (`bench/estimate.py`): the duration
+    records where they exist, and otherwise the gaps between envelope timestamps in `runs-dispatch-*`
+    directories. Estimating each of the sixteen 2026-10-28 dispatches without its own data gave a
+    median error of 11% and a total within 2% of the real 1,215 minutes.
+  - `--artifacts` and `--criteria` narrow a run. A narrowed run names its filters in its provenance
+    and scores into its own `--out-dir`, so it cannot overwrite `bench/results/results.json`.
+  - **The manifest half was revised, not done as written.** `measurement-manifest.json` is the
+    staging record of p3-2026-07-31, which `bench/corpus/_frozen/README.md` and ADR 0023 cite as left
+    unchanged on purpose, so its date, versions and corpus hash describe that run alone. Its one live
+    field is `models[]`, which `run_bench.py` reads to choose what to call.
+    `bench/tests/test_measurement_manifest.py` holds that field to the model ids of the newest
+    run set in `results.json`. Whether each run set should get its own current manifest is the
+    maintainer's call.
+- **Tracked as:** issue #169 (filed 2026-11-29).
 
 ## E97 - A readable gate report for CI
 
@@ -2511,6 +2575,7 @@ the session's local research notes.
 - **Blocks:** A GitHub Action that wraps the scripted lanes (not filed)
 - **Depends on:** Nothing. Free.
 - **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Tracked as:** issue #170 (filed 2026-11-29).
 
 ## E98 - Build the version-bump script the version manifest promises
 
@@ -2528,7 +2593,18 @@ the session's local research notes.
 - **Size:** S to M. **Release:** unscheduled. **Category:** tooling. **Confidence:** verified.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30.
+  `scripts/bump-version.mjs <X.Y.Z> [--dry-run]` rewrites every entry in
+  `scripts/lib/version-manifest.mjs` in place: the top-level `version` of each JSON file, and every
+  pin a prose entry's pattern captures. It then reads each entry back. It never touches the contract
+  version or a skill version, and a deep comparison fails the run if any other JSON value moved. In
+  a scratch worktree, a real bump to 0.3.1 followed by `check-release-versions.mjs v0.3.1` passed.
+  That run also showed that `INDEX.md`, which is generated, shows the version, so the tool says to
+  run `npm run gen` next. Eleven tests are in `scripts/tests/bump-version.test.mjs`. Three of them
+  come from an adversarial review: a misspelled flag such as `--dryrun` is a usage error (it had
+  been ignored, which turned a dry run into a live bump), `--root` with no directory is a usage
+  error, and a write that fails part way restores the files already written.
+- **Tracked as:** issue #171 (filed 2026-11-29).
 
 ## E99 - A helper for writing disposition logs
 
@@ -2547,6 +2623,7 @@ the session's local research notes.
 - **Blocks:** Nothing; it lowers E48's cost
 - **Depends on:** Nothing. Free.
 - **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Tracked as:** issue #172 (filed 2026-11-29).
 
 ## E100 - Run the user-facing CI jobs on Windows and a second Python version
 
@@ -2562,8 +2639,15 @@ the session's local research notes.
 - **Size:** M. **Release:** unscheduled. **Category:** ci. **Confidence:** reported; Windows-only
   test failures may need triage, which is why it is M.
 - **Blocks:** Nothing
-- **Depends on:** E87 (gate exit codes) and E88 (read-side encoding), so the new leg starts green.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Depends on:** Nothing now. It waited on E87 (gate exit codes) and E88 (read-side encoding), so
+  the new leg would start green, and both closed on 2026-11-29.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30. `unit-python` and
+  `smoke` each run three legs: `ubuntu-latest` and `windows-latest` on Python 3.12, and
+  `ubuntu-latest` on Python 3.14, with bash as the shell on every leg. All six legs passed on their
+  first CI run, so no Windows-only failure needed triage. `ci-ok` still depends on every job, and
+  the required-check count it stands in for grew from fourteen to eighteen. `release.yml` stays on
+  one Linux runner, because a release publishes and does not test platforms.
+- **Tracked as:** issue #173 (filed 2026-11-29).
 
 ## E101 - Guard the claims SECURITY.md and CONTRIBUTING.md make by hand
 
@@ -2582,4 +2666,172 @@ the session's local research notes.
 - **Size:** S. **Release:** unscheduled. **Category:** ci. **Confidence:** verified for the job list.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. Free.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30.
+  `scripts/tests/test_shipped_code_claims.py` parses every shipped Python file under `skills/` and
+  `contract/` with `ast` and fails on a `subprocess` or network import, `eval`, `exec`,
+  `__import__`, or an `os` call that starts a process; no violation exists today. A seventh `gen --check` section,
+  `scripts/lib/contributing-jobs.mjs`, holds the job names between new `ci-jobs` markers in
+  `CONTRIBUTING.md` to `ci.yml`; the list now names all nine jobs. The committed-file test failed
+  on the old `CONTRIBUTING.md`.
+- **Tracked as:** issue #174 (filed 2026-11-29).
+
+## Intake: the rest of the build brainstorm, 2026-11-29
+
+E102 through E108 are the brainstorm candidates the first filing left out. The maintainer asked the
+same day for an issue for every build candidate, and the backlog rule is that an item is recorded
+here first, so they enter now. The same Confidence vocabulary applies: **verified**, **reported** or
+**inferred**. They are lower value or less certain than E87 to E101, and none is ranked.
+
+## E102 - Measure whether a no-model "template tell" detector scores on the corpus
+
+- **Target:** a new script under `bench/` and the html domain generators in `bench/generator/domains/`
+- **Change:** 80 to 94% of the lines in each html corpus artifact are byte-identical to a sibling
+  artifact, and the lines that differ hold most of the seeded defects. A detector that reports only
+  "what differs from the siblings" may score well without applying any rubric. Done: that detector is
+  scored by the real scorer, its recall is published beside the baseline's, and if it is high the
+  generator varies its skeletons until it is not.
+- **Why:** if the corpus gives its defects away, a skill's recall partly measures diffing, not
+  critique.
+- **Evidence:** the agent's probes (reported): unique lines carried the defect for 19 of 22
+  accessibility, 16 of 21 forms and 6 of 7 usability defects, a loose upper-bound proxy.
+- **Derives from:** the 2026-11-29 build brainstorm (bench surface).
+- **Size:** M. **Release:** unscheduled. **Category:** measurement. **Confidence:** reported; the
+  proxy is crude and nobody has shown a model exploits it.
+- **Blocks:** E103 (held-out corpus), which should not inherit the same templates
+- **Depends on:** Nothing to measure. Regenerating the corpus would need a paid re-measure.
 - **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Tracked as:** issue #175 (filed 2026-11-29).
+
+## E103 - A seed-disjoint, held-out corpus for one confirmatory run per release
+
+- **Target:** `bench/generator/rng.py` (one `CORPUS_SEED`), a locked second corpus directory,
+  `bench.yml`, `bench/results/README.md`
+- **Change:** `critique-accessibility` was calibrated after measuring it on the same corpus that
+  publishes its score, and the corpus comes from one seed. Done: a second corpus from a different
+  seed, generated, locked and committed, excluded from default grids and from calibration, and run
+  once per release as a confirmatory measurement that `results.json` labels separately.
+- **Why:** tuning against the artifacts that produce the published number can overstate it.
+- **Evidence:** `rng.py:15` and the calibration history in AGENTS.md, ADR 0027 and ADR 0028
+  (reported); no held-out split is named anywhere in the bench docs (reported).
+- **Derives from:** the 2026-11-29 build brainstorm (bench surface).
+- **Size:** L. **Release:** unscheduled. **Category:** measurement. **Confidence:** reported.
+- **Blocks:** Nothing
+- **Depends on:** E102 first, so the held-out set is not templated the same way. Each confirmatory
+  run is paid and needs the maintainer's go.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Tracked as:** issue #176 (filed 2026-11-29).
+
+## E104 - A composite GitHub Action that runs the scripted lanes in CI
+
+- **Target:** a new root `action.yml`, `docs/how-to/gate-in-ci.md`, `examples/recipes/gate-in-ci.md`
+- **Change:** gating in CI today takes checkout, setup-python, a pip install and `PYTHONPATH`, and
+  the docs leave "how the envelope gets produced" to the reader. Done: one
+  `uses: product-on-purpose/critique-skills@<tag>` step with `skill`, `paths` and `threshold`
+  inputs runs `checks.py --gate` on each path, with no model call and no token, and a smoke workflow
+  proves exit 2 on `examples/accessibility/artifact.html` and exit 0 on a clean file.
+- **Why:** the scripted lane is the one path that needs no model and no secret, and it is the path
+  the docs never offer.
+- **Evidence:** `docs/how-to/gate-in-ci.md:15-22` and `examples/recipes/gate-in-ci.md:40-44`
+  (reported); `checks.py --gate` on the accessibility example exits 2 with no model call (reported).
+- **Derives from:** the 2026-11-29 build brainstorm (adoption surface).
+- **Size:** M. **Release:** unscheduled. **Category:** distribution. **Confidence:** high on the
+  mechanics, medium on demand.
+- **Blocks:** Nothing
+- **Depends on:** E97 (readable gate report), so a failing step says why. E87 is done. A released
+  tag to pin.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Tracked as:** issue #177 (filed 2026-11-29).
+
+## E105 - A baseline (ratchet) gate that fails only on new scripted findings
+
+- **Target:** `contract/validate.py` or `skills/_shared/gate.py` (`--baseline <envelope>`), reusing
+  `compare()` in `skills/_shared/revision_loop.py`, and `docs/how-to/gate-in-ci.md`
+- **Change:** an existing page with one known severity-3 finding can never pass `--threshold 0`, and
+  the only workaround is a count threshold, which hides a new defect behind an old one. Done: a
+  baseline gate fails only on scripted findings absent from a stored baseline, matched on criterion
+  and normalized evidence, with a fixture pair that exits 0 and 2.
+- **Why:** it lets a team adopt the gate on a page that is not clean yet.
+- **Evidence:** `gate-in-ci.md`'s "Threshold configuration" offers only a count (reported).
+- **Derives from:** the 2026-11-29 build brainstorm (adoption surface).
+- **Size:** M. **Release:** unscheduled. **Category:** contract. **Confidence:** low to medium; the
+  demand is inferred, and how stable scripted evidence stays across edits is untested.
+- **Blocks:** Nothing
+- **Depends on:** Nothing. Scripted lane only, because judged locations are not stable.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Tracked as:** issue #178 (filed 2026-11-29).
+
+## E106 - A release guard that requires the tag to sit on main
+
+- **Target:** `.github/workflows/release.yml`, a small script under `scripts/` with a test
+- **Change:** `release.yml` checks that the tag equals every version manifest and re-runs the suite,
+  but nothing checks where the tag points, so a `v*` tag pushed from an unmerged branch would
+  publish a release. Done: before publishing, the workflow fails unless the tagged commit is an
+  ancestor of `origin/main`, with a test of the script.
+- **Why:** a release is the one action here that publishes to every installer.
+- **Evidence:** `release.yml:41-115` has no ancestry check (reported). Whether a repository ruleset
+  already blocks such a tag was not checked.
+- **Derives from:** the 2026-11-29 build brainstorm (contract and CI surface).
+- **Size:** S. **Release:** unscheduled. **Category:** ci. **Confidence:** medium.
+- **Blocks:** Nothing
+- **Depends on:** Nothing. Free.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30.
+  `scripts/check-tag-on-main.mjs --tag "${GITHUB_REF_NAME}"` is `release.yml`'s first guard. It
+  fails unless the checkout is the pushed tag's commit and that commit is an ancestor of
+  `refs/remotes/origin/main`, and the checkout now uses `fetch-depth: 0`. A missing `origin/main`
+  fails rather than passes. Twelve tests run against a real temporary repository. Five of them come
+  from an adversarial review: a tag named `origin/main` cannot stand in for the branch, the CI
+  invocation itself is exercised, and refs starting with `-` are refused. Not covered, and noted in
+  AGENTS.md: a writer who means to bypass it, because a tag runs its own commit's `release.yml`.
+  Repository rulesets on `v*` tags would cover that, and they are the maintainer's setting.
+- **Tracked as:** issue #179 (filed 2026-11-29).
+
+## E107 - Sweep for "until" and "before" version promises that are past due
+
+- **Target:** a new `scripts/check-stale-checkpoints.mjs`, an allowlist, a test
+- **Change:** forward-looking promises outlive the release they name, and the backlog's third
+  structural finding is that release time never sweeps them. Done: a script scans `ROADMAP.md`, the
+  ADRs, the release plans and `docs/explanation/` for "until vX", "before vX" and "not before vX"
+  and warns when X is at or below `library.json`'s version, with a reviewed allowlist for the
+  historical ones. It starts as a warning, not a gate.
+- **Why:** each stale promise found so far was found by re-reading, not by a check.
+- **Evidence:** `ROADMAP.md:186` said telemetry "does not begin until v0.3.0" after v0.3.0 shipped
+  (verified, and fixed 2026-11-29); ADR 0028:129 and `v0.2.0-shape-options.md:76` (reported).
+- **Derives from:** the 2026-11-29 build brainstorm (contract and CI surface).
+- **Size:** M. **Release:** unscheduled. **Category:** tooling. **Confidence:** medium; some matches
+  are historical and need the allowlist.
+- **Blocks:** Nothing
+- **Depends on:** Nothing. Free.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30.
+  `scripts/check-stale-checkpoints.mjs` scans ROADMAP.md, the ADRs, the release plans and
+  `docs/explanation/` for "until", "before" and "not before" followed by `vX.Y(.Z)` or "version
+  X.Y", and warns when that version is at or below `library.json`'s. It runs as a warning-only
+  section of `node scripts/check.mjs` and as `npm run check:stale`; `--strict` exits 1. Its
+  allowlist, `scripts/stale-checkpoints-allowlist.json`, keys on the phrase rather than the line and
+  rejects an empty reason. The first run found three matches, all historical text in an ADR and a
+  release plan, and each is allowlisted with its reason. ROADMAP.md and `docs/explanation/` had
+  none. A phrase wrapped across two lines is missed. Nine tests are in
+  `scripts/tests/check-stale-checkpoints.test.mjs`.
+- **Tracked as:** issue #180 (filed 2026-11-29).
+
+## E108 - Dependabot for the pinned Actions, pip and npm
+
+- **Target:** a new `.github/dependabot.yml`
+- **Change:** SECURITY.md says the pinned Actions are "bumped deliberately", and nothing prompts the
+  bump. Done: weekly update pull requests for `github-actions`, pip, and npm at the root and in
+  `site/`, unless repository settings already enable it, in which case this item closes as moot.
+- **Why:** a pin nobody is reminded to move becomes a pin on a known-vulnerable version.
+- **Evidence:** `.github/` holds only `workflows/` (verified 2026-11-27). Repository settings were
+  not checked.
+- **Derives from:** the 2026-11-29 build brainstorm (contract and CI surface).
+- **Size:** S. **Release:** unscheduled. **Category:** ci. **Confidence:** low to medium, for that
+  reason.
+- **Blocks:** Nothing
+- **Depends on:** Nothing. Free.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-11-30. Not moot: `gh api
+  .../vulnerability-alerts` returned 204 (alerts on), but no `.github/dependabot.yml` existed and
+  Dependabot security updates are disabled, so no update PR was ever opened.
+  `.github/dependabot.yml` now opens one grouped weekly PR each for `github-actions`, pip, npm at
+  the root and npm in `site/`, at most two open per entry. `TOOLKIT_REF` is a checkout `ref:` input
+  Dependabot cannot read, so it stays a manual bump. Turning on security updates is a repository
+  setting left to the maintainer. SECURITY.md says all of this.
+- **Tracked as:** issue #181 (filed 2026-11-29).

@@ -10,6 +10,10 @@ to be mirrored in the other; if they ever disagree, generation fails rather
 than publishing a corpus whose ground truth the scorer cannot resolve. The
 `bench/metrics` module owns the normative definition for scoring; this
 module is the generator's own copy of the rule, used only to check itself.
+
+`bench/metrics/markdown_blocks.py` is normative; this file must agree with it
+on every document. `bench/tests/test_block_parser_parity.py` is the
+differential test that enforces that (E95).
 """
 
 from __future__ import annotations
@@ -50,7 +54,7 @@ def _closes_fence(line: str, fence_char: str, fence_len: int) -> bool:
         return False
     if not stripped.startswith(fence_char * fence_len):
         return False
-    return stripped.rstrip(fence_char) == ""
+    return stripped.rstrip(" \t").rstrip(fence_char) == ""
 
 
 def _split_into_raw_blocks(text: str) -> list[list[str]]:
@@ -69,6 +73,10 @@ def _split_into_raw_blocks(text: str) -> list[list[str]]:
             current.append(line)
             if _closes_fence(line, fence_char, fence_len):
                 in_fence = False
+                # A fenced block ends at its closing fence; the next line
+                # starts a new block (matches the normative parser).
+                blocks.append(current)
+                current = []
             continue
         if _is_blank(line):
             if current:
@@ -87,7 +95,7 @@ def _split_into_raw_blocks(text: str) -> list[list[str]]:
     return blocks
 
 
-_LIST_RE = re.compile(r"^(?:[-*+][ \t]|[0-9]+[.)][ \t])")
+_LIST_RE = re.compile(r"^(?:[-*+] |[0-9]+[.)] )")
 _HTML_BLOCK_START_RE = re.compile(r"^<[A-Za-z/!]")
 
 

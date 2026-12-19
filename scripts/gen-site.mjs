@@ -625,6 +625,41 @@ export function activeCut(entries, activeVersions) {
   );
 }
 
+const CARRY_ADR = `${GH_BLOB}/docs/internal/decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md`;
+
+/**
+ * ADR 0044: skill versions that show an earlier version's measured figures. A missing file means
+ * nothing is carried. `bench/tests/test_carried_forward.py` re-checks every entry on every CI run.
+ */
+export function loadCarried() {
+  const path = join(ROOT, "bench", "carried-forward.json");
+  if (!existsSync(path)) return [];
+  const entries = readJson(path).entries;
+  return Array.isArray(entries) ? entries : [];
+}
+
+/**
+ * Skill name to the version whose measured figures represent what library.json ships: the active
+ * version itself, or the measured version a carried-forward entry names for it. Every version
+ * filter in this file goes through this map, so a carried skill never shows a blank page and never
+ * shows its figures unlabelled.
+ *
+ * @param {Map<string,string>} activeVersions
+ * @param {object[]} carried
+ */
+export function scoreVersions(activeVersions, carried) {
+  const out = new Map(activeVersions);
+  for (const entry of carried) {
+    if (activeVersions.get(entry.skill) === entry.version) out.set(entry.skill, entry.measured_version);
+  }
+  return out;
+}
+
+/** The carried-forward entry that applies to this skill's active version, or undefined. */
+export function carryFor(skill, activeVersions, carried) {
+  return carried.find((entry) => entry.skill === skill && activeVersions.get(skill) === entry.version);
+}
+
 /** Short tier label from a pinned model id, e.g. "claude-haiku-4-5-20251001" -> "haiku". */
 export function tierOf(entry) {
   const match = entry.model.match(/(haiku|sonnet|opus|fable)/i);
@@ -919,7 +954,7 @@ function criterionList(ids) {
  * Carries the version badge read from library.json, the rubric provenance table with citation
  * URLs, both criterion lanes, and boundary links to the sibling skills its own description names.
  */
-function generateSkillPage(skill, index, skills, routes, measured) {
+function generateSkillPage(skill, index, skills, routes, measured, carry) {
   const siblings = skills
     .filter((other) => other.name !== skill.name && skill.description.includes(other.name))
     .map((other) => `[${other.name}](${BASE}${other.route})`);
@@ -979,7 +1014,9 @@ function generateSkillPage(skill, index, skills, routes, measured) {
     sections.push(
       "## What it measured",
       "",
-      `Version ${skill.version}, from the committed benchmark. Every ratio carries the counts behind it, and [the receipts](${BASE}${RECEIPTS_ROUTE}) carries every cell, the floors, and the frozen generic-prompt baseline to compare against.`,
+      carry
+        ? `Measured on version ${carry.measured_version}, and carried forward to version ${skill.version} because nothing the benchmark sees changed between them ([ADR 0044](${CARRY_ADR})).${carry.exception ? ` Carried by exception: ${carry.exception}` : ""} Every ratio carries the counts behind it, and [the receipts](${BASE}${RECEIPTS_ROUTE}) carries every cell, the floors, and the frozen generic-prompt baseline to compare against.`
+        : `Version ${skill.version}, from the committed benchmark. Every ratio carries the counts behind it, and [the receipts](${BASE}${RECEIPTS_ROUTE}) carries every cell, the floors, and the frozen generic-prompt baseline to compare against.`,
       "",
       "| Tier | Artifacts | Recall (location) | Precision (location) | Consistency | Clean false positives |",
       "|---|---:|---|---|---|---|",
@@ -1279,9 +1316,11 @@ function filterControl(id, filterKey, label, values) {
  * puts the location-level and criterion-level cuts in one row instead of forty rows apart, and it
  * leads with the floors rather than the highs.
  */
-function generateReceiptsExplorer(results, activeVersions, routes) {
+function generateReceiptsExplorer(results, activeVersions, routes, carried = []) {
   const { entries, runSet, generatedAt, resultsVersion } = results;
-  const active = activeCut(entries, activeVersions);
+  // `scored` maps each skill to the version whose figures represent what ships (ADR 0044).
+  const scored = scoreVersions(activeVersions, carried);
+  const active = activeCut(entries, scored);
   const sorted = [...entries].sort(
     (a, b) =>
       a.skill.localeCompare(b.skill) ||
@@ -1301,7 +1340,8 @@ function generateReceiptsExplorer(results, activeVersions, routes) {
           ? entry
           : acc,
     );
-    const where = `${worst.skill} ${worst.skill_version}, ${tierOf(worst)}`;
+    const carry = carryFor(worst.skill, activeVersions, carried);
+    const where = `${worst.skill} ${worst.skill_version}${carry ? ` (carried to ${carry.version})` : ""}, ${tierOf(worst)}`;
     return `| ${label} | **${valueText(key, worst[key])}** | ${countText(worst[key], key)} | ${where} |`;
   });
 
@@ -1327,7 +1367,9 @@ function generateReceiptsExplorer(results, activeVersions, routes) {
     .join("\n");
 
   const bodyRows = sorted.map((entry) => {
-    const retired = !isBaseline(entry) && activeVersions.get(entry.skill) !== entry.skill_version;
+    const retired = !isBaseline(entry) && scored.get(entry.skill) !== entry.skill_version;
+    const carry = isBaseline(entry) ? undefined : carryFor(entry.skill, activeVersions, carried);
+    const carriedTo = carry && carry.measured_version === entry.skill_version ? carry.version : null;
     const className = isBaseline(entry) ? "receipts-baseline" : retired ? "receipts-retired" : "";
     const attrs = [
       `data-skill="${escapeHtml(entry.skill)}"`,
@@ -1340,7 +1382,7 @@ function generateReceiptsExplorer(results, activeVersions, routes) {
       ...METRICS.map(({ key }) => `data-${key}="${entry[key].value}"`),
     ].join(" ");
     const cells = [
-      `<th scope="row">${escapeHtml(entry.skill)}${retired ? " <em>(superseded)</em>" : ""}</th>`,
+      `<th scope="row">${escapeHtml(entry.skill)}${retired ? " <em>(superseded)</em>" : ""}${carriedTo ? ` <em>(carried to ${escapeHtml(carriedTo)})</em>` : ""}</th>`,
       `<td>${escapeHtml(entry.skill_version)}</td>`,
       `<td>${escapeHtml(tierOf(entry))}</td>`,
       `<td>${escapeHtml(entry.domain)}</td>`,
@@ -1479,6 +1521,8 @@ export function generate({ quiet = false } = {}) {
   const routes = buildRouteMap(skills);
   const skillSources = new Set(skills.map((skill) => skill.path));
   const activeVersions = new Map(skills.map((skill) => [skill.name, skill.version]));
+  const carried = loadCarried();
+  const scored = scoreVersions(activeVersions, carried);
   const files = [];
   const unresolved = [];
 
@@ -1506,14 +1550,16 @@ export function generate({ quiet = false } = {}) {
   }
   skills.forEach((skill, index) => {
     // Each skill page gets only its own ACTIVE version's cells. A page headed v0.1.1 carrying a
-    // v0.1.0 row would be the exact drift the receipts page exists to make impossible.
+    // v0.1.0 row would be the exact drift the receipts page exists to make impossible. The one
+    // exception is a version ADR 0044 carries forward, and its page says so in the same sentence.
     const measured = results.entries
-      .filter((e) => e.skill === skill.name && e.skill_version === skill.version)
+      .filter((e) => e.skill === skill.name && e.skill_version === scored.get(skill.name))
       .sort((a, b) => tierOf(a).localeCompare(tierOf(b)));
-    files.push(generateSkillPage(skill, index, skills, routes, measured));
+    const carry = carryFor(skill.name, activeVersions, carried);
+    files.push(generateSkillPage(skill, index, skills, routes, measured, carry));
   });
   files.push(generateCriteriaExplorer(skills));
-  files.push(generateReceiptsExplorer(results, activeVersions, routes));
+  files.push(generateReceiptsExplorer(results, activeVersions, routes, carried));
 
   if (unresolved.length > 0) {
     // Left unchanged in the output rather than guessed at, so the W6 rendered-link guard fails

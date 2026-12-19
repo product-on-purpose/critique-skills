@@ -331,9 +331,22 @@ def test_a_finding_decided_twice_is_refused():
 
 
 def test_a_non_utf8_file_is_a_usage_error(tmp_path: Path):
+    # cp1252 bytes with no byte-order mark. UTF-16 with a byte-order mark is read since E88
+    # (test_read_encoding.py), so it no longer stands in for "not UTF-8".
+    latin = tmp_path / "latin.json"
+    latin.write_bytes('{"run": {"skill": "café"}}'.encode("cp1252"))
+    assert rl.main(["stop-check", "--envelope", str(latin)]) == rl.EXIT_USAGE
+
+
+def test_a_utf16_file_with_a_byte_order_mark_is_read(tmp_path: Path, capsys):
+    """E88: Windows PowerShell 5.1's `>` redirect writes UTF-16. The document is read, so the
+    failure reported is the contract's, not an encoding error."""
     u16 = tmp_path / "u16.json"
     u16.write_text('{"run": {}}', encoding="utf-16")
-    assert rl.main(["stop-check", "--envelope", str(u16)]) == rl.EXIT_USAGE
+    rl.main(["stop-check", "--envelope", str(u16)])
+    err = capsys.readouterr().err
+    assert "not UTF-8" not in err
+    assert "is not contract-valid" in err
 
 
 def test_brief_envelope_reference_is_in_contract_order():

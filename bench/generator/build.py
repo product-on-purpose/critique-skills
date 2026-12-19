@@ -26,7 +26,9 @@ from bench.generator.rng import CORPUS_SEED, root_seed
 # without recomputing every hash first. Bumped to 0.2.0 by E67
 # (2026-10-27): the accessibility domain's shared builder changed and a
 # fifth accessibility recipe was added, so existing recipe output changed.
-GENERATOR_VERSION = "0.2.0"
+# Bumped to 0.3.0 by the E80 corpus re-plan (2026-12-14): seven plants
+# moved between recipes and clarity-005 and clarity-006 were added.
+GENERATOR_VERSION = "0.3.0"
 
 CORPUS_LOCK_FILENAME = "corpus.lock.json"
 

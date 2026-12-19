@@ -88,7 +88,8 @@ the root tree and the site tree are separate dependency graphs and only one of t
 checked. Every command below is exactly what the workflow runs and reproduces the same result
 locally. A tenth job, `ci-ok`, runs no command and
 is described under the table. Node matrix: `22.12.0` and `24`. Python:
-`3.12`. See `docs/internal/release-plans/plan_v0.1.0/S-07_ci-pipeline/spec.md` for the acceptance
+`3.12`. `unit-python` and `smoke` also run on `windows-latest` and on Python `3.14`, three legs each, because
+the maintainer works on Windows and E84 (the Windows output crash) shipped past a Linux-only CI (E100). See `docs/internal/release-plans/plan_v0.1.0/S-07_ci-pipeline/spec.md` for the acceptance
 criteria and `docs/internal/decisions/0011-gate-wiring-toolkit-wrapper.md` for the toolkit-checkout
 prerequisite `npm run check` and `npm run gen -- --check` share.
 
@@ -107,7 +108,7 @@ prerequisite `npm run check` and `npm run gen -- --check` share.
 **`ci-ok` is the only check branch protection on `main` requires, and it is the one job in the
 file that checks nothing about this repository.** It depends on the nine above and reports whether
 they passed. It exists because every other job reports a matrix-expanded name (`conformance (Node
-24)`), so requiring them directly means naming all fourteen, and bumping the Node matrix strands the
+24)`), so requiring them directly means naming all eighteen, and bumping the Node matrix strands the
 old names: branch protection waits forever for a context nothing emits, and every pull request
 blocks on a check that cannot report. One stable name lets the matrix change without anyone
 remembering to edit a setting that lives outside the repository. Two properties make it real rather
@@ -156,7 +157,18 @@ mode (`scripts/tests/README.md` has the current inventory).
 table is not generated, so a version move edits it by hand, along with its anchors.
 
 `npm run gen -- --check` also enforces that every command in the table above appears in this file:
-edit both together, or the `drift` job fails (S-07 CI-pipeline spec, AC-5).
+edit both together, or the `drift` job fails (S-07 CI-pipeline spec, AC-5). It holds
+`CONTRIBUTING.md`'s prose list of CI jobs, between its `ci-jobs` markers, to `ci.yml` the same way,
+so a new job means editing three places: `ci.yml`, this table and that list (E101).
+
+`SECURITY.md`'s claim about what shipped code does is held to the code rather than trusted:
+`scripts/tests/test_shipped_code_claims.py` fails if shipped code under `skills/` or `contract/`
+imports `subprocess` or a network module or calls `eval` or `exec` (E101).
+
+`node scripts/check.mjs` ends with a warning-only section, also `npm run check:stale`, that lists
+any "until vX", "before vX" or "not before vX" phrase in ROADMAP.md, the ADRs, the release plans or
+`docs/explanation/` whose version has already shipped (E107). It never fails the gate; `--strict`
+does. Historical text goes in `scripts/stale-checkpoints-allowlist.json`, each entry with a reason.
 
 ### Bench (`.github/workflows/bench.yml`)
 
@@ -263,15 +275,37 @@ an uncertainty estimate (0.404 on sonnet and 0.357 on haiku, per
 
 ### Release (`.github/workflows/release.yml`)
 
-Triggered by pushing a tag matching `v*`. Re-runs every command in the CI table above except
+Triggered by pushing a tag matching `v*`. Before anything else, it fails unless the tagged commit
+is already on `main` (E106), so a tag pushed from an unmerged branch publishes nothing. The checkout
+uses `fetch-depth: 0`, because a shallow checkout has no history to test that against. Reproduce
+the guard locally, after `git fetch origin`:
+
+```
+node scripts/check-tag-on-main.mjs v0.3.0
+```
+
+The guard catches a tag pushed by mistake. It cannot stop someone with push rights who means to
+bypass it, because a tag runs the `release.yml` of its own commit, and it cannot stop `main` or a
+tag moving after it runs. Those need repository rulesets restricting who may create `v*` tags,
+which are settings the maintainer owns.
+
+It then re-runs every command in the CI table above except
 `build-site`'s. A release publishes no site, and `deploy-pages.yml` already builds and guards the site
 from `main` with that job's recipe. `smoke` runs first, before any `pip install`, because its first
 assertion is the state a new user is in. The workflow then guards
 that the tag equals every version-bearing manifest, listed once in
-`scripts/lib/version-manifest.mjs` so the guard and any future version-bump tool cannot drift apart.
+`scripts/lib/version-manifest.mjs` so the guard and the version-bump tool cannot drift apart.
 That list covers three JSON files and two prose pages that pin the plugin version inline
 (`docs/how-to/gate-in-ci.md`, `examples/recipes/gate-in-ci.md`), the gap PR 102 (the E53 gate
-recipe) recorded. Reproduce the guard locally against the tag you are about to push:
+recipe) recorded. Move every one of them in a release PR with the bump tool (E98), then regenerate
+`INDEX.md`, which shows the version:
+
+```
+node scripts/bump-version.mjs 0.3.1 --dry-run
+```
+
+Drop `--dry-run` to write, then run `npm run gen`. Reproduce the guard locally against the tag you
+are about to push:
 
 ```
 node scripts/check-release-versions.mjs v0.1.0

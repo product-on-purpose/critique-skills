@@ -97,10 +97,20 @@ reason alone.
 The rule this module now keeps: **the number of below-severity-3 findings a
 correct run produces on one artifact, counting unplanted-but-genuine ones
 and counting a plant that fires more than once as more than one, must not
-exceed five.** Current counts are 5, 5, and 4 (see the per-recipe comments
-in section 6). Anyone adding a plant here has to recount, not just check
-that the injector exists; the harness cannot check this, because it does
-not know what a correct run reports.
+exceed five, and at most three of them may come from the scripted lane.**
+The second half is E80's (ADR 0043, output-bound lane slots): the scripted
+lane keeps at most three slots below severity 3, so a fourth scripted
+finding is suppressed in every envelope. The 2026-12-14 corpus re-plan
+moved four plants out of clarity-001 and clarity-002 into the new
+clarity-005 and clarity-006 for that reason. Current counts, scripted plus
+judged, are 3, 3, 4, 2 and 2 for the five seeded recipes (see the
+per-recipe comments in section 6).
+
+The harness cannot check the judged half, because it does not know what a
+correct judged run reports. It does check the scripted half, and the sum of
+scripted findings and judged plants: bench/tests/test_corpus_output_budget.py
+runs each skill's own scripted lane on every live artifact. Anyone adding a
+plant here should still recount by hand for the judged lane.
 """
 
 from __future__ import annotations
@@ -793,9 +803,9 @@ def address(doc, slot, sentence=None):
         text = f"{text}, {ORDINALS[sentence]} sentence"
     return Location(kind="paragraph", paragraph=index, sentence=sentence, heading_path=path, text=text)
 
-# --- 6. Recipes. Four artifacts, one of them clean, matching bench/README.md's corpus design ---
-#        table for the clarity domain (4 artifacts, 1 clean). All twenty registered criteria are
-#        planted exactly once, spread across the three seeded recipes; no recipe repeats a
+# --- 6. Recipes. Six artifacts, one of them clean, matching bench/README.md's corpus design ----
+#        table for the clarity domain (6 artifacts, 1 clean). All twenty registered criteria are
+#        planted exactly once, spread across the five seeded recipes; no recipe repeats a
 #        criterion within one section. Plants are grouped by the severity a correct run assigns
 #        them, not by rubric or by section, because the output bound is what decides whether a
 #        planted defect can appear in an envelope at all; see "Output bound budget" in the module
@@ -804,25 +814,23 @@ def address(doc, slot, sentence=None):
 SHAPE = {"paragraphs": (2, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1)}
 
 RECIPES = (
-    # Below-severity-3 findings: 5 (ACTIVE, CONCISE, DOUBLE-NEGATIVE, HEADINGS, JARGON).
+    # Below-severity-3 findings: 3, all scripted (ACTIVE, CONCISE, DOUBLE-NEGATIVE). HEADINGS
+    # and JARGON moved to clarity-005 in the E80 corpus re-plan (ADR 0043).
     Recipe(id="clarity-001", shape=SHAPE, plants=(
         Plant("PLAIN-ACTIVE", Target(section=4, block=1), severity_expected=2),
         Plant("PLAIN-CONCISE", Target(section=6, block=2), severity_expected=2),
         Plant("PLAIN-DOUBLE-NEGATIVE", Target(section=2, block=2), severity_expected=2),
-        Plant("PLAIN-HEADINGS", Target(section=10), severity_expected=2),
-        Plant("PLAIN-JARGON", Target(section=5, block=1), severity_expected=2),
         Plant("PLAIN-SENTENCE-LENGTH", Target(section=3, block=3), severity_expected=3),
         Plant("PLAIN-MAIN-IDEA-FIRST", Target(section=2, block=1), severity_expected=3),
     )),
-    # Below-severity-3 findings: 5 (LISTS, MUST, NOMINALIZATION, PARAGRAPH, PRONOUNS). The
-    # WILLIAMS-SHAPE plant contributes two severity 3 findings, its own and the PLAIN-SENTENCE-
-    # LENGTH one the same sentence genuinely earns; neither is bound-limited.
+    # Below-severity-3 findings: 3, all scripted (LISTS, MUST, NOMINALIZATION). PARAGRAPH and
+    # PRONOUNS moved to clarity-006 in the E80 corpus re-plan. The WILLIAMS-SHAPE plant
+    # contributes two severity 3 findings, its own and the PLAIN-SENTENCE-LENGTH one the same
+    # sentence genuinely earns; neither is bound-limited.
     Recipe(id="clarity-002", shape=SHAPE, plants=(
         Plant("PLAIN-LISTS", Target(section=3, block=1), severity_expected=2),
         Plant("PLAIN-MUST", Target(section=5, block=2), severity_expected=2),
         Plant("PLAIN-NOMINALIZATION", Target(section=6, block=1), severity_expected=2),
-        Plant("PLAIN-PARAGRAPH", Target(section=2, block=3), severity_expected=2),
-        Plant("PLAIN-PRONOUNS", Target(section=7, block=1), severity_expected=2),
         Plant("WILLIAMS-SHAPE", Target(section=7, block=2), severity_expected=3),
         Plant("WILLIAMS-CHARACTER-ACTION", Target(section=12, block=1), severity_expected=3),
     )),
@@ -838,6 +846,19 @@ RECIPES = (
         Plant("WILLIAMS-COHESION", Target(section=11, block=1), severity_expected=3),
     )),
     Recipe(id="clarity-004", shape=SHAPE, plants=()),
+    # clarity-005 and clarity-006 exist because of the E80 corpus re-plan (ADR 0043): the
+    # scripted lane emits at most three findings below severity 3, and the four plants they carry
+    # had no room left in clarity-001 to -003. Each keeps the target its plant had before.
+    # Below-severity-3 findings: 2, both scripted (HEADINGS, JARGON).
+    Recipe(id="clarity-005", shape=SHAPE, plants=(
+        Plant("PLAIN-HEADINGS", Target(section=10), severity_expected=2),
+        Plant("PLAIN-JARGON", Target(section=5, block=1), severity_expected=2),
+    )),
+    # Below-severity-3 findings: 2, both scripted (PARAGRAPH, PRONOUNS).
+    Recipe(id="clarity-006", shape=SHAPE, plants=(
+        Plant("PLAIN-PARAGRAPH", Target(section=2, block=3), severity_expected=2),
+        Plant("PLAIN-PRONOUNS", Target(section=7, block=1), severity_expected=2),
+    )),
 )
 
 DOMAIN = Domain(

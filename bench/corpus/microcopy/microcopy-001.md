@@ -35,7 +35,7 @@ Message: The expiry date on this card has passed. Update the expiry date, or cho
 Placement: directly below the card expiry date field
 Container: inline
 Signal: bold text set larger than the field label, icon
-Fires: mid-keystroke
+Fires: after-field-complete
 Predictable mistake: yes
 Input on resubmission: preserved
 Suggested fix: none

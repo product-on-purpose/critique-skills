@@ -1937,3 +1937,146 @@ def test_live_tree_state_reads_this_repository() -> None:
     """None only where git is absent; in a checkout it is a mapping, possibly empty."""
     state = run_bench.live_tree_state()
     assert state is None or isinstance(state, dict)
+
+
+# --- E96 (bench ergonomics) ---
+
+
+def _ticking_clock(step: float):
+    """A clock that advances `step` seconds on every reading, so each cell takes exactly `step`."""
+    state = {"now": 0.0}
+
+    def clock() -> float:
+        state["now"] += step
+        return state["now"]
+
+    return clock
+
+
+def test_execute_grid_records_each_cells_wall_time(tmp_path: Path) -> None:
+    cells = _one_skill_cell(tmp_path)
+    client = FakeClient([FakeResponse(json.dumps(_toy_envelope_from_skill()))])
+
+    results = execute_grid(cells, client=client, repo_root=tmp_path, now_fn=_now, clock=_ticking_clock(42.0))
+
+    assert [(r.ok, r.duration_seconds) for r in results] == [(True, 42.0)]
+    assert run_bench.duration_path(cells[0].out_path).read_text(encoding="utf-8") == "42.0\n"
+
+
+def test_a_failed_cell_still_records_its_wall_time(tmp_path: Path) -> None:
+    """A failure spends the time too, so leaving it out would make the history read cheaper than
+    the runs were."""
+    cells = _one_skill_cell(tmp_path)
+    client = FakeClient([FakeResponse("Still running.")] * run_bench.SKILL_RUN_ATTEMPTS)
+
+    results = execute_grid(cells, client=client, repo_root=tmp_path, now_fn=_now, clock=_ticking_clock(7.5))
+
+    assert [(r.ok, r.duration_seconds) for r in results] == [(False, 7.5)]
+    assert not cells[0].out_path.exists()
+    assert run_bench.duration_path(cells[0].out_path).read_text(encoding="utf-8") == "7.5\n"
+
+
+def test_a_duration_sidecar_is_invisible_to_every_envelope_reader(tmp_path: Path) -> None:
+    sidecar = run_bench.duration_path(tmp_path / "critique-toy" / "toy-001" / "haiku-r1.json")
+    assert sidecar.name == "haiku-r1.json.duration.txt"
+    assert not sidecar.name.endswith(".json")
+
+
+def _two_artifact_corpus(tmp_path: Path) -> Path:
+    _write_fake_skill(tmp_path, "critique-toy", scripted=["TOY-ALPHA"], judged=["TOY-BETA"])
+    corpus_dir = tmp_path / "bench" / "corpus"
+    _write_corpus_artifact(corpus_dir, "toy", "toy-001", "Body one.\n")
+    _write_corpus_artifact(corpus_dir, "toy", "toy-002", "Body two.\n")
+    return corpus_dir
+
+
+def _artifact(artifact_id: str, *criteria: str) -> run_bench.ArtifactRef:
+    return run_bench.ArtifactRef(
+        domain="toy", path=f"bench/corpus/toy/{artifact_id}.md", sha256="0" * 64, artifact_type="markdown",
+        planted_criteria=tuple(criteria),
+    )
+
+
+def test_select_artifacts_keeps_the_named_artifacts() -> None:
+    refs = [_artifact("toy-001", "TOY-ALPHA"), _artifact("toy-002", "TOY-BETA")]
+    kept = run_bench.select_artifacts(refs, artifact_ids=["toy-002"])
+    assert [a.artifact_id for a in kept] == ["toy-002"]
+
+
+def test_a_criteria_filter_keeps_planting_artifacts_and_leaves_out_clean_controls() -> None:
+    refs = [_artifact("toy-001", "TOY-ALPHA"), _artifact("toy-002", "TOY-BETA"), _artifact("toy-003")]
+    kept = run_bench.select_artifacts(refs, criteria=["TOY-BETA", "TOY-ALPHA"])
+    assert [a.artifact_id for a in kept] == ["toy-001", "toy-002"]
+
+
+def test_both_filters_must_pass() -> None:
+    refs = [_artifact("toy-001", "TOY-ALPHA"), _artifact("toy-002", "TOY-BETA")]
+    kept = run_bench.select_artifacts(refs, artifact_ids=["toy-001"], criteria=["TOY-BETA"])
+    assert kept == []
+
+
+def test_no_filter_keeps_every_artifact() -> None:
+    refs = [_artifact("toy-001", "TOY-ALPHA"), _artifact("toy-002")]
+    assert run_bench.select_artifacts(refs) == refs
+
+
+def test_plan_grid_narrows_to_the_named_artifact(tmp_path: Path) -> None:
+    corpus_dir = _two_artifact_corpus(tmp_path)
+    tiers = [Tier(alias="haiku", model_id="claude-haiku-4-5-20251001")]
+    cells = plan_grid(
+        ["critique-toy"], tiers, k=2, corpus_dir=corpus_dir, out_dir=tmp_path / "runs", artifact_ids=["toy-002"]
+    )
+    assert {c.artifact.artifact_id for c in cells} == {"toy-002"}
+    assert len(cells) == 4  # two runs, a skill cell and a baseline cell each
+
+
+def test_an_unknown_filter_value_is_named_rather_than_planning_a_smaller_grid(tmp_path: Path) -> None:
+    corpus_dir = _two_artifact_corpus(tmp_path)
+    unknown = run_bench.unknown_filter_values(
+        ["critique-toy"], corpus_dir, artifact_ids=["toy-002", "toy-009"], criteria=["NOPE-1"]
+    )
+    assert unknown == ["artifact toy-009", "criterion NOPE-1"]
+
+
+def test_main_refuses_a_filter_that_matches_nothing(capsys) -> None:
+    exit_code = main(["--skills", "critique-clarity", "--k", "1", "--artifacts", "clarity-999", "--dry-run"])
+    assert exit_code == 2
+    assert "artifact clarity-999" in capsys.readouterr().err
+
+
+def test_main_dry_run_narrows_to_one_artifact(capsys) -> None:
+    exit_code = main(["--skills", "critique-clarity", "--k", "1", "--tiers", "haiku", "--artifacts", "clarity-005", "--dry-run"])
+    assert exit_code == 0
+    out = capsys.readouterr().out
+    assert "bench: 2 cell(s) planned (1 skill run(s), 1 baseline run(s))" in out
+    assert "clarity-005" in out and "clarity-001" not in out
+
+
+def test_main_dry_run_prints_a_time_estimate_from_committed_history(capsys) -> None:
+    """The estimate is what a paid dispatch's go rests on (E96), and the committed dispatch
+    directories already hold enough timed cells to give one for every shipped skill."""
+    exit_code = main(["--skills", "critique-clarity", "--k", "1", "--dry-run"])
+    assert exit_code == 0
+    out = capsys.readouterr().out
+    assert "bench: estimate critique-clarity haiku:" in out
+    assert "bench: estimate critique-clarity sonnet:" in out
+    assert "bench: estimate total: about" in out
+    assert "no token or dollar figure" in out
+
+
+def test_provenance_names_a_narrowed_run() -> None:
+    lines = _provenance(artifact_ids=["clarity-005"], criteria=["PLAIN-JARGON", "PLAIN-HEADINGS"]).splitlines()
+    assert "artifacts_filter: clarity-005" in lines
+    assert "criteria_filter: PLAIN-JARGON, PLAIN-HEADINGS" in lines
+
+
+def test_a_full_runs_provenance_has_no_filter_line() -> None:
+    assert "filter" not in _provenance()
+
+
+def test_a_narrowed_run_scores_into_its_own_directory(tmp_path, monkeypatch) -> None:
+    """A narrowed run under bench/results/ would otherwise score into bench/results/results.json,
+    the published file, and replace every figure with a partial grid's."""
+    source = Path(run_bench.__file__).read_text(encoding="utf-8")
+    narrowed = source.index("elif artifact_ids or criteria:")
+    assert 'results_out = out_dir / "results.json"' in source[narrowed:narrowed + 600]

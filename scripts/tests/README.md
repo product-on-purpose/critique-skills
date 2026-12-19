@@ -16,12 +16,27 @@ Python half.
 - `audit.test.mjs` - the dependency audit's dated exceptions: an unexcused high advisory fails, an
   exception excuses only the advisory it names and gates again on its expiry date, a dependent
   package is not counted as a second advisory, and every committed exception lasts at most 31 days.
+- `check-tag-on-main.test.mjs` - the tag-on-main release guard (E106), against a real temporary git
+  repository with a `main` branch and an unmerged side branch, each tagged: the tag on `main` passes,
+  the tip of `main` passes, the side-branch tag fails, the same tag passes once its branch is merged,
+  and an unresolvable `main` or commit exits 2 rather than passing. Cases from an adversarial
+  review: a tag named `origin/main` cannot stand in for the remote branch, the no-argument call
+  `release.yml` makes fails on a detached checkout of an off-main tag, `--tag` fails when the
+  checkout is not the tagged commit, an annotated tag is peeled, and a ref starting with `-` is
+  refused rather than read as a git option.
 - `check-release-versions.test.mjs` - the release tag-vs-manifest version guard: passes when every
   manifest, including the two prose-pinned files, agrees with the tag, fails (and still reports
   every file) when one disagrees, fails naming both prose files when they are stale, fails on a
   prose file whose two pins disagree with each other, ignores an `actions/checkout` `# vX.Y.Z`
   comment near a real prose pin, fails clearly when a listed JSON or prose file is missing, and the
   usage/`GITHUB_REF_NAME`-fallback paths.
+- `bump-version.test.mjs` - the version-bump tool (E98), run against a temp copy of every manifest
+  file: a real run moves every entry and each reads back as the new version; a dry run lists every
+  entry and writes nothing; the contract version and `library.json`'s skill versions never move;
+  only the version characters change, with CRLF line endings kept; an entry that cannot be rewritten
+  means nothing is written; a write that fails part way restores the files already written; and
+  malformed versions, unknown or misspelled flags (`--dryrun`), and `--root` with no directory are
+  usage errors (exit 2), so a typo can never turn a dry run into a live bump.
 - `version-manifest.test.mjs` - the single version-bearing-file enumeration: shape and completeness
   of `lib/version-manifest.mjs` (three JSON `pointer` entries, two prose `pattern` entries), every
   listed file resolvable on disk, `readEntryVersions()` returning exactly one version per entry
@@ -42,11 +57,16 @@ Python half.
 - `gen-plugin-manifest.test.mjs` - the native-manifest generator wrapper's `--check` (the "drift" CI
   job's entry point): the same toolkit-not-found and toolkit-available smoke coverage as
   `gen-index.test.mjs`, checking all six of its documented check sections print and that its exit
-  code is consistent with them.
+  code is consistent with them. It now expects seven sections, the seventh being the CONTRIBUTING.md
+  job list (E101).
 - `release-parity.test.mjs` - `lib/release-parity.mjs`, the drift check's sixth section: the
   committed `release.yml` re-runs every `ci.yml` command outside the jobs it excludes by name, a
   release that drops one fails naming the command and its job, and an excluded job's command alone
   missing passes. Added by E29 (release.yml's re-run parity).
+- `contributing-jobs.test.mjs` - `lib/contributing-jobs.mjs`, the drift check's seventh section:
+  the committed `CONTRIBUTING.md` names every `ci.yml` job apart from `ci-ok`, and the check fails
+  on a missing job, an extra name, or missing markers. Added by E101 (guard SECURITY.md and
+  CONTRIBUTING.md claims), after CONTRIBUTING.md was found naming 7 of the 9 jobs.
 - `gen-index.filter.test.mjs` - unit tests for `lib/gen-index-filter.mjs`'s `dropPhantomRows()`
   (the INDEX.md phantom-link filter); not part of this task's scope, documented here for inventory
   completeness only.
@@ -76,6 +96,11 @@ Python half.
   without it exiting the process. Also the edit-link guard's tracked-ness check: a target that exists
   on disk but is gitignored must fail, because an edit link points at GitHub where only tracked files
   exist.
+- `check-stale-checkpoints.test.mjs` - the stale version-promise sweep: a past-due promise warns
+  with path, line, phrase and both versions, a future one does not, "until version X" and a missing
+  patch parse, an allowlisted phrase is excused wherever it sits in the file, an empty-reason entry
+  is an error, an unused entry is reported, `--strict` exits 1 only on an unallowlisted finding, and
+  a missing `library.json` exits 2.
 - `check-readme-figures.test.mjs` - the front-door envelope-count guard: every figure shape it
   claims to cover (prose, the badge value, the badge alt text), the disagreement path, the
   refuse-on-an-empty-tree precondition, a missing document, and a live check that the shipped
@@ -100,3 +125,9 @@ Python half.
   the plugin's conformance surface.
 - `test_smoke_cases.py` - asserts `smoke.py`'s CASES table names every installed skill, each with an
   artifact on disk, so a new skill cannot ship outside the CI `smoke` job.
+- `test_shipped_code_claims.py` - holds SECURITY.md's "What runs, and where" claim to the code. It
+  parses every shipped `.py` file under `skills/` and `contract/` (tests excluded) with `ast` and
+  fails on an import of `subprocess` or a network module, a call to `eval`, `exec` or
+  `__import__`, or an `os` function that starts a process. It also checks that the scan covers the
+  validator and all seven scripted lanes, so it cannot pass vacuously, and that its detector catches
+  each forbidden shape and ignores look-alikes in strings and comments. Added by E101.

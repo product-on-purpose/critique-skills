@@ -41,6 +41,7 @@ if __package__ in (None, ""):
                 sys.path.insert(0, str(_candidate))
             break
 
+from contract.textio import read_document_text  # noqa: E402
 from contract.validate import validate_document  # noqa: E402
 from skills._shared.stdio import write_json  # noqa: E402
 
@@ -89,7 +90,8 @@ class UsageError(Exception):
 
 def _load_json(path: Path) -> Any:
     try:
-        text = path.read_text(encoding="utf-8")
+        # UTF-8, or UTF-16 with a byte-order mark (E88); see contract/textio.py.
+        text = read_document_text(path)
     except OSError as exc:
         raise UsageError(f"cannot read '{path}': {exc}") from exc
     except UnicodeDecodeError as exc:

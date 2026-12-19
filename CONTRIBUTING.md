@@ -86,8 +86,11 @@ git clone https://github.com/product-on-purpose/agent-skills-toolkit.git ../agen
 ```
 
 See [`AGENTS.md`](AGENTS.md) ("Checks") for the full command table CI runs, one command per job
-(conformance, unit-python, unit-node, schema, corpus, drift, audit): run whichever ones your change
-touches before opening the PR, not only the conformance gate.
+(<!-- ci-jobs:start -->`conformance`, `unit-python`, `unit-node`, `schema`, `corpus`, `drift`,
+`audit`, `smoke`, `build-site`<!-- ci-jobs:end -->): run whichever ones your change touches before
+opening the PR, not only the conformance gate. A tenth job, `ci-ok`, runs no command; it reports
+whether the nine passed, and it is the one check branch protection requires.
+`npm run gen -- --check` fails if this list and `ci.yml` disagree.
 
 ## Generated files: edit the source, not the output
 

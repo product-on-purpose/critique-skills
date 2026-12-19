@@ -11,7 +11,8 @@
 //               (the E53 gate recipe) shipped two prose pins of the plugin version
 //               (docs/how-to/gate-in-ci.md, examples/recipes/gate-in-ci.md) that this enumeration
 //               did not cover, so a release could leave them stale with the guard reporting green.
-// used-by:      scripts/check-release-versions.mjs (the release guard); future version-bump tooling
+// used-by:      scripts/check-release-versions.mjs (the release guard); scripts/bump-version.mjs (the
+//               version-bump tool, E98), which rewrites exactly the entries listed here
 //
 // contract/critique-contract.schema.json's contract_version is deliberately NOT listed here: it is
 // versioned independently of the plugin (contract/README.md "Versioning and extension", ADR 0013),

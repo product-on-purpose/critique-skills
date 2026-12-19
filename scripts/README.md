@@ -23,6 +23,16 @@ shared library.
   `npm run gen` and its `--check` drift mode, so it is rarely invoked standalone.
 - `check-release-versions.mjs` - the release tag-vs-manifest version guard; the CI "release" job's
   entry point.
+- `bump-version.mjs` - moves the plugin version in every file `lib/version-manifest.mjs` lists, the
+  same list the release guard reads: `node scripts/bump-version.mjs 0.3.1 --dry-run` prints the plan,
+  and without `--dry-run` it writes. It edits text in place, so formatting and line endings survive,
+  and it never touches the contract version or a skill's version. Run `npm run gen` afterwards,
+  because the generated `INDEX.md` shows the version. Added by E98.
+- `check-tag-on-main.mjs` - the release guard that the tagged commit is an ancestor of (or equal
+  to) `refs/remotes/origin/main`, and with `--tag` that the checkout is that tag's commit.
+  `release.yml` runs it first, before the suite. It exits 1 when the commit is not on `main`, and 2
+  when git cannot resolve a ref, so a missing `origin/main` fails the release instead of passing
+  it. Added by E106.
 - `audit.mjs` - the CI "audit" job's entry point: `npm audit` at high severity for one tree (the root,
   or `--prefix site`), except advisories `audit-exceptions.json` excuses with a reason and an expiry
   date. An exception that has expired gates again.
@@ -81,6 +91,18 @@ shared library.
   figures is generated and drift-checked while the figures themselves were hand-typed, and six of
   them said 502 while the tree held 541. Runs UNCONDITIONALLY from `check.mjs`, for the same reason
   as the link guard above: tracked prose against a tracked tree, no build needed.
+- `check-stale-checkpoints.mjs` - the sweep for version promises that are past due. Scans
+  `ROADMAP.md`, the ADRs, the release plans and `docs/explanation/` for "until vX.Y", "before vX.Y"
+  and "not before vX.Y" (also "until version X.Y") and warns when the named version is at or below
+  the `version` in `library.json`. A WARNING, not a gate: it exits 0 unless `--strict` is passed,
+  and `check.mjs` runs it as a non-fatal step. Run it alone with `npm run check:stale`. Historical
+  text that names a past version legitimately is excused in `stale-checkpoints-allowlist.json`, one
+  `{path, match, reason}` entry each, keyed on the phrase rather than a line number; an empty reason
+  is an error and an entry that matches nothing is reported as unused. Limit: it reads line by
+  line, so a phrase wrapped across two lines is missed.
+- `stale-checkpoints-allowlist.json` - the excused phrases `check-stale-checkpoints.mjs` reads: each
+  entry names one file, the exact phrase, and the reason the phrase is historical rather than a
+  broken promise. It held three entries when E107 shipped.
 - `route-manifest.txt` - the committed baseline `check-route-parity.mjs` diffs against: one line per
   built route. Regenerate with `node scripts/check-route-parity.mjs --update` and commit it in the
   same change as the route removal that made it necessary, with the reason in the message.

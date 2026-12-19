@@ -26,8 +26,9 @@ Checking out this repository does not execute anything on its own. A skill's scr
 contract validator are local, stdlib-plus-one-dependency Python: each reads the artifact file (or
 inline content) and the skill's own reference files, and writes only its own findings or validation
 output to stdout. Neither imports `subprocess`, network modules, or `eval`/`exec`; `skills/` and
-`contract/` contain none of those calls, verified directly against this checkout before writing this
-page.
+`contract/` contain none of those calls. A test holds this sentence to the code on every pull request:
+`scripts/tests/test_shipped_code_claims.py` parses every shipped Python file under those two
+directories, tests excluded, and fails on any such import or call.
 
 The `critique-critic` subagent runs with `Read` and `Bash` only, and its `Bash` use is exactly two
 things: invoking a skill's own `scripts/checks.py` against the supplied artifact, and validating the
@@ -73,6 +74,11 @@ Nothing else in this repository makes a network call.
   the toolkit this repository's conformance gate wraps rather than vendors
   ([ADR 0011](docs/internal/decisions/0011-gate-wiring-toolkit-wrapper.md)), is checked out at a
   pinned commit (`TOOLKIT_REF`), bumped deliberately rather than tracked against a moving branch.
+- **Dependabot proposes the bumps; a person merges them.** `.github/dependabot.yml` opens one
+  grouped update PR a week for the pinned Actions, the Python requirements, the root npm package
+  and the documentation site (E108). It merges nothing. `TOOLKIT_REF` is outside its reach, because
+  it is a checkout `ref:` input, so that pin stays a manual bump. Vulnerability alerts are on for
+  this repository; Dependabot security updates, a separate setting, are off.
 - **Third-party runtime dependencies require their own ADR**
   ([ADR 0009](docs/internal/decisions/0009-python-node-toolchain-split.md): "any third-party
   dependency requiring its own ADR justification"). Python currently carries exactly one:
@@ -81,7 +87,9 @@ Nothing else in this repository makes a network call.
   (ADR 0030 above, which supersedes ADR 0025). Node carries zero. Adding one, in either language,
   needs a decision doc under `docs/internal/decisions/` before it lands.
 - **Releases are tag-triggered and version-guarded.** Pushing a tag matching `v*` runs
-  `release.yml`, which re-runs the full CI suite, then fails the build if the tag does not equal
+  `release.yml`. It first fails unless the tagged commit is already on `main`
+  (`scripts/check-tag-on-main.mjs`), so a tag pushed from an unmerged branch publishes nothing. It
+  then re-runs the full CI suite, and fails the build if the tag does not equal
   every version-bearing manifest listed in `scripts/lib/version-manifest.mjs`
   (`scripts/check-release-versions.mjs`), before extracting that version's section of
   `RELEASE-NOTES.md` for the GitHub Release body (`scripts/extract-release-notes.mjs`).
