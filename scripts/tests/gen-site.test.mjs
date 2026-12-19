@@ -30,6 +30,8 @@ import {
   generate,
   loadResults,
   activeCut,
+  scoreVersions,
+  carryFor,
   isBaseline,
   tierOf,
   countText,
@@ -940,4 +942,40 @@ test("the site's own root docs are all routed", () => {
   }
   // README.md is deliberately NOT routed: the landing page is a different document (route map 5.1).
   assert.ok(!routes.has("README.md"), "README.md must not be generated into the site");
+});
+
+
+// ADR 0044: a skill version that carries an earlier version's measured figures.
+
+test("scoreVersions maps a carried skill to its measured version and leaves the rest", () => {
+  const active = new Map([
+    ["critique-a", "0.1.2"],
+    ["critique-b", "0.3.0"],
+  ]);
+  const carried = [
+    { skill: "critique-a", version: "0.1.2", measured_version: "0.1.1" },
+    { skill: "critique-b", version: "0.2.9", measured_version: "0.2.8" },
+  ];
+  const scored = scoreVersions(active, carried);
+  assert.equal(scored.get("critique-a"), "0.1.1");
+  assert.equal(scored.get("critique-b"), "0.3.0", "an entry for a version that does not ship is ignored");
+  assert.equal(active.get("critique-a"), "0.1.2", "the active map is not mutated");
+});
+
+test("carryFor finds only the entry for the version that ships", () => {
+  const active = new Map([["critique-a", "0.1.2"]]);
+  const entry = { skill: "critique-a", version: "0.1.2", measured_version: "0.1.1" };
+  assert.equal(carryFor("critique-a", active, [entry]), entry);
+  assert.equal(carryFor("critique-a", new Map([["critique-a", "0.1.3"]]), [entry]), undefined);
+});
+
+test("activeCut over the carried map keeps the measured version's cells in the floors", () => {
+  const results = loadResults();
+  const active = activeVersionMap();
+  const [skill, measured] = [...active.entries()][0];
+  const carried = [{ skill, version: "99.0.0", measured_version: measured }];
+  const moved = new Map(active).set(skill, "99.0.0");
+  const cut = activeCut(results.entries, scoreVersions(moved, carried));
+  assert.ok(cut.some((e) => e.skill === skill && e.skill_version === measured), "carried cells stay in the floors");
+  assert.equal(cut.length, activeCut(results.entries, active).length);
 });
