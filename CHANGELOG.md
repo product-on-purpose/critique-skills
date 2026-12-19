@@ -17,6 +17,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - **The README's install section now says the marketplace pins `v0.3.1`.** The `product-on-purpose` registry re-pinned `critique-skills` to `v0.3.1` (`929cd95`) at registry 1.131.0 ([agent-plugins PR 160](https://github.com/product-on-purpose/agent-plugins/pull/160)), the day it was released, and the line had named `v0.3.0`. The registry's listing description did not move.
 
+### Fixed
+
+- **`critique-accessibility` 0.2.1 no longer measures contrast against a background it cannot see (E85).** A `background:` shorthand holding `var()` or a gradient yielded no colour, so the walk fell through to the page default and could report white text as `contrast ratio 1.00:1` on a page that is not white. The shorthand now gives "cannot determine", exactly as `background-color: var(--x)` already did, so the scripted lane skips that element and only the judged lane can weigh it. The scripted output on all five benchmark documents 0.2.0 was scored on is identical, so 0.2.1 carries 0.2.0's figures, labelled as measured on 0.2.0 ([ADR 0044](docs/internal/decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)).
+
 ## [0.3.1] - 2026-11-30
 
 A patch release that carries three Windows fixes and a set of release and CI guards to marketplace users, cut on the maintainer's Gate G3 ruling of 2026-11-30 ([v0.4.0 plan](docs/internal/release-plans/plan_v0.4.0/plan.md)). Skills no longer crash on Windows when a finding quotes a non-Latin-1 character (E84), contract documents saved as UTF-16 or piped through a Windows console are read correctly (E88), and a usage error under `--gate` no longer exits with a code that means a quality failure (E87). Large documents check in seconds instead of minutes (E90). No skill version moved, because no skill's findings changed on any input, and no criterion was added, which ROADMAP's patch rule requires. The four skill fixes that do change findings (E80, E82, E85, E86) wait for v0.4.0's re-measure.

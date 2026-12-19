@@ -988,10 +988,13 @@ test("carryFor finds only the entry for the version that ships", () => {
 test("activeCut over the carried map keeps the measured version's cells in the floors", () => {
   const results = loadResults();
   const active = activeVersionMap();
-  const [skill, measured] = [...active.entries()][0];
-  const carried = [{ skill, version: "99.0.0", measured_version: measured }];
+  const committed = loadCarried();
+  const scored = scoreVersions(active, committed);
+  // Carry one more skill, on top of whatever the committed file already carries.
+  const [skill, measured] = [...scored.entries()].find(([name]) => !committed.some((e) => e.skill === name));
+  const carried = [...committed, { skill, version: "99.0.0", measured_version: measured }];
   const moved = new Map(active).set(skill, "99.0.0");
   const cut = activeCut(results.entries, scoreVersions(moved, carried));
   assert.ok(cut.some((e) => e.skill === skill && e.skill_version === measured), "carried cells stay in the floors");
-  assert.equal(cut.length, activeCut(results.entries, active).length);
+  assert.equal(cut.length, activeCut(results.entries, scored).length);
 });
