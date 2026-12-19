@@ -17,7 +17,8 @@ from bench import carry_forward as cf
 
 ROOT = Path(__file__).resolve().parents[2]
 ENTRIES = cf.load_carried()
-REQUIRED = {"skill", "version", "measured_version", "ruled", "reason", "scripted_fingerprint", "model_inputs_fingerprint"}
+REQUIRED = {"skill", "version", "measured_version", "ruled", "reason", "scripted_fingerprint", "model_inputs_fingerprint",
+            "pipeline_fingerprint"}
 
 
 def _active_versions() -> dict[str, str]:
@@ -55,6 +56,17 @@ def test_the_scripted_output_on_the_measured_documents_is_unchanged(entry) -> No
         f"{entry['skill']}'s scripted output on the {len(documents)} document(s) {entry['measured_version']} "
         "was scored on has changed, so its figures no longer describe this version. Re-measure it, or "
         "remove the entry (ADR 0044)."
+    )
+
+
+@pytest.mark.parametrize("entry", ENTRIES, ids=_ids(ENTRIES))
+def test_the_shared_scoring_pipeline_is_unchanged_since_the_entry(entry) -> None:
+    """merge.py, envelope.py and findings.py turn lane output into a scored envelope. A change there
+    can move a figure without moving any skill's own output, as E80's lane slots would."""
+    assert cf.pipeline_fingerprint() == entry["pipeline_fingerprint"], (
+        "skills/_shared/merge.py, envelope.py or findings.py changed after this skill's figures were "
+        "carried forward, so the scored envelopes may differ. Re-measure, or show the change moves no "
+        "scored output and record the new fingerprint with the reason (ADR 0044)."
     )
 
 

@@ -2,7 +2,7 @@
 title: "v0.4.0 execution plan: ship the Windows fixes, correct the skills, re-measure once, then adoption tools"
 type: release-plan
 created: 2026-11-29
-status: in progress (P1 done and v0.3.1 cut 2026-11-30; P2 built 2026-12-18, held for G1 and P3)
+status: in progress (P1 done and v0.3.1 cut 2026-11-30; E82, E85 and E86 shipped to main 2026-12-18 under ADR 0044; E80 held for the paid re-measure; no release cut yet)
 base: main at 470409f
 owner: the maintainer (rulings, paid runs, releases); an agent session (everything else)
 ---
@@ -24,6 +24,30 @@ each has a GitHub issue.
 - The first adoption tools ship: a readable gate report and a disposition helper.
 
 Nothing in it adds a new skill. New components wait on why-gate rulings (Gate G7).
+
+## Progress (2026-12-18, later)
+
+Three of the four P2 fixes are on `main`, and no release carries them yet. Main is at `5b631a4`, the
+merge of PR 195.
+
+- **Gate G2 was ruled E, which superseded G1.** [ADR 0044](../../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md) lets a version carry its predecessor's
+  measured figures when the scripted output on the measured documents, what the model is given, and
+  the shared scoring pipeline are all unchanged. The mechanism is
+  [PR 215](https://github.com/product-on-purpose/critique-skills/pull/215).
+- **Shipped with carried figures:** E85 as `critique-accessibility` 0.2.1
+  ([PR 150](https://github.com/product-on-purpose/critique-skills/pull/150)), E82 as
+  `critique-clarity` and `critique-argument` 0.1.2
+  ([PR 199](https://github.com/product-on-purpose/critique-skills/pull/199)), and E86 as
+  `critique-microcopy` 0.1.2 by a recorded exception, because its new `SKILL.md` paragraph is read by
+  the model ([PR 195](https://github.com/product-on-purpose/critique-skills/pull/195)).
+- **E80 is the only fix still held.** It changes what every skill shows on the benchmark, so it
+  needs the paid re-measure, and that needs the maintainer's go.
+  [PR 194](https://github.com/product-on-purpose/critique-skills/pull/194) needs its branch updated
+  from `main` first.
+- **E91 is no longer blocked by held branches.** E82, E85 and E86 are merged, so E91 (shared lane
+  code) can start. Its order against E80 is still to decide, because E80 also edits shared code.
+- **Still open:** re-running the cross-library PRD recipe after E82, which the backlog's E82 entry
+  names. It calls a model, so it needs the maintainer's go.
 
 ## Progress (2026-12-18)
 
@@ -182,13 +206,15 @@ run the skill's scripted lane on every `git ls-files 'bench/corpus/**'` artifact
 1. **E96 first** ([#169](https://github.com/product-on-purpose/critique-skills/issues/169)), free
    parts only: per-cell duration, the `--dry-run` estimate, `--artifacts` and `--criteria` filters
    (`--skills` already exists), and the stale `measurement-manifest.json` with its guard. Merge it on the merge check.
-2. Put the estimate in front of the maintainer and ask for Gate G2. The re-measure covers every skill
-   whose output changes: accessibility (E85, and E80), clarity and argument (E82, and E80), microcopy
-   (E86, and E80), and through E80 every skill, because E80 changes the bound for all seven. Expect a
-   full grid, both tiers, k=5. Name a fresh `--out-dir` and dispatch through `bench.yml`.
+2. Put the estimate in front of the maintainer and ask for Gate G2. **Ruled E on 2026-12-18**: E82,
+   E85 and E86 shipped with carried figures, so the re-measure is now for E80 alone. E80 changes the
+   bound for all seven skills, so it is still a full grid, both tiers, k=5, about 600 cells and 20
+   hours by E96's estimate. Name a fresh `--out-dir` and dispatch through `bench.yml`, and only on
+   the maintainer's go.
 3. **After the run:**
-   - Merge the held P2 PRs in order.
-   - Move each skill's version, and edit the README skill shelf and its anchors by hand.
+   - Merge E80's PR. The other P2 PRs are already merged.
+   - Move each skill's version, and edit the README skill shelf and its anchors by hand. Remove every
+     entry from `bench/carried-forward.json`, because the new run measures each version directly.
    - Add the run set to the variance command in `AGENTS.md`, regenerate `bench/results/results.json`
      and `bench/results/variance.json`, and check the consistency floors in ADR 0038.
    - Land the `metadata.chain` frontmatter key with the next measured version move, as the
