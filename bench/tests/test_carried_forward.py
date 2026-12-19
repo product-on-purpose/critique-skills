@@ -22,7 +22,9 @@ REQUIRED = {"skill", "version", "measured_version", "ruled", "reason", "scripted
 
 def _active_versions() -> dict[str, str]:
     library = json.loads((ROOT / "library.json").read_text(encoding="utf-8"))
-    return {c["name"]: c["version"] for c in library["components"]["skills"]}
+    # Active only: a skill registered `experimental` ships no figures until its ship verdict
+    # (ADR 0036), so it must not fail the coverage check before its first paid measurement.
+    return {c["name"]: c["version"] for c in library["components"]["skills"] if c.get("status") == "active"}
 
 
 def _ids(entries):

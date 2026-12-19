@@ -89,7 +89,9 @@ def measured_documents(
     missing = sorted(h for h in hashes if h not in index)
     if missing:
         raise CarryError(f"{skill} {version}: {len(missing)} measured document(s) are not in the corpus, e.g. {missing[0]}")
-    return sorted((index[h] for h in hashes), key=lambda p: p.as_posix())
+    # Ordered by content hash, not path, so a document that moves under `_frozen/` keeps its place
+    # in the fingerprint as well as its bytes.
+    return [index[h] for h in sorted(hashes)]
 
 
 def run_script_checks(skill: str, artifact: Any, *, repo_root: Path = ROOT) -> list[Any]:
