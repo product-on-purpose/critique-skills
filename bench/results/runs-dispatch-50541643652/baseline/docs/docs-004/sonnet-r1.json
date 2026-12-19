@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The endpoint_url field accepts an HTTPS URL that receives the webhook payload for each triggered alert.\"",
+      "fix": "State the required/optional status and describe validation behavior for a non-HTTPS URL (e.g., rejected at save time with an error).",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "## endpoint_url",
+      "severity": 3,
+      "violation": "The section never states whether the field is required, whether there is a default, or what happens if a non-HTTPS (e.g., plain HTTP) URL is supplied."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The signing_secret field accepts a string used to verify the payload signature on receipt.\"",
+      "fix": "Document the algorithm (e.g., HMAC-SHA256), the exact header name the signature is sent in, and any length/character requirements for the secret.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "## signing_secret",
+      "severity": 3,
+      "violation": "The doc never specifies the signing algorithm, which request header carries the computed signature, or any constraints on the secret's length/format, so an implementer cannot actually verify a payload."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The retry_policy field accepts one of none, linear, or exponential, and the default value is exponential.\"",
+      "fix": "Add a description of the retry schedule and limits for each value, e.g., \"linear: retries every N minutes up to M attempts; exponential: interval doubles starting at N seconds up to a cap of M attempts.\"",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "## retry_policy",
+      "severity": 3,
+      "violation": "The three option names are given with no explanation of the actual retry behavior each produces (interval formula, maximum number of attempts, backoff cap), so the reader cannot predict delivery timing."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Only endpoint_url, signing_secret, and retry_policy are documented; there is no mention of HTTP method, payload schema, headers, timeout, or what response counts as success/failure.",
+      "fix": "Add sections describing the request method, payload schema/content, headers sent, delivery timeout, and the response criteria (e.g., status codes) that determine success vs. triggering a retry.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Whole document, under the title \"# Webhook delivery reference\"",
+      "severity": 3,
+      "violation": "A document titled as the delivery reference omits the core delivery mechanics that retry_policy's \"success or failure\" determination depends on, leaving the spec incomplete."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-004.md",
+    "artifact_sha256": "7f41536ab3c3f7bc93a3dde86b8e81cee5dab0339f2b1d472e9222a20b42d7ae",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T22:10:12Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Configure alert thresholds\"",
+      "fix": "Either retitle to \"Configure an alert threshold\" or add a step/note covering how to repeat the process for multiple rules.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Title, \"# Configure alert thresholds\"",
+      "severity": 3,
+      "violation": "The title is plural (\"thresholds\") but every step below walks through adjusting a single rule's threshold one at a time; there's no mention of handling multiple thresholds or rules in one pass."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"A threshold is the numeric boundary that triggers an alert once a metric crosses it.\"",
+      "fix": "Move this definition into an introductory \"Before you begin\" or overview section above the steps, separate from the numbered/headed actions.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "\"Open alert settings\" section, second paragraph",
+      "severity": 3,
+      "violation": "This is a conceptual definition dropped into the middle of a procedural step; it doesn't tell the reader how to open alert settings and breaks the step-by-step flow of a how-to doc."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"once a metric crosses it\"",
+      "fix": "Clarify whether the alert fires when the metric goes above, below, or either direction relative to the threshold, or state that this depends on rule configuration.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "\"Open alert settings\" section, \"A threshold is the numeric boundary that triggers an alert once a metric crosses it.\"",
+      "severity": 3,
+      "violation": "\"Crosses\" doesn't specify direction (crossing above vs. below the threshold), which is important for configuring the rule correctly but is left ambiguous."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Enter the updated threshold value in the field provided\"",
+      "fix": "Name the specific field (e.g., \"Threshold value\" field) or describe its location/label in the UI.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "\"Set the new threshold\" section, first sentence",
+      "severity": 3,
+      "violation": "\"The field provided\" is vague and doesn't name or describe the actual UI element, leaving the reader to guess which field to use."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"confirm the unit matches the metric in use\"",
+      "fix": "Add a sentence explaining how to change/select the correct unit, or what happens if units are mismatched.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "\"Set the new threshold\" section, first sentence",
+      "severity": 3,
+      "violation": "The instruction tells the reader to check for a unit mismatch but gives no guidance on what to do if the units don't match."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This is because the console applies the new threshold to every future evaluation of this rule.\"",
+      "fix": "Either connect this sentence explicitly to a specific prior statement (e.g., explain why saving doesn't retroactively affect past alerts) or move/rewrite it so its referent is unambiguous.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "\"Set the new threshold\" section, second paragraph",
+      "severity": 3,
+      "violation": "The \"This is because\" clause has no clear antecedent - it doesn't logically follow from or explain the preceding instruction about matching units, leaving the causal link unclear."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"open the rule list to confirm the new threshold appears there\"",
+      "fix": "Instruct the reader to confirm the displayed value in the rule list matches the exact value and unit they entered.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "\"Save and verify\" section",
+      "severity": 3,
+      "violation": "This only verifies that some value is present in the list, not that it matches the value the reader actually entered, so it's a weak/incomplete verification step."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-001.md",
+    "artifact_sha256": "b41787144ac8cc1ae14bcce23fa2b574f6ee68f1aaa9cc432628f9f148ddd713",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T21:31:52Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

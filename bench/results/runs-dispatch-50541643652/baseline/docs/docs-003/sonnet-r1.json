@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Leaving this field at its default is the right choice for most teams\"",
+      "fix": "Add the actual default value for timeout, e.g. \"timeout defaults to 5000ms.\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "## timeout section",
+      "severity": 3,
+      "violation": "The section recommends keeping the default but never states what that default value actually is, unlike the retries and logging sections which both specify explicit defaults."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"the validator rejects any value below 1000\"",
+      "fix": "State the maximum allowed timeout value, or explicitly note that there is no upper limit.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "## timeout section",
+      "severity": 3,
+      "violation": "Only a lower bound is given; no upper bound or \"no maximum\" statement is provided, which is inconsistent with the retries field that specifies both a lower and upper bound (0 to 10)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"raising it is worth doing only when a specific integration needs the extra room\"",
+      "fix": "Either give concrete examples (e.g. specific webhook integrations with slow response times) or remove the unsubstantiated claim.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "## timeout section",
+      "severity": 3,
+      "violation": "This guidance is vague and unverifiable - it gives no examples of which integrations need more time or how much to raise the value, making it unactionable for readers."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"- Metric catalog reference\\n- Notification channel reference\\n...\"",
+      "fix": "Convert each list item into a markdown link pointing to the actual page path/URL.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "## Related pages",
+      "severity": 3,
+      "violation": "All nine related-page entries are plain text with no hyperlinks or paths, so readers cannot navigate to them despite this being the purpose of the section."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"# Alert rule fields reference\" followed by only three subsections (timeout, retries, logging)",
+      "fix": "Either document the remaining alert rule fields or add a note clarifying the scope/limits of this reference.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Document overall (title vs. body)",
+      "severity": 3,
+      "violation": "The title implies a complete reference for alert rule fields, but only three fields are documented; other presumably-existing fields (e.g. name, severity, enabled/condition) are absent with no note that this is a partial list."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-003.md",
+    "artifact_sha256": "a331150eb6d723c8f7afd494e7581b28386032e9dc5e26df16244c449eef54e1",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T21:56:47Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

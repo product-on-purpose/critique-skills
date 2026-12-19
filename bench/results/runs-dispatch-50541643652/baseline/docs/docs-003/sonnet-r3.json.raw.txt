@@ -1,0 +1,29 @@
+Location: Document overview, before "## timeout"
+Evidence: The document opens directly with "## timeout" with no introductory text.
+Problem: There is no overview explaining what an alert rule is or how these fields relate to it, so a reader arriving at this reference page has no context for why timeout, retries, and logging matter together.
+Fix: Add a brief introductory paragraph under the title summarizing what alert rules are and what this page documents.
+
+Location: ## timeout section
+Evidence: "Leaving this field at its default is the right choice for most teams, and raising it is worth doing only when a specific integration needs the extra room."
+Problem: The section recommends keeping "the default" but never states what the default value actually is, unlike the retries ("defaults to 3") and logging ("default value is info") sections.
+Fix: Add the explicit default value for timeout, e.g. "The timeout field takes a duration in milliseconds, defaults to 5000, and the validator rejects any value below 1000."
+
+Location: ## timeout section
+Evidence: "the validator rejects any value below 1000"
+Problem: Only a minimum bound is given; unlike retries (which specifies a full 0–10 range), timeout has no stated maximum, leaving the valid range undefined.
+Fix: State the upper bound accepted by the validator, or explicitly note that there is no maximum if that's the case.
+
+Location: Heading style across "## timeout", "## retries", "## logging" vs "## Related pages"
+Evidence: Field headings are lowercase ("timeout", "retries", "logging") while the final heading is title-cased ("Related pages").
+Problem: Inconsistent heading capitalization convention within the same document.
+Fix: Use a single consistent capitalization style for all headings (e.g., either all lowercase field names or all title case).
+
+Location: ## Related pages list
+Evidence: "- Metric catalog reference\n- Notification channel reference\n- Webhook delivery reference\n..."
+Problem: The related pages are listed as plain text rather than as links, so readers cannot navigate to them from this reference page.
+Fix: Convert each list item into an actual hyperlink (e.g., Markdown `[Metric catalog reference](./metric-catalog.md)`) pointing to the corresponding page.
+
+Location: ## Related pages list, "Alert rule schema" item
+Evidence: "- Alert rule schema"
+Problem: This page is itself an "Alert rule fields reference," so linking to "Alert rule schema" alongside it is circular/redundant without clarification of how the two differ.
+Fix: Either remove the redundant entry or add a short note distinguishing this fields reference from the full alert rule schema page.

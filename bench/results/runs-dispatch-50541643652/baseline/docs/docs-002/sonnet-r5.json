@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`#### Check the sidebar updated` appears directly after `## Open the test console`, while the other top-level steps use `##`",
+      "fix": "Change `#### Check the sidebar updated` to `## Check the sidebar updated` (or `###` if it's intentionally a sub-step of \"Open the test console\").",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Heading \"#### Check the sidebar updated\"",
+      "severity": 3,
+      "violation": "The heading level jumps from H2 to H4 with no H3 in between, breaking the document's heading hierarchy and making this step inconsistently nested relative to the other steps."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Check the sidebar updated\"",
+      "fix": "Reword to \"Check that the sidebar updated\" or \"Check the sidebar update.\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "\"#### Check the sidebar updated\" heading text",
+      "severity": 3,
+      "violation": "The phrase is grammatically malformed - it reads as a fragment rather than a complete instruction (missing \"that\" or a different verb form)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"select the sample alert rule provided for new accounts\"",
+      "fix": "Add a note on where to find or recreate the sample alert rule if it isn't present.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "\"Open the test console\" section",
+      "severity": 3,
+      "violation": "The step assumes every reader's account has this sample rule available, with no guidance for what to do if it's missing (e.g., an older account or one where the sample was deleted)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Look at the sidebar and confirm the rule count now includes the sample rule.\"",
+      "fix": "Add a troubleshooting note, e.g. \"If the count hasn't changed, refresh the page before continuing.\"",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "\"Check the sidebar updated\" section",
+      "severity": 3,
+      "violation": "There is no guidance for what to do if the rule count did not update, leaving the reader with no next step if this check fails."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"wait for the status indicator to change to Sent\"",
+      "fix": "Add a brief note on what an error state looks like and how to retry or troubleshoot it.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "\"Trigger the sample alert\" section",
+      "severity": 3,
+      "violation": "No guidance is given for what to do if the indicator shows a failure/error state instead of \"Sent,\" leaving a dead end for the reader."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The status indicator takes a few seconds to update while the delivery pipeline processes the event in the background.\"",
+      "fix": "Specify an expected time range (e.g., \"typically 5 - 10 seconds; if it takes longer than a minute, see troubleshooting\").",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "\"Trigger the sample alert\" section",
+      "severity": 3,
+      "violation": "\"A few seconds\" is vague and gives no upper bound, so a reader can't tell whether a longer wait indicates a problem."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-002.md",
+    "artifact_sha256": "25c4dd0ebb76ed338a3330329de0387044967be4fa65c3db44b1e3042d579c91",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T21:53:04Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 6,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

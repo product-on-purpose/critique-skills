@@ -1,0 +1,29 @@
+Location: Heading "#### Check the sidebar updated"
+Evidence: `#### Check the sidebar updated` appears directly after `## Open the test console`, while the other top-level steps use `##`
+Problem: The heading level jumps from H2 to H4 with no H3 in between, breaking the document's heading hierarchy and making this step inconsistently nested relative to the other steps.
+Fix: Change `#### Check the sidebar updated` to `## Check the sidebar updated` (or `###` if it's intentionally a sub-step of "Open the test console").
+
+Location: "#### Check the sidebar updated" heading text
+Evidence: "Check the sidebar updated"
+Problem: The phrase is grammatically malformed — it reads as a fragment rather than a complete instruction (missing "that" or a different verb form).
+Fix: Reword to "Check that the sidebar updated" or "Check the sidebar update."
+
+Location: "Open the test console" section
+Evidence: "select the sample alert rule provided for new accounts"
+Problem: The step assumes every reader's account has this sample rule available, with no guidance for what to do if it's missing (e.g., an older account or one where the sample was deleted).
+Fix: Add a note on where to find or recreate the sample alert rule if it isn't present.
+
+Location: "Check the sidebar updated" section
+Evidence: "Look at the sidebar and confirm the rule count now includes the sample rule."
+Problem: There is no guidance for what to do if the rule count did not update, leaving the reader with no next step if this check fails.
+Fix: Add a troubleshooting note, e.g. "If the count hasn't changed, refresh the page before continuing."
+
+Location: "Trigger the sample alert" section
+Evidence: "wait for the status indicator to change to Sent"
+Problem: No guidance is given for what to do if the indicator shows a failure/error state instead of "Sent," leaving a dead end for the reader.
+Fix: Add a brief note on what an error state looks like and how to retry or troubleshoot it.
+
+Location: "Trigger the sample alert" section
+Evidence: "The status indicator takes a few seconds to update while the delivery pipeline processes the event in the background."
+Problem: "A few seconds" is vague and gives no upper bound, so a reader can't tell whether a longer wait indicates a problem.
+Fix: Specify an expected time range (e.g., "typically 5–10 seconds; if it takes longer than a minute, see troubleshooting").

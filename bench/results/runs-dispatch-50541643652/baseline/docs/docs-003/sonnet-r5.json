@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Leaving this field at its default is the right choice for most teams, and raising it is worth doing only when a specific integration needs the extra room.\"",
+      "fix": "Add the default timeout value (e.g., \"defaults to Xms\") to the field description.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "## timeout section",
+      "severity": 3,
+      "violation": "The guidance tells readers to keep the default but never states what the default value actually is, unlike the retries and logging fields which both specify their defaults."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"the validator rejects any value below 1000\"",
+      "fix": "State the maximum accepted value (or explicitly note there is no upper bound) alongside the minimum.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "## timeout section",
+      "severity": 3,
+      "violation": "Only a minimum bound is documented; no maximum value or upper limit is given, leaving the valid range open-ended and unverifiable."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"- Metric catalog reference\\n- Notification channel reference\\n- Webhook delivery reference\\n...\"",
+      "fix": "Convert each list item into a markdown link pointing to the corresponding page.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "## Related pages",
+      "severity": 3,
+      "violation": "The related-page entries are plain text rather than hyperlinks, so readers cannot navigate to them despite this being a reference document meant for cross-linking."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"- Rate limit reference\\n- Delivery status codes\\n- Time window reference\\n- Escalation policy reference\"",
+      "fix": "Prune the list to pages directly relevant to timeout/retries/logging, or add brief notes explaining each link's relevance.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "## Related pages",
+      "severity": 3,
+      "violation": "Several listed pages have no stated connection to the three documented fields (timeout, retries, logging), suggesting an uncurated or copy-pasted list rather than genuinely related content."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "timeout has an extra guidance paragraph (\"Leaving this field at its default is the right choice...\") while retries and logging each have only a single definitional sentence.",
+      "fix": "Either add equivalent usage guidance for retries and logging or remove the extra guidance from timeout to keep field entries consistent.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Document-wide, comparing ## timeout, ## retries, and ## logging sections",
+      "severity": 3,
+      "violation": "Inconsistent depth of documentation across otherwise parallel field entries makes the reference uneven and may imply retries/logging are less important than they are."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-003.md",
+    "artifact_sha256": "a331150eb6d723c8f7afd494e7581b28386032e9dc5e26df16244c449eef54e1",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T22:07:58Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

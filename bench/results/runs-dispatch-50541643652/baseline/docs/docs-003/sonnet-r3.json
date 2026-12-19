@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "The document opens directly with \"## timeout\" with no introductory text.",
+      "fix": "Add a brief introductory paragraph under the title summarizing what alert rules are and what this page documents.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Document overview, before \"## timeout\"",
+      "severity": 3,
+      "violation": "There is no overview explaining what an alert rule is or how these fields relate to it, so a reader arriving at this reference page has no context for why timeout, retries, and logging matter together."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Leaving this field at its default is the right choice for most teams, and raising it is worth doing only when a specific integration needs the extra room.\"",
+      "fix": "Add the explicit default value for timeout, e.g. \"The timeout field takes a duration in milliseconds, defaults to 5000, and the validator rejects any value below 1000.\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "## timeout section",
+      "severity": 3,
+      "violation": "The section recommends keeping \"the default\" but never states what the default value actually is, unlike the retries (\"defaults to 3\") and logging (\"default value is info\") sections."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"the validator rejects any value below 1000\"",
+      "fix": "State the upper bound accepted by the validator, or explicitly note that there is no maximum if that's the case.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "## timeout section",
+      "severity": 3,
+      "violation": "Only a minimum bound is given; unlike retries (which specifies a full 0 - 10 range), timeout has no stated maximum, leaving the valid range undefined."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Field headings are lowercase (\"timeout\", \"retries\", \"logging\") while the final heading is title-cased (\"Related pages\").",
+      "fix": "Use a single consistent capitalization style for all headings (e.g., either all lowercase field names or all title case).",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Heading style across \"## timeout\", \"## retries\", \"## logging\" vs \"## Related pages\"",
+      "severity": 3,
+      "violation": "Inconsistent heading capitalization convention within the same document."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"- Metric catalog reference\\n- Notification channel reference\\n- Webhook delivery reference\\n...\"",
+      "fix": "Convert each list item into an actual hyperlink (e.g., Markdown `[Metric catalog reference](./metric-catalog.md)`) pointing to the corresponding page.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "## Related pages list",
+      "severity": 3,
+      "violation": "The related pages are listed as plain text rather than as links, so readers cannot navigate to them from this reference page."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"- Alert rule schema\"",
+      "fix": "Either remove the redundant entry or add a short note distinguishing this fields reference from the full alert rule schema page.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "## Related pages list, \"Alert rule schema\" item",
+      "severity": 3,
+      "violation": "This page is itself an \"Alert rule fields reference,\" so linking to \"Alert rule schema\" alongside it is circular/redundant without clarification of how the two differ."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-003.md",
+    "artifact_sha256": "a331150eb6d723c8f7afd494e7581b28386032e9dc5e26df16244c449eef54e1",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T22:02:26Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 6,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

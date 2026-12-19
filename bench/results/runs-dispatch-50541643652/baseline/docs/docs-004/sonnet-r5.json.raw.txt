@@ -1,0 +1,34 @@
+Location: ## endpoint_url
+Evidence: "The endpoint_url field accepts an HTTPS URL that receives the webhook payload for each triggered alert."
+Problem: The sentence attributes "receiving the payload" to the URL itself rather than to the server/endpoint behind it, which is imprecise.
+Fix: Reword to something like "...a URL whose endpoint receives the webhook payload..." to attribute receipt to the server, not the URL string.
+
+Location: ## endpoint_url
+Evidence: "The endpoint_url field accepts an HTTPS URL that receives the webhook payload for each triggered alert."
+Problem: The field description never states whether endpoint_url is required or optional, or what happens if it is left unset.
+Fix: Add an explicit required/optional designation and describe the behavior when the field is empty.
+
+Location: ## endpoint_url
+Evidence: "that receives the webhook payload for each triggered alert"
+Problem: The section doesn't state what response from the endpoint (e.g., HTTP status code) counts as a successful delivery versus a failure that should trigger retry_policy, even though retry_policy is documented later in the same reference.
+Fix: Specify the expected response criteria (e.g., "a non-2xx response is treated as a delivery failure and triggers retry_policy").
+
+Location: ## signing_secret
+Evidence: "The signing_secret field accepts a string used to verify the payload signature on receipt."
+Problem: The signing algorithm (e.g., HMAC-SHA256) and the location of the resulting signature (e.g., which HTTP header) are not specified, so a reader cannot actually implement verification.
+Fix: State the hashing/signing algorithm used and name the header or field where the computed signature is sent.
+
+Location: ## signing_secret
+Evidence: "The signing_secret field accepts a string used to verify the payload signature on receipt."
+Problem: Like endpoint_url, this section doesn't say whether the field is required or optional, or what happens to signing if it's left blank.
+Fix: Add a required/optional designation and describe behavior (e.g., no signature header sent) when signing_secret is unset.
+
+Location: ## retry_policy
+Evidence: "accepts one of none, linear, or exponential"
+Problem: The three retry strategies are named but never defined — there is no stated retry interval, backoff multiplier, or schedule for "linear" or "exponential."
+Fix: Document the concrete schedule for each option (e.g., fixed interval for linear, base interval and multiplier for exponential).
+
+Location: ## retry_policy
+Evidence: "the default value is exponential"
+Problem: No maximum number of attempts or total retry window is given, so it's unclear when exponential retries (the default) stop.
+Fix: Specify the maximum retry count or cutoff duration after which delivery attempts stop.

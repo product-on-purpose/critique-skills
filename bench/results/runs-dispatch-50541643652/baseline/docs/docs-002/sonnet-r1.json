@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"## Open the test console\" ... \"#### Check the sidebar updated\" ... \"## Trigger the sample alert\"",
+      "fix": "Change \"#### Check the sidebar updated\" to \"###\" (or merge it as a sub-step under \"Open the test console\" using consistent nesting) so heading levels increase by one at a time.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Heading \"#### Check the sidebar updated\"",
+      "severity": 3,
+      "violation": "The heading level jumps from h2 to h4, skipping h3, breaking the document's heading hierarchy."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Look at the sidebar and confirm the rule count now includes the sample rule.\"",
+      "fix": "Clarify what action actually changes the rule count (if any), or remove this verification step if selecting an existing rule has no visible effect on the sidebar.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "\"Check the sidebar updated\" section",
+      "severity": 3,
+      "violation": "The sample rule is described earlier as already \"provided for new accounts,\" so merely selecting it in the test console shouldn't cause the sidebar's rule count to newly include it - the instruction implies an effect that contradicts the setup described in the prior step."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Check the sidebar updated\"",
+      "fix": "Reword to \"Check that the sidebar updated\" or \"Confirm the sidebar updated.\"",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Heading \"#### Check the sidebar updated\"",
+      "severity": 3,
+      "violation": "The heading is grammatically incomplete - it reads as a noun phrase missing \"that\" or \"is\" (e.g., \"Check that the sidebar updated\")."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Open the delivery log and check that the test alert shows a Sent status with a timestamp.\"",
+      "fix": "Add explicit navigation instructions, e.g., \"Open the delivery log from the developer menu\" or wherever it actually lives.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "\"## Check the delivery log\" section",
+      "severity": 3,
+      "violation": "Unlike the first step, which specifies where to find the test console (\"from the developer menu\"), this step gives no navigation path for finding the delivery log, leaving the reader without guidance."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Click Trigger sample alert and wait for the status indicator to change to Sent.\"",
+      "fix": "Add a brief note on what a failure/timeout state looks like and what action to take if it occurs.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "\"## Trigger the sample alert\" section",
+      "severity": 3,
+      "violation": "The tutorial gives no guidance for what to do if the status indicator does not change to Sent (e.g., stays pending or shows an error), leaving readers stuck with no troubleshooting path."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"select the sample alert rule provided for new accounts\"",
+      "fix": "Add a prerequisites note at the top stating this tutorial requires the sample alert rule (available on new accounts) or provide a fallback for accounts without it.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "\"## Open the test console\" section",
+      "severity": 3,
+      "violation": "The tutorial assumes the reader has a \"new account\" with the sample rule present, but never states this prerequisite up front, so readers on existing accounts without the sample rule have no alternative instructions."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Open the delivery log and check that the test alert shows a Sent status with a timestamp.\" (final line of the document)",
+      "fix": "Add a brief closing line, e.g., \"You've successfully sent your first test alert\" plus a pointer to a next tutorial or related task.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "End of document, after \"## Check the delivery log\" section",
+      "severity": 3,
+      "violation": "The tutorial ends abruptly with a verification step and no closing confirmation or next-step guidance, leaving the reader without a sense that the tutorial is complete or what to do next."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-002.md",
+    "artifact_sha256": "25c4dd0ebb76ed338a3330329de0387044967be4fa65c3db44b1e3042d579c91",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T21:41:31Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}
