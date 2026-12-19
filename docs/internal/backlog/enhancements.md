@@ -2188,8 +2188,11 @@ and the repository did not have.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. A fix changes what a shipped skill reports, so it needs a version move
   and a paid re-measure of `critique-clarity`, and of `critique-argument` under the widened scope.
-- **Rank at intake:** unranked (added 2026-11-15). **Status:** open; built 2026-11-30 as a draft, PR 199, which an adversarial review found eight bugs in
-  (listed in the PR). Rework comes before it is held for P3.
+- **Rank at intake:** unranked (added 2026-11-15). **Status:** closed 2026-12-18. Merged in PR 199
+  with `critique-clarity` and `critique-argument` moved to 0.1.2, each carrying its 0.1.1 measured
+  figures under ADR 0044 (carry scores forward when the benchmark sees no change): the scripted
+  output on the documents 0.1.1 was scored on (four for clarity, three for argument) is identical,
+  and nothing the model is given changed.
 - **Tracked as:** issue #158 (filed 2026-11-29).
 
 ## E83 - Best-in-class worked examples for every skill
