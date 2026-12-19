@@ -422,7 +422,9 @@ reader first; write it as an instruction sequence.
 4. **Bounded output rule**, stated explicitly (methodology section 7, "Output bounding"): "Report
    every severity 3 and 4 finding. Below severity 3, report at most five, ranked, and record how many
    more were suppressed in `summary.suppressed_count`. Never omit a suppressed count to make the
-   output shorter." The scripted lane gets this for free from `skills/_shared/envelope.py` (see
+   output shorter." Below severity 3 the five slots are split by lane: at most three scripted
+   findings, with judged findings taking the rest ([ADR 0043](decisions/0043-output-bound-lane-slots.md)).
+   The scripted lane gets this for free from `skills/_shared/envelope.py` (see
    "Wiring scripts/checks.py"), and a judged-lane pass gets it from `skills/_shared/merge.py` through
    pass 4, which applies the same rule over the combined pool. Say so in the section, and say not to
    apply it by hand: it is bookkeeping, not judgment.
