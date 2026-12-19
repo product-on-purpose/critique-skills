@@ -542,7 +542,9 @@ def render_scoreboard(
         cells = by_skill[skill_name]
         version = active[skill_name]
         if scored[skill_name] != version:
-            version = f"{version} (measured on {scored[skill_name]})"
+            carry = next((e for e in carried if e["skill"] == skill_name and e["version"] == version), {})
+            by_exception = ", carried by exception" if carry.get("exception") else ""
+            version = f"{version} (measured on {scored[skill_name]}{by_exception})"
         recalls = []
         precisions = []
         verdicts: dict[str, str] = {}

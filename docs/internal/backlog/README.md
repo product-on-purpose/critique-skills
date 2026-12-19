@@ -103,7 +103,7 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**14 items depend on nothing and can start today.** Derived from each item's own
+**13 items depend on nothing and can start today.** Derived from each item's own
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80 changes what
 every shipped skill reports on the benchmark, so it needs a version move and a paid re-measure
 before it ships. A fix whose benchmark output is unchanged ships with a version move that carries
@@ -120,7 +120,6 @@ measurement needs a paid run.
 | E59 | Verify what the marketplace consumes the homepage field for | S | unscheduled |
 | E79 | Decide whether SKILL.md's top-level checks and rubric_sources keys should move for portability | M | unscheduled |
 | E80 | Decide whether the output bound should rank scripted findings ahead of judged ones (ruled 2026-11-26; build next) | M | unscheduled |
-| E86 | critique-microcopy grades a document that is not in its format | M | unscheduled |
 | E91 | Move the code the seven scripted lanes copy into skills/_shared | M | unscheduled |
 | E94 | Band the false-positive rate on clean artifacts | M | unscheduled |
 | E97 | A readable gate report for CI | M | unscheduled |
