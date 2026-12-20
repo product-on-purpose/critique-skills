@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "TOULMIN-CLAIM-MARKER",
+      "evidence": "0 conclusion-marker phrases found across 401 words.",
+      "fix": "Add an explicit conclusion-signalling phrase at the point the artifact states its central claim, for example \"therefore\" or \"we recommend\".",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "the whole document, under its \"Ending Overdue Fines Systemwide: A Recommendation\" heading",
+      "severity": 3,
+      "violation": "No phrase from the conclusion-marker lexicon (therefore, thus, hence, it follows that, we recommend, this paper argues, I argue that, the conclusion is, in conclusion, we should, the case for) appears anywhere in the artifact, so a reader scanning rather than reading straight through has no signpost to where the conclusion is asserted."
+    },
+    {
+      "confidence": "high",
+      "criterion": "TOULMIN-HEDGE-DENSITY",
+      "evidence": "10 of 14 sentences (0.71) carry at least one hedging term.",
+      "fix": "Remove the hedge from sentences whose claim the evidence actually supports, reserving qualification for the claims that genuinely need it.",
+      "id": "F-002",
+      "lane": "scripted",
+      "location": "the whole document, under its \"Ending Overdue Fines Systemwide: A Recommendation\" heading",
+      "severity": 3,
+      "violation": "More than 0.35 of the artifact's sentences carry a term from the hedging lexicon (may, might, could, possibly, perhaps, arguably, somewhat, relatively, it seems, appears to, tends to, to a degree), spread across the whole document rather than concentrated where the evidence actually underdetermines the claim."
+    },
+    {
+      "confidence": "high",
+      "criterion": "TOULMIN-GROUNDS",
+      "evidence": "The artifact states 'the pilot's return-rate and avoidance-survey results, taken together, support ending fines' but provides no numerical detail, methodology, or any verifiable information about the return-rate results, only about the avoidance survey (20% to 3%).",
+      "fix": "Specify the return-rate improvement observed in the pilot with actual numbers, percentages, or metrics that a reader could verify or examine further.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "\"What the Pilot Showed\" section and \"Why the Pilot Result Applies Systemwide\" section, where return-rate results are referenced but never detailed",
+      "severity": 2,
+      "violation": "The central claim depends on 'return-rate and avoidance-survey results, taken together,' but the return-rate results carry no evidence a reader could verify - the artifact asserts they exist and support the claim but provides no numbers, methodology, or checkable details, while the avoidance-survey evidence is fully detailed with specific numbers."
+    },
+    {
+      "confidence": "high",
+      "criterion": "TOULMIN-QUALIFIER",
+      "evidence": "The artifact opens with 'Ending overdue fines is plainly the better path for the consortium' (severity 2: certainty language for single-pilot evidence) but all grounds rest on one internal pilot study whose return-rate component is not even detailed.",
+      "fix": "Qualify the initial claim to match the evidence from a single pilot: 'Ending overdue fines appears to be a promising path for the consortium, based on results from a pilot implementation' rather than asserting it plainly.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "\"What the Pilot Showed\" section, opening sentence",
+      "severity": 2,
+      "violation": "The strength with which the central claim is asserted - 'plainly the better path' - overstates what a single pilot (with one metric completely unspecified) establishes; a claim resting on partial evidence carries a limiting term, and this claim does not."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/argument/argument-002.md",
+    "artifact_sha256": "0322bc2ebeb48318c56473186a8cb1f1e78d8667b99cfaf75ee7bb84f82fcfa2",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "TOULMIN"
+    ],
+    "skill": "critique-argument",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T07:28:48Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}
