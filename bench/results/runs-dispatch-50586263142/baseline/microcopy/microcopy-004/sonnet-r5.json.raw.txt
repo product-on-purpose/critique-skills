@@ -1,0 +1,29 @@
+Location: Two-factor setup, verification code — first message (digit-count mismatch)
+Evidence: "Predictable mistake: yes" paired with "Suggested fix: none"
+Problem: Marking a mistake as predictable implies the interface could prevent it (e.g., restrict input length or block submission), but no proactive fix is offered, leaving a known, avoidable error unaddressed.
+Fix: Add a suggested fix such as restricting the field to 6 numeric characters or disabling submit until 6 digits are entered, or explain why no such fix applies.
+
+Location: Two-factor setup, verification code — second message (expired code)
+Evidence: "which stops an intercepted code from being reused later"
+Problem: This clause explains internal security rationale that is irrelevant to the user's task, making the message longer and less scannable than every other message in the document, which stick to stating the problem and the action to take.
+Fix: Cut the justification clause, e.g. "This verification code expired 10 minutes after it was sent. Request a new code and enter it here."
+
+Location: Two-factor setup, verification code — second message (expired code)
+Evidence: "Input on resubmission: preserved" combined with "Request a new code and enter it here."
+Problem: Preserving the already-expired code value while instructing the user to request and enter a new code invites the user to mistakenly resubmit the same invalid code.
+Fix: Clear the field (set "Input on resubmission: cleared") for errors where the entered value is wholly invalid, as opposed to merely incomplete.
+
+Location: Two-factor setup, verification code — second message (expired code), Suggested fix field
+Evidence: "selectable, offers a resend code button in place of the message"
+Problem: Unlike every other "Suggested fix" entry, which is either "none" or a single clear recommendation, this one packs two loosely worded ideas together and leaves "selectable" undefined, breaking the field's format and making the recommendation hard to parse.
+Fix: Rewrite as one coherent recommendation, e.g. "Suggested fix: replace the message with a resend-code button."
+
+Location: Billing, promo code — first message (promo code ended)
+Evidence: "Predictable mistake: no" / "Fires: on-blur", compared with the 2FA expired-code message's "Predictable mistake: no" / "Fires: on-submit"
+Problem: Two structurally similar errors (both time-based expirations the system can't know in advance) fire at different points with no stated reason, suggesting an inconsistent rule for when "not predictable" errors should surface.
+Fix: Apply the same firing rule to both expiration cases, or add a note explaining why the promo code can be checked on blur while the verification code must wait for submission.
+
+Location: Billing, promo code — second message (plan mismatch)
+Evidence: "Predictable mistake: yes" paired with "Suggested fix: none"
+Problem: The document flags this as preventable (the system already knows the code is annual-only and the plan is monthly before submission) yet offers no proactive fix, the same contradiction as the first 2FA message.
+Fix: Suggest preventing the conflict earlier, e.g. disabling the incompatible plan option while the code is applied, or removing the code automatically with a confirmation.

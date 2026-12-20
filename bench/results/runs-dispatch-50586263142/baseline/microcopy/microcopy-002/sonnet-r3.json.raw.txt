@@ -1,0 +1,49 @@
+Location: Checkout form, shipping address — first message block ("This field takes a maximum of 30 characters...")
+Evidence: "Placement: directly below the postal code field"
+Problem: A 30-character maximum is implausible for a postal/ZIP code field, which is normally well under 10 characters, so the stated limit doesn't match the field it's attached to.
+Fix: Either lower the limit to a realistic postal-code length or clarify that this message belongs to a different, longer field (e.g., address line) rather than postal code.
+
+Location: Checkout form, shipping address — second message block ("Please correct the highlighted field. Error code: 502.")
+Evidence: "Placement: directly below the shipping address block" vs. "Signal: bold text set above the address block at a larger size than its labels, icon"
+Problem: Placement says the message appears below the address block while Signal says it appears above the block, so the two fields contradict each other about where the message actually sits.
+Fix: Align Placement and Signal on one consistent position relative to the address block.
+
+Location: Checkout form, shipping address — second message block
+Evidence: "Please correct the highlighted field. Error code: 502." paired with "Predictable mistake: yes"
+Problem: 502 is a server/gateway failure, not a user-caused input error, so telling the user to "correct the highlighted field" is misleading and labeling it a "predictable mistake" mischaracterizes a backend outage as user error.
+Fix: Rewrite the message to describe a system error (e.g., "Something went wrong, please try again") and change "Predictable mistake" to "no".
+
+Location: File upload, receipts — first message block (10 MB limit)
+Evidence: "Suggested fix: described, names the one available alternative but requires the reader to enter it by hand" vs. message text "Reduce the file size and upload it again."
+Problem: The metadata claims the message names a specific alternative the user must enter, but the message text contains no concrete alternative (e.g., a compression method or target size) — just a generic instruction.
+Fix: Either add a named alternative to the message text or correct the Suggested fix value to match the actual (generic) message content.
+
+Location: Password reset, new password — first message block (password length requirement)
+Evidence: "Placement: at the top of a long form, requiring the reader to scroll up to see it, though the field itself stays visible on the page" combined with "Fires: after-field-complete"
+Problem: An error intended to fire immediately after the user finishes the field is displayed far away at the top of a long form, forcing a scroll away from the field just completed, defeating the purpose of prompt, proximate feedback.
+Fix: Reposition the message directly beside or below the password field instead of at the top of the form.
+
+Location: Password reset, new password — second message block (expired link)
+Evidence: "Container: toast" vs. "Placement: in a dialog centered on the password reset step, over the new password field it blocks" and "Signal: bold heading text at the top of the dialog, icon"
+Problem: The container type is labeled "toast" but the placement and signal both describe a centered, blocking modal dialog — these are different, mutually exclusive UI patterns.
+Fix: Change Container to "dialog" (or "modal") to match the described placement and signal.
+
+Location: Password reset, new password — second message block
+Evidence: "Fires: on-focus"
+Problem: Link expiration is a fact already known at page load (based on the link's timestamp), not something dependent on the user's interaction, so waiting for a focus event to report it needlessly delays information the system already has.
+Fix: Change the trigger to on-load so expiration is reported immediately rather than waiting for the user to focus the field.
+
+Location: Account settings, username
+Evidence: "The last changes were not saved and cannot be recovered." paired with "Input on resubmission: preserved"
+Problem: The message states the lost changes "cannot be recovered," while the metadata says input is "preserved" on resubmission — these directly contradict each other about whether the data still exists.
+Fix: Reconcile the two: if input is truly preserved, drop "cannot be recovered" from the message; if it's truly unrecoverable, mark Input on resubmission as "not-applicable" or "lost".
+
+Location: Account settings, username
+Evidence: "Predictable mistake: yes" on a message describing unsaved, unrecoverable changes
+Problem: Unlike the other entries marked "yes" (character limits, file size/format, password length) which describe foreseeable user input errors, an unrecoverable save failure is a system/data-loss event the user neither caused nor could anticipate.
+Fix: Change "Predictable mistake" to "no" for this entry.
+
+Location: Account settings, username
+Evidence: "Suggested fix: none" alongside message text "Contact support for assistance."
+Problem: The message itself directs the user to a specific action (contact support), so labeling the suggested fix as "none" is inconsistent with the message's own content.
+Fix: Change "Suggested fix" to "described" (or provide a selectable "Contact support" action) to match the message's instruction.

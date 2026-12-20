@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-GRACE",
+      "evidence": "The last changes were not saved and cannot be recovered. Contact support for assistance.",
+      "fix": "Add a sincere acknowledgment of the loss before the directive, for example naming what was lost and apologizing for it, alongside the existing contact-support path.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Account settings, username, message 1",
+      "severity": 3,
+      "violation": "Suggested fix is none and this is the only message under this heading, and the message reports a completed, unrecoverable loss, yet it is a bare technical notice with no acknowledgment of what the loss costs the reader."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-SEVERITY-CONTAINER",
+      "evidence": "Container: toast; Placement: in a dialog centered on the password reset step, over the new password field it blocks",
+      "fix": "Present this message in a modal or persistent inline block that stays until dismissed, not a self-clearing toast, matching the blocking placement already described.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Password reset, new password, message 2",
+      "severity": 3,
+      "violation": "The expired-link failure fully blocks the password reset step, described as blocking the field in a centered dialog, yet the container is a self-clearing toast, so a reader who looks away can miss the only message explaining why the step is blocked."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SPECIFIC",
+      "evidence": "The last changes were not saved and cannot be recovered. Contact support for assistance.",
+      "fix": "Name what specifically failed to save and, if known, why, so the reader has something concrete to report to support.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Account settings, username, message 1",
+      "severity": 3,
+      "violation": "Names no field, value, or rule, only a vague reference to the last changes, with no stated reason the save failed, leaving the reader with nothing specific to tell support or to avoid next time."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-EXPLAIN",
+      "evidence": "This field takes a maximum of 30 characters. Shorten the entry and save again.",
+      "fix": "Add a brief reason for the 30-character limit, for example what the field is used for downstream, so the restriction reads as purposeful rather than arbitrary.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Checkout form, shipping address, message 1",
+      "severity": 2,
+      "violation": "States a fixed length restriction the reader will meet again on this form with no reason attached, and nothing in the message suggests knowing the reason would not help, so the explanation is missing rather than genuinely unnecessary."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-PLAIN-LANGUAGE",
+      "evidence": "Please correct the highlighted field. Error code: 502.",
+      "fix": "Replace the code or jargon term with a plain-language sentence a non-technical reader can act on.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "Checkout form, shipping address, message 2",
+      "severity": 2,
+      "violation": "The message text carries an internal error code, a code-style token, or an engineering-jargon term standing in for a plain-language explanation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-PREVENT",
+      "evidence": "Receipts upload as PDF or PNG only, the two formats the expense system can read. Change this file to one of those formats and upload it again, or select a different receipt.",
+      "fix": "Validate the selected file's format at the moment it is chosen, before submit, and surface this message then instead of waiting for the form to be submitted.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "File upload, receipts, message 2",
+      "severity": 2,
+      "violation": "Predictable mistake is yes and the message fires on-submit, but file format is knowable at selection time without a server round-trip, so this foreseeable mistake could have been caught before commit instead of only after submission."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-PROXIMITY",
+      "evidence": "Placement: at the top of a long form, requiring the reader to scroll up to see it, though the field itself stays visible on the page",
+      "fix": "Move the password requirement message to directly below the new-password field, where the rest of this screen's messages are placed.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Password reset, new password, message 1",
+      "severity": 2,
+      "violation": "The message sits at the top of a long form rather than beside or below the password field it concerns, requiring the reader to scroll up to find it even though the field itself stays visible."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SELECTABLE-FIX",
+      "evidence": "This receipt is over the 10 MB limit, which keeps uploads quick on slow connections. Reduce the file size and upload it again.",
+      "fix": "Offer the size-reduction alternative as a one-click action, for example an automatic compress-and-retry button, in place of describing it in prose.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "File upload, receipts, message 1",
+      "severity": 2,
+      "violation": "The suggested fix is described rather than selectable, and names the one available alternative, but requires the reader to carry it out by hand instead of offering it as a direct action."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-002.md",
+    "artifact_sha256": "7cb1b1d826480c691801e8371cfc3581fb30860d7865c406f1b3cae8e8d69b26",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-microcopy",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T06:17:47Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 6,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 1
+  }
+}

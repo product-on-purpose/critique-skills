@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Check the message again and enter all six.\"",
+      "fix": "Reword the instruction to focus on the input itself, e.g., \"Re-enter the 6-digit code,\" rather than directing the user back to the original message.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Two-factor setup, verification code - first message block",
+      "severity": 3,
+      "violation": "The fix instruction assumes the error is a misread message, but a 5-digit entry is just as likely caused by a typo while entering the code; telling the user to recheck the message won't fix a transcription mistake and may send them back to a message they already read correctly."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Predictable mistake: yes\" paired with \"Suggested fix: none\"",
+      "fix": "Suggest constraining the code field to exactly 6 characters (input mask/maxlength) so the mistake becomes unreachable, and update \"Suggested fix\" to reflect that instead of \"none.\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Two-factor setup, verification code - first message block",
+      "severity": 3,
+      "violation": "The entry is explicitly flagged as a predictable mistake, yet no proactive prevention is proposed, contradicting the usual practice of designing predictable mistakes out of the flow rather than just catching them afterward."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Signal: bold text set larger than the field label, icon\" (repeated verbatim for all four entries)",
+      "fix": "Reserve the bold/oversized/icon treatment for blocking or security-relevant errors, and use a lighter inline treatment for simple format mistakes like the digit-count case.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Two-factor setup and Billing sections - Signal field, identical in all four message blocks",
+      "severity": 3,
+      "violation": "The same maximum-weight visual treatment is used for a minor, self-correctable typo (wrong digit count) and for a security-relevant expiration notice alike, so the signal can't help users distinguish severity, and text larger than its own field's label creates an odd visual hierarchy."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "First block \"Fires: on-blur\" vs. second block \"Fires: on-submit\" for the same verification-code field",
+      "fix": "Run the expiration check asynchronously on blur as well, so both validation failures can be shown together instead of sequentially.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Two-factor setup, verification code - Fires field, comparing both message blocks",
+      "severity": 3,
+      "violation": "A user who fixes the digit-count error on blur and resubmits may only then discover the code was expired all along, a frustrating two-step reveal that could have surfaced both problems together if expiration were also checked at blur time."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"selectable, offers a resend code button in place of the message\"",
+      "fix": "Rewrite as \"Replace the message with a 'Resend code' button\" and drop \"selectable.\"",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Two-factor setup, verification code - second message block, Suggested fix",
+      "severity": 3,
+      "violation": "\"Selectable\" is undefined and doesn't fit grammatically with the rest of the recommendation, making it unclear what is being proposed, especially next to the plain \"none\" used in other entries."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This promo code ended on 30 June.\"",
+      "fix": "Include the year (e.g., \"ended on 30 June 2026\") or state it relatively (e.g., \"expired 6 months ago\").",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Billing, promo code - first message block",
+      "severity": 3,
+      "violation": "The date has no year, so it's ambiguous whether the code expired this year or some earlier year, which matters if the message is seen long after the code was issued."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: on-blur\" for a message whose condition depends on both the promo code and the (separately controlled) selected plan",
+      "fix": "Also trigger this validation when the plan selector changes, not only on blur of the promo-code field.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Billing, promo code - second message block",
+      "severity": 3,
+      "violation": "Tying this cross-field check only to the promo-code field's blur event means that if the user changes the plan afterward without returning to the promo-code field, the now-invalid combination won't be flagged."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "First block \"Predictable mistake: no\" (expired code) vs. second block \"Predictable mistake: yes\" (plan mismatch)",
+      "fix": "Apply a consistent standard for \"predictable mistake\" across both entries, or add a note explaining why one is foreseeable to the user and the other isn't.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Billing, promo code - comparing both message blocks' Predictable mistake field",
+      "severity": 3,
+      "violation": "Both situations stem from a code restriction the user has no way of knowing in advance (an expiration date vs. a plan-eligibility rule), yet they are classified inconsistently with no stated rationale for the difference."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-004.md",
+    "artifact_sha256": "c8f58456a4deb36595b0ac00fe364b68e80445e939d7293d2db8d8f1a42ac91b",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T07:08:54Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

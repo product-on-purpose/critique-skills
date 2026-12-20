@@ -1,0 +1,44 @@
+Location: Heading "## Search results, no matches", first entry (timeout message)
+Evidence: "This request timed out before it could finish." grouped under "Search results, no matches"
+Problem: A timed-out request never determined whether matches exist, so it isn't a "no matches" case; grouping it under this heading mislabels the scenario.
+Fix: Split the timeout message into its own heading (e.g. "Search results, request failed") or rename the section heading to cover both outcomes.
+
+Location: "Search results, no matches" → first entry → Fires
+Evidence: "Fires: on-submit"
+Problem: A timeout by definition occurs after a delay once the request fails to complete, not at the moment of submission, so labeling it "on-submit" misrepresents the trigger.
+Fix: Change the trigger to something like "on-timeout" to distinguish it from the synchronous "on-submit" result in the next entry.
+
+Location: "Search results, no matches" → first entry → Suggested fix
+Evidence: "Suggested fix: none"
+Problem: A timeout is a recoverable failure, yet no retry affordance is proposed, unlike the sibling "no matches" entry which gets an actionable fix (clear filters button) for a less severe state.
+Fix: Specify a retry action (e.g. a "Try again" button) as the suggested fix.
+
+Location: "Search results, no matches" → first entry → Input on resubmission
+Evidence: "Input on resubmission: not-applicable"
+Problem: Retrying the same search is the natural recovery path after a timeout, so whether the query input persists on retry is directly applicable, not "not-applicable."
+Fix: Specify whether the search input is preserved when the user retries after a timeout.
+
+Location: "Search results, no matches" → second entry → Signal
+Evidence: "styled identically to informational banners elsewhere on the page, with no visual cue that this one demands action, text-label"
+Problem: Unlike the Signal field in the other two entries, which purely describes the visual treatment, this one embeds an evaluative critique ("with no visual cue that this one demands action"), breaking the field's descriptive format.
+Fix: Rewrite the Signal field to state only the visual treatment (e.g. "styled identically to informational banners elsewhere on the page") and move the evaluative note elsewhere or omit it.
+
+Location: "Search results, no matches" → second entry → Input on resubmission
+Evidence: "Suggested fix: selectable, offers a clear filters button beside the message" alongside "Input on resubmission: not-applicable"
+Problem: The suggested fix introduces a "clear filters" action that changes the filter input and presumably resubmits the search, so the resubmission input state is directly relevant, contradicting the "not-applicable" value.
+Fix: Update "Input on resubmission" to describe what happens to the filter inputs when "clear filters" is selected (e.g. "filters reset to default").
+
+Location: "Notification center, sync status" entry → Signal vs Placement
+Evidence: Placement: "directly under the sync status row"; Signal: "bold text at the top of the notification list, icon"
+Problem: The two fields give conflicting locations for the same message — one places it under the sync status row, the other at the top of the notification list — which are not necessarily the same position.
+Fix: Reconcile the two fields so Placement and Signal describe the same location.
+
+Location: "Notification center, sync status" entry → Fires
+Evidence: "Fires: mid-keystroke"
+Problem: There is no text entry in this scenario (a sync-pause notification), so a "mid-keystroke" trigger doesn't apply and appears to be copied from a search/input-field scenario.
+Fix: Replace with the correct trigger, e.g. "on-load" or "on-sync-paused."
+
+Location: "Notification center, sync status" entry → Message vs Suggested fix
+Evidence: Message: "Select resume to sync now."; Suggested fix: "offers a resume now action inside the notification"
+Problem: The message names the action "resume" while the suggested fix calls it "resume now," an inconsistent label for what should be the same control.
+Fix: Use one consistent action label in both the message text and the suggested fix description.

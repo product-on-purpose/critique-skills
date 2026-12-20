@@ -1,0 +1,160 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Please correct the highlighted field. Error code: 502.\"",
+      "fix": "Rewrite as an acknowledgment of a server failure (e.g., \"Something went wrong on our end (error 502). Please try submitting again.\") and drop the instruction to fix a field.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Checkout form, shipping address - second message block (\"Error code: 502\"), Message field",
+      "severity": 3,
+      "violation": "A 502 is a gateway/server error, not something fixable by correcting field input, so telling the user to \"correct the highlighted field\" misattributes a backend failure to user error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: on-blur\"",
+      "fix": "Change Fires to on-submit (or on-server-response) to match how a 502 is actually generated.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Checkout form, shipping address - same block, Fires field",
+      "severity": 3,
+      "violation": "A 502 response can only be produced after a submission reaches the server, so it cannot plausibly fire on-blur, before the form has even been submitted."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Predictable mistake: yes\"",
+      "fix": "Change to \"no\" and note it as a system failure rather than a user mistake.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Checkout form, shipping address - same block, Predictable mistake field",
+      "severity": 3,
+      "violation": "Unlike the other \"yes\" entries, which are genuine user input errors, a 502 is a server/infrastructure failure unrelated to anything the user did, so labeling it a predictable mistake is inaccurate."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"selectable, offers a convert and retry action in place of the message\"",
+      "fix": "Either add a real \"Convert and retry\" action and reflect it in the message text, or change the suggested fix to match the manual-reselection behavior actually described.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "File upload, receipts - second message (\"Receipts upload as PDF or PNG only...\"), Suggested fix field",
+      "severity": 3,
+      "violation": "The message itself only instructs the user to manually \"Change this file to one of those formats... or select a different receipt,\" never mentioning an automatic conversion feature, so the suggested fix describes a capability the message doesn't offer."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"long enough that a guessing attack cannot work through every combination\"",
+      "fix": "Remove the inaccurate guarantee, or rephrase to something accurate such as \"a longer password is harder to guess,\" without claiming brute-force resistance.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Password reset, new password - first message, Message field",
+      "severity": 3,
+      "violation": "An 8-character minimum does not make exhaustive/brute-force guessing infeasible; this is a false security claim that could mislead users about password strength."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"at the top of a long form, requiring the reader to scroll up to see it, though the field itself stays visible on the page\"",
+      "fix": "Move the message inline, directly below the password field, consistent with the placement pattern used elsewhere.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Password reset, new password - same message, Placement field",
+      "severity": 3,
+      "violation": "Every other entry in the document places the error directly adjacent to the field it concerns; here the message is detached from the still-visible field, forcing an unnecessary scroll to connect cause and effect."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Container: toast\" versus Placement: \"in a dialog centered on the password reset step, over the new password field it blocks\"",
+      "fix": "Change Container to \"dialog\" (or \"modal\") to match the described placement and signal.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Password reset - second message (\"This reset link expired...\"), Container field",
+      "severity": 3,
+      "violation": "A toast is a small, non-blocking, transient notification, but the described placement and signal (\"bold heading text at the top of the dialog\") describe a centered, blocking modal - the two fields contradict each other."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: on-focus\"",
+      "fix": "Change Fires to on-load so the expired-link dialog appears immediately when the page opens.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Password reset - same message, Fires field",
+      "severity": 3,
+      "violation": "Link expiration is determined by a timestamp known at page load, not by anything the user does in the field, so deferring the message until focus needlessly lets the user believe the form is usable until they interact with it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: on-blur\"",
+      "fix": "Change Fires to on-save-failure (or on-submit) to align the trigger with when the data loss actually occurs.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Account settings, username - message block, Fires field",
+      "severity": 3,
+      "violation": "A message reporting an unsaved, unrecoverable loss of changes should be tied to the failed save event itself, not to the act of simply leaving the field, which can occur unrelated to any save attempt."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Predictable mistake: yes\"",
+      "fix": "Change to \"no\" to reflect that this is a system failure rather than a predictable user error.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "Account settings, username - same block, Predictable mistake field",
+      "severity": 3,
+      "violation": "Unlike the other \"yes\" entries, which describe foreseeable user input errors (too long, wrong format, too short), an unrecoverable save failure is a system fault, not a mistake made by the user."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The last changes were not saved and cannot be recovered\" paired with \"Input on resubmission: preserved\"",
+      "fix": "Change Input on resubmission to \"not-applicable\" or \"lost,\" consistent with the message's claim that the data is unrecoverable.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "Account settings, username - same block, Input on resubmission field",
+      "severity": 3,
+      "violation": "These two statements contradict each other - if the changes \"cannot be recovered,\" the input cannot also be \"preserved\" on resubmission."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: none\" following a message that says \"Contact support for assistance.\"",
+      "fix": "Add a selectable \"Contact support\" action/link in place of the plain-text instruction, matching the treatment given to the expired-link message.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "Account settings, username - same block, Suggested fix field",
+      "severity": 3,
+      "violation": "Other entries of comparable severity (e.g., the expired reset link) are given a selectable action button, but here, despite the message naming a concrete action, no selectable action is suggested - an inconsistent level of treatment."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-002.md",
+    "artifact_sha256": "7cb1b1d826480c691801e8371cfc3581fb30860d7865c406f1b3cae8e8d69b26",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:32:50Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 12,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

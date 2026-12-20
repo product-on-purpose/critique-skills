@@ -1,0 +1,39 @@
+Location: Two-factor setup, verification code — first message block ("Verification codes are 6 digits...")
+Evidence: "Predictable mistake: yes" paired with "Suggested fix: none"
+Problem: Marking a mistake as predictable implies it should be prevented at the source (e.g., restricting the input to numeric digits with a 6-character limit) rather than only caught after the fact, but no such fix is proposed.
+Fix: Add a suggested fix such as constraining the input field to accept only 6 numeric characters, or showing a live digit counter, so the error can't occur in the first place.
+
+Location: Two-factor setup, verification code — first message block
+Evidence: "Check the message again and enter all six."
+Problem: The remediation advice assumes the user misread the code from the original SMS/email, but a 5-digit entry is just as likely caused by a dropped keystroke while typing — the advice sends the user to re-check an external message instead of just re-entering the code.
+Fix: Reword to address both causes, e.g. "Enter all 6 digits of the code," without presuming the user needs to go recheck the source message.
+
+Location: Two-factor setup, verification code — second message block ("This verification code expired 10 minutes...")
+Evidence: "which stops an intercepted code from being reused later"
+Problem: This clause adds security justification that isn't actionable and lengthens the message beyond what's needed at the point of error; the user only needs to know the code is expired and what to do next.
+Fix: Cut the rationale clause; shorten to something like "This verification code has expired. Request a new code and enter it here."
+
+Location: Two-factor setup, verification code — second message block
+Evidence: "Predictable mistake: no"
+Problem: Letting a time-limited code expire before submitting is a common occurrence (distraction, switching apps to find the code), so classifying it as unpredictable is inconsistent with the "yes" given to the less common 5-digit-entry case above.
+Fix: Reassess and mark this as a predictable mistake, and design the fix list accordingly (e.g., a visible countdown timer before expiry).
+
+Location: Two-factor setup, verification code — second message block
+Evidence: "Input on resubmission: preserved"
+Problem: Preserving the now-expired code in the field after the error contradicts the suggested fix of offering a resend button — the user could easily resubmit the same stale code instead of entering the newly sent one.
+Fix: Clear the field when the expiry error fires (or when a new code is sent), rather than preserving the invalid value.
+
+Location: Two-factor setup, verification code — second message block
+Evidence: "Suggested fix: selectable, offers a resend code button in place of the message"
+Problem: The phrasing is unclear — "selectable" doesn't grammatically attach to anything in the sentence, so it's ambiguous what becomes selectable (the message, the button, or something else).
+Fix: Rewrite as, e.g., "Replace the message with a resend-code button" or similar unambiguous phrasing.
+
+Location: Billing, promo code — first message block ("This promo code ended on 30 June...")
+Evidence: "ended on 30 June"
+Problem: The date omits the year, making the expiry date ambiguous — especially problematic near a year boundary, since readers can't tell if it refers to a past or future 30 June.
+Fix: Include the year, e.g., "This promo code ended on 30 June 2026."
+
+Location: Billing, promo code — second message block ("This promo code applies to annual plans...")
+Evidence: "Predictable mistake: yes" paired with "Suggested fix: none"
+Problem: As with the first 2FA message, flagging this as predictable implies it's foreseeable and preventable, yet no preventive fix is suggested — the user could apply an annual-only code while on a monthly plan repeatedly.
+Fix: Add a suggested fix, such as disabling or graying out annual-only promo codes when a monthly plan is selected, or validating the code against the plan before allowing entry.

@@ -1,0 +1,44 @@
+Location: Signup form, email field — Message 1 ("The connection dropped before this finished.")
+Evidence: "Predictable mistake: yes"
+Problem: A dropped connection is a network/system failure, not a mistake the user made, yet it's marked "predictable mistake: yes" — contrast with the checkout section's analogous system failure ("Something went wrong...") which is correctly marked "no."
+Fix: Change "Predictable mistake" to "no" for this message, or rewrite the message so it actually describes a user-caused, predictable error.
+
+Location: Signup form, email field — Message 1 ("The connection dropped before this finished.")
+Evidence: "before this finished"
+Problem: "this" has no stated antecedent — the document never says what process (submission? an async availability check?) was interrupted, leaving the user unable to understand what failed.
+Fix: Name the interrupted action explicitly, e.g. "The connection dropped before your email could be verified."
+
+Location: Checkout form, payment method — Message 1 ("Something went wrong. Contact support if this continues.")
+Evidence: Placement: "in a banner directly above the payment method selector..." / Container: "inline"
+Problem: The placement describes a banner, but the container type is listed as "inline" — these are contradictory container classifications for the same message.
+Fix: Set Container to "banner" (or whichever category the design system uses for persistent top-of-section messages) to match the placement description.
+
+Location: Checkout form, payment method — Message 2 ("The expiry date on this card has passed...")
+Evidence: "Fires: after-field-complete"
+Problem: This is a unique trigger term not used anywhere else in the document; every other field-level validation (email format, both phone messages) fires "on-blur," so it's unclear whether "after-field-complete" denotes a different trigger or is just inconsistent naming for the same event.
+Fix: Standardize on one term for field-level validation timing across the document, or explain how "after-field-complete" differs from "on-blur."
+
+Location: Profile settings, phone number — Message 1 ("You keep entering the wrong value. Re-enter it to continue.")
+Evidence: "Fires: on-blur" with no attempt count or threshold specified
+Problem: The message text ("You keep entering") presupposes multiple prior failed attempts, but nothing in the spec tracks attempt count — on-blur alone means this accusatory wording could show up after a single, first-time entry.
+Fix: Either add an attempt-count condition to "Fires" (e.g., "on-blur, after 2nd invalid attempt") or reword the message to not assume repetition.
+
+Location: Profile settings, phone number — Message 1 ("You keep entering the wrong value. Re-enter it to continue.")
+Evidence: "the wrong value"
+Problem: The message never states what is wrong with the input (format, length, country code, etc.), giving the user no actionable information — unlike the signup email message, which specifies the exact requirement and an example.
+Fix: Specify the actual validation rule being violated, e.g. "Enter a 10-digit phone number including area code."
+
+Location: Profile settings, phone number — Message 2 ("This phone number is already on another account...")
+Evidence: "Input on resubmission: cleared"
+Problem: This is the only message in the entire document where the field is cleared rather than preserved, and it contradicts the message's own instruction ("Remove it there first...") which implies the user may need to reference the same number again.
+Fix: Set "Input on resubmission" to "preserved" to match every other message and to avoid forcing the user to retype the number they just need to act on.
+
+Location: Entire document — "Suggested fix" column
+Evidence: Only the signup "connection dropped" message has a concrete suggested fix ("selectable, offers the one available next step as a direct action"); every other message, including all predictable, user-correctable mistakes (expiry passed, email format, wrong phone value), lists "none"
+Problem: The one message marked as the least predictable (a system/connection failure) is the only one given an actionable fix, while the genuinely predictable, fixable mistakes get none — this is backwards from where actionable fixes are most useful.
+Fix: Add concrete suggested fixes (e.g., auto-focus field, offer corrected format, link to the other account) for the predictable-mistake messages, or justify why they're excluded.
+
+Location: Entire document — "Signal" column phrasing
+Evidence: Signup section uses "one step bolder and larger than the field label"; Checkout/Profile sections use "bold text set larger than the field label" / "bold text set larger than the surrounding form labels"
+Problem: The same visual-emphasis concept is described with different, non-equivalent phrasing across sections, and "surrounding form labels" vs. "the field label" could denote different scopes of emphasis, making it unclear if this is intentional or just inconsistent terminology.
+Fix: Use one consistent phrase and scope (e.g., always "field label" or always name the banner-specific case explicitly) for describing signal strength throughout the document.

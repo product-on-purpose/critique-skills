@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: none\"",
+      "fix": "Add a suggested fix such as a \"Try again\" / \"Retry search\" action inside the message.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "\"Search results, no matches\" section, first entry (timeout message), Suggested fix line",
+      "severity": 3,
+      "violation": "Unlike the other two entries, this one offers no actionable recovery path even though a timeout is a transient, recoverable failure - there's no retry/resubmit control suggested, leaving the user stuck."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Signal - \"with no visual cue that this one demands action\"; Suggested fix - \"selectable, offers a clear filters button beside the message\"",
+      "fix": "Either revise the Suggested fix to also call for distinguishing this message's visual treatment from passive informational banners, or remove the \"no visual cue\" claim from Signal if styling isn't in scope.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "\"Search results, no matches\" section, second entry (no orders in date range), Signal and Suggested fix lines",
+      "severity": 3,
+      "violation": "The entry diagnoses that the message's styling gives no visual indication that action is required, but the suggested fix only adds a button next to the message without changing the signal/styling, so the diagnosed problem is left unresolved."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"so syncing does not spend a data allowance\"",
+      "fix": "Reword to \"so syncing doesn't use your data allowance\" or similar.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "\"Notification center, sync status\" section, Message line",
+      "severity": 3,
+      "violation": "\"Spend a data allowance\" is nonstandard/awkward phrasing where \"use\" or \"consume\" would be the expected verb, making the message read oddly."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Placement - \"directly under the sync status row\"; Signal - \"bold text at the top of the notification list\"",
+      "fix": "Make Placement and Signal agree on a single position, or state explicitly that the sync status row is always the first row in the list.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "\"Notification center, sync status\" section, Placement and Signal lines",
+      "severity": 3,
+      "violation": "These two fields give conflicting positions for the same message - one ties its position to a specific sync status row, the other places it at the very top of the list - which are only the same place if the sync status row is always first, a constraint never stated."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"bold text at the top of the notification list, icon\"",
+      "fix": "Add \"text-label\" to this entry's tag set (e.g., \"icon, text-label\") to match its own description, or remove the textual description if the signal is icon-only.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "\"Notification center, sync status\" section, Signal line",
+      "severity": 3,
+      "violation": "The description names a textual element (\"bold text\") alongside an icon, but the entry is tagged only \"icon,\" unlike the other two entries where the descriptive text and the trailing classification tag (\"text-label\") match."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: mid-keystroke\"",
+      "fix": "Replace with the correct trigger condition (e.g., \"on connection state change\" or \"on-load\").",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "\"Notification center, sync status\" section, Fires line",
+      "severity": 3,
+      "violation": "\"Mid-keystroke\" implies the message is triggered during text entry, but nothing in this entry involves typing or a text field - it's a sync-status notification triggered by a connectivity/state change."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Message - \"Select resume to sync now.\"; Suggested fix - \"offers a resume now action inside the notification\"",
+      "fix": "Use the same action label in both fields (e.g., standardize on \"Resume\" or \"Resume now\" throughout).",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "\"Notification center, sync status\" section, Message and Suggested fix lines",
+      "severity": 3,
+      "violation": "The message's call-to-action is named \"resume\" while the suggested fix describes the control as \"resume now,\" an inconsistent label for what should be the same button."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-003.md",
+    "artifact_sha256": "1a1779ec8aabd68cba58f4237a591ab220db9908b59af94e6cd5120dd3c72465",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:41:18Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

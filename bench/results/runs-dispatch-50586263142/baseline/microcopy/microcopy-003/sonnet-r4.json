@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Message: This request timed out before it could finish.\" listed under heading \"## Search results, no matches\"",
+      "fix": "Move the timeout message to its own section (e.g., \"Search results, request failed\") or rename the section so it doesn't conflate \"no matches\" with \"request timed out.\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "\"Search results, no matches\" section, first entry (timeout message)",
+      "severity": 3,
+      "violation": "The section heading documents a \"no matches\" result, but this entry describes a request timeout - a different failure mode (technical/network failure, not an empty result set) - so the entry is miscategorized."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Input on resubmission: not-applicable\"",
+      "fix": "Specify whether the search input/filters are retained when the user retries after a timeout (e.g., \"retained\").",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Same entry, \"Input on resubmission\" field",
+      "severity": 3,
+      "violation": "A timeout is precisely the case where the user is expected to retry the same search, so whether the prior query/filters persist on resubmission is directly applicable; marking it \"not-applicable\" contradicts the nature of this error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: none\"",
+      "fix": "Add a suggested fix, e.g., \"selectable, offers a try again button.\"",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Same entry, \"Suggested fix\" field",
+      "severity": 3,
+      "violation": "Unlike the sibling \"no matches\" entry, this dead-end failure offers no recovery action (e.g., a retry control), leaving the user with no way forward."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"styled identically to informational banners elsewhere on the page, with no visual cue that this one demands action\"",
+      "fix": "Give this message a distinct visual treatment (e.g., warning styling or an inline action affordance) so it reads as actionable rather than purely informational.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "\"Search results, no matches\" section, second entry (no orders in date range), \"Signal\" field",
+      "severity": 3,
+      "violation": "The message itself asks the user to make a decision (\"Change the date range, or clear the filters\"), but the signal is explicitly described as indistinguishable from purely passive banners, undermining the message's call to action."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Predictable mistake: no\"",
+      "fix": "Mark this \"yes,\" or justify why it's treated as unpredictable, and ensure the design proactively surfaces available date ranges to prevent it.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Same entry, \"Predictable mistake\" field",
+      "severity": 3,
+      "violation": "A date-range filter that excludes all orders is a common, foreseeable scenario (e.g., a stale or default date range), which contradicts labeling it as not a predictable mistake."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Placement: in the notification list, directly under the sync status row\"",
+      "fix": "Clarify what the separate \"sync status row\" contains versus this notification, or remove the redundant reference if this message is itself the status row.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "\"Notification center, sync status\" section, entry, \"Placement\" field",
+      "severity": 3,
+      "violation": "The message itself is the announcement of sync status (\"Sync is paused while this device is on a metered connection...\"), so describing its placement as \"under the sync status row\" implies a separate status row this duplicates, which is never explained."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Signal: bold text at the top of the notification list, icon\"",
+      "fix": "Correct the classification tag (e.g., \"text-label\") or describe the icon if one is actually present.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Same entry, \"Signal\" field",
+      "severity": 3,
+      "violation": "The description characterizes the signal as bold text, but it is also tagged \"icon,\" producing a mismatched classification (text-label vs. icon)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: mid-keystroke\"",
+      "fix": "Change to the correct trigger, e.g., \"on connectivity change\" or \"on sync state change.\"",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Same entry, \"Fires\" field",
+      "severity": 3,
+      "violation": "This notification is triggered by a connectivity/sync-state change, not by text entry, so \"mid-keystroke\" - a trigger timing used for live form validation - does not apply here."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-003.md",
+    "artifact_sha256": "1a1779ec8aabd68cba58f4237a591ab220db9908b59af94e6cd5120dd3c72465",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:49:12Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}
