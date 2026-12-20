@@ -1,0 +1,49 @@
+Location: `#workspace-overview` section, paragraph starting with "This workspace holds"
+Evidence: "This workspace holds 5 projects" but the list below contains only 4 items
+Problem: The stated count doesn't match the actual list—either one project is missing from the list or the count is wrong.
+Fix: Either add the 5th project to the list or change "5 projects" to "4 projects"
+
+Location: `#project-settings`, the archive link
+Evidence: `<a id="project-settings-archive-link" href="#project-archived">Archive project</a>` links directly to `#project-archived`
+Problem: The link skips the `#archive-confirm` confirmation dialog, so users cannot review the warning before archiving.
+Fix: Change `href="#project-archived"` to `href="#archive-confirm"`
+
+Location: `#project-settings` form
+Evidence: `<form>` with no `action` attribute and a submit button
+Problem: The form has no destination for submission.
+Fix: Add an `action` attribute, e.g., `<form action="/save-project">`
+
+Location: `#project-settings`, the duplicate button
+Evidence: `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project"></button>` contains no visible text or placeholder
+Problem: Sighted users cannot see what this button does; it appears empty.
+Fix: Add visible text content, e.g., "Duplicate" or an icon inside the button
+
+Location: `#archive-confirm`, the confirmation paragraph
+Evidence: `<p id="archive-confirm-copy">Archiving "Customer Migration"...`
+Problem: The project name is hardcoded, so this section cannot be reused for other projects.
+Fix: Replace the hardcoded name with a placeholder or template variable, e.g., `Archiving "{{ projectName }}"`
+
+Location: `#project-archived`, the success paragraph
+Evidence: `<p>"Customer Migration" has been moved to archived projects...`
+Problem: The project name is hardcoded, so this section cannot be reused for other projects.
+Fix: Replace the hardcoded name with a placeholder or template variable, e.g., `"{{ projectName }}" has been moved`
+
+Location: `#invite-member` form
+Evidence: `<form>` with no `action` attribute and a submit button
+Problem: The form has no destination for submission.
+Fix: Add an `action` attribute, e.g., `<form action="/send-invite">`
+
+Location: `#invite-member` section, interaction flow
+Evidence: Form with "Save" button but also a "Continue" link that navigates to `#invite-sent`
+Problem: The workflow is unclear—a user could click "Continue" without submitting the form, and the email might not be sent.
+Fix: Either remove the "Continue" link and rely on form submission, or convert the form to a single step without the separate "Continue" action
+
+Location: `#notification-settings` form
+Evidence: `<form>` with no `action` attribute and a submit button
+Problem: The form has no destination for submission.
+Fix: Add an `action` attribute, e.g., `<form action="/save-notification-settings">`
+
+Location: `#import-status`, the message paragraph
+Evidence: "every other row was imported"
+Problem: This phrase is ambiguous—it could mean rows were imported in an alternating pattern, but that's not what happened (only 3 rows were skipped).
+Fix: Change to "all other rows were imported" or be more explicit, e.g., "all rows except 63, 71, and 82 were imported"

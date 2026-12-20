@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "After confirming archive on archive-confirm screen, user arrives at project-archived screen which shows 'Vendor Onboarding' has been moved to archived projects. No link or control appears on this screen or any subsequent screen to un-archive or restore the project.",
+      "fix": "Add an 'Un-archive' link in the project-archived confirmation screen, or add an archived projects view accessible from the workspace overview where users can restore archived projects",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "project-archived state, after archive action",
+      "severity": 3,
+      "violation": "Archive action is committed via confirmation but provides no stated reversal path in the artifact, leaving the project permanently removed from active list as designed with no recovery mechanism shown"
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H2-LANGUAGE",
+      "evidence": "Error message includes 'Error code IMP-500', displaying an internal system code without explanation of its meaning to the user",
+      "fix": "Replace the error code reference with a plain-language explanation, or add a note explaining what IMP-500 means: 'Error code IMP-500 (contact support with this code for help)'",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "import-status error message",
+      "severity": 2,
+      "violation": "Artifact displays system vocabulary (error code 'IMP-500') to the user instead of task vocabulary explaining what went wrong in terms the user understands"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-EXIT",
+      "evidence": "Form allows user to edit the project name input field, but the form provides only a Save button to commit changes. No Cancel button is visible. Navigation links below the form (to notification-settings, invite-member, archive, back to workspace) could allow navigating away, but the artifact does not specify what becomes of unsaved edits.",
+      "fix": "Add a visible Cancel button beside the Save button that discards edits, or specify in the artifact what happens to unsaved edits when the user navigates away",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "project-settings section, project name form field and Save button",
+      "severity": 2,
+      "violation": "Form editing path lacks a visible cancel control, and the artifact is silent on whether navigating away discards unsaved edits, leaving the cost of editing ambiguous"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "After sending an invite to an email address, user arrives at invite-sent screen showing 'An invite was sent to the address entered above. It expires in 5 days if not accepted.' No revoke, unsend, or recall control appears on this screen or the previous flow.",
+      "fix": "Add a 'Revoke invite' or 'Unsend invite' control on the invite-sent screen, or add an invitations management view where users can cancel pending invites",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "invite-sent state, after invite action",
+      "severity": 2,
+      "violation": "Invite send is a committed action shown in a success state, but the artifact provides no stated way to revoke or recall the sent invite"
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "User navigates from project-settings to invite-member form. The form contains a label 'Email address' and a text input field, but nowhere on this screen is the project name shown. The project being invited to is 'Vendor Onboarding' from the previous screen.",
+      "fix": "Add the project name to the invite-member form header or near the email input, such as 'Invite a team member to Vendor Onboarding' or as a label above the form",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "invite-member form, email input field",
+      "severity": 2,
+      "violation": "Information needed at the current step (which project is receiving the invite) is not present on the screen, requiring the user to recall it from the prior screen or navigate back to verify"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H9-IDENTIFY",
+      "evidence": "Error message reads: 'Import failed. Error code IMP-500.' The message reports that an import failed but does not explain what failed: file format, file size, permissions, authentication, network connectivity, or server error.",
+      "fix": "Expand the error message to identify the cause: 'Import failed: file format not supported' or 'Import failed: file size exceeds 50MB limit' or 'Import failed: insufficient permissions for this project', depending on what error code IMP-500 represents",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "import-status error message",
+      "severity": 2,
+      "violation": "Error text reports failure in task language but does not specifically identify what aspect of the import failed or what the user should check or change to resolve it"
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-003.html",
+    "artifact_sha256": "1059f20a086f45858944a5a7c7ff90352e2597fe939718b96a02737951845aee",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T05:07:32Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 6,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 1
+  }
+}

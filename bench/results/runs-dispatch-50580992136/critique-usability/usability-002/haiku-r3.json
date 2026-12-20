@@ -1,0 +1,71 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H5-CONFIRM",
+      "evidence": "The project-settings section contains a link labeled 'Archive project' with href='#project-archived'. The archive-confirm section is defined in the artifact with the text 'Archive this project?' and a full explanation of consequences, but no link in the artifact points to it; the archive action bypasses it entirely.",
+      "fix": "Change the project-settings-archive-link href from '#project-archived' to '#archive-confirm' so that users are presented with the confirmation screen before the archive action commits.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "the project-settings section, the project-settings-archive-link",
+      "severity": 3,
+      "violation": "A destructive action (archiving a project) commits without presenting a confirmation screen to the user, so the user has no opportunity to reconsider before the action takes effect."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "The project-settings section contains a Save button that submits a form with no specified next state, navigation target, or feedback element. The notification-settings section contains a Submit button that similarly has no next state, navigation target, or feedback element specified.",
+      "fix": "For each form submission, specify what the user sees as a result: an inline success message, a navigation to a confirmation or completion screen, or an error state if the submission fails validation.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the project-settings section, the project-settings-save-btn button; the notification-settings section, the notification-settings-save-btn button",
+      "severity": 2,
+      "violation": "The artifact specifies form submission triggers but provides no visible indication of success, failure, or progression, leaving the user uncertain whether their changes were applied."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H4-CONTROL-NAMING",
+      "evidence": "control labeled \"Save\"",
+      "fix": "Pick one label for this commit action, for example \"Save\", and use it everywhere the action appears.",
+      "id": "F-003",
+      "instances": [
+        {
+          "evidence": "control labeled \"Save\"",
+          "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button"
+        },
+        {
+          "evidence": "control labeled \"Submit\"",
+          "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button"
+        }
+      ],
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "This artifact uses 2 different labels for what reads as the same commit action: \"Save\", \"Submit\". A user cannot tell from the label alone whether these controls perform the same action or different ones."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-002.html",
+    "artifact_sha256": "2fce17d6fd41a6114edd843e45c8025be3cd45b75306d739e7fa283c922ebbf6",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:49:55Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

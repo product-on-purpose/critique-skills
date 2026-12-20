@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "Three forms in the artifact each contain a 'Save' submit button (lines 27, 40, 74) with no form action attribute specified and no next-step screen defined in the artifact. After clicking Save, the artifact does not show what feedback the user receives or what screen they enter.",
+      "fix": "For each form, define what happens after clicking Save: either show a success message on the same screen, define a next-screen state the form transitions to, or add a loading state during submission. If the form validates and fails, show error feedback on the same screen next to the offending field.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Project settings form (line 27), invite-member form (line 40), notification settings form (line 74)",
+      "severity": 3,
+      "violation": "NNG-H1 requires that for every action the artifact specifies that changes state, it must also specify a visible indication of what the system is doing and what the outcome was. The Save buttons' targets are not specified, and no success/failure messages or next screens are defined."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "The artifact defines an archive-confirm state with the message 'Archiving \"Vendor Onboarding\" will remove it from the active projects list for everyone on the team' (line 52) and transitions to project-archived state which states '\"Vendor Onboarding\" has moved to archived projects. It no longer appears in the active projects list for anyone on the team.' (lines 57-58). No unarchive link or capability is defined anywhere in the artifact.",
+      "fix": "Add a link in the workspace-overview section to view archived projects, and define an unarchive action in that archived projects view that moves the project back to active projects, with a confirmation state similar to archive-confirm.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Project archived state (section id='project-archived', lines 56-60)",
+      "severity": 3,
+      "violation": "NNG-H3-UNDO requires that actions which are reasonably reversible in the product offer a stated way back. Archiving is reasonably reversible (the project still exists, it's just hidden), but no reversal path is shown in the artifact."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-IDENTIFY",
+      "evidence": "The import-status screen defines the error message 'Import failed. Error code IMP-500. Contact support if this continues.' (line 63). The message only names that an import failed and provides a numeric code with no explanation of what caused the failure.",
+      "fix": "Replace the generic error code with a specific error message that names the root cause, such as: 'Import failed: the file format is not supported (expected .csv or .xlsx)' or 'Import failed: the file is too large (maximum 50MB allowed)' or 'Import failed: the import timed out after 5 minutes. The file may be too large or your connection may be slow.'",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Import status state (section id='import-status', line 61), error message (line 63)",
+      "severity": 3,
+      "violation": "NNG-H9-IDENTIFY requires that error text say in plain language what went wrong and where, specifically enough that the user can tell which of their actions caused it. This message only reports that something failed and surfaces a code, without naming what failed or what might have caused it."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "The error message states 'Contact support if this continues' (line 63) but the artifact defines no way to contact support: no link, no email, no phone number, no support contact form, and no way to file a ticket from this screen. The only link in the import-status section goes back to workspace-overview (line 64).",
+      "fix": "Add a 'Contact Support' link on the import-status screen that either opens an in-app support dialog, links to the support page, or opens an email to support@company.com. Alternatively, include a support email or phone number inline in the error message.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Import status state (section id='import-status', line 61), error message (line 63)",
+      "severity": 3,
+      "violation": "NNG-H9-RECOVER requires that error text point to a next step the user can actually take, with the control or route for taking it available where the message appears. This error suggests contacting support but provides no way to do so from this screen."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-EXIT",
+      "evidence": "The invite-member form defines an email input at line 39 and a Cancel link at line 43 that navigates to project-settings. The artifact does not state what happens to the entered email address when the user clicks Cancel. It does not say whether the email is discarded, retained, or offered as a recovery option.",
+      "fix": "Add a note to the Cancel link or above it stating the outcome, such as 'Cancel (email will not be saved)' or 'Go back to project settings (your email entry will be retained)'. Alternatively, if the email should be retained, show it again when the user returns to the invite-member form.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Invite member form (section id='invite-member', lines 35-44), Cancel link (line 43)",
+      "severity": 2,
+      "violation": "NNG-H3-EXIT requires that a user who enters a flow by mistake can leave by an exit that is visible, labeled predictably, and costs them nothing they have already entered before anything commits. The artifact says what becomes of work already entered. The Cancel link is visible and predictable, but the artifact does not say what becomes of the entered email."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-003.html",
+    "artifact_sha256": "1059f20a086f45858944a5a7c7ff90352e2597fe939718b96a02737951845aee",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T05:10:49Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

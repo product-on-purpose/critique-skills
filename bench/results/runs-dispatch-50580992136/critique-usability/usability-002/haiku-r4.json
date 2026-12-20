@@ -1,0 +1,93 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "The form contains a submit button labeled \"Save\" with no specified target state or feedback mechanism.",
+      "fix": "Specify what state or feedback the user sees after clicking Save: a success message, validation feedback, or navigation to the next step.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button",
+      "severity": 2,
+      "violation": "The email input accepts an address but the artifact does not specify what happens when the Save button is clicked: whether the form validates, shows an error, or silently saves."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "The form contains a submit button labeled \"Submit\" with no specified target state or feedback mechanism.",
+      "fix": "Specify what state or feedback the user sees after clicking Submit: a success message, a confirmation of the new digest frequency setting, or navigation back to the previous screen.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "The digest frequency selection can be changed but the artifact does not specify what feedback or outcome the user sees when the Submit button is clicked."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "The form contains a submit button labeled \"Save\" with no specified target state or feedback mechanism.",
+      "fix": "Specify what state or feedback the user sees after clicking Save: a success message, a confirmation screen, navigation to the updated settings view, or a status indicator showing the save completed.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "The project name input accepts changes but the artifact does not specify what feedback or outcome the user sees when the Save button is clicked, leaving the user uncertain whether the change succeeded."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H4-CONTROL-NAMING",
+      "evidence": "control labeled \"Save\"",
+      "fix": "Pick one label for this commit action, for example \"Save\", and use it everywhere the action appears.",
+      "id": "F-004",
+      "instances": [
+        {
+          "evidence": "control labeled \"Save\"",
+          "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button"
+        },
+        {
+          "evidence": "control labeled \"Submit\"",
+          "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button"
+        }
+      ],
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "This artifact uses 2 different labels for what reads as the same commit action: \"Save\", \"Submit\". A user cannot tell from the label alone whether these controls perform the same action or different ones."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "The screen heading reads \"Invite a team member\" with no mention of the project name. The project context (\"Customer Migration\") appears only on the previous project-settings screen.",
+      "fix": "Display the project name on the invite-member screen, in the heading or in body text, so the user can verify they are inviting to the correct project without returning to the previous screen.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "the \"invite-member\" section, the form heading and context",
+      "severity": 2,
+      "violation": "The user must remember which project they are inviting members to, because the screen does not repeat the project name that was shown on the previous project-settings screen."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-002.html",
+    "artifact_sha256": "2fce17d6fd41a6114edd843e45c8025be3cd45b75306d739e7fa283c922ebbf6",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:52:56Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 0,
+      "4": 0
+    },
+    "gate": "pass",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

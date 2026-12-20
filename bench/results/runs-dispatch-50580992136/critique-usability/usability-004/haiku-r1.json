@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "The invite-sent section confirms 'An invite was sent to the address entered above. It expires in 5 days if not accepted.' This shows the artifact treats the invite as a committed action with observable consequences (sent to recipient, expires after 5 days). In typical project workspace products, invites can be recalled or revoked before acceptance. However, the artifact provides no way to perform this reversal - no 'Revoke invite' control, no 'Sent invites' management screen, no way back from the invite-sent state to manage it.",
+      "fix": "Show a path for revoking or recalling the invite before it expires. This could be a 'Revoke' button on the invite-sent confirmation screen, or a 'Sent invites' management screen accessible from project settings where sent invites can be viewed and recalled.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "invite-member flow - Invite sent state",
+      "severity": 3,
+      "violation": "The send-invite action changes stored state (creates an invite record) and is reasonably reversible in a product of this type, but the artifact shows no way for the user to revoke or unsend the invite once it has been sent. No undo, recall, or revoke path is shown anywhere in the artifact."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "The project-settings section contains a form with a text input for 'Project name' and a submit button labeled 'Save', but does not specify what the user sees when this button is clicked. The notification-settings form has a select dropdown and a 'Save' button with no specified outcome. The invite-member form has an email input and a 'Save' submit button (distinct from the separate 'Continue' link) with no specified effect. In each case, the user has no way from the artifact to know whether the save succeeded.",
+      "fix": "For each form submission, specify what feedback appears to the user: either a success message (such as 'Settings saved'), a changed control state (such as the Save button becoming disabled), or navigation to a next screen. At minimum, clarify the relationship between the 'Save' button and the 'Continue' link in the invite-member flow, and specify the outcome of each.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "project-settings form, notification-settings form, invite-member form - Save buttons",
+      "severity": 2,
+      "violation": "Form submissions that change state do not specify what feedback appears to the user after clicking Save. The artifact shows Save buttons but names neither a loading state, success message, changed control state, nor a next screen that would indicate the save succeeded."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-EXIT",
+      "evidence": "The invite-member section shows an email input field and a form with a Save button, plus a 'Cancel' link (href='#project-settings') outside the form. The artifact specifies that Cancel returns to project-settings, but does not say whether the entered email address is remembered, discarded, or requires confirmation to discard.",
+      "fix": "Specify what happens to the entered email address when the user clicks Cancel. For example: 'Email is not saved' or 'Unsaved email will be discarded' or 'Email is auto-saved to draft and can be resumed on return'. Make the cost of exit explicit so users know what they lose.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "invite-member flow - Cancel link",
+      "severity": 2,
+      "violation": "The exit control from the invite-member flow does not specify what becomes of the email address the user entered before clicking Cancel. The user cannot tell whether their entered email is preserved or discarded if they exit without completing the action."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-EXIT",
+      "evidence": "The notification-settings section shows a select dropdown for 'Digest frequency' (with options Daily, Weekly, Monthly) and a Save button, plus a 'Back to project settings' link. The artifact specifies the link target but does not say what happens if the user clicks Back without first clicking Save - whether the selection change is auto-saved, discarded, or requires confirmation.",
+      "fix": "Specify what happens to unsaved form changes when the user navigates back without clicking Save. Options include: 'Changes are discarded', 'Changes are auto-saved', or 'Unsaved changes require confirmation before exit'. Make the cost of exit explicit.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "notification-settings form - Back to project settings link",
+      "severity": 2,
+      "violation": "The exit control from the notification-settings form does not specify what becomes of any form changes the user made before clicking the back link. The user cannot tell whether their changes are preserved, discarded, or require confirmation."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-004.html",
+    "artifact_sha256": "1f9a3a218edd2e0b388c6cf21a4d8405b6481a00abff29e574797380a9734380",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T05:15:51Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}
