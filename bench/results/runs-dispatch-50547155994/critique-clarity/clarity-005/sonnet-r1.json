@@ -1,0 +1,95 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-ORGANIZE",
+      "evidence": "The team then routes the request to the correct approver based on department. ... The finance office reviews every stipend request over 200 dollars before it pays out. The finance office also flags any request that repeats within the same quarter.",
+      "fix": "Consolidate the approval and payout rules into one section, in the order the requester actually needs them (submit, manager review, department routing, finance review threshold, repeat-request flag, payout), and remove the separate Program Coordination and Review Responsibility sections once their content is merged in.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Program Coordination and Review Responsibility sections",
+      "severity": 3,
+      "violation": "The approval and payout process is explained piecemeal across four separated sections (How to Apply, Approval Timeline, Program Coordination, Review Responsibility) ordered as the benefits team's own internal workflow rather than the reader's task sequence. A reader who finishes Approval Timeline reasonably believes the review process is fully described, but the facts that materially change what happens to their request - that requests over $200 get an extra finance review, and that a repeat request in the same quarter gets flagged - are withheld until two more sections near the very end of the document."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-CONSISTENT-TERMS",
+      "evidence": "You record the stipend item on the request form. Finance reconciles the stipend item against the request log each month. ... The stipend pays up to 500 dollars per benefit year. ... the benefits team reviews the reimbursement log",
+      "fix": "Pick one term for each concept - stipend amount and reimbursement log, for example - and use it everywhere, or add one sentence stating the terms are equivalent.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Terminology Notes section, compared with Reimbursement Amounts and Program Overview sections",
+      "severity": 2,
+      "violation": "The Terminology Notes section introduces 'stipend item' and 'request log' as new terms with no signal that they mean the same things as 'the stipend'/'stipend amount' (used in Reimbursement Amounts) and 'the reimbursement log' (used in Program Overview and Questions and Updates). A reader cannot tell whether a stipend item is the money, the request, or the purchased equipment, or whether the request log and the reimbursement log are the same record."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-HEADINGS",
+      "evidence": "heading: Overview",
+      "fix": "Replace the heading with text specific enough to be found by scanning.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "the Overview heading",
+      "severity": 2,
+      "violation": "The heading text matches the fixed list of non-specific heading labels, so a reader scanning headings cannot tell whether the section applies to them."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-JARGON",
+      "evidence": "The manager approves items pursuant to internal discretion, notwithstanding the standard review checklist.",
+      "fix": "Replace the jargon term with a plain equivalent, or define it at first use.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "Required Documentation, paragraph 1",
+      "severity": 2,
+      "violation": "The sentence uses a legal or foreign-language jargon term from the fixed list with no plain-language definition in the same or the following sentence."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-ORGANIZE",
+      "evidence": "The benefits team reviews the reimbursement log after every open enrollment period. ... Likewise, the benefits team reviews the reimbursement log on the first business day of the month. ... The finance liaison updates the reimbursement log after every open enrollment period. Staff can request a printed copy from the benefits team at any time.",
+      "fix": "State the reimbursement log's review-and-update ownership once, naming a single actor and action, and delete the repeated statement from whichever section does not need it.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Program Overview section and Questions and Updates section",
+      "severity": 2,
+      "violation": "The same fact about who maintains the reimbursement log is stated twice, in the opening section and again in the closing section, in near-identical wording, and the two statements name different actors doing different things on the same trigger (the benefits team reviews the log after open enrollment; the finance liaison updates the log after open enrollment). Splitting one fact across the two ends of the document instead of stating it once forces the reader to reconcile two accounts that do not agree on who is responsible."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-CHARACTER-ACTION",
+      "evidence": "Completing the request begins with confirming eligibility, and uploading the receipt.",
+      "fix": "Name the employee as the subject, e.g. 'To complete the request, confirm your eligibility and upload your receipt.'",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Request Steps section",
+      "severity": 2,
+      "violation": "The sentence's subject, 'Completing the request,' is an abstraction standing in for the employee who actually confirms eligibility and uploads the receipt. The employee performing these actions is never named, even though the sentence is grammatically active."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/clarity/clarity-005.md",
+    "artifact_sha256": "d485c68a9281bf40b7a93734fe2478b3e19d4665a4e6ebe66d0ba088c44c744e",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "PLAIN",
+      "WILLIAMS"
+    ],
+    "skill": "critique-clarity",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T00:43:12Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}
