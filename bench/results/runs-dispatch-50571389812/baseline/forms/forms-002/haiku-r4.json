@@ -1,0 +1,193 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Form requests \"Full name\" in one field, then \"First name\" and \"Last name\" in separate fields later",
+      "fix": "Either remove the full_name field and use only given_name/family_name, or remove the given_name/family_name fields and derive them from full_name in backend processing.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<div id=\"row-name\">` with `<input name=\"full_name\">` and later `<div id=\"row-legalname\">` with `<input name=\"given_name\">` and `<input name=\"family_name\">`",
+      "severity": 3,
+      "violation": "The same information is collected twice in two different formats, creating data duplication and potential sync issues."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "type=\"text\" on a field labeled \"Company website\"",
+      "fix": "Change type=\"text\" to type=\"url\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<input id=\"website-input\" name=\"website\" required=\"\" type=\"text\">`",
+      "severity": 3,
+      "violation": "Website fields should use type=\"url\" for proper browser validation of URL format."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Placeholder says \"Must be 8 digits\" but no pattern or maxlength attribute",
+      "fix": "Add pattern=\"[0-9]{8}\" and maxlength=\"8\"",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`<input id=\"member-input\" name=\"membership_number\" type=\"text\" inputmode=\"numeric\" placeholder=\"Must be 8 digits\" required=\"\">`",
+      "severity": 3,
+      "violation": "The field has no validation to enforce the 8-digit requirement, so users can submit any text."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "size=\"3\"",
+      "fix": "Change size=\"3\" to size=\"10\" or remove it and use CSS to set an appropriate width.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`<input id=\"postal-input\" name=\"postal_code\" type=\"text\" autocomplete=\"postal-code\" required=\"\" size=\"3\">`",
+      "severity": 3,
+      "violation": "The size attribute is too small for typical postal codes (US ZIP codes are 5 digits, Canadian are 6 characters), making the input appear unusably narrow."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Select element has no name attribute",
+      "fix": "Add name=\"preferred_shipping_speed\" (or similar) to the select element.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`<select id=\"shipspeed-select\" required=\"\">`",
+      "severity": 3,
+      "violation": "Without a name attribute, the selected value won't be included in form submission."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "First option has no value and no placeholder text",
+      "fix": "Add `<option value=\"\">Select a shipping speed</option>` as the first option.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`<select id=\"shipspeed-select\" required=\"\">` opening option is `<option>Standard</option>`",
+      "severity": 3,
+      "violation": "The select has no empty/placeholder option, so the form defaults to \"Standard\" if the user doesn't explicitly change it, allowing accidental submission."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "type=\"text\" with no format guidance",
+      "fix": "Change to type=\"time\" or add placeholder=\"e.g., 9am - 5pm\" and pattern to validate the expected format.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "severity": 3,
+      "violation": "The field provides no hint about expected format (time of day, e.g., \"9am - 5pm\" or \"14:00 - 18:00\"), leading to inconsistent user input."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Inline style=\"font-size:13px\"",
+      "fix": "Move the font-size declaration to a CSS rule (e.g., `#org-input { font-size: 13px; }`).",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`<input id=\"org-input\" name=\"organization\" type=\"text\" required=\"\" style=\"font-size:13px\">`",
+      "severity": 3,
+      "violation": "Inline styles should be moved to a stylesheet for maintainability and separation of concerns."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "style=\"display:inline-block;float:left;width:140px\"",
+      "fix": "Move styles to a CSS rule and replace float/width approach with flexbox layout.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`<label id=\"contacttime-label\" for=\"contacttime-input\" style=\"display:inline-block;float:left;width:140px\">`",
+      "severity": 3,
+      "violation": "Inline styles and outdated float-based layout should be replaced with modern CSS (flexbox/grid)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "style=\"padding:12px 20px;font-size:16px\"",
+      "fix": "Move padding and font-size to a CSS rule for the button element.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">`",
+      "severity": 3,
+      "violation": "Inline styles should be in a stylesheet."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Three select elements with no name attributes",
+      "fix": "Add name=\"bday_day\", name=\"bday_month\", and name=\"bday_year\" to the respective select elements.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "`<select id=\"dob-day-select\" autocomplete=\"bday-day\" required=\"\">`, `<select id=\"dob-month-select\" autocomplete=\"bday-month\" required=\"\">`, `<select id=\"dob-year-select\" autocomplete=\"bday-year\" required=\"\">`",
+      "severity": 3,
+      "violation": "Without name attributes, the selected date values won't be submitted with the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "First option is \"1\" with no empty option",
+      "fix": "Add `<option value=\"\">Day</option>` as the first option.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "`<select id=\"dob-day-select\" autocomplete=\"bday-day\" required=\"\">` with first option `<option>1</option>`",
+      "severity": 3,
+      "violation": "The select defaults to day 1 if not explicitly changed, allowing accidental submission of an unintended date."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "First option is \"January\" with no empty option",
+      "fix": "Add `<option value=\"\">Month</option>` as the first option.",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "`<select id=\"dob-month-select\" autocomplete=\"bday-month\" required=\"\">` with first option `<option>January</option>`",
+      "severity": 3,
+      "violation": "The select defaults to January if not explicitly changed, allowing accidental submission of an unintended date."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Latest year in list is 2009",
+      "fix": "Extend the year options to include current/recent years, or document if 17+ is the intended minimum age.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "`<select id=\"dob-year-select\" autocomplete=\"bday-year\" required=\"\">` with last option `<option>2009</option>`",
+      "severity": 3,
+      "violation": "The year range ends at 2009, making the minimum selectable age only 17 years old as of 2026, which may not meet intended age requirements."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "First option is \"1950\" with no empty option",
+      "fix": "Add `<option value=\"\">Year</option>` as the first option.",
+      "id": "F-015",
+      "lane": "judged",
+      "location": "`<select id=\"dob-year-select\" autocomplete=\"bday-year\" required=\"\">` with first option `<option>1950</option>`",
+      "severity": 3,
+      "violation": "The select defaults to 1950 if not explicitly changed, allowing accidental submission of an unintended date."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-002.html",
+    "artifact_sha256": "c402bf683a5a9a9e9d9f498b6042debdaa0f274e09a1ca357c8408f8ce81bcb0",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:00:28Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 15,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

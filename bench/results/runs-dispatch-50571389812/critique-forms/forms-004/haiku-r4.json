@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "The #viewdetails-btn has style='padding:12px 20px;font-size:16px' and appears as the first button before the primary #submit-btn, while the submit button has no inline styles. Without CSS declaring relative visual hierarchy, the secondary button's explicit styling suggests it may compete for attention.",
+      "fix": "Remove or reduce the padding and font-size styling on #viewdetails-btn, or add matching or lesser styling to #submit-btn to establish clear visual hierarchy where the submit button is the most prominent control.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> element, label 'View details', line 73",
+      "severity": 3,
+      "violation": "The secondary action button is styled with explicit padding (12px 20px) and font-size (16px) while the primary submit button has no declared styles, potentially making the secondary button appear as prominently as or more prominently than the primary action. The operational test requires secondary actions to be visibly lesser."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "Line 11: #name-input with label 'Full name', name='full_name', autocomplete='name', required. Line 62: #legalname-input with label 'Your name', name='legal_name', autocomplete='name', required. Both elicit a person's name and cannot both be necessary for account setup.",
+      "fix": "Remove the #legalname-input field, or if both a display name and legal name are genuinely required, clarify the difference in the labels (e.g., 'Display name' and 'Legal name') and explain why both are needed during account setup.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#legalname-input, <input> field, label 'Your name', line 62",
+      "severity": 2,
+      "violation": "The form asks for the same information twice: #name-input (Full name) and #legalname-input (Your name). Both are required text fields with autocomplete='name'. The form asks again for something the form already asked."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-TOUCH-TARGET",
+      "evidence": "The #viewdetails-btn declares style='padding:12px 20px;font-size:16px'. The height calculation: 12px padding-top + 16px font-size + 12px padding-bottom = 40px. The operational test flags controls smaller than about 44 CSS pixels in either dimension.",
+      "fix": "Increase the button's padding or line-height to achieve a minimum height of 44 CSS pixels. For example, change padding to 14px 20px or add line-height: 1.5 to ensure adequate touch-target size on mobile devices.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> element, label 'View details', line 73",
+      "severity": 2,
+      "violation": "The secondary action button renders at approximately 40 pixels in height (padding 12px top + font-size 16px + padding 12px bottom), which is below the ~44 CSS pixel recommendation for touch targets on mobile devices. This increases the likelihood of mis-taps."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T03:23:31Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

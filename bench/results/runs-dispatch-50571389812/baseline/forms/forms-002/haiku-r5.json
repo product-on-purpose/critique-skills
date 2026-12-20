@@ -1,0 +1,149 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"website-input\" name=\"website\" required=\"\" type=\"text\">`",
+      "fix": "Change type=\"text\" to type=\"url\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Company website input field",
+      "severity": 3,
+      "violation": "The field uses type=\"text\" but should use type=\"url\" for proper URL validation and mobile keyboard support."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"member-input\" name=\"membership_number\" type=\"text\" inputmode=\"numeric\" placeholder=\"Must be 8 digits\" required=\"\">`",
+      "fix": "Add pattern=\"[0-9]{8}\" to enforce exactly 8 digits.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Membership number input field",
+      "severity": 3,
+      "violation": "The placeholder promises \"Must be 8 digits\" but there is no pattern to enforce this constraint."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"postal-input\" name=\"postal_code\" type=\"text\" autocomplete=\"postal-code\" required=\"\" size=\"3\">`",
+      "fix": "Remove the size=\"3\" attribute.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Postal code input field",
+      "severity": 3,
+      "violation": "The size=\"3\" attribute makes the field too small for standard postal codes (US ZIP codes are 5 - 9 digits, Canadian postal codes are 6 characters)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Primary phone has `<input type=\"tel\">` with no pattern; secondary phone has `pattern=\"[0-9]+\"`",
+      "fix": "Add pattern=\"[0-9]+\" to the primary phone field to match the secondary.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Phone number fields",
+      "severity": 3,
+      "violation": "The fields have inconsistent validation; they should both enforce the same rules."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"shipspeed-select\" required=\"\">` with no name attribute",
+      "fix": "Add name=\"shipspeed\" to the select element.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Preferred shipping speed select element",
+      "severity": 3,
+      "violation": "The select element lacks a name attribute, so the selected value will not be submitted with the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Options include both \"Overnight\" and \"Next-day\"",
+      "fix": "Remove one of the duplicate options.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Preferred shipping speed options",
+      "severity": 3,
+      "violation": "These options represent the same shipping speed and are redundant."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input name=\"full_name\">` appears early; later `<input name=\"given_name\">` and `<input name=\"family_name\">` appear",
+      "fix": "Remove either the full name field or the separate first/last name fields.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Full name and First/Last name fields",
+      "severity": 3,
+      "violation": "Users are asked to provide their full name and then separately provide first and last name, requiring the same information twice."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"org-input\" name=\"organization\" type=\"text\" required=\"\" style=\"font-size:13px\">`",
+      "fix": "Move style=\"font-size:13px\" to a CSS class or stylesheet.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Organization name input field",
+      "severity": 3,
+      "violation": "Inline style attribute should be defined in a CSS stylesheet instead."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Label has `style=\"display:inline-block;float:left;width:140px\"` and input is `<input type=\"text\">`",
+      "fix": "Move inline styles to CSS and change input type from \"text\" to \"time\".",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Preferred contact time label and input field",
+      "severity": 3,
+      "violation": "Inline styles violate separation of concerns, and type=\"text\" is not appropriate for time input; type=\"time\" should be used."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button style=\"padding:12px 20px;font-size:16px\">`",
+      "fix": "Move the style attribute to a CSS class or stylesheet.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "View details button",
+      "severity": 3,
+      "violation": "Inline style attributes should be defined in a CSS stylesheet instead."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Year options range from 1950 to 2009",
+      "fix": "Extend the year range to current year or use JavaScript to dynamically generate years based on the current date.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "Date of birth year select element",
+      "severity": 3,
+      "violation": "The latest year (2009) would restrict users to only 16 - 17 years old in 2026, which is overly restrictive."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-002.html",
+    "artifact_sha256": "c402bf683a5a9a9e9d9f498b6042debdaa0f274e09a1ca357c8408f8ce81bcb0",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:03:29Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 11,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,29 @@
+Location: "Full name" field (name="full_name") and "Your name" field (name="legal_name")
+Evidence: Two separate required fields both asking for the user's name in similar ways
+Problem: Having duplicate fields for essentially the same information is confusing and redundant.
+Fix: Remove one field or clearly differentiate their purposes (e.g., keep only one and rename the other to "Legal name" if a distinction is needed).
+
+Location: Shipping speed select options
+Evidence: `<option>Standard</option>` through `<option>International</option>` with no value attributes
+Problem: Options without explicit value attributes will submit the visible text as the value, which is fragile if display text ever changes.
+Fix: Add value attributes to each option, like `<option value="standard">Standard</option>`.
+
+Location: Membership number field
+Evidence: `placeholder="Must be 8 digits"` but no minlength, maxlength, or pattern attribute
+Problem: The placeholder promises 8 digits but there's no HTML validation to enforce this requirement.
+Fix: Add `minlength="8" maxlength="8" pattern="[0-9]{8}"` to validate the constraint.
+
+Location: Preferred contact time field
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: A free-text input is inappropriate for capturing a time preference; users won't know what format to use.
+Fix: Change to `type="time"` or create a select with predefined time options.
+
+Location: Organization name field and other inline styles
+Evidence: `style="font-size:16px"` on organization name, `style="display:block"` on contacttime label, `style="padding:12px 20px;font-size:16px"` on viewdetails button
+Problem: Inline styles scattered throughout the HTML reduce maintainability and consistency.
+Fix: Move all styles to a `<style>` block in the head or an external stylesheet.
+
+Location: View details button
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">View details</button>`
+Problem: This button doesn't submit the form and has no visible function or JavaScript handler in the HTML.
+Fix: Either remove the button, provide a click handler with clear functionality, or improve the label to explain what it does.

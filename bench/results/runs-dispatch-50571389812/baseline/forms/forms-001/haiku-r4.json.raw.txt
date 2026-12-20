@@ -1,0 +1,49 @@
+Location: Email address input field
+Evidence: `autocomplete="e-mail"`
+Problem: The autocomplete value should be "email" (without hyphen), not "e-mail", according to HTML specification standards.
+Fix: Change `autocomplete="e-mail"` to `autocomplete="email"`
+
+Location: Confirm password input field
+Evidence: `<input id="confirm-password-input" name="password_again" type="password" autocomplete="new-password" required="">`
+Problem: This field lacks the `minlength="8"` constraint that the initial password field has, creating inconsistent validation.
+Fix: Add `minlength="8"` to the confirm password input element.
+
+Location: Membership number input field
+Evidence: `placeholder="Must be 8 digits"` with no additional constraints
+Problem: The placeholder states "Must be 8 digits" but provides no actual validation (no pattern, minlength, or maxlength attribute to enforce it).
+Fix: Add `pattern="[0-9]{8}"` and `maxlength="8"` to enforce exactly 8 digits, or use `minlength="8" maxlength="8"`.
+
+Location: Preferred shipping speed select element
+Evidence: `<select id="shipspeed-select" required="">`
+Problem: The select element is missing a `name` attribute, so its value will not be submitted with the form data.
+Fix: Add `name="shipping_speed"` to the select element.
+
+Location: Legal name input field (row-legalname)
+Evidence: Label says "Your name" with `name="legal_name"`, following an earlier "Full name" field with `name="full_name"`
+Problem: There are two name fields collecting essentially the same information, which is redundant and confusing for users.
+Fix: Remove the "Your name" (legal_name) field or clarify its distinct purpose if it differs from "Full name".
+
+Location: Organization name input field
+Evidence: `style="font-size:16px"`
+Problem: Inline style is inconsistently applied compared to other form fields and should be managed in a stylesheet.
+Fix: Remove the inline style attribute and define font-size for form inputs in a CSS stylesheet.
+
+Location: Preferred contact time label
+Evidence: `style="display:block"`
+Problem: Unnecessary inline style that should be in a stylesheet; labels should be styled consistently via CSS.
+Fix: Remove the inline style attribute and manage label styling in a CSS stylesheet.
+
+Location: Preferred contact time input field
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: Using `type="text"` for a time input requires users to type the time manually, when `type="time"` would provide a proper time picker interface.
+Fix: Change `type="text"` to `type="time"`.
+
+Location: View details button
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">View details</button>`
+Problem: This button has no `onclick` handler or associated JavaScript, making it non-functional and appearing as dead code.
+Fix: Either remove the button if it serves no purpose, or implement its intended functionality with JavaScript.
+
+Location: How did you hear about us select element
+Evidence: `<select id="hear-select" required="">`
+Problem: The select element is missing a `name` attribute, so its value will not be submitted with the form data.
+Fix: Add `name="how_heard"` (or similar) to the select element.

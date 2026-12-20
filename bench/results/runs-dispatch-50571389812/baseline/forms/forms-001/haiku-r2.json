@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "No `<meta name=\"viewport\">` tag present",
+      "fix": "Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">` before the closing `</head>` tag.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<head>` section",
+      "severity": 3,
+      "violation": "The page lacks a viewport meta tag, which is essential for responsive design. Mobile browsers will render this page zoomed out without proper scaling."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`autocomplete=\"e-mail\"`",
+      "fix": "Change `autocomplete=\"e-mail\"` to `autocomplete=\"email\"`.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Email input row",
+      "severity": 3,
+      "violation": "\"e-mail\" is not a valid HTML5 autocomplete value. The standard value is \"email\"."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no `maxlength` or `pattern` attribute",
+      "fix": "Add `maxlength=\"8\"` and optionally `pattern=\"[0-9]{8}\"` to enforce exactly 8 digits.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Membership number input row",
+      "severity": 3,
+      "violation": "The field's placeholder promises 8-digit validation but doesn't enforce it. Users can enter any number of digits and the form will accept it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"shipspeed-select\" required=\"\">` with first option \"Standard\" and no placeholder",
+      "fix": "Add `<option value=\"\" disabled selected hidden>Select a shipping speed</option>` as the first option.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Shipping speed select element",
+      "severity": 3,
+      "violation": "There is no disabled placeholder option, so \"Standard\" is automatically selected. Users may submit the form without intentionally choosing a shipping speed."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Standard</option>` and all other options lack `value` attributes",
+      "fix": "Add explicit value attributes to each option, e.g., `<option value=\"standard\">Standard</option>`.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Shipping speed select options",
+      "severity": 3,
+      "violation": "Without explicit value attributes, the displayed text becomes the submitted value. Changes to display text later will change submitted values."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Change to `type=\"time\"` for a time picker, or replace with a `<select>` containing predefined options like \"Morning (8 AM - 12 PM)\", \"Afternoon (12 PM - 5 PM)\", \"Evening (5 PM - 8 PM)\".",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Preferred contact time input",
+      "severity": 3,
+      "violation": "A text input for contact time with no format guidance is ambiguous. It's unclear if users should enter a time, time range, or days of the week."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"hear-select\" required=\"\">` with first option \"Search engine\" and no placeholder",
+      "fix": "Add `<option value=\"\" disabled selected hidden>Select an option</option>` as the first option.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "How did you hear about us select element",
+      "severity": 3,
+      "violation": "There is no disabled placeholder option, so \"Search engine\" is automatically selected. Users may submit without intentionally choosing an option."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Search engine</option>` and all other options lack `value` attributes",
+      "fix": "Add explicit value attributes to each option, e.g., `<option value=\"search_engine\">Search engine</option>`.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "How did you hear about us select options",
+      "severity": 3,
+      "violation": "Without explicit value attributes, the displayed text becomes the submitted value. Changes to display text will change submitted values."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-001.html",
+    "artifact_sha256": "531c999912c0ab6c8224cbeb2347e7644d493a84e3a9461a434deaf5f2f09cdd",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:44:22Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

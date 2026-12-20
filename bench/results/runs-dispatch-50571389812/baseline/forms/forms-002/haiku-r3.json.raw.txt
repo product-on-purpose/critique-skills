@@ -1,0 +1,59 @@
+Location: row-name and row-legalname (Full name field vs First/Last name fields)
+Evidence: Both "Full name" (name-input) and separate "First name"/"Last name" fields (given-input, family-input) are marked required
+Problem: The form collects both a full name and first/last name separately, which is redundant and will create data duplication or confusion about which fields to populate.
+Fix: Remove either the full name field or the first/last name fields, depending on which the backend expects.
+
+Location: row-website
+Evidence: `<input id="website-input" name="website" required="" type="text">`
+Problem: The company website field uses type="text" instead of type="url", so it won't validate the URL format.
+Fix: Change to `type="url"` to enable browser URL validation.
+
+Location: row-member
+Evidence: `<input id="member-input" name="membership_number" type="text" inputmode="numeric" placeholder="Must be 8 digits" required="">`
+Problem: The placeholder says "Must be 8 digits" but there is no pattern or minlength/maxlength constraint to enforce this.
+Fix: Add `pattern="[0-9]{8}"` and `minlength="8" maxlength="8"` attributes.
+
+Location: row-phone2
+Evidence: `<input id="phone2-input" name="phone_secondary" type="tel" autocomplete="tel" pattern="[0-9]+">`
+Problem: The pattern `[0-9]+` allows any length of digits, but phone numbers have specific length requirements (typically 10 digits in North America).
+Fix: Add appropriate pattern like `pattern="[0-9]{10}"` or minlength/maxlength to constrain the length.
+
+Location: row-postal
+Evidence: `<input id="postal-input" name="postal_code" type="text" autocomplete="postal-code" required="" size="3">`
+Problem: The size="3" attribute constrains the visible field to 3 characters, but postal codes vary by country (US: 5-9, Canada: 6, UK: varies). This is too restrictive.
+Fix: Remove the `size="3"` attribute, or use a reasonable size like `size="10"`.
+
+Location: row-shipspeed (shipspeed-select)
+Evidence: `<select id="shipspeed-select" required="">`
+Problem: The select element is missing the `name` attribute, so the value will not be submitted with the form.
+Fix: Add `name="shipping_speed"` (or appropriate name).
+
+Location: row-dob (Date of birth fieldset)
+Evidence: `<select id="dob-day-select" autocomplete="bday-day" required="">`, `<select id="dob-month-select" autocomplete="bday-month" required="">`, `<select id="dob-year-select" autocomplete="bday-year" required="">`
+Problem: None of the three date-of-birth select elements have `name` attributes, so the values will not be submitted with the form.
+Fix: Add `name="birth_day"`, `name="birth_month"`, and `name="birth_year"` to their respective select elements.
+
+Location: row-dob year options
+Evidence: Year range from `<option>1950</option>` to `<option>2009</option>`
+Problem: The latest selectable year is 2009, which would make the youngest possible account holder 15-17 years old as of 2026. This is unusually young for an account signup and may violate age restrictions.
+Fix: Update the year range to reflect the intended minimum age (e.g., extend to 2008 or later, or reconsider if this age requirement is intentional).
+
+Location: row-contacttime
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: "Preferred contact time" is a text field, but should likely be a time picker or select with specific time options.
+Fix: Change to `type="time"` or replace with a `<select>` containing predefined time slots.
+
+Location: viewdetails-btn
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">View details</button>`
+Problem: This button is type="button", so it won't submit the form, and its purpose is unclear in the context of account creation.
+Fix: Either clarify the button's purpose with JavaScript functionality, remove it if unused, or change to `type="submit"` if it should submit the form.
+
+Location: org-input, contacttime-label, viewdetails-btn
+Evidence: Inline styles: `style="font-size:13px"`, `style="display:inline-block;float:left;width:140px"`, `style="padding:12px 20px;font-size:16px"`
+Problem: Multiple inline styles are scattered throughout the form instead of being in a stylesheet, making maintenance harder and mixing presentation with HTML.
+Fix: Move all inline styles to a `<style>` block in the `<head>` or to an external stylesheet.
+
+Location: form element
+Evidence: `<form id="form">`
+Problem: The form is missing `method` and `action` attributes, so the browser won't know where or how to submit the data.
+Fix: Add `method="POST"` (or "GET" if appropriate) and `action="/submit"` (or the correct endpoint URL).

@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Full name\" input field followed later by separate \"First name\" and \"Last name\" input fields",
+      "fix": "Keep either the full name field OR the first/last name fields, not both. Remove row-name or remove row-legalname.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "row-name and row-legalname",
+      "severity": 3,
+      "violation": "The form asks for both a full name and first/last name separately, which is redundant and creates confusion about which field to fill."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`pattern=\"[0-9]+\"`",
+      "fix": "Change to `pattern=\"[0-9\\s\\-().]+\"` to allow common phone formatting, or remove the pattern since the field is optional.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "row-phone2 secondary phone input",
+      "severity": 3,
+      "violation": "This pattern only allows digits with no dashes, spaces, or parentheses, which will reject formatted phone numbers like \"123-456-7890\" or \"(123) 456-7890\"."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"website-input\" name=\"website\" required=\"\" type=\"text\">`",
+      "fix": "Change `type=\"text\"` to `type=\"url\"`.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "row-website company website input",
+      "severity": 3,
+      "violation": "Website input should use semantic type=\"url\" for proper browser validation and autocomplete behavior."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Placeholder says \"Must be 8 digits\" and label says \"(8 digits)\" but no validation pattern or length constraint",
+      "fix": "Add `pattern=\"[0-9]{8}\"` or add both `minlength=\"8\"` and `maxlength=\"8\"`.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "row-member membership number input",
+      "severity": 3,
+      "violation": "The form promises 8-digit validation through label and placeholder but doesn't enforce it in the input attributes."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`size=\"3\"` with no pattern or length validation",
+      "fix": "Add `pattern=\"[0-9]{5}(-[0-9]{4})?\"` for US format, or appropriate pattern for your region, and remove or increase size attribute.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "row-postal postal code input",
+      "severity": 3,
+      "violation": "The size attribute only affects display width, not actual validation. Postal codes need actual validation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Change `type=\"text\"` to `type=\"time\"`.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "row-contacttime contact time input",
+      "severity": 3,
+      "violation": "Contact time should use a dedicated time picker rather than free-form text input."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Last option is `<option>2009</option>`",
+      "fix": "Extend the year range to include earlier years, or cap it at 2008 if the minimum age requirement is 18.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "row-dob date of birth year select",
+      "severity": 3,
+      "violation": "Year range ends at 2009, making someone born then only 16-17 years old as of 2026, which is likely too young for an outfitters membership."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button>`",
+      "fix": "Either remove this incomplete button or add an onclick handler and name attribute if it performs a necessary action.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "viewdetails-btn button",
+      "severity": 3,
+      "violation": "This button has no onclick handler, name attribute, or apparent function in the form."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-002.html",
+    "artifact_sha256": "c402bf683a5a9a9e9d9f498b6042debdaa0f274e09a1ca357c8408f8ce81bcb0",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:53:08Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

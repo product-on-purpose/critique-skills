@@ -1,0 +1,44 @@
+Location: row-phone, after phone-input
+Evidence: `<p>Thanks for signing up.</p>` appears inside the phone input row
+Problem: Success message appears in the middle of the form instead of after submission, breaking the form's semantic structure.
+Fix: Move this element to after the form or remove it entirely.
+
+Location: form element
+Evidence: `<form id="form">` with no action or method attributes
+Problem: The form cannot submit because it has no action attribute specifying where data should be sent.
+Fix: Add `action="/submit"` (or appropriate endpoint) and optionally `method="POST"` to the form element.
+
+Location: row-legalname
+Evidence: `<label id="legalname-label" for="legalname-input">Your name</label>` and earlier `<label id="name-label" for="name-input">Full name</label>`
+Problem: Two fields with nearly identical purposes ("Full name" and "Your name") create confusion about which should be filled.
+Fix: Remove one of these fields or clarify their distinction with more specific labels (e.g., "Full name" and "Name for legal documents").
+
+Location: member-input
+Evidence: `placeholder="Must be 8 digits"` with no validation attributes
+Problem: Placeholder promises 8-digit validation but no HTML validation (minlength, maxlength, or pattern) enforces it.
+Fix: Add `minlength="8" maxlength="8"` or `pattern="[0-9]{8}"` to enforce the stated requirement.
+
+Location: shipspeed-select
+Evidence: `<option>Standard</option>` with no value attributes
+Problem: Option elements lack explicit value attributes, making form submission unclear and prone to errors.
+Fix: Add value attributes: `<option value="standard">Standard</option>`, `<option value="express">Express</option>`, etc.
+
+Location: shipspeed-select
+Evidence: Select element has no default selected option
+Problem: The first option becomes selected by default with unclear value, and users cannot see they must choose.
+Fix: Add a disabled placeholder: `<option value="" disabled selected>Select shipping speed</option>` before existing options.
+
+Location: row-contacttime
+Evidence: `<label id="contacttime-label" for="contacttime-input" style="display:block">Preferred contact time</label>` with `type="text"`
+Problem: "Preferred contact time" should use type="time" for proper time input, not type="text".
+Fix: Change `type="text"` to `type="time"`.
+
+Location: viewdetails-btn
+Evidence: `style="padding:1px 2px;font-size:11px"`
+Problem: Font size of 11px violates WCAG accessibility guidelines (minimum 12px or appropriate scaling) and is difficult to read and click.
+Fix: Remove the font-size style or change to `font-size:14px` or higher.
+
+Location: row-postal
+Evidence: `<input id="postal-input" name="postal_code" type="text" autocomplete="postal-code" required="">`
+Problem: Postal code is required but no country/region selector exists; postal code formats vary significantly by country, making validation ambiguous.
+Fix: Add a country selector field before postal code, or document the expected format for the region.

@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "The form contains two name fields: #name-input with label 'Full name' at line 11, and #legalname-input with label 'Your name' at line 62. Both are required fields with autocomplete=\"name\" and serve the same purpose of collecting the person's name. The 'Your name' field is unnecessary as the name was already provided in the 'Full name' field.",
+      "fix": "Remove the duplicate 'Your name' field (#legalname-input) or consolidate the two name fields into a single field.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#legalname-input, <input> field, label 'Your name', line 62",
+      "severity": 3,
+      "violation": "Form asks for the person's name twice, once as 'Full name' and again as 'Your name', creating duplicate information requests that the account creation task does not need."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "The secondary action button has style=\"padding:12px 20px;font-size:16px\" (line 73) while the primary submit button at line 74 has no style attribute. This styling makes the secondary action visually prominent, requiring the person to read both button labels to identify which is the actual submit button.",
+      "fix": "Remove explicit styling from the secondary action button, or apply it to the primary submit button instead to make the primary action more visually prominent.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> secondary action, line 73",
+      "severity": 2,
+      "violation": "Secondary action 'View details' is styled with explicit padding and font-size (12px 20px; font-size 16px) while the primary submit button 'Create account' has no inline style, making the secondary action appear as prominent as or more prominent than the primary action."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-TOUCH-TARGET",
+      "evidence": "The #viewdetails-btn button at line 73 has style=\"padding:12px 20px;font-size:16px\". With padding of 12px top and 12px bottom plus a 16px font size, the rendered height is approximately 40 pixels (12 + 16 + 12), which is below the 44-48 pixel target recommended for mobile touch targets.",
+      "fix": "Increase the button's padding or line-height to reach at least 44 pixels in height, or use a larger font size.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> secondary action, line 73",
+      "severity": 2,
+      "violation": "Button is sized below the mobile-usability recommendation of 44-48 CSS pixels in height."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T03:15:44Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

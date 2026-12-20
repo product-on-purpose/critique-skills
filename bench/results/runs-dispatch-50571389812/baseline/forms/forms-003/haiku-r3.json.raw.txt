@@ -1,0 +1,39 @@
+Location: Inside `<div id="row-phone">`, after the phone input
+Evidence: `<p>Thanks for signing up.</p>` appears within the phone field row
+Problem: A success message is embedded inside a form field row instead of being outside the form or displayed after submission.
+Fix: Remove the paragraph element entirely or move it outside the form to appear after successful submission.
+
+Location: `<div id="row-member">`
+Evidence: `placeholder="Must be 8 digits" required=""` with no validation
+Problem: The placeholder promises 8-digit enforcement but no pattern attribute or maxlength restriction is present to actually validate this.
+Fix: Add `pattern="[0-9]{8}" maxlength="8"` to enforce the stated 8-digit requirement.
+
+Location: `<select id="shipspeed-select">`
+Evidence: `<select id="shipspeed-select" required="">` with no name attribute
+Problem: The select element has no name attribute, so its value will not be submitted with the form data.
+Fix: Add `name="shipping_speed"` or similar to the select element.
+
+Location: Shipping speed select options
+Evidence: `<option>Standard</option>` `<option>Express</option>` `<option>Overnight</option>` with no value attributes
+Problem: Without value attributes, the form will submit the display text ("Standard", "Express", "Overnight") as values instead of coded values, making backend processing inflexible.
+Fix: Add value attributes to each option, e.g., `<option value="standard">Standard</option>`.
+
+Location: `<div id="row-legalname">` compared to `<div id="row-name">`
+Evidence: Two name input fields with `autocomplete="name"` — one labeled "Full name" and another labeled "Your name"
+Problem: Asking users for their name twice with similar labels is confusing and suggests unclear form design.
+Fix: Remove one of the name fields or clearly differentiate their purposes in the labels.
+
+Location: `<div id="row-org">`, the input element
+Evidence: `style="font-size:16px"`
+Problem: Inline style should be managed in a stylesheet for consistency and maintainability.
+Fix: Move the font-size styling to a CSS class applied to the element.
+
+Location: `<div id="row-contacttime">`, the input element
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: A text input for contact time lacks the browser-native time/datetime picker and doesn't guide users to a standard format.
+Fix: Change `type="text"` to `type="time"` or `type="datetime-local"` depending on whether time-of-day or a full timestamp is needed.
+
+Location: `<button id="viewdetails-btn">`
+Evidence: `style="padding:1px 2px;font-size:11px"`
+Problem: The button has unusually small padding (1px vertical, 2px horizontal) and 11px font size, making it difficult to click and inaccessible.
+Fix: Use more standard button dimensions, e.g., `style="padding:6px 12px;font-size:14px"` or remove the inline style entirely to inherit reasonable defaults.

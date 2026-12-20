@@ -1,0 +1,127 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<p>Thanks for signing up.</p>` appears inside the phone input row",
+      "fix": "Move this element to after the form or remove it entirely.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "row-phone, after phone-input",
+      "severity": 3,
+      "violation": "Success message appears in the middle of the form instead of after submission, breaking the form's semantic structure."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"form\">` with no action or method attributes",
+      "fix": "Add `action=\"/submit\"` (or appropriate endpoint) and optionally `method=\"POST\"` to the form element.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "form element",
+      "severity": 3,
+      "violation": "The form cannot submit because it has no action attribute specifying where data should be sent."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"legalname-label\" for=\"legalname-input\">Your name</label>` and earlier `<label id=\"name-label\" for=\"name-input\">Full name</label>`",
+      "fix": "Remove one of these fields or clarify their distinction with more specific labels (e.g., \"Full name\" and \"Name for legal documents\").",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "row-legalname",
+      "severity": 3,
+      "violation": "Two fields with nearly identical purposes (\"Full name\" and \"Your name\") create confusion about which should be filled."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no validation attributes",
+      "fix": "Add `minlength=\"8\" maxlength=\"8\"` or `pattern=\"[0-9]{8}\"` to enforce the stated requirement.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "member-input",
+      "severity": 3,
+      "violation": "Placeholder promises 8-digit validation but no HTML validation (minlength, maxlength, or pattern) enforces it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Standard</option>` with no value attributes",
+      "fix": "Add value attributes: `<option value=\"standard\">Standard</option>`, `<option value=\"express\">Express</option>`, etc.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "shipspeed-select",
+      "severity": 3,
+      "violation": "Option elements lack explicit value attributes, making form submission unclear and prone to errors."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Select element has no default selected option",
+      "fix": "Add a disabled placeholder: `<option value=\"\" disabled selected>Select shipping speed</option>` before existing options.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "shipspeed-select",
+      "severity": 3,
+      "violation": "The first option becomes selected by default with unclear value, and users cannot see they must choose."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"contacttime-label\" for=\"contacttime-input\" style=\"display:block\">Preferred contact time</label>` with `type=\"text\"`",
+      "fix": "Change `type=\"text\"` to `type=\"time\"`.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "row-contacttime",
+      "severity": 3,
+      "violation": "\"Preferred contact time\" should use type=\"time\" for proper time input, not type=\"text\"."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"padding:1px 2px;font-size:11px\"`",
+      "fix": "Remove the font-size style or change to `font-size:14px` or higher.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "viewdetails-btn",
+      "severity": 3,
+      "violation": "Font size of 11px violates WCAG accessibility guidelines (minimum 12px or appropriate scaling) and is difficult to read and click."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"postal-input\" name=\"postal_code\" type=\"text\" autocomplete=\"postal-code\" required=\"\">`",
+      "fix": "Add a country selector field before postal code, or document the expected format for the region.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "row-postal",
+      "severity": 3,
+      "violation": "Postal code is required but no country/region selector exists; postal code formats vary significantly by country, making validation ambiguous."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-003.html",
+    "artifact_sha256": "e7de1402e93625969dc940a602a9f7b2a96d696ccdad083aa879892d05d96f46",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:12:19Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 9,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

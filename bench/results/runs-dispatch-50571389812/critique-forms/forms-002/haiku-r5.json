@@ -1,0 +1,127 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "FORMS-DATE-SELECTS",
+      "evidence": "<select id=\"dob-day-select\" autocomplete=\"bday-day\" required=\"\"> <select id=\"dob-month-select\" autocomplete=\"bday-month\" required=\"\"> <select id=\"dob-year-select\" autocomplete=\"bday-year\" required=\"\">",
+      "fix": "Use three short text fields for day, month and year, with the numeric input mode.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "#dob-day-select, <select> field, label 'Day', line 79",
+      "severity": 3,
+      "violation": "A date the person knows by heart is picked from three drop-downs, the year from 60 options."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "#name-input is labelled 'Full name' and is required. #given-input and #family-input are labelled 'First name' and 'Last name', also required. All three fields request the person's name, with the given and family name fields redundantly re-requesting information already gathered as full name.",
+      "fix": "Remove either the full-name field or the separate first-name and last-name fields. If legal/formal identification needs given and family names separately, explain that reason in the form and remove the full-name field, or ask for full name only once and parse it on the backend.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#given-input, <input> field, label 'First name', line 63",
+      "severity": 3,
+      "violation": "The form asks for 'Full name' on line 11, then asks again for 'First name' and 'Last name' separately on lines 62-65. The person is asked the same information twice."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-WIDTH",
+      "evidence": "<input id=\"postal-input\" name=\"postal_code\" type=\"text\" autocomplete=\"postal-code\" required=\"\" size=\"3\"> (size=3)",
+      "fix": "Size the field to show at least 5 characters.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "#postal-input, <input> field, label 'Postal code', line 49",
+      "severity": 3,
+      "violation": "This postal code field shows 3 characters, too few to show a typical value whole while it is typed and checked."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FORMAT-TOLERANCE",
+      "evidence": "pattern=[0-9]+",
+      "fix": "Loosen the pattern to accept every valid way of writing the value, and normalise it after submission.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "#phone2-input, <input> field, label 'Secondary phone (optional)', line 33",
+      "severity": 3,
+      "violation": "The pattern on this phone field rejects valid values such as +44 20 7946 0958; 020 7946 0958."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "#viewdetails-btn is placed on line 75, after #postal-input (line 49) and before #shipspeed-select (line 52), with the primary submit button #submit-btn appearing only at line 191, after all other fields including the date fieldset.",
+      "fix": "Move the secondary action button to the bottom of the form, after all fields end, next to the primary submit button.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> element, label 'View details', line 75",
+      "severity": 2,
+      "violation": "A secondary action button is placed in the middle of the form between fields, interrupting the field flow, rather than at the bottom with the primary submit action."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "The fieldset on line 76 is labelled 'Date of birth' with day, month and year selects. No adjacent text or hint explains why account creation requires a birth date.",
+      "fix": "Either remove the date-of-birth field if it is not essential for account creation, or add explanatory text stating why the date is required (e.g., 'to verify you are 18 or older').",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "#dob-day-select, <select> field within fieldset 'Date of birth', line 79",
+      "severity": 2,
+      "violation": "The form asks for date of birth without explaining why this information is needed to create an account."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-INPUT-FONT-SIZE",
+      "evidence": "font-size: 13px declared by its inline style",
+      "fix": "Set the field's font size to at least 16 pixels.",
+      "id": "F-007",
+      "lane": "scripted",
+      "location": "#org-input, <input> field, label 'Organization name', line 69",
+      "severity": 2,
+      "violation": "The text in this field is 13 pixels, below the 16 pixels at which a phone stops zooming the page on focus."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-INPUT-TYPE",
+      "evidence": "<input id=\"website-input\" name=\"website\" required=\"\" type=\"text\">",
+      "fix": "Set type=url on the field.",
+      "id": "F-008",
+      "lane": "scripted",
+      "location": "#website-input, <input> field, label 'Company website', line 37",
+      "severity": 2,
+      "violation": "This web address field is type text, so a phone does not show the keyboard built for it."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-SPLIT-ENTITY",
+      "evidence": "<input id=\"given-input\" name=\"given_name\" type=\"text\" autocomplete=\"given-name\" autocorrect=\"off\" spellcheck=\"false\" required=\"\"> <input id=\"family-input\" name=\"family_name\" type=\"text\" autocomplete=\"family-name\" autocorrect=\"off\" spellcheck=\"false\" required=\"\">",
+      "fix": "Collect the name in one field.",
+      "id": "F-009",
+      "lane": "scripted",
+      "location": "#given-input, <input> field, label 'First name', line 63",
+      "severity": 2,
+      "violation": "One name is split across 2 fields, so the person moves between boxes for a single value."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-002.html",
+    "artifact_sha256": "c402bf683a5a9a9e9d9f498b6042debdaa0f274e09a1ca357c8408f8ce81bcb0",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T03:02:36Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 7,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 2
+  }
+}

@@ -1,0 +1,44 @@
+Location: Form opening tag
+Evidence: `<form id="form">`
+Problem: The form has no action attribute, so it cannot be submitted to a server.
+Fix: Add an action attribute specifying the endpoint, e.g., `<form id="form" action="/api/create-account" method="POST">`
+
+Location: Phone number input
+Evidence: `<input id="phone-input" name="phone" type="tel" autocomplete="tel" required="">`
+Problem: Phone field has no format validation, allowing invalid entries.
+Fix: Add a pattern attribute, e.g., `pattern="[0-9\-\+\(\)\s]{10,}"`
+
+Location: Membership number input label and field
+Evidence: Label says "Membership number (8 digits)" and placeholder says "Must be 8 digits", but input is `<input id="member-input" name="membership_number" type="text" inputmode="numeric" placeholder="Must be 8 digits" required="">`
+Problem: The field claims to require exactly 8 digits but has no validation to enforce this.
+Fix: Add `minlength="8" maxlength="8" pattern="[0-9]{8}"` to the input element.
+
+Location: Account number input
+Evidence: `<input id="acctnum-input" name="account_number" type="text" inputmode="numeric" required="">`
+Problem: Account number field has no format constraints or validation.
+Fix: Add validation attributes appropriate for the expected format, such as `pattern="[0-9]{6,12}"` and length constraints.
+
+Location: Postal code input
+Evidence: `<input id="postal-input" name="postal_code" type="text" autocomplete="postal-code" required="">`
+Problem: Postal code field has no validation pattern, allowing invalid entries.
+Fix: Add a pattern for the expected region, e.g., for US `pattern="[0-9]{5}(-[0-9]{4})?"` or for Canada `pattern="[A-Z][0-9][A-Z]\s?[0-9][A-Z][0-9]"`
+
+Location: Shipping speed select element
+Evidence: `<select id="shipspeed-select" required="">`
+Problem: The select element is missing a name attribute, so the selected shipping speed will not be submitted with the form data.
+Fix: Add `name="shipping_speed"` to the select element.
+
+Location: Full name input (row-name) and Legal name input (row-legalname)
+Evidence: Two separate fields: `<label for="name-input">Full name</label>` and `<label for="legalname-input">Your name</label>`
+Problem: The form contains two fields asking for essentially the same information, creating confusion about which one should be filled.
+Fix: Remove one of the duplicate name fields, or if both are needed, clarify their distinct purposes in the labels.
+
+Location: Organization name input
+Evidence: `<input id="org-input" name="organization" type="text" style="font-size:16px" required="">`
+Problem: This input has an inline style attribute while all other form inputs do not, creating inconsistency.
+Fix: Remove the inline `style="font-size:16px"` attribute and apply consistent styling through CSS.
+
+Location: Preferred contact time input
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: Contact time uses a text input instead of a time-appropriate input type, allowing unstructured free-form entries.
+Fix: Change to `type="time"` to provide a time picker interface and ensure consistent time formatting.

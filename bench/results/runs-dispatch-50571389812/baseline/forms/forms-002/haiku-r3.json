@@ -1,0 +1,160 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Both \"Full name\" (name-input) and separate \"First name\"/\"Last name\" fields (given-input, family-input) are marked required",
+      "fix": "Remove either the full name field or the first/last name fields, depending on which the backend expects.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "row-name and row-legalname (Full name field vs First/Last name fields)",
+      "severity": 3,
+      "violation": "The form collects both a full name and first/last name separately, which is redundant and will create data duplication or confusion about which fields to populate."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"website-input\" name=\"website\" required=\"\" type=\"text\">`",
+      "fix": "Change to `type=\"url\"` to enable browser URL validation.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "row-website",
+      "severity": 3,
+      "violation": "The company website field uses type=\"text\" instead of type=\"url\", so it won't validate the URL format."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"member-input\" name=\"membership_number\" type=\"text\" inputmode=\"numeric\" placeholder=\"Must be 8 digits\" required=\"\">`",
+      "fix": "Add `pattern=\"[0-9]{8}\"` and `minlength=\"8\" maxlength=\"8\"` attributes.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "row-member",
+      "severity": 3,
+      "violation": "The placeholder says \"Must be 8 digits\" but there is no pattern or minlength/maxlength constraint to enforce this."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"phone2-input\" name=\"phone_secondary\" type=\"tel\" autocomplete=\"tel\" pattern=\"[0-9]+\">`",
+      "fix": "Add appropriate pattern like `pattern=\"[0-9]{10}\"` or minlength/maxlength to constrain the length.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "row-phone2",
+      "severity": 3,
+      "violation": "The pattern `[0-9]+` allows any length of digits, but phone numbers have specific length requirements (typically 10 digits in North America)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"postal-input\" name=\"postal_code\" type=\"text\" autocomplete=\"postal-code\" required=\"\" size=\"3\">`",
+      "fix": "Remove the `size=\"3\"` attribute, or use a reasonable size like `size=\"10\"`.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "row-postal",
+      "severity": 3,
+      "violation": "The size=\"3\" attribute constrains the visible field to 3 characters, but postal codes vary by country (US: 5-9, Canada: 6, UK: varies). This is too restrictive."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"shipspeed-select\" required=\"\">`",
+      "fix": "Add `name=\"shipping_speed\"` (or appropriate name).",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "row-shipspeed (shipspeed-select)",
+      "severity": 3,
+      "violation": "The select element is missing the `name` attribute, so the value will not be submitted with the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"dob-day-select\" autocomplete=\"bday-day\" required=\"\">`, `<select id=\"dob-month-select\" autocomplete=\"bday-month\" required=\"\">`, `<select id=\"dob-year-select\" autocomplete=\"bday-year\" required=\"\">`",
+      "fix": "Add `name=\"birth_day\"`, `name=\"birth_month\"`, and `name=\"birth_year\"` to their respective select elements.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "row-dob (Date of birth fieldset)",
+      "severity": 3,
+      "violation": "None of the three date-of-birth select elements have `name` attributes, so the values will not be submitted with the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Year range from `<option>1950</option>` to `<option>2009</option>`",
+      "fix": "Update the year range to reflect the intended minimum age (e.g., extend to 2008 or later, or reconsider if this age requirement is intentional).",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "row-dob year options",
+      "severity": 3,
+      "violation": "The latest selectable year is 2009, which would make the youngest possible account holder 15-17 years old as of 2026. This is unusually young for an account signup and may violate age restrictions."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Change to `type=\"time\"` or replace with a `<select>` containing predefined time slots.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "row-contacttime",
+      "severity": 3,
+      "violation": "\"Preferred contact time\" is a text field, but should likely be a time picker or select with specific time options."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button>`",
+      "fix": "Either clarify the button's purpose with JavaScript functionality, remove it if unused, or change to `type=\"submit\"` if it should submit the form.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "viewdetails-btn",
+      "severity": 3,
+      "violation": "This button is type=\"button\", so it won't submit the form, and its purpose is unclear in the context of account creation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Inline styles: `style=\"font-size:13px\"`, `style=\"display:inline-block;float:left;width:140px\"`, `style=\"padding:12px 20px;font-size:16px\"`",
+      "fix": "Move all inline styles to a `<style>` block in the `<head>` or to an external stylesheet.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "org-input, contacttime-label, viewdetails-btn",
+      "severity": 3,
+      "violation": "Multiple inline styles are scattered throughout the form instead of being in a stylesheet, making maintenance harder and mixing presentation with HTML."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"form\">`",
+      "fix": "Add `method=\"POST\"` (or \"GET\" if appropriate) and `action=\"/submit\"` (or the correct endpoint URL).",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "form element",
+      "severity": 3,
+      "violation": "The form is missing `method` and `action` attributes, so the browser won't know where or how to submit the data."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-002.html",
+    "artifact_sha256": "c402bf683a5a9a9e9d9f498b6042debdaa0f274e09a1ca357c8408f8ce81bcb0",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:57:44Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 12,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

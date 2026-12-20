@@ -1,0 +1,29 @@
+Location: Inside row-phone div (between phone input and secondary phone row)
+Evidence: `<p>Thanks for signing up.</p>` appears within `<div id="row-phone">`
+Problem: A success message is placed in the middle of form input rows, which is semantically incorrect and visually confusing.
+Fix: Move the paragraph outside the form element or display it only after form submission.
+
+Location: Membership number input field (row-member)
+Evidence: `placeholder="Must be 8 digits"` with no validation attributes on the input
+Problem: The placeholder promises an 8-digit requirement but no pattern, maxlength, or minlength attribute enforces it.
+Fix: Add `pattern="[0-9]{8}"` and/or `maxlength="8"` to enforce the stated constraint.
+
+Location: Shipping speed select options (row-shipspeed)
+Evidence: `<option>Standard</option>`, `<option>Express</option>`, `<option>Overnight</option>` without value attributes
+Problem: Select options lack explicit value attributes; this relies on text content as the value, which is not best practice.
+Fix: Add value attributes to each option: `<option value="standard">Standard</option>` and similar for the others.
+
+Location: Full name field at top (name-input) and "Your name" field near bottom (legalname-input)
+Evidence: Two separate required inputs with labels "Full name" and "Your name", both using `autocomplete="name"`
+Problem: Two required name fields with confusingly similar labels creates unclear form design and suggests possible redundancy.
+Fix: Clarify the purpose with more specific labels (e.g., "Display Name" and "Legal Name") or remove one if redundant.
+
+Location: Preferred contact time input field (row-contacttime)
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: Using type="text" for time input does not provide a time-picker UI and fails to indicate expected format to users.
+Fix: Change `type="text"` to `type="time"` for a time picker, or `type="datetime-local"` if date and time are both needed.
+
+Location: View details button (viewdetails-btn)
+Evidence: `style="padding:1px 2px;font-size:11px"`
+Problem: Extremely small padding and font size make the button difficult to see and click, creating an accessibility and usability issue.
+Fix: Remove the inline style or use reasonable sizing like `padding:8px 12px;font-size:14px` to match standard button dimensions.
