@@ -1,0 +1,193 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`minlength=\"6\"`",
+      "fix": "Raise minlength to at least 8 - 10 and pair it with a strength check, rather than relying on length alone.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "row-password, password-input",
+      "severity": 3,
+      "violation": "A 6-character minimum is a weak password policy for an account that also stores payment/account numbers, inviting easily-brute-forced passwords."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<p>Thanks for signing up.</p>`",
+      "fix": "Remove this message from the form body and show it only after successful submission (e.g., on a confirmation page or via a post-submit state).",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "row-phone, inside the phone number field's div",
+      "severity": 3,
+      "violation": "A \"thanks for signing up\" confirmation is shown midway through the form, before the user has submitted it, which is misleading and premature."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`autocomplete=\"tel\"` (same token used on `phone-input`)",
+      "fix": "Differentiate the tokens, e.g. keep `tel` on the primary number and omit autocomplete (or use a non-standard distinguishing name) on the secondary field.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "row-phone2, phone2-input",
+      "severity": 3,
+      "violation": "Using the identical `autocomplete=\"tel\"` value on both the primary and secondary phone fields gives browsers no way to distinguish which field is which, causing unreliable autofill."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"website-input\" name=\"website\" type=\"url\" required=\"\">`",
+      "fix": "Make this field optional, or remove it if it was copied in by mistake from a business-account form.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "row-website, website-input",
+      "severity": 3,
+      "violation": "Requiring every signing-up customer to supply a \"Company website\" is inappropriate for what appears to be a consumer outfitter signup, and will block individual customers who have no company site."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no `pattern` or `maxlength` attribute",
+      "fix": "Add `pattern=\"\\d{8}\"` and `maxlength=\"8\"`, and move the instruction into visible helper text rather than relying solely on the placeholder.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "row-member, member-input",
+      "severity": 3,
+      "violation": "The 8-digit requirement is only communicated via placeholder text (which disappears on focus and isn't announced reliably by all assistive tech) and isn't enforced by any validation attribute, so malformed values can be submitted."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"acctnum-input\" name=\"account_number\" type=\"text\" required=\"\">`",
+      "fix": "Add an appropriate `autocomplete=\"off\"` (or a correct token if one exists for this field) to control autofill behavior explicitly.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "row-acctnum, acctnum-input",
+      "severity": 3,
+      "violation": "A sensitive account-number field has no `autocomplete` attribute specified, so browsers default to generic behavior that may incorrectly offer to autofill it with unrelated saved data."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"shipspeed-select\" required=\"\">` - no `name` attribute",
+      "fix": "Add `name=\"shipping_speed\"` (or similar) to the `<select>` element.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "row-shipspeed, shipspeed-select",
+      "severity": 3,
+      "violation": "The select element is missing a `name` attribute, so the chosen shipping speed will not be included when the form is submitted."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"legalname-label\" for=\"legalname-input\">Your name</label>` with `autocomplete=\"name\"`, duplicating `row-name`'s \"Full name\" field",
+      "fix": "Remove the duplicate field, or rename/relabel it clearly (e.g. \"Legal name, if different\") and give it a distinct purpose and autocomplete token.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "row-legalname, legalname-input",
+      "severity": 3,
+      "violation": "This field duplicates the earlier \"Full name\" field and shares the same `autocomplete=\"name\"` token, creating redundant data entry and ambiguous autofill targeting between the two fields."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"font-size:16px\"` applied only to this input",
+      "fix": "Move the font-size rule into a shared stylesheet rule applied to all text inputs, rather than inlining it on a single field.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "row-org, org-input",
+      "severity": 3,
+      "violation": "This inline style (likely intended to prevent mobile Safari from zooming on focus) is applied inconsistently to only one input, so other text inputs will still trigger unwanted zoom on mobile while this one won't."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"display:block\"` applied only to this label",
+      "fix": "Apply consistent layout styling to all labels via CSS rather than an inline style on a single element.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "row-contacttime, contacttime-label",
+      "severity": 3,
+      "violation": "This inline display override is applied to only one label in the form, creating inconsistent layout behavior compared to every other label."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Use `type=\"time\"` (or a constrained select of time ranges) instead of plain text.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "row-contacttime, contacttime-input",
+      "severity": 3,
+      "violation": "A free-text input is used for a time-based value with no format hint or constraint, which will produce inconsistent, hard-to-parse data."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"padding:1px 2px;font-size:11px\"`",
+      "fix": "Increase the button's size to a reasonable minimum (e.g. ~44x44px target) and either implement its behavior or remove it if unused.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "viewdetails-btn",
+      "severity": 3,
+      "violation": "This button's tap target is far too small to meet accessibility touch-target guidelines, and it has no visible click handler or purpose in the document."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"form\">` - no `action` or `method` attribute",
+      "fix": "Add `action` and `method` attributes pointing to the account-creation endpoint, or confirm submission is handled entirely via JS not shown here.",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "`<form id=\"form\">` opening tag",
+      "severity": 3,
+      "violation": "The form has no `action`/`method`, so without JavaScript present in the document, submitting it has no defined destination or effect."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"reset-btn\" type=\"reset\">Clear form</button>` placed immediately after `submit-btn`",
+      "fix": "Add a confirmation prompt before clearing, or move/de-emphasize the reset button so it's not easily mistaken for the submit action.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "reset-btn",
+      "severity": 3,
+      "violation": "A destructive \"clear form\" control sits directly adjacent to the primary submit button with no confirmation step, risking accidental loss of all entered data from a misclick."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "No `<meta name=\"viewport\">` tag present",
+      "fix": "Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` to the `<head>`.",
+      "id": "F-015",
+      "lane": "judged",
+      "location": "`<head>` section",
+      "severity": 3,
+      "violation": "Without a viewport meta tag, the form will not render at a usable scale on mobile devices."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-003.html",
+    "artifact_sha256": "e7de1402e93625969dc940a602a9f7b2a96d696ccdad083aa879892d05d96f46",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:29:47Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 15,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

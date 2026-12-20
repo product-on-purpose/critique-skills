@@ -1,0 +1,94 @@
+Location: <head> section
+Evidence: `<meta charset="utf-8">` is the only meta tag present
+Problem: There is no `<meta name="viewport">` tag, so the form will not scale correctly on mobile browsers (uncontrolled zoom, tiny tap targets).
+Fix: Add `<meta name="viewport" content="width=device-width, initial-scale=1">` to `<head>`.
+
+Location: row-email, email-input
+Evidence: `autocomplete="e-mail"`
+Problem: "e-mail" is not a valid autocomplete token per the HTML spec (the correct token is "email"); browsers will ignore it and autofill for this field will not work.
+Fix: Change `autocomplete="e-mail"` to `autocomplete="email"`.
+
+Location: row-housenumber, housenumber-input
+Evidence: `<input id="housenumber-input" name="house_number" type="text" required="">`
+Problem: Unlike the adjacent street field (which has `autocomplete="address-line1"`), the house number field has no autocomplete token, so address autofill will only partially populate the form.
+Fix: Add an appropriate autocomplete value (e.g. merge house number into the street field as a single `address-line1`, or omit the separate field).
+
+Location: row-phone2, phone2-input
+Evidence: `<input id="phone2-input" name="phone_secondary" type="tel" autocomplete="tel">` immediately after `<input id="phone-input" name="phone" type="tel" autocomplete="tel" required="">`
+Problem: Both the primary and secondary phone fields use the same `autocomplete="tel"` token, so browsers cannot distinguish them and may autofill the same number into both.
+Fix: Differentiate the tokens, e.g. leave `tel` on the primary and use no autocomplete (or a contextual token) on the secondary field.
+
+Location: row-website, website-input
+Evidence: `<label id="website-label" for="website-input">Company website</label> ... required=""`
+Problem: A required "Company website" field is out of place and blocks signup for a consumer retail account ("Meridian Outfitters"); most individual customers have no company website.
+Fix: Remove this field, or make it optional and relabel it for the small subset of business customers it actually applies to.
+
+Location: row-member, member-input
+Evidence: `placeholder="Must be 8 digits"` with no `pattern` or `maxlength` attribute
+Problem: The 8-digit requirement is only communicated via placeholder text (which disappears once the user types) and is not enforced by any validation attribute, so malformed input can be submitted.
+Fix: Add `pattern="\d{8}"` and `maxlength="8"`, and move the instruction into visible helper text rather than relying solely on the placeholder.
+
+Location: row-acctnum, acctnum-input
+Evidence: `<label id="acctnum-label" for="acctnum-input">Account number</label> ... required=""`
+Problem: Requiring a pre-existing "account number" (in addition to a "membership number") on an account-creation form is illogical — a brand-new user has no account number yet.
+Fix: Remove this field from signup, or clarify what it refers to (e.g. a loyalty/rewards number) and make it optional.
+
+Location: row-postal, postal-input
+Evidence: Postal code field appears after row-phone, row-phone2, row-website, row-member, row-acctnum, separated from row-housenumber/row-street
+Problem: Address-related fields (house number, street, postal code) are split apart by unrelated fields, making the address section confusing to fill out and breaking address autofill grouping.
+Fix: Reorder the form so house number, street address, and postal code are adjacent.
+
+Location: row-shipspeed, shipspeed-select
+Evidence: `<select id="shipspeed-select" required="">` (no `name` attribute)
+Problem: The select has no `name` attribute, so its selected value will not be included in the submitted form data.
+Fix: Add `name="shipping_speed"` to the select element.
+
+Location: row-shipspeed, shipspeed-select options
+Evidence: `<option>Overnight</option> <option>Next-day</option>`
+Problem: "Overnight" and "Next-day" are overlapping/duplicate shipping-speed choices, which will confuse users selecting between them.
+Fix: Merge these into a single option (e.g. "Overnight / Next-day") or remove one.
+
+Location: row-legalname, legalname-input
+Evidence: `<label id="legalname-label" for="legalname-input">Your name</label>` with `name="legal_name" autocomplete="name"`, duplicating row-name's `full_name` field (also `autocomplete="name"`)
+Problem: This field duplicates the earlier "Full name" field; both are required and share the same autocomplete token, so the form asks for identical information twice.
+Fix: Remove the redundant "Your name"/legal_name field, or clarify and differentiate its purpose from "Full name" if it is genuinely distinct.
+
+Location: row-org, org-input
+Evidence: `<input id="org-input" name="organization" type="text" style="font-size:16px" required="">`
+Problem: This is the only text input with an inline `font-size:16px` style (likely an iOS zoom-prevention hack); applying it inconsistently means other inputs will still trigger unwanted zoom on focus in mobile Safari.
+Fix: Move this styling into a shared stylesheet rule applied to all form inputs, not just this one.
+
+Location: row-org, org-input
+Evidence: `<label id="org-label" for="org-input">Organization name</label> ... required=""`
+Problem: A required "Organization name" field is another business-account field forced onto what appears to be a consumer signup form, alongside "Company website".
+Fix: Remove or make optional, consistent with the website field fix.
+
+Location: row-contacttime, contacttime-input
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">` with no placeholder, pattern, or format hint
+Problem: A free-text required field for "Preferred contact time" gives no guidance on expected format (e.g. "9am-5pm" vs "Mornings"), leading to inconsistent, unparseable data.
+Fix: Replace with a `<select>` of defined time-slot options, or add a placeholder/pattern specifying the expected format.
+
+Location: viewdetails-btn
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">View details</button>` placed between row-contacttime and row-hear with no visible associated script
+Problem: This button has no apparent handler or purpose, and interrupts the tab/field flow of the form between unrelated required fields.
+Fix: Remove the button if unused, or move it to a logical location and wire it to its intended behavior.
+
+Location: row-hear, hear-select
+Evidence: `<select id="hear-select" required="">` (no `name` attribute)
+Problem: Like shipspeed-select, this select has no `name` attribute, so its value will never be submitted with the form.
+Fix: Add `name="hear_about_us"` to the select element.
+
+Location: row-hear, hear-select
+Evidence: `required=""` on a "How did you hear about us?" field
+Problem: Marking an optional marketing/survey question as required blocks account creation for users who don't want to answer it.
+Fix: Remove the `required` attribute from this field.
+
+Location: submit-btn
+Evidence: `<button id="submit-btn" type="submit">Submit</button>`
+Problem: "Submit" is a generic label that doesn't tell the user what action they're taking (creating an account).
+Fix: Change the button text to something specific, e.g. "Create account".
+
+Location: `<form id="form">` opening tag
+Evidence: `<form id="form">` has no `action` or `method` attribute
+Problem: Without an `action`/`method`, submitting the form has no defined destination or HTTP verb, so the data cannot actually be sent anywhere.
+Fix: Add appropriate `action="..."` and `method="post"` attributes to the form.

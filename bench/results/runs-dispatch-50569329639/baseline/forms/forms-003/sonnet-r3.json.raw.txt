@@ -1,0 +1,64 @@
+Location: `<head>` section
+Evidence: `<meta charset="utf-8">` followed directly by `<title>Join Meridian Outfitters</title>` with no other meta tags
+Problem: There is no `<meta name="viewport">` tag, so on mobile browsers the page will render zoomed out and inputs (especially the password/account fields) will be hard to use; this also explains the lone `font-size:16px` hack later in the doc, which doesn't work without a viewport tag.
+Fix: Add `<meta name="viewport" content="width=device-width, initial-scale=1">` to the `<head>`.
+
+Location: row-password, `password-input`
+Evidence: `minlength="6"`
+Problem: A 6-character minimum is weak for a password and falls below common modern guidance (8+ characters).
+Fix: Raise `minlength` to at least 8 and pair it with a visible hint about requirements.
+
+Location: row-phone, inside `div#row-phone`
+Evidence: `<p>Thanks for signing up.</p>` placed directly after the phone input, before the form has been submitted
+Problem: A post-submission success message is embedded mid-form while the user is still filling it out, which is misleading/incorrect.
+Fix: Remove this paragraph from the form body and show a "thank you" message only after successful submission (e.g., on a confirmation page or via a post-submit state).
+
+Location: row-phone2, `phone2-input`
+Evidence: `autocomplete="tel"` (identical to `phone-input`'s `autocomplete="tel"`)
+Problem: Using the same autocomplete token for both the primary and secondary phone fields can cause browsers to autofill both fields with the same number, defeating the purpose of a "secondary" field.
+Fix: Use distinct tokens, e.g. `tel` for the primary and no autocomplete (or a custom non-standard scheme) for the secondary field.
+
+Location: row-website, `website-input`
+Evidence: `<input id="website-input" name="website" type="url" required="">`
+Problem: Requiring a company website to create a personal/consumer account is an unjustified mandatory field that will block signup for anyone without a company site.
+Fix: Make this field optional, or remove it unless the signup flow is specifically for business accounts.
+
+Location: row-member, `member-input`
+Evidence: `placeholder="Must be 8 digits"` with no `pattern` or `maxlength` attribute
+Problem: The 8-digit requirement is communicated only via placeholder text (which disappears once typing starts and isn't reliably announced by assistive tech) and isn't actually enforced by the markup.
+Fix: Add `pattern="\d{8}"` and `maxlength="8"`, and move the format requirement into visible helper text rather than relying solely on the placeholder.
+
+Location: row-acctnum, `acctnum-input`
+Evidence: `<label id="acctnum-label" for="acctnum-input">Account number</label>` with `type="text"` and no explanation
+Problem: Collecting an unexplained "account number" alongside password, address, phone, and membership number at signup is excessive/unexplained data collection for a basic account-creation form and reads as a privacy or phishing-style red flag.
+Fix: Either remove this field or add explanatory text clarifying what "account number" refers to (e.g., existing loyalty account) and why it's needed at signup.
+
+Location: row-legalname, `legalname-input`
+Evidence: `<input id="legalname-input" name="legal_name" type="text" autocomplete="name" ...>` — same `autocomplete="name"` value already used on `name-input` (`full_name`)
+Problem: Two different fields ("Full name" and "Your name") both map to `autocomplete="name"` and appear to collect the same information, which will confuse browser autofill (both get filled identically) and is redundant for the user.
+Fix: Decide whether these are actually different fields; if so give `legalname-input` a more specific autocomplete value (or none) and clarify the label, otherwise remove the duplicate field entirely.
+
+Location: row-org, `org-input`
+Evidence: `style="font-size:16px"` on `org-input` only
+Problem: This is the only input with an inline style in the entire form, an inconsistent one-off fix (likely intended to stop iOS auto-zoom on focus) that isn't applied anywhere else and doesn't work without a viewport meta tag.
+Fix: Move font-sizing into a shared stylesheet applied to all inputs, and add the viewport meta tag noted above.
+
+Location: row-contacttime, `contacttime-label` and `contacttime-input`
+Evidence: `<label id="contacttime-label" for="contacttime-input" style="display:block">Preferred contact time</label>` followed by a plain `<input type="text">` with no placeholder or pattern
+Problem: Another stray inline style found only on this label, and the free-text input gives the user no guidance on expected format (e.g., time range, time zone), making responses inconsistent and hard to process.
+Fix: Remove the one-off inline style (handle via CSS) and add a placeholder/pattern or switch to a structured control (e.g., a `<select>` of time windows).
+
+Location: `viewdetails-btn`
+Evidence: `style="padding:1px 2px;font-size:11px"`
+Problem: This button is rendered far smaller than the surrounding controls, making it hard to read and hard to tap, especially on touch devices.
+Fix: Give it normal button sizing consistent with `submit-btn`/`reset-btn`, or move its styling into a shared stylesheet.
+
+Location: form buttons, `reset-btn`
+Evidence: `<button id="submit-btn" type="submit">Create account</button>` immediately followed by `<button id="reset-btn" type="reset">Clear form</button>`
+Problem: Placing a reset button directly adjacent to the submit button risks accidental clicks that wipe all entered data, a well-known form usability anti-pattern.
+Fix: Remove the reset button, or visually separate/de-emphasize it and require confirmation before clearing the form.
+
+Location: `<form id="form">` opening tag
+Evidence: `<form id="form">` with no `action` or `method` attribute
+Problem: A form collecting a password and other sensitive fields has no declared submission endpoint or HTTP method, leaving submission behavior entirely dependent on unseen JavaScript.
+Fix: Add explicit `method="post"` and an `action` URL (or document the JS handler clearly) so the form degrades sensibly and its destination is auditable.

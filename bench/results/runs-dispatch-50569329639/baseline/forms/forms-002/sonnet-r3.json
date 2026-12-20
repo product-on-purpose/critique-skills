@@ -1,0 +1,215 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"form\">` has no `method` or `action` attribute",
+      "fix": "Add `method=\"post\"` and a valid `action` endpoint to the `<form>` tag.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<form id=\"form\">` opening tag",
+      "severity": 3,
+      "violation": "Without an explicit method/action, the form defaults to a GET submission to the current URL, which would put sensitive fields like the password and account number into the browser's URL/history instead of a POST body sent to a real endpoint."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`minlength=\"8\"` with no accompanying hint text",
+      "fix": "Raise the minimum length and add visible helper text describing the password requirements.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`row-password` div, `password-input`",
+      "severity": 3,
+      "violation": "Eight characters is a weak minimum by current standards, and there is no visible text near the field telling the user the requirement before they get a validation error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "only one `<input name=\"password\" type=\"password\">` exists in the whole document",
+      "fix": "Add a second password input (e.g. `password_confirm`) with matching-value validation.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`row-password` div",
+      "severity": 3,
+      "violation": "There is no \"confirm password\" field, so a mistyped password can't be caught before submission, risking an unusable account immediately after signup."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"street-input\" name=\"street_address\" ...>` is followed later only by `postal-input`; no city or state/region field exists anywhere",
+      "fix": "Add city and state/region inputs with `autocomplete=\"address-level2\"` and `autocomplete=\"address-level1\"`.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`row-street` div (and absence elsewhere in the form)",
+      "severity": 3,
+      "violation": "The address section collects a street line and a postal code but never a city or state/region, which is not enough to form a deliverable address."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`type=\"tel\" pattern=\"[0-9]+\"`",
+      "fix": "Remove the restrictive pattern (or normalize the value in script) instead of blocking valid characters.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`row-phone2` div, `phone2-input`",
+      "severity": 3,
+      "violation": "The digits-only pattern rejects legitimate phone formatting such as spaces, dashes, parentheses, or a leading \"+\" for country code, which users commonly type into a tel field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"website-input\" name=\"website\" required=\"\" type=\"text\">`",
+      "fix": "Change `type` to `\"url\"` and add `autocomplete=\"url\"`.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`row-website` div, `website-input`",
+      "severity": 3,
+      "violation": "The field uses `type=\"text\"` with no `autocomplete` attribute instead of `type=\"url\"` with `autocomplete=\"url\"`, losing browser URL validation, the URL keyboard on mobile, and autofill."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no `pattern` or `maxlength`",
+      "fix": "Add `pattern=\"[0-9]{8}\"` and `maxlength=\"8\"`, and show the requirement as persistent text rather than only a placeholder.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`row-member` div, `member-input`",
+      "severity": 3,
+      "violation": "The 8-digit requirement is communicated only through placeholder text, which disappears once the user types and is not a reliable way to convey a format requirement; nothing actually enforces 8 digits."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"acctnum-input\" name=\"account_number\" type=\"text\" inputmode=\"numeric\" required=\"\">`",
+      "fix": "Either remove the field or add copy explaining its purpose, and set an appropriate `autocomplete` value (e.g. `\"off\"`).",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`row-acctnum` div, `acctnum-input`",
+      "severity": 3,
+      "violation": "A required \"account number\" is collected alongside a \"membership number\" with no explanation of why it's needed at signup, and with no `autocomplete` handling appropriate for sensitive data."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`size=\"3\"`",
+      "fix": "Remove the `size` attribute or set it to at least 10.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`row-postal` div, `postal-input`",
+      "severity": 3,
+      "violation": "A 3-character visual width is too narrow for most postal codes (5-digit US ZIP, 9-character ZIP+4, longer alphanumeric codes), causing entered text to scroll out of view."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Overnight</option>` and `<option>Next-day</option>` listed as separate options, alongside `<option>International</option>`",
+      "fix": "Remove the duplicate speed option and move \"International\" to a separate control if it's needed at all.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "`row-shipspeed` div, `shipspeed-select`",
+      "severity": 3,
+      "violation": "\"Overnight\" and \"Next-day\" are synonymous shipping speeds, which is confusing, and \"International\" describes a destination rather than a speed, so it doesn't belong in the same list."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`given-input`/`family-input` (\"First name\"/\"Last name\") appear after `row-name`'s `name-input` (\"Full name\")",
+      "fix": "Keep only one name-collection scheme (either `full_name` or `given_name`/`family_name`) and remove the other.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "`row-legalname` div",
+      "severity": 3,
+      "violation": "The form collects the user's name twice, once as a single full name and again as separate first/last names, which is redundant and risks the two values disagreeing."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"font-size:13px\"`",
+      "fix": "Remove the inline style and let the field use the shared form styling.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "`row-org` div, `org-input`",
+      "severity": 3,
+      "violation": "This is the only input with an inline font-size override, making it visually inconsistent with every other field and overriding the user's font-size preferences."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"display:inline-block;float:left;width:140px\"`",
+      "fix": "Remove the inline style and use the same layout pattern as the other label/input rows.",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "`row-contacttime` div, `contacttime-label`",
+      "severity": 3,
+      "violation": "This is the only label in the form with manual float/width styling; the float is never cleared, risking overlap with the following input or elements, and breaks consistency with every other label."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Replace with a `<select>` of defined time windows or an `<input type=\"time\">`.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "`row-contacttime` div, `contacttime-input`",
+      "severity": 3,
+      "violation": "A free-text field for \"preferred contact time\" allows unstructured, unparseable values (e.g. \"morning,\" \"9am,\" \"whenever\"), making the data unusable for scheduling."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button>`",
+      "fix": "Remove the button, or move it outside the signup form flow with a clear label explaining what it does.",
+      "id": "F-015",
+      "lane": "judged",
+      "location": "between `row-contacttime` and `row-dob`, `viewdetails-btn`",
+      "severity": 3,
+      "violation": "An unexplained \"View details\" button is inserted mid-form with no stated purpose, interrupting the linear sequence of fields leading to the \"Create account\" submit button, and uses ad hoc inline styling found nowhere else."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "options run from `<option>1950</option>` to `<option>2009</option>`",
+      "fix": "Generate the year options dynamically (e.g. current year minus 100 through current year) instead of a hardcoded range.",
+      "id": "F-016",
+      "lane": "judged",
+      "location": "`row-dob` fieldset, `dob-year-select` options",
+      "severity": 3,
+      "violation": "As of today (2026-12-20), this range excludes anyone born before 1950 (over 76) and anyone born after 2009 (17 or younger), making it impossible for many real users, including legal adults, to enter their correct birth year."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<legend>Date of birth</legend>` with all three selects marked `required=\"\"`",
+      "fix": "Make date of birth optional, or if age verification is truly needed, collect only a minimal age/over-18 confirmation instead of the full birth date.",
+      "id": "F-017",
+      "lane": "judged",
+      "location": "`row-dob` fieldset",
+      "severity": 3,
+      "violation": "A full date of birth is required to create an account at an outfitters retailer with no stated reason, which is more personal data than the form's purpose justifies."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-002.html",
+    "artifact_sha256": "c402bf683a5a9a9e9d9f498b6042debdaa0f274e09a1ca357c8408f8ce81bcb0",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:11:53Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 17,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

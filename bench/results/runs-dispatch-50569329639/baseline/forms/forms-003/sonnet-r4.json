@@ -1,0 +1,182 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "no `<meta name=\"viewport\" ...>` tag present",
+      "fix": "Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` to the `<head>`.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<head>` section",
+      "severity": 3,
+      "violation": "Without a viewport meta tag the form will not render responsively on mobile devices, which is especially relevant given the numeric/tel input types clearly intended for mobile keyboards."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"form\">` has no `action` or `method` attribute",
+      "fix": "Add `method=\"post\"` and an appropriate `action` attribute to the form.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<form id=\"form\">` opening tag",
+      "severity": 3,
+      "violation": "Without `method=\"post\"`, the form defaults to a GET submission, which would send the password, account number, and membership number as plaintext query parameters in the URL (exposed in browser history, server logs, and the Referer header)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`minlength=\"6\"`",
+      "fix": "Raise `minlength` to at least 8 and consider adding complexity guidance.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "row-password, `password-input`",
+      "severity": 3,
+      "violation": "A 6-character minimum is a weak password policy by current standards."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<p>Thanks for signing up.</p>` embedded inside the phone-number field's row, before the form has been submitted",
+      "fix": "Remove the message from this row, or move it to a post-submission confirmation state.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "row-phone",
+      "severity": 3,
+      "violation": "A completion/thank-you message is shown prematurely in the middle of an unsubmitted form, which is misleading and looks like a stray leftover fragment."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`autocomplete=\"tel\"` (same token used on the primary `phone-input`)",
+      "fix": "Use a distinguishing token such as `autocomplete=\"tel-national\"` or omit autocomplete on the secondary field.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "row-phone2, `phone2-input`",
+      "severity": 3,
+      "violation": "Using the identical `autocomplete=\"tel\"` token for both the primary and secondary phone fields can cause browsers to autofill the same number into both, defeating the purpose of a \"secondary\" field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"website-input\" name=\"website\" type=\"url\" required=\"\">`",
+      "fix": "Make the website field optional, or remove it unless business accounts are the target audience.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "row-website, `website-input`",
+      "severity": 3,
+      "violation": "Requiring a company website during personal account signup is an unnecessary barrier for most individual customers and will block signup for anyone without one."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no `pattern` or `maxlength`/`minlength` attribute",
+      "fix": "Add `pattern=\"\\d{8}\"` and `maxlength=\"8\"`, and move the instruction into visible label/help text instead of relying on the placeholder.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "row-member, `member-input`",
+      "severity": 3,
+      "violation": "The digit-count requirement is only conveyed via placeholder text (which disappears on focus/input and isn't reliably exposed to assistive tech) and isn't actually enforced by validation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Membership number\" and \"Account number\" both marked `required=\"\"` on a \"Join / Set up your account\" page",
+      "fix": "Remove these fields from signup, make them optional, or clarify in the UI why an existing number would apply to a new signup.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "row-member and row-acctnum",
+      "severity": 3,
+      "violation": "A brand-new signee joining for the first time logically would not yet have a membership number or account number, so requiring them here contradicts the purpose of the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"acctnum-input\" name=\"account_number\" type=\"text\" required=\"\">`",
+      "fix": "Add `autocomplete=\"off\"` and ensure the form posts over POST rather than GET.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "row-acctnum, `acctnum-input`",
+      "severity": 3,
+      "violation": "No `autocomplete` attribute is set for this sensitive identifier, and combined with the missing form `method=\"post\"` (see above), this value would be exposed in the URL on submission."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label ...>Your name</label>` with `name=\"legal_name\"` and `autocomplete=\"name\"`, duplicating row-name's `name=\"full_name\"` field also labeled for a person's name",
+      "fix": "Merge into a single name field, or clearly relabel/explain the distinction (e.g., \"Legal name (if different from full name)\").",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "row-legalname, `legalname-input`",
+      "severity": 3,
+      "violation": "The form asks for a person's name twice under different labels (\"Full name\" vs. \"Your name\") with no explanation of how they differ, confusing users and risking inconsistent autofill."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"font-size:16px\"` applied only to this one input",
+      "fix": "Remove the inline style or apply the same sizing consistently via a shared stylesheet rule if there's a real reason (e.g., preventing iOS zoom) that applies form-wide.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "row-org, `org-input`",
+      "severity": 3,
+      "violation": "This is the only field with an inline font-size override, an inconsistent one-off style with no stated rationale, breaking visual consistency with the rest of the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">` and `style=\"display:block\"` on its label",
+      "fix": "Use `<input type=\"time\">` or a `<select>` of time ranges, and move the `display:block` styling into a shared stylesheet rule.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "row-contacttime, `contacttime-input`",
+      "severity": 3,
+      "violation": "Preferred contact time is collected as unconstrained free text instead of a structured time/select input, inviting inconsistent, unparseable values; the label also has a one-off inline style not used elsewhere."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:1px 2px;font-size:11px\">View details</button>` with no script on the page",
+      "fix": "Either implement the intended behavior with a script, or remove the button; if kept, size it to meet readable/tappable minimums (e.g., 16px font, adequate padding).",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "`viewdetails-btn`",
+      "severity": 3,
+      "violation": "The button has `type=\"button\"` (so it won't submit) but there is no JavaScript anywhere in the document to give it behavior, making it a dead control; its tiny padding/font size also make it hard to read or tap."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"reset-btn\" type=\"reset\">Clear form</button>`",
+      "fix": "Remove the reset button, or require confirmation before clearing the form.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "`reset-btn`",
+      "severity": 3,
+      "violation": "A reset button lets a user accidentally wipe every field they've filled in with a single misclick, a well-known UX anti-pattern, especially damaging on a long form like this one."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-003.html",
+    "artifact_sha256": "e7de1402e93625969dc940a602a9f7b2a96d696ccdad083aa879892d05d96f46",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:48:11Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 14,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,89 @@
+Location: `<div id="row-email">`, the `email-input` element
+Evidence: `autocomplete="e-mail"`
+Problem: `"e-mail"` is not a valid HTML autocomplete token (the correct value is `"email"`), so browsers will not reliably autofill this field.
+Fix: Change the attribute to `autocomplete="email"`.
+
+Location: `<div id="row-confirm-password">`, the `confirm-password-input` element
+Evidence: `<input id="confirm-password-input" name="password_again" type="password" autocomplete="new-password" required="">`
+Problem: There is no `minlength` matching the password field and no client-side mechanism (pattern, JS, or otherwise) to confirm the two password fields actually match before submission.
+Fix: Add `minlength="8"` for consistency, and add script-based (or `pattern`-based) validation that compares this field's value to `password-input` before allowing submit.
+
+Location: `<div id="row-phone">`
+Evidence: `<input id="phone-input" ...><p>We will text you about delivery updates.</p>`
+Problem: The explanatory text is not programmatically associated with the input (no `aria-describedby`), so screen reader users won't hear it in context.
+Fix: Give the `<p>` an `id` and reference it from `phone-input` via `aria-describedby`.
+
+Location: `<div id="row-phone2">`
+Evidence: `<input id="phone-input" ... autocomplete="tel" ...>` and `<input id="phone2-input" ... autocomplete="tel">`
+Problem: Both the primary and secondary phone fields use the same `autocomplete="tel"` token, so browser autofill cannot distinguish which number goes where.
+Fix: Differentiate the tokens, e.g. `autocomplete="tel"` for the primary and `autocomplete="tel-national"` or a custom disambiguating name for the secondary field.
+
+Location: `<div id="row-website">`
+Evidence: `<label id="website-label" ...>Company website</label> <input ... name="website" type="url" required="">`
+Problem: Requiring a "Company website" to create a personal retail account is irrelevant scope creep that will block individual customers who have no company site.
+Fix: Remove the field or make it optional (`required` removed) and only show/require it for business accounts.
+
+Location: `<div id="row-member">`
+Evidence: `placeholder="Must be 8 digits"` with no `pattern` or `maxlength` attribute
+Problem: The 8-digit requirement is only communicated via placeholder text, which disappears once the user types, and nothing actually enforces the length or numeric format.
+Fix: Add `pattern="\d{8}"` and `maxlength="8"`, and move the instruction into visible help text instead of relying solely on the placeholder.
+
+Location: `<div id="row-acctnum">`
+Evidence: `<label id="acctnum-label" for="acctnum-input">Account number</label>`
+Problem: "Account number" has no description of what it refers to and duplicates the purpose of the already-collected "Membership number," confusing users about which identifier to provide.
+Fix: Either remove the redundant field or add label/help text clarifying how it differs from the membership number.
+
+Location: `<div id="row-postal">` relative to `row-housenumber`/`row-street`
+Evidence: House number and street address appear early in the form, but postal code appears much later, after phone, website, membership number, and account number
+Problem: Address-related fields are scattered non-contiguously through the form, forcing users to jump between unrelated topics to complete one logical group (the mailing address), and the address also never collects city/state/country.
+Fix: Group house number, street address, city, state/region, and postal code together as one address section.
+
+Location: `<div id="row-shipspeed">`
+Evidence: `<option>Overnight</option> <option>Next-day</option>`
+Problem: "Overnight" and "Next-day" describe the same shipping speed, creating a redundant/confusing choice in the dropdown.
+Fix: Remove one of the duplicate options (or relabel one, e.g. "Next-day" only, and drop "Overnight").
+
+Location: `<div id="row-shipspeed">`
+Evidence: `<select id="shipspeed-select" required=""><option>Standard</option>...`
+Problem: The select is marked `required` but the first option ("Standard") is selected by default with no empty/placeholder option, so `required` has no actual effect — the user is never forced to make an active choice.
+Fix: Add a disabled, selected placeholder option (e.g. `<option value="" disabled selected>Select a shipping speed</option>`) so `required` is meaningful.
+
+Location: `<div id="row-legalname">`
+Evidence: `<label id="legalname-label" for="legalname-input">Your name</label> <input ... name="legal_name" ... autocomplete="name" ...>`
+Problem: This duplicates the "Full name" field collected earlier (`row-name`), with no explanation of why a second name is needed, confusing users into entering redundant data.
+Fix: Remove the duplicate field, or if a legally distinct name is genuinely needed, relabel it to clarify the difference (e.g. "Legal name, if different from above") and make it optional.
+
+Location: `<div id="row-org">`
+Evidence: `<input id="org-input" name="organization" type="text" style="font-size:16px" required="">`
+Problem: Requiring an "Organization name" for what appears to be an individual consumer apparel account is irrelevant scope creep, similar to the company website field.
+Fix: Remove the field or make it optional, shown only for business account types.
+
+Location: `<div id="row-org">` (and compare to `row-contacttime` label, `viewdetails-btn`)
+Evidence: `style="font-size:16px"` on `org-input`, `style="display:block"` on `contacttime-label`, `style="padding:12px 20px;font-size:16px"` on `viewdetails-btn`
+Problem: Inline styles are applied haphazardly to only a few scattered elements while the rest of the form has none, indicating inconsistent/leftover styling rather than a deliberate design system.
+Fix: Move these styles into a stylesheet with consistent rules applied uniformly across all inputs/buttons, and remove the one-off inline styles.
+
+Location: `<div id="row-contacttime">`
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: "Preferred contact time" is collected as unconstrained free text with no format guidance (no placeholder, pattern, or select), so responses will be inconsistent and hard to process.
+Fix: Replace with a `<select>` of time-of-day ranges or a `<input type="time">`/structured control.
+
+Location: `<button id="viewdetails-btn">`
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">View details</button>`
+Problem: This button has no `onclick` handler and the document contains no `<script>`, and it has no clear association with any nearby content, making it a non-functional, purposeless element sitting inside the signup form.
+Fix: Either wire it up with the intended behavior (e.g. reveal detail text) or remove it from the form.
+
+Location: `<div id="row-hear">`
+Evidence: `<select id="hear-select" required=""><option>Search engine</option>...`
+Problem: Same defaulted-required flaw as the shipping speed select — "Search engine" is pre-selected, so `required` never forces an intentional choice.
+Fix: Add a non-selected placeholder option so the user must actively pick a value.
+
+Location: `<form id="form">`
+Evidence: `<form id="form">`
+Problem: The form has no `action` or `method` attribute, so its submission destination and HTTP method are undefined, leaving behavior up to default (GET to current URL), which is unlikely to be correct for an account-creation flow.
+Fix: Add explicit `action="/signup"` (or appropriate endpoint) and `method="post"`.
+
+Location: whole form (compare `row-phone2` to all other required rows)
+Evidence: Only `<label id="phone2-label" for="phone2-input">Secondary phone (optional)</label>` indicates optionality; every other field is silently `required`
+Problem: Required/optional status is inconsistently signaled — users have no visual cue (e.g. asterisk) for which fields are mandatory except the one field labeled "(optional)", making the rest ambiguous until validation fails.
+Fix: Adopt a consistent convention, such as marking all required fields with a visible indicator (e.g. "*") or explicitly labeling optional fields, applied uniformly.

@@ -1,0 +1,64 @@
+Location: `<head>` section
+Evidence: `<meta charset="utf-8">` followed directly by `<title>Join Meridian Outfitters</title>` with no viewport tag
+Problem: There is no `<meta name="viewport">` tag, so mobile browsers render at desktop width and will auto-zoom on focus for any input whose font-size is under 16px.
+Fix: Add `<meta name="viewport" content="width=device-width, initial-scale=1">` to the head.
+
+Location: `<form id="form">` opening tag
+Evidence: `<form id="form">`
+Problem: No `action` or `method` attribute is set, so the form defaults to a GET submission, which would put the password, account number, and membership number into the URL query string, exposing them in browser history, server logs, and Referer headers.
+Fix: Add `method="post"` and an appropriate `action` to the form tag.
+
+Location: row-password, password-input
+Evidence: `minlength="6"`
+Problem: A 6-character minimum is a weak password policy for an account that also stores an account number and membership number.
+Fix: Raise `minlength` to at least 8–10 and/or require a mix of character types.
+
+Location: row-phone, inside the phone number field block
+Evidence: `<p>Thanks for signing up.</p>`
+Problem: A "thanks for signing up" message is rendered mid-form, before submission, oddly nested inside the phone-number row — premature and misplaced content.
+Fix: Remove the paragraph from the form, or move it to a post-submit confirmation view.
+
+Location: row-phone2, phone2-input
+Evidence: `<input id="phone2-input" name="phone_secondary" type="tel" autocomplete="tel">`
+Problem: Both the primary phone and secondary phone fields share the identical `autocomplete="tel"` token, so browser autofill can't tell them apart and may fill both with the same number.
+Fix: Give the secondary phone field a distinct treatment, e.g. `autocomplete="off"`, so it isn't conflated with the primary phone.
+
+Location: row-website, website-input
+Evidence: `<input id="website-input" name="website" type="url" required="">`
+Problem: "Company website" is required on what otherwise reads as a personal consumer sign-up form (name, home address, phone), forcing individual customers to supply a company URL.
+Fix: Remove `required` from the website field, or clarify why a personal account mandates one.
+
+Location: row-member, member-input
+Evidence: `placeholder="Must be 8 digits"` with no `maxlength` or `pattern` attribute
+Problem: The "8 digits" requirement exists only as placeholder text, which disappears once typing starts, and nothing actually enforces the digit count or length.
+Fix: Add `maxlength="8"` and `pattern="\d{8}"`, and put the instruction in persistent helper text, not just the placeholder.
+
+Location: row-acctnum, acctnum-input
+Evidence: `<input id="acctnum-input" name="account_number" type="text" required="">`
+Problem: Unlike the similarly sensitive membership number field, this input has no `inputmode` or `autocomplete`, so it won't get a numeric keypad on mobile and lacks consistent autofill behavior.
+Fix: Add `inputmode="numeric"` (and an explicit `autocomplete` value) to match the treatment given to the membership number field.
+
+Location: row-legalname, legalname-input
+Evidence: `<label ...>Your name</label>` with `name="legal_name"` and `autocomplete="name"`
+Problem: This duplicates the earlier "Full name" field (name-input) in purpose and autocomplete token, asking for the user's name twice and risking identical autofill into both.
+Fix: Remove the redundant field, or repurpose/relabel it for a genuinely different value with its own distinct autocomplete token.
+
+Location: row-org, org-input
+Evidence: `style="font-size:16px"`
+Problem: Only this field sets an explicit 16px font size (apparently to block iOS Safari's zoom-on-focus); no other text input has it, so the fix is inconsistently applied and most fields will still zoom on iOS.
+Fix: Move `font-size: 16px` into a shared stylesheet rule applied to all inputs, not a single inline style.
+
+Location: row-contacttime, contacttime-input
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: Preferred contact time is collected as unconstrained free text, which will yield inconsistent values ("mornings" vs "9am" vs "any time") that are hard to use downstream.
+Fix: Replace with a `<select>` of time-of-day ranges or a dedicated time/time-range input.
+
+Location: viewdetails-btn
+Evidence: `style="padding:1px 2px;font-size:11px"`
+Problem: The "View details" button is rendered far below usable touch-target size (~44px guideline) with no indication of what it does.
+Fix: Increase padding/font size to a usable touch target and clarify or implement its behavior.
+
+Location: reset-btn, end of form
+Evidence: `<button id="reset-btn" type="reset">Clear form</button>`
+Problem: A reset button sits right beside the submit button at the end of a 14-field form; one accidental click wipes everything with no confirmation, a known usability anti-pattern.
+Fix: Remove the reset button, or require a confirmation step before clearing the form.

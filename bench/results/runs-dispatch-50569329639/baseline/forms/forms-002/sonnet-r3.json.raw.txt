@@ -1,0 +1,84 @@
+Location: `<form id="form">` opening tag
+Evidence: `<form id="form">` has no `method` or `action` attribute
+Problem: Without an explicit method/action, the form defaults to a GET submission to the current URL, which would put sensitive fields like the password and account number into the browser's URL/history instead of a POST body sent to a real endpoint.
+Fix: Add `method="post"` and a valid `action` endpoint to the `<form>` tag.
+
+Location: `row-password` div, `password-input`
+Evidence: `minlength="8"` with no accompanying hint text
+Problem: Eight characters is a weak minimum by current standards, and there is no visible text near the field telling the user the requirement before they get a validation error.
+Fix: Raise the minimum length and add visible helper text describing the password requirements.
+
+Location: `row-password` div
+Evidence: only one `<input name="password" type="password">` exists in the whole document
+Problem: There is no "confirm password" field, so a mistyped password can't be caught before submission, risking an unusable account immediately after signup.
+Fix: Add a second password input (e.g. `password_confirm`) with matching-value validation.
+
+Location: `row-street` div (and absence elsewhere in the form)
+Evidence: `<input id="street-input" name="street_address" ...>` is followed later only by `postal-input`; no city or state/region field exists anywhere
+Problem: The address section collects a street line and a postal code but never a city or state/region, which is not enough to form a deliverable address.
+Fix: Add city and state/region inputs with `autocomplete="address-level2"` and `autocomplete="address-level1"`.
+
+Location: `row-phone2` div, `phone2-input`
+Evidence: `type="tel" pattern="[0-9]+"`
+Problem: The digits-only pattern rejects legitimate phone formatting such as spaces, dashes, parentheses, or a leading "+" for country code, which users commonly type into a tel field.
+Fix: Remove the restrictive pattern (or normalize the value in script) instead of blocking valid characters.
+
+Location: `row-website` div, `website-input`
+Evidence: `<input id="website-input" name="website" required="" type="text">`
+Problem: The field uses `type="text"` with no `autocomplete` attribute instead of `type="url"` with `autocomplete="url"`, losing browser URL validation, the URL keyboard on mobile, and autofill.
+Fix: Change `type` to `"url"` and add `autocomplete="url"`.
+
+Location: `row-member` div, `member-input`
+Evidence: `placeholder="Must be 8 digits"` with no `pattern` or `maxlength`
+Problem: The 8-digit requirement is communicated only through placeholder text, which disappears once the user types and is not a reliable way to convey a format requirement; nothing actually enforces 8 digits.
+Fix: Add `pattern="[0-9]{8}"` and `maxlength="8"`, and show the requirement as persistent text rather than only a placeholder.
+
+Location: `row-acctnum` div, `acctnum-input`
+Evidence: `<input id="acctnum-input" name="account_number" type="text" inputmode="numeric" required="">`
+Problem: A required "account number" is collected alongside a "membership number" with no explanation of why it's needed at signup, and with no `autocomplete` handling appropriate for sensitive data.
+Fix: Either remove the field or add copy explaining its purpose, and set an appropriate `autocomplete` value (e.g. `"off"`).
+
+Location: `row-postal` div, `postal-input`
+Evidence: `size="3"`
+Problem: A 3-character visual width is too narrow for most postal codes (5-digit US ZIP, 9-character ZIP+4, longer alphanumeric codes), causing entered text to scroll out of view.
+Fix: Remove the `size` attribute or set it to at least 10.
+
+Location: `row-shipspeed` div, `shipspeed-select`
+Evidence: `<option>Overnight</option>` and `<option>Next-day</option>` listed as separate options, alongside `<option>International</option>`
+Problem: "Overnight" and "Next-day" are synonymous shipping speeds, which is confusing, and "International" describes a destination rather than a speed, so it doesn't belong in the same list.
+Fix: Remove the duplicate speed option and move "International" to a separate control if it's needed at all.
+
+Location: `row-legalname` div
+Evidence: `given-input`/`family-input` ("First name"/"Last name") appear after `row-name`'s `name-input` ("Full name")
+Problem: The form collects the user's name twice, once as a single full name and again as separate first/last names, which is redundant and risks the two values disagreeing.
+Fix: Keep only one name-collection scheme (either `full_name` or `given_name`/`family_name`) and remove the other.
+
+Location: `row-org` div, `org-input`
+Evidence: `style="font-size:13px"`
+Problem: This is the only input with an inline font-size override, making it visually inconsistent with every other field and overriding the user's font-size preferences.
+Fix: Remove the inline style and let the field use the shared form styling.
+
+Location: `row-contacttime` div, `contacttime-label`
+Evidence: `style="display:inline-block;float:left;width:140px"`
+Problem: This is the only label in the form with manual float/width styling; the float is never cleared, risking overlap with the following input or elements, and breaks consistency with every other label.
+Fix: Remove the inline style and use the same layout pattern as the other label/input rows.
+
+Location: `row-contacttime` div, `contacttime-input`
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: A free-text field for "preferred contact time" allows unstructured, unparseable values (e.g. "morning," "9am," "whenever"), making the data unusable for scheduling.
+Fix: Replace with a `<select>` of defined time windows or an `<input type="time">`.
+
+Location: between `row-contacttime` and `row-dob`, `viewdetails-btn`
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">View details</button>`
+Problem: An unexplained "View details" button is inserted mid-form with no stated purpose, interrupting the linear sequence of fields leading to the "Create account" submit button, and uses ad hoc inline styling found nowhere else.
+Fix: Remove the button, or move it outside the signup form flow with a clear label explaining what it does.
+
+Location: `row-dob` fieldset, `dob-year-select` options
+Evidence: options run from `<option>1950</option>` to `<option>2009</option>`
+Problem: As of today (2026-12-20), this range excludes anyone born before 1950 (over 76) and anyone born after 2009 (17 or younger), making it impossible for many real users, including legal adults, to enter their correct birth year.
+Fix: Generate the year options dynamically (e.g. current year minus 100 through current year) instead of a hardcoded range.
+
+Location: `row-dob` fieldset
+Evidence: `<legend>Date of birth</legend>` with all three selects marked `required=""`
+Problem: A full date of birth is required to create an account at an outfitters retailer with no stated reason, which is more personal data than the form's purpose justifies.
+Fix: Make date of birth optional, or if age verification is truly needed, collect only a minimal age/over-18 confirmation instead of the full birth date.

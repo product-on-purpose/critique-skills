@@ -1,0 +1,141 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"member-input\" name=\"membership_number\" type=\"text\" inputmode=\"numeric\" placeholder=\"Must be 8 digits\" required=\"\"> sits in a form headed Create your account, which has no existing-member or returning-customer path. The same form also requires <input id=\"acctnum-input\" name=\"account_number\" type=\"text\" inputmode=\"numeric\" required=\"\"> (Account number, line 53) on the same terms.",
+      "fix": "Remove both fields from account creation. Generate the account or membership number after signup and show it to the person then, and if a returning member genuinely needs to supply one, collect it in a separate flow for them, not on the signup form everyone uses.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#member-input, <input> field, label 'Membership number (8 digits)', line 49",
+      "severity": 4,
+      "violation": "The form requires a membership number and an account number before the account that would carry either number exists. A person signing up for the first time, the only person this form is for, has no value that honestly satisfies either field and cannot complete the form without inventing one."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-ADDRESS-FORMAT",
+      "evidence": "<input id=\"housenumber-input\" name=\"house_number\" type=\"text\" required=\"\">",
+      "fix": "Collect the house number and street together in one address-line field.",
+      "id": "F-002",
+      "lane": "scripted",
+      "location": "#housenumber-input, <input> field, label 'House number', line 28",
+      "severity": 3,
+      "violation": "The house number has its own field separate from the street, and it is required, so an address with no number cannot be entered."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-AUTOCOMPLETE",
+      "evidence": "<input id=\"email-input\" name=\"email\" type=\"email\" required=\"\" autocomplete=\"e-mail\">",
+      "fix": "Replace it with the standard token for this field, for example email.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "#email-input, <input> field, label 'Email address', line 16",
+      "severity": 3,
+      "violation": "The autocomplete value e-mail is not a valid autofill detail in the HTML standard, so autofill is broken for this field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "The same signup form also requires <select id=\"shipspeed-select\"> (Preferred shipping speed, line 61), <input id=\"org-input\"> (Organization name, line 75), <input id=\"contacttime-input\"> (Preferred contact time, line 79), and <select id=\"hear-select\"> (How did you hear about us?, line 84).",
+      "fix": "Drop company website, organization name and how-did-you-hear from the signup form, or make them optional. Ask preferred shipping speed and preferred contact time only when there is an order or appointment that needs them.",
+      "id": "F-004",
+      "instances": [
+        {
+          "location": "#shipspeed-select, <select> field, label 'Preferred shipping speed', line 61"
+        },
+        {
+          "location": "#org-input, <input> field, label 'Organization name', line 75"
+        },
+        {
+          "location": "#contacttime-input, <input> field, label 'Preferred contact time', line 79"
+        },
+        {
+          "location": "#hear-select, <select> field, label 'How did you hear about us?', line 84"
+        }
+      ],
+      "lane": "judged",
+      "location": "#website-input, <input> field, label 'Company website', line 45",
+      "severity": 3,
+      "violation": "Creating an account requires a company website, a preferred shipping speed, an organization name, a preferred contact time, and how the person heard about the service. None of these answers is used to create the account, and shipping speed and contact time apply only once there is an order or appointment to attach them to, so they could be asked then instead of blocking signup now."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button> sits immediately after the Preferred contact time field (row-contacttime) and before the How did you hear about us field (row-hear) and the Submit button.",
+      "fix": "Move the View details button out of the sequence of fields, either beside the primary action after every field or elsewhere outside the form, so no action interrupts the column of fields before the last one.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> button, text 'View details', line 81",
+      "severity": 2,
+      "violation": "View details is a secondary action placed between two required fields rather than where the fields end, in line with the primary action. A person who reaches it meets an action before the form's remaining required field and its real submit button, so the form appears to end earlier than it does."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-ACTION-LABEL",
+      "evidence": "<button id=\"submit-btn\" type=\"submit\">",
+      "fix": "Label the button with the action it performs, such as Create account or Send message.",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "#submit-btn, <button> button, text 'Submit', line 92",
+      "severity": 2,
+      "violation": "The form's primary button is labelled Submit, a generic word that says nothing about what pressing it does."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-AUTOCORRECT",
+      "evidence": "<input id=\"name-input\" name=\"full_name\" type=\"text\" autocomplete=\"name\" required=\"\">",
+      "fix": "Add autocorrect=off and spellcheck=false.",
+      "id": "F-007",
+      "lane": "scripted",
+      "location": "#name-input, <input> field, label 'Full name', line 12",
+      "severity": 2,
+      "violation": "On this name field, autocorrection and spellchecking stay on, so a phone keyboard can change a value it does not know."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-CONFIRM-PASSWORD",
+      "evidence": "<input id=\"confirm-password-input\" name=\"password_again\" type=\"password\" autocomplete=\"new-password\" required=\"\">",
+      "fix": "Remove the confirmation field and offer a control that shows the password as typed.",
+      "id": "F-008",
+      "lane": "scripted",
+      "location": "#confirm-password-input, <input> field, label 'Confirm password', line 24",
+      "severity": 2,
+      "violation": "The form asks for the new password a second time to confirm it, doubling the typing for every person."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"legalname-input\" name=\"legal_name\" type=\"text\" autocomplete=\"name\" autocorrect=\"off\" spellcheck=\"false\" required=\"\"> labelled Your name appears later in the same form as <input id=\"name-input\" name=\"full_name\" type=\"text\" autocomplete=\"name\" required=\"\"> labelled Full name, line 12.",
+      "fix": "Remove the second name field. If the two values can genuinely differ, for example a legal name versus a preferred name, say so in both labels and explain why both are needed; otherwise ask once.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "#legalname-input, <input> field, label 'Your name', line 71",
+      "severity": 2,
+      "violation": "Your name asks again for the same full name the form already collected under Full name earlier in the form, so the person answers one question twice under two different labels."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-001.html",
+    "artifact_sha256": "531c999912c0ab6c8224cbeb2347e7644d493a84e3a9461a434deaf5f2f09cdd",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T02:23:19Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 3,
+      "4": 1
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

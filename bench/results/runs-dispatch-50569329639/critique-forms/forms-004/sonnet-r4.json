@@ -1,0 +1,127 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"acctnum-input\" name=\"account_number\" type=\"text\" inputmode=\"numeric\" required=\"\"> on a form whose heading is 'Set up your account' and whose submit button reads 'Create account'; it duplicates #member-input, 'Membership number', as a second required identifier for an account that does not exist yet.",
+      "fix": "Remove this field from account creation. If it serves linking to an existing record, move it to a later step and make it optional there.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#acctnum-input, <input> field, label 'Account number', required",
+      "severity": 3,
+      "violation": "An account number belongs to an account that already exists. Requiring it to create a new account asks for an answer the task cannot supply, and blocks submission until one is invented."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"member-input\" name=\"membership_number\" type=\"text\" inputmode=\"numeric\" placeholder=\"Must be 8 digits\" required=\"\"> on a form whose heading is 'Set up your account' and whose submit button reads 'Create account'.",
+      "fix": "Drop the membership-number field from account creation. If an existing loyalty membership can legitimately be linked at sign-up, make the field optional and explain in a hint why it is being asked for.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#member-input, <input> field, label 'Membership number (8 digits)', required",
+      "severity": 3,
+      "violation": "The form's task, stated by its heading and submit label, is creating a brand-new account. A person doing that cannot yet have a membership number tied to an account that does not exist, so the task cannot use the answer, and the field is required so the form cannot be submitted without inventing a value."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"org-input\" name=\"organization\" type=\"text\" style=\"font-size:16px\" required=\"\"> alongside #website-input, 'Company website', also required, on a form whose remaining fields read as a personal signup.",
+      "fix": "Remove the organization-name field from account creation, or gate it behind an explicit choice of a business account.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#org-input, <input> field, label 'Organization name', required",
+      "severity": 3,
+      "violation": "An organization name serves a business account; the task of creating what the rest of the form treats as a personal account does not need it, and requiring it blocks an individual who has none to give."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"website-input\" name=\"website\" type=\"url\" required=\"\"> on a form whose other name fields ('Full name', 'Your name') and autocomplete tokens (autocomplete=\"name\") read as a personal account.",
+      "fix": "Remove the company-website field from account creation, or, if this is specifically a business account signup, make that explicit in the heading and gate the field behind an account-type choice instead of requiring it unconditionally.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#website-input, <input> field, label 'Company website', required",
+      "severity": 3,
+      "violation": "Creating an account does not need a company website; nothing in the form's heading, submit label or task explains why it is required. Requiring it blocks anyone signing up for a personal account, who has no company website to give."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button> immediately precedes <button id=\"submit-btn\" type=\"submit\">Create account</button>, which carries no style attribute at all.",
+      "fix": "Style the primary submit button ('Create account') as the visually dominant control, for example with a filled background and the same or larger padding, and style 'View details' as a visibly lesser, secondary control.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> 'View details'",
+      "severity": 2,
+      "violation": "The secondary action ('View details') declares comfortable padding and a 16px font, giving it a deliberate, filled-in appearance, while the primary submit button next to it has no declared styling and renders as a bare browser default. The secondary control is at least as visually prominent as the primary one, so a person must read both labels to find the one that creates the account."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\"> with label text 'Preferred contact time', free text, no default value.",
+      "fix": "Remove this field from account creation, or ask it later, next to whatever feature first needs to contact the person at a particular time.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "#contacttime-input, <input> field, label 'Preferred contact time'",
+      "severity": 2,
+      "violation": "Creating an account gives the service no occasion to contact the person yet, so a preferred contact time has nothing to apply to. It could be asked when a reason to contact them actually arises."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"legalname-input\" name=\"legal_name\" type=\"text\" autocomplete=\"name\" autocorrect=\"off\" spellcheck=\"false\" required=\"\"> appears later in the same form as #name-input, label 'Full name', also autocomplete=\"name\", required.",
+      "fix": "Keep one name field. If the form genuinely needs a legal name distinct from a display or preferred name, label the second field to make that difference explicit instead of repeating 'name'.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "#legalname-input, <input> field, label 'Your name', required",
+      "severity": 2,
+      "violation": "The form asks for the person's name twice, once as 'Full name' and again as 'Your name', both carrying autocomplete=\"name\". The task already has an answer for whichever of the two it actually needs; asking again doubles the typing for no stated reason."
+    },
+    {
+      "confidence": "low",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"postal-input\" name=\"postal_code\" type=\"text\" autocomplete=\"postal-code\" required=\"\"> required alongside #street-input, forming a full delivery address collected before any order exists.",
+      "fix": "Make the postal-code field optional at sign-up, or defer it to checkout.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "#postal-input, <input> field, label 'Postal code', required",
+      "severity": 2,
+      "violation": "Like the street address it accompanies, a postal code serves shipping an order, which has not happened yet at account creation, so the task could ask for it later instead."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<select id=\"shipspeed-select\" required=\"\"> with options Standard, Express, Overnight, Next-day, International, defaulting to 'Standard' since no option is disabled or blank, inside an account-creation form with no order or cart in view.",
+      "fix": "Move the shipping-speed choice to checkout, where an order exists for it to apply to, instead of asking for it while creating an account.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "#shipspeed-select, <select> field, label 'Preferred shipping speed', required",
+      "severity": 2,
+      "violation": "A shipping-speed preference applies to an order, and no order exists yet at account creation; the answer could be asked when the person actually places one. The field defaults to a real value so it costs little to leave untouched, but it still asks for information the task cannot use yet."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:19:44Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 7,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 2
+  }
+}

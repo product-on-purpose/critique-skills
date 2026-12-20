@@ -1,0 +1,138 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"acctnum-input\" name=\"account_number\" type=\"text\" inputmode=\"numeric\" required>",
+      "fix": "Remove this field from account creation; generate and show an account number after the account is created instead of asking the person to supply one upfront.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#acctnum-input, <input> field, label 'Account number'",
+      "severity": 3,
+      "violation": "The same contradiction as the membership number: an account being created for the first time has no existing account number, so a new signer has no valid answer for this required field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"member-input\" name=\"membership_number\" type=\"text\" inputmode=\"numeric\" placeholder=\"Must be 8 digits\" required>",
+      "fix": "Remove the required membership-number field from account creation, and assign the number automatically after the account exists instead of asking the person to supply one.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#member-input, <input> field, label 'Membership number (8 digits)'",
+      "severity": 3,
+      "violation": "The task is creating a new account, which by definition has no prior membership number, so a first-time signer has no valid value to put in this required field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"org-input\" name=\"organization\" type=\"text\" style=\"font-size:16px\" required>",
+      "fix": "Remove the required organization-name field from personal account creation, or make it optional and show it only when the person indicates they are signing up on behalf of a business.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#org-input, <input> field, label 'Organization name'",
+      "severity": 3,
+      "violation": "Paired with the required company-website field, this required organization-name field asks for business identity that the stated task, a personal account sign-up, does not need, and an individual consumer has no organization to name."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"street-input\" name=\"street_address\" type=\"text\" autocomplete=\"address-line1\" autocorrect=\"off\" spellcheck=\"false\" required>",
+      "fix": "Drop the required street-address field from account creation and collect it later, at checkout or in a post-signup profile step, when an order actually needs it.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#street-input, <input> field, label 'Street address'",
+      "severity": 3,
+      "violation": "The form's task, named by its heading Set up your account and its submit label Create account, is creating a login, not fulfilling an order, so a required street address answers a shipping need that only arises once an order exists; the task cannot use this answer yet."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"website-input\" name=\"website\" type=\"url\" required>",
+      "fix": "Remove the company-website field from account creation, or make it optional and show it only when the person declares a business account.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#website-input, <input> field, label 'Company website'",
+      "severity": 3,
+      "violation": "Creating a personal retail account has no stated use for a company website, and the field is required, so a person signing up as an individual, with no company, has no valid value to enter and cannot finish the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button> next to <button id=\"submit-btn\" type=\"submit\">Create account</button>, which carries no style attribute at all",
+      "fix": "Remove the inline style from #viewdetails-btn, or give it a visibly lesser treatment, and style #submit-btn as the more prominent, filled control so the primary action outranks the secondary one.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "#submit-btn, <button> primary submit \"Create account\", compared with #viewdetails-btn, <button> \"View details\"",
+      "severity": 2,
+      "violation": "The secondary action View details carries explicit padding and font-size styling while the primary submit Create account carries none, so the secondary control is the more deliberately emphasized of the two rather than visibly lesser."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required>",
+      "fix": "Remove the required preferred-contact-time field from account creation, or make it optional and ask for it only when the person requests a call.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "#contacttime-input, <input> field, label 'Preferred contact time'",
+      "severity": 2,
+      "violation": "Preferred contact time serves a later customer-contact need, not the task of creating an account, so this required free-text field could wait until a contact actually needs to be scheduled."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "label 'Full name' for #name-input (name=full_name) and label 'Your name' for #legalname-input (name=legal_name), both carrying autocomplete=name, elsewhere in the same form",
+      "fix": "Remove the second name field, or if a legally distinct name is genuinely needed, relabel it to say how it differs from Full name, for example Legal name, if different from your full name.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "#legalname-input, <input> field, label 'Your name', compared with #name-input, <input> field, label 'Full name'",
+      "severity": 2,
+      "violation": "The form asks for the person's name twice, as Full name and again as Your name, with nothing in either label saying what the second answer adds over the first."
+    },
+    {
+      "confidence": "low",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"phone2-input\" name=\"phone_secondary\" type=\"tel\" autocomplete=\"tel\">, optional, alongside the already-required #phone-input",
+      "fix": "Remove the secondary-phone field from account creation, or move it to an optional post-signup profile section instead of the sign-up form.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "#phone2-input, <input> field, label 'Secondary phone (optional)'",
+      "severity": 2,
+      "violation": "The task of creating an account already collects one phone number; a second, backup phone number is not something account creation needs, though marking it optional limits the cost to those who choose to answer it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<select id=\"shipspeed-select\" required> offering Standard, Express, Overnight, Next-day, International",
+      "fix": "Remove the required shipping-speed field from account creation and ask it at checkout, when an actual order needs the choice.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "#shipspeed-select, <select> field, label 'Preferred shipping speed'",
+      "severity": 2,
+      "violation": "Preferred shipping speed is an order-time choice; account creation, the task this form performs, has no shipment to apply it to yet, so the required answer serves a later step that could ask for it then."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:27:04Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

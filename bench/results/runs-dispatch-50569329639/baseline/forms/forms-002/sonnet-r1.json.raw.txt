@@ -1,0 +1,64 @@
+Location: `<form id="form">` opening tag
+Evidence: `<form id="form">` has no `action` or `method` attribute
+Problem: Without a `method`, the form defaults to GET on submit, which would place the password field's value into the URL query string (visible in browser history, server logs, and referrer headers).
+Fix: Add `method="post"` (and an appropriate `action`) to the form tag.
+
+Location: row-phone2, secondary phone input
+Evidence: `<input id="phone2-input" name="phone_secondary" type="tel" autocomplete="tel" pattern="[0-9]+">`
+Problem: The `pattern="[0-9]+"` rejects common phone formatting characters (spaces, dashes, parentheses, leading `+`) that the primary phone field (`phone-input`) allows, so a correctly formatted secondary number can fail validation while the same format succeeds for the primary field.
+Fix: Remove the overly strict pattern or loosen it to allow standard phone punctuation, matching the primary phone field's lack of a pattern constraint.
+
+Location: row-website, company website input
+Evidence: `<input id="website-input" name="website" required="" type="text">`
+Problem: The field is typed as `text` rather than `url`, losing built-in URL validation and the URL-optimized mobile keyboard; it is also marked `required` even though a personal "Join" signup form has no stated need for every user to have a company website.
+Fix: Change `type="text"` to `type="url"`, and remove `required` unless a company website is actually mandatory for this account type.
+
+Location: row-member, membership number input
+Evidence: `<input id="member-input" name="membership_number" type="text" inputmode="numeric" placeholder="Must be 8 digits" required="">`
+Problem: The "must be 8 digits" constraint is communicated only via placeholder text, which disappears on input and is not enforced — there is no `pattern` or `maxlength` to actually validate the 8-digit requirement.
+Fix: Add `pattern="[0-9]{8}"` and `maxlength="8"` to enforce and validate the stated format.
+
+Location: row-postal, postal code input
+Evidence: `<input id="postal-input" name="postal_code" type="text" autocomplete="postal-code" required="" size="3">`
+Problem: `size="3"` renders a visible input box only ~3 characters wide, which is too small for most real postal codes (e.g., US ZIP+4 "12345-6789" or longer international codes), making the field hard to read and use.
+Fix: Increase `size` to at least 10, or remove the `size` attribute and control width via CSS.
+
+Location: row-shipspeed, shipping speed select
+Evidence: `<select id="shipspeed-select" required="">`
+Problem: The `<select>` has no `name` attribute, so its selected value will not be included in the submitted form data at all.
+Fix: Add a `name` attribute, e.g. `name="shipping_speed"`.
+
+Location: row-shipspeed, shipping speed options
+Evidence: `<option>Overnight</option>` and `<option>Next-day</option>` listed as separate choices
+Problem: "Overnight" and "Next-day" describe the same shipping concept and overlap, which will confuse users about how the two choices differ.
+Fix: Merge into a single option (e.g. "Overnight / Next-day") or clearly differentiate them with distinct descriptions.
+
+Location: row-legalname, first/last name fields
+Evidence: `<label ... >First name</label>` / `<label ... >Last name</label>` alongside the earlier `<label id="name-label" for="name-input">Full name</label>`
+Problem: The form collects a full name (`full_name`) earlier and then separately collects given/family name later, duplicating the same information and risking inconsistent data if the two don't match.
+Fix: Remove one of the two representations — either keep only the single "Full name" field or only the split "First name"/"Last name" fields.
+
+Location: row-org, organization name input
+Evidence: `<input id="org-input" name="organization" type="text" required="" style="font-size:13px">`
+Problem: The field is required with no apparent reason for an individual consumer signup, and it uses an inline `font-size:13px` that is smaller and inconsistent with the rest of the form's text, hurting readability.
+Fix: Remove the `required` attribute unless organization is truly mandatory, and drop the inline font-size override in favor of the form's default styling.
+
+Location: row-contacttime, contact time label
+Evidence: `style="display:inline-block;float:left;width:140px"`
+Problem: This is the only label in the form with inline float/width positioning; a float with no clearing can cause the following input to overlap or misalign, especially on narrow viewports.
+Fix: Remove the inline float styling and use consistent layout (e.g. the same markup pattern as the other label/input rows) or a shared stylesheet class.
+
+Location: viewdetails-btn, "View details" button
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">View details</button>`
+Problem: This button has `type="button"` (so it does not submit the form) and no associated script or handler anywhere in the document, making it a non-functional, purposeless element placed between unrelated fields.
+Fix: Either remove the button or wire it to actual functionality (e.g. a modal or link) and place it in a context where its purpose is clear.
+
+Location: dob fieldset, day/month/year selects
+Evidence: `<select id="dob-day-select" autocomplete="bday-day" required="">`, `<select id="dob-month-select" autocomplete="bday-month" required="">`, `<select id="dob-year-select" autocomplete="bday-year" required="">`
+Problem: None of the three date-of-birth `<select>` elements have a `name` attribute, so none of the selected day, month, or year values will be included in the submitted form data.
+Fix: Add `name` attributes to all three selects, e.g. `name="dob_day"`, `name="dob_month"`, `name="dob_year"`.
+
+Location: dob-year-select options
+Evidence: `<option>1950</option>` ... `<option>2009</option>`
+Problem: The year list is hardcoded from 1950–2009, which excludes anyone born before 1950 or after 2009 from signing up, and will become increasingly stale every year since it is not generated relative to the current date.
+Fix: Generate the year options dynamically relative to the current year (or extend the range and document any intended age restriction explicitly).

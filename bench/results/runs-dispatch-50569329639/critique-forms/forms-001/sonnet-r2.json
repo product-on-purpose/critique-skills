@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "FORMS-ADDRESS-FORMAT",
+      "evidence": "<input id=\"housenumber-input\" name=\"house_number\" type=\"text\" required=\"\">",
+      "fix": "Collect the house number and street together in one address-line field.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "#housenumber-input, <input> field, label 'House number', line 28",
+      "severity": 3,
+      "violation": "The house number has its own field separate from the street, and it is required, so an address with no number cannot be entered."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-AUTOCOMPLETE",
+      "evidence": "<input id=\"email-input\" name=\"email\" type=\"email\" required=\"\" autocomplete=\"e-mail\">",
+      "fix": "Replace it with the standard token for this field, for example email.",
+      "id": "F-002",
+      "lane": "scripted",
+      "location": "#email-input, <input> field, label 'Email address', line 16",
+      "severity": 3,
+      "violation": "The autocomplete value e-mail is not a valid autofill detail in the HTML standard, so autofill is broken for this field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"org-input\" name=\"organization\" type=\"text\" style=\"font-size:16px\" required=\"\">, alongside required <input id=\"website-input\" name=\"website\" type=\"url\" required=\"\">, <input id=\"acctnum-input\" name=\"account_number\" type=\"text\" inputmode=\"numeric\" required=\"\">, <input id=\"member-input\" name=\"membership_number\" ... required=\"\">, <input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">, and <select id=\"hear-select\" required=\"\">",
+      "fix": "Drop organization, website, account number and membership number from account creation, or state plainly why a new account needs them; make 'how did you hear about us' and 'preferred contact time' optional, or ask them after the account exists.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#org-input, <input> field, label 'Organization name', line 75",
+      "severity": 3,
+      "violation": "The page's own task, stated by its heading 'Create your account' and its title 'Create your Meridian Outfitters account', is account creation for what reads elsewhere as an individual shopper (password, delivery phone, shipping speed). Organization name, company website, account number, membership number, preferred contact time and how-the-person-heard-about-us are all required, but account creation does not need any of them: they read as business-account or marketing-attribution data with no stated connection to opening the account, and several of them (membership number, account number) presuppose a relationship that creating this account is supposed to establish. Every one of these is required, so every person who starts the form must answer all six before they can finish it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button>, sitting between #row-contacttime and #row-hear, both of which are form fields",
+      "fix": "Move #viewdetails-btn out of the field column entirely, or move it after #submit-btn and style it as clearly secondary.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> button, text 'View details', line 81",
+      "severity": 2,
+      "violation": "An action sits between two of the form's fields rather than where the fields end, in line with them: a person moving down the field column meets #viewdetails-btn before reaching the 'How did you hear about us?' field and the submit button, breaking the column of fields the primary action is supposed to sit at the end of."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-ACTION-LABEL",
+      "evidence": "<button id=\"submit-btn\" type=\"submit\">",
+      "fix": "Label the button with the action it performs, such as Create account or Send message.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "#submit-btn, <button> button, text 'Submit', line 92",
+      "severity": 2,
+      "violation": "The form's primary button is labelled Submit, a generic word that says nothing about what pressing it does."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-AUTOCORRECT",
+      "evidence": "<input id=\"name-input\" name=\"full_name\" type=\"text\" autocomplete=\"name\" required=\"\">",
+      "fix": "Add autocorrect=off and spellcheck=false.",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "#name-input, <input> field, label 'Full name', line 12",
+      "severity": 2,
+      "violation": "On this name field, autocorrection and spellchecking stay on, so a phone keyboard can change a value it does not know."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-CONFIRM-PASSWORD",
+      "evidence": "<input id=\"confirm-password-input\" name=\"password_again\" type=\"password\" autocomplete=\"new-password\" required=\"\">",
+      "fix": "Remove the confirmation field and offer a control that shows the password as typed.",
+      "id": "F-007",
+      "lane": "scripted",
+      "location": "#confirm-password-input, <input> field, label 'Confirm password', line 24",
+      "severity": 2,
+      "violation": "The form asks for the new password a second time to confirm it, doubling the typing for every person."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<label id=\"legalname-label\" for=\"legalname-input\">Your name</label> <input id=\"legalname-input\" name=\"legal_name\" type=\"text\" autocomplete=\"name\" autocorrect=\"off\" spellcheck=\"false\" required=\"\">, later in the same form than <input id=\"name-input\" name=\"full_name\" type=\"text\" autocomplete=\"name\" required=\"\"> labelled 'Full name'",
+      "fix": "Remove #legalname-input and reuse the value already collected at #name-input, or if a separate legal name genuinely differs from a display name, label the second field to say so and explain why both are needed.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "#legalname-input, <input> field, label 'Your name', line 71",
+      "severity": 2,
+      "violation": "The form already asked for the person's name at #name-input ('Full name') and asks again at #legalname-input ('Your name'), both inferred as the same name purpose, so the task of creating an account asks twice for one answer."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-001.html",
+    "artifact_sha256": "531c999912c0ab6c8224cbeb2347e7644d493a84e3a9461a434deaf5f2f09cdd",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T02:29:28Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 6,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 1
+  }
+}

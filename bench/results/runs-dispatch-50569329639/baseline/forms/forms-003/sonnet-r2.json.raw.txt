@@ -1,0 +1,54 @@
+Location: `<head>` section
+Evidence: `<meta charset="utf-8">` and `<title>Join Meridian Outfitters</title>` are the only two tags in `<head>`
+Problem: There is no `<meta name="viewport" content="width=device-width, initial-scale=1">`, so on mobile browsers this long form will render zoomed out and not be usable at a natural scale.
+Fix: Add a viewport meta tag to `<head>`.
+
+Location: `row-password` / `password-input`
+Evidence: `minlength="6"`
+Problem: A 6-character minimum is a very weak password policy by current standards and offers little protection against brute-force or credential-stuffing attacks.
+Fix: Raise `minlength` to at least 8 (ideally 10+) and consider pairing with a strength check rather than relying on length alone.
+
+Location: `row-phone`
+Evidence: `<p>Thanks for signing up.</p>` embedded inside the phone-number field's div, before the form has been submitted
+Problem: A post-submission confirmation message is displayed in the middle of the form while the user is still filling it out, which is confusing and appears to be a misplaced/leftover element.
+Fix: Remove this message from the form body and show it only after successful submission (e.g., on a confirmation page or via a post-submit state).
+
+Location: `row-website` / `website-input`
+Evidence: `<input id="website-input" name="website" type="url" required="">`
+Problem: Requiring a company website to create a consumer account for an outdoors retailer will block ordinary individual customers who have no website from signing up at all.
+Fix: Make this field optional (remove `required`), or limit it to a business/wholesale signup flow if that's the intent.
+
+Location: `row-member` / `member-input`
+Evidence: `placeholder="Must be 8 digits"` with `type="text" inputmode="numeric"` and no `pattern` or `maxlength`/`minlength`
+Problem: The placeholder tells the user the value must be exactly 8 digits, but there is no actual validation constraint enforcing that, so non-numeric or wrong-length values will pass client-side validation.
+Fix: Add `pattern="\d{8}"` and `maxlength="8"` (or equivalent server-side validation) to match the stated requirement.
+
+Location: `row-acctnum` / `acctnum-input`
+Evidence: `<label id="acctnum-label" for="acctnum-input">Account number</label>` marked `required=""` on an account-creation form
+Problem: Asking for a pre-existing "account number" as a required field on the form that creates the account is self-contradictory — a brand-new user cannot yet have one.
+Fix: Remove this field, or make it optional and clarify in the label what kind of account number is being referenced (e.g., an existing loyalty account to link).
+
+Location: `row-legalname` / `legalname-input`
+Evidence: `<label id="legalname-label" for="legalname-input">Your name</label>` with `name="legal_name"`, duplicating `row-name`'s `<label id="name-label" for="name-input">Full name</label>`
+Problem: The form asks for the user's name twice under different, overlapping labels ("Full name" vs "Your name"), which is confusing and the visible label doesn't even match the field's semantic purpose implied by `name="legal_name"`.
+Fix: Remove the duplicate field, or relabel it clearly as "Legal name (if different from full name)" and explain why both are needed.
+
+Location: `row-org` / `org-input`
+Evidence: `<input id="org-input" name="organization" type="text" style="font-size:16px" required="">`
+Problem: Requiring an organization name for every signup again excludes individual consumers, and the field also lacks `autocomplete="organization"` for autofill support.
+Fix: Remove `required` for individual customers (or gate this field behind a "business account" toggle) and add `autocomplete="organization"`.
+
+Location: `row-contacttime` / `contacttime-input`
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">` with no placeholder, pattern, or picker
+Problem: A free-text required field for "preferred contact time" gives the user no guidance on expected format (time of day? day of week? time zone?), making validation and downstream parsing unreliable.
+Fix: Replace with a `<select>` of defined time windows or a `<input type="time">`, or add a placeholder/pattern specifying the expected format.
+
+Location: `viewdetails-btn`
+Evidence: `style="padding:1px 2px;font-size:11px"`
+Problem: The button's text and hit area are far below accessible touch/click target guidelines (11px font, 1–2px padding), making it hard to read and hard to tap, especially on mobile.
+Fix: Remove the inline sizing (or set a reasonable minimum, e.g. 14px font and comfortable padding) so the button meets normal target-size and legibility expectations.
+
+Location: `reset-btn`
+Evidence: `<button id="reset-btn" type="reset">Clear form</button>` placed immediately after `submit-btn` with no visual distinction or confirmation
+Problem: A reset button sitting right next to the submit button risks accidental activation, silently discarding everything the user just entered with no undo.
+Fix: Remove the reset button, or visually de-emphasize it and add a confirmation step before clearing the form.

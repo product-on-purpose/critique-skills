@@ -1,0 +1,182 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"website-label\" for=\"website-input\">Company website</label>` paired with `<input id=\"website-input\" name=\"website\" required=\"\" type=\"text\">`",
+      "fix": "Remove the `required` attribute (or drop the field entirely) so individual customers aren't blocked from completing signup.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "row-website (Company website field)",
+      "severity": 3,
+      "violation": "Company website is marked required on what is otherwise a consumer account-signup form, forcing individual customers to supply a business URL they likely don't have."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no `maxlength` or `pattern` attribute on `member-input`",
+      "fix": "Add `pattern=\"[0-9]{8}\"` and `maxlength=\"8\"`, and move the digit-count hint into persistent helper text instead of relying on the placeholder.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "row-member (Membership number field)",
+      "severity": 3,
+      "violation": "The 8-digit requirement is communicated only via placeholder text, which vanishes once typing starts, and nothing actually enforces an 8-digit value."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"acctnum-input\" name=\"account_number\" type=\"text\" inputmode=\"numeric\" required=\"\">`",
+      "fix": "Either remove the field from signup or add explicit format guidance and a note on why it's required at this stage.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "row-acctnum (Account number field)",
+      "severity": 3,
+      "violation": "This required field gives no format guidance at all (no placeholder, pattern, or helper text), and collecting an account number during initial account creation is unusual without explanation of why it's needed."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`size=\"3\"` on `postal-input`",
+      "fix": "Remove the `size=\"3\"` attribute or set it wide enough for international postal codes.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "row-postal (Postal code field)",
+      "severity": 3,
+      "violation": "Many valid postal codes (e.g., \"SW1A 1AA\") are far longer than 3 characters, so the input box is too narrow to display a typed value."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Overnight</option>` and `<option>Next-day</option>`",
+      "fix": "Remove one of the duplicate options or rename them to clarify an actual difference (e.g., cutoff time).",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "row-shipspeed (Preferred shipping speed select)",
+      "severity": 3,
+      "violation": "\"Overnight\" and \"Next-day\" describe the same shipping speed, giving users a confusing, redundant choice."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "The first `<option>` in each (`Standard`, `1`, `January`, `1950`) is selected by default, with no blank/placeholder option, while the select is `required`",
+      "fix": "Add a disabled, selected placeholder option (e.g., `<option value=\"\" disabled selected>Select…</option>`) to each select so a deliberate choice is required.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "row-shipspeed select and row-dob fieldset selects",
+      "severity": 3,
+      "violation": "Because a real-looking value is pre-selected, the `required` attribute is satisfied even if the user never chooses a value, risking silent submission of an unintended shipping speed or birth date."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"given-label\" ...>First name</label>` and `<label id=\"family-label\" ...>Last name</label>` appear later in the form, after `row-name`'s `<label id=\"name-label\" ...>Full name</label>`",
+      "fix": "Remove the redundant full-name field (or the separate first/last name fields) so the name is captured only once.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "row-legalname (First name / Last name fields)",
+      "severity": 3,
+      "violation": "The form collects a full name early on and then separately collects first and last name again, duplicating data collection in a way that can conflict."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"org-input\" name=\"organization\" type=\"text\" required=\"\" style=\"font-size:13px\">`",
+      "fix": "Make organization name optional (or remove it) and drop the inline font-size override in favor of the form's shared styling.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "row-org (Organization name field)",
+      "severity": 3,
+      "violation": "The field is required on what appears to be a consumer form, and its inline `font-size:13px` shrinks its text below every other input with no apparent reason."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"display:inline-block;float:left;width:140px\"` on `contacttime-label`, paired with a plain `type=\"text\"` input with no placeholder",
+      "fix": "Remove the inline float styling to match the rest of the form's layout approach, and add a placeholder or helper text showing the expected format.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "row-contacttime (Preferred contact time field)",
+      "severity": 3,
+      "violation": "The label uses an ad hoc inline float/width hack not used anywhere else in the form, and the input gives no hint of the expected time format."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button>`",
+      "fix": "Remove the button if unused, or relocate it with a label clarifying its purpose.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "viewdetails-btn (\"View details\" button, between row-contacttime and the row-dob fieldset)",
+      "severity": 3,
+      "violation": "This button sits mid-form with no relation to any surrounding field and no indication of what \"details\" it shows, breaking the form's logical flow."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Year options run only from `<option>1950</option>` to `<option>2009</option>`",
+      "fix": "Extend the year range to realistically cover all customer ages, or generate it dynamically relative to the current year.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "row-dob, dob-year-select",
+      "severity": 3,
+      "violation": "This excludes any customer born before 1950 (older than 76 in 2026) from completing the required date-of-birth field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`pattern=\"[0-9]+\"` is present on `phone2-input` but absent on `phone-input`",
+      "fix": "Apply the same validation pattern (or none) to both phone fields for consistency.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "row-phone vs row-phone2",
+      "severity": 3,
+      "violation": "The two phone fields validate inconsistently - the secondary phone restricts input to digits only while the primary phone field has no such restriction."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"form\">` has no `action` or `method` attribute",
+      "fix": "Add explicit `action` and `method` attributes (e.g., `method=\"post\" action=\"/signup\"`).",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "`<form id=\"form\">` opening tag",
+      "severity": 3,
+      "violation": "Without an action or method, the form's submission target and HTTP verb are undefined in markup, so account creation depends entirely on unspecified JavaScript with no non-JS fallback."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "The head contains only `<meta charset=\"utf-8\">` and `<title>Join Meridian Outfitters</title>`",
+      "fix": "Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` to the head.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "`<head>`",
+      "severity": 3,
+      "violation": "There is no viewport meta tag, so the form will render at desktop scale on mobile devices, making it hard to use."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-002.html",
+    "artifact_sha256": "c402bf683a5a9a9e9d9f498b6042debdaa0f274e09a1ca357c8408f8ce81bcb0",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:18:00Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 14,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}
