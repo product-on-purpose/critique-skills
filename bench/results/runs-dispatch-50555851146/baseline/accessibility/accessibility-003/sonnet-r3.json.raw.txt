@@ -1,0 +1,84 @@
+Location: Section s1 ("Accessibility improvements"), element s1-p1
+Evidence: "Riders may request a fare adjustment through the mobile app. Station staff can also help with the same request in person."
+Problem: This paragraph is about fare adjustments, not accessibility; it doesn't match the "Accessibility improvements" heading at all.
+Fix: Replace with content actually describing accessibility improvements (e.g., ramp/elevator repairs, accessible parking, audio announcements), or move this paragraph to a fares-related section.
+
+Location: Section s1, element s1-p2
+Evidence: "Passengers can check real time arrivals by calling rider services."
+Problem: In a section titled "Accessibility improvements," offering only a phone call as the way to check real-time arrivals excludes riders who are deaf or hard of hearing, undermining the section's stated purpose.
+Fix: Add a non-voice alternative (text/SMS, app notification, or real-time web/TTY option) alongside the phone option.
+
+Location: Section s1, element s1-img1
+Evidence: alt="Crews repainting the accessible parking spaces near the station entrance."
+Problem: The image's alt text describes accessible parking repainting, but neither surrounding paragraph (s1-p1, s1-p2) mentions parking or repainting, so the image is disconnected from the section's actual text content.
+Fix: Either add body text describing the parking repainting work shown in the image, or replace the image with one that illustrates the fare-adjustment/real-time-arrival content actually in the section.
+
+Location: Section s2 ("Weekend service"), element s2-p1
+Evidence: "Passengers may request a fare adjustment through the mobile app. Station staff can also help with the same request in person."
+Problem: This is a near-duplicate of s1-p1 (subject swapped "Riders"→"Passengers") and has nothing to do with "Weekend service"; it looks like leftover template text rather than real weekend-service content.
+Fix: Replace with actual weekend service information (e.g., schedule frequency, affected lines) and remove the duplicated fare-adjustment sentence.
+
+Location: Section s2, element s2-table1
+Evidence: `<table id="s2-table1"><tr><th scope="col">Zone</th><th scope="col">Status</th></tr>...`
+Problem: The table has no `<caption>` describing its purpose, so screen reader users encounter an unlabeled table when navigating by table.
+Fix: Add a `<caption>` such as "Weekend service status by zone".
+
+Location: Section s3 ("Schedule changes"), element s3-p1
+Evidence: "Local residents should review the updated schedule through the mobile app. Station staff can also help with the same request in person."
+Problem: This is the third recurrence of the same templated "Station staff can also help with the same request in person" sentence (after s1-p1 and s2-p1), again mismatched to its section's heading.
+Fix: Write distinct, section-appropriate copy for each instance instead of reusing the same boilerplate sentence across unrelated sections.
+
+Location: Section s3, elements s3-p1 and s3-p2
+Evidence: "Local residents should review the updated schedule through the mobile app." / "Passengers should review the updated schedule through the mobile app."
+Problem: Two adjacent paragraphs in the same section say essentially the same thing with only the subject swapped, which is redundant and confusing.
+Fix: Merge into a single paragraph or differentiate the content (e.g., one for how to view changes, one for when they take effect).
+
+Location: Section s3, element s3-banner
+Evidence: `<div class="promo-banner" id="s3-banner"><p>Route adjustments take effect on the posted effective date.</p></div>`
+Problem: This is operational/informational content (not a promotion) mislabeled with a "promo-banner" class, and it vaguely refers to "the posted effective date" without stating or linking to an actual date.
+Fix: Rename the class to something like "notice-banner" and include the actual effective date or a link to it.
+
+Location: Section s3, element s3-statuscard
+Evidence: `<div class="status-card" role="status" ...><p>Local residents can check real time arrivals by calling rider services...</p></div>`
+Problem: `role="status"` is meant for a live region that announces dynamic updates, but this div holds static instructional text that never changes, which is a misuse of the ARIA role and will cause screen readers to announce it unexpectedly on load; the text is also a near-duplicate of s1-p2.
+Fix: Remove `role="status"` from static content (reserve it for the actual live update area, if any), and deduplicate this text from s1-p2.
+
+Location: Section s3, element s3-button1
+Evidence: `<button type="button" class="btn-secondary" id="s3-button1">Refresh status</button>`
+Problem: The button has no programmatic association (e.g., `aria-controls`) with the status card it presumably refreshes, leaving assistive technology users unable to tell what it affects.
+Fix: Add `aria-controls="s3-statuscard"` (or equivalent) linking the button to the content it updates.
+
+Location: Section s3, element s3-customcontrol
+Evidence: `<div class="icon-delete" id="s3-customcontrol"><img src="/img/trash-icon.svg" alt=""></div>`
+Problem: A `div` styled as a delete control has no `role="button"`, `tabindex`, or keyboard handler, making it inaccessible to keyboard users, and the empty `alt=""` on a functionally meaningful icon hides its purpose from screen reader users.
+Fix: Replace with a real `<button>` element and give the icon (or button) an accessible name like "Delete".
+
+Location: Section s3, element s3-wizard
+Evidence: `style="order:3"` on step3 (listed first in markup) through `style="order:1"` on step1 (listed last), producing DOM order "Confirm your order, Enter payment details, Choose a plan" but visual order "Choose a plan, Enter payment details, Confirm your order"
+Problem: Using CSS `order` to reverse the visual sequence from the DOM sequence violates WCAG 1.3.2 (Meaningful Sequence); screen reader and keyboard-navigation users will experience the steps in the wrong order.
+Fix: Reorder the markup itself to match the intended visual/reading order (Choose a plan, Enter payment details, Confirm your order) and mark it up as an ordered list (`<ol>`) rather than plain `div`s.
+
+Location: Section s3, element s3-linkpara
+Evidence: `<a href="/fares/history" id="s3-link1">read the accessibility improvements list</a>` inside "For the full list of upcoming adjustments, ..."
+Problem: The link text says "accessibility improvements list" but the surrounding sentence is about "upcoming adjustments" and the href points to `/fares/history` — none of these match, making the link's destination unpredictable.
+Fix: Make the link text accurately describe its destination, e.g., "read the full list of schedule adjustments," and verify the href points to the correct schedule-changes resource.
+
+Location: Section s3 form, element s3-form-phone-label
+Evidence: `<label for="phone" id="s3-form-phone-label" style="color:#cc0000">Phone number</label>` with no corresponding `aria-invalid` or error message on the phone input
+Problem: The label is styled red with no accompanying text or ARIA indication of why (e.g., required/error), relying on color alone to convey meaning, which violates WCAG 1.4.1.
+Fix: Remove the inline red styling or pair it with a visible text indicator (e.g., "required") and appropriate `aria-required`/`aria-invalid` attributes if it denotes a required/error state.
+
+Location: Section s3 form, element s3-form-promo-label / promo input
+Evidence: `<input id="promo" type="text" aria-invalid="true">` with `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Error.</span>`
+Problem: `aria-invalid="true"` is hardcoded on page load before any user interaction or validation, falsely telling assistive technology the field is already in error, and the message "Error." is not descriptive of what's wrong.
+Fix: Only set `aria-invalid="true"` after a real validation failure, and replace "Error." with a specific message (e.g., "Promo code not recognized") linked via `aria-describedby`.
+
+Location: Section s3 form, element s3-form-submit
+Evidence: `<button type="submit" class="btn-primary" id="s3-form-submit" aria-label="Send form now">Submit</button>`
+Problem: The `aria-label` ("Send form now") completely replaces the visible text "Submit" instead of including it, violating WCAG 2.5.3 (Label in Name), so speech-input users saying "Submit" won't match the accessible name.
+Fix: Change `aria-label` to include the visible text, e.g., `aria-label="Submit form"`, or remove the `aria-label` entirely since "Submit" is already clear.
+
+Location: Section s3 form, element `<select id="topic">`
+Evidence: options "Northbound"/"Southbound" versus s2-table1's zone labels "North"/"South"
+Problem: The form uses direction-based route names while the weekend status table uses zone names, creating inconsistent terminology for what may be the same geographic areas and confusing users trying to correlate the two.
+Fix: Use consistent naming (either zones or directions) across the table and the form.

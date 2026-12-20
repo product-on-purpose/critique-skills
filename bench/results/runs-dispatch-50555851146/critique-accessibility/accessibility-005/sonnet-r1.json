@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.4",
+      "evidence": "@media (orientation: portrait) { #main-content { display: none; } }",
+      "fix": "Remove the portrait-orientation media query that sets #main-content to display: none, or replace it with a layout adjustment that keeps the content visible and reachable in both portrait and landscape orientation.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#main-content, <main> landmark, locked by the page's own CSS",
+      "severity": 3,
+      "violation": "The page's own CSS hides the entire main landmark, the whole of the page's substantive content, whenever the device is in portrait orientation, with no equivalent rule restoring it in that orientation and no content on the page stating a reason a single orientation is essential."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.5",
+      "evidence": "<nav id=\"nav\"><a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">Accessibility</a><a href=\"/fares\" id=\"nav-link2\">Fares and passes</a></nav>",
+      "fix": "Add a second, independent way-finding mechanism, such as a site search form or a breadcrumb trail reflecting this page's place in the site, alongside the existing primary navigation menu.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#nav, <nav> landmark, the page's only way-finding mechanism",
+      "severity": 3,
+      "violation": "The page exposes no site search, no sitemap link, and no breadcrumb trail; the two-link primary navigation menu in #nav is the only mechanism for locating this page, and the page's own content gives no indication it is one step in a linear process that would exempt it."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.5",
+      "evidence": "<input id=\"email\" type=\"email\">",
+      "fix": "Set the field's autocomplete attribute to email, or the matching standard token for this input purpose.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "#email, <input> field, input purpose email, line 64",
+      "severity": 2,
+      "violation": "This field's type, name, or id identifies the email input purpose, but it carries no autocomplete token, so the purpose is not programmatically determinable."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.6",
+      "evidence": "<h2 id=\"s3-h\">Accessibility improvements</h2>",
+      "fix": "Retitle the heading to name what the section actually covers, for example 'Manage your account' or a name matching the form and status controls inside it, or move genuine accessibility-improvement content into the section.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#s3-h, <h2> heading, visible text 'Accessibility improvements'",
+      "severity": 2,
+      "violation": "The heading's wording promises content about accessibility improvements, but the section it introduces contains a schedule-review notice, a status confirmation, a 'Refresh status' button, a custom delete control, a three-step plan/payment/order wizard, and a contact form, none of which concerns accessibility, so the heading misdescribes the content that actually follows it."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.7",
+      "evidence": "<a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">Accessibility</a>",
+      "fix": "Remove the inline outline:none from #nav-link1, or replace it with a visible focus style such as a declared border or box-shadow that still applies when the link is focused.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#nav-link1, <a> link, visible text 'Accessibility'",
+      "severity": 2,
+      "violation": "This link's inline style sets outline:none, removing its focus indicator, and no other declared rule supplies a replacement border, background, or box-shadow for its focused state, so a keyboard user tabbing through the page cannot see when this link is focused."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.5.8",
+      "evidence": "<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" id=\"s3-customcontrol\" style=\"width:16px;height:16px\">",
+      "fix": "Increase #s3-customcontrol's declared width and height to at least 24 CSS pixels each, or add enough surrounding margin that its effective hit area meets the 24 CSS pixel minimum.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "#s3-customcontrol, custom <div role=\"button\"> control, accessible name 'Delete item'",
+      "severity": 2,
+      "violation": "This pointer-operable custom control is declared at 16 by 16 CSS pixels, below the 24 by 24 CSS pixel minimum, and none of the standard's exceptions applies: it sits alone between the status card and the wizard steps rather than inline in running text, no stated reason makes this size essential, no equivalent full-size control performing the same delete function appears elsewhere on the page, and the size comes from the page's own inline style rather than the user agent."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-4.1.3",
+      "evidence": "<div class=\"status-card\" id=\"s3-statuscard\"> Your changes are saved. </div>",
+      "fix": "Add role=\"status\" (or aria-live=\"polite\") to #s3-statuscard so assistive technology announces the confirmation without the reader having to revisit the element.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "#s3-statuscard, <div> status region, visible text 'Your changes are saved.'",
+      "severity": 2,
+      "violation": "This div reports a status update, a save confirmation, but carries no status or alert role and no aria-live attribute, so assistive technology has no live-region mechanism through which to announce it on its own."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T01:49:49Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

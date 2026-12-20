@@ -1,0 +1,79 @@
+Location: `<html lang="translanguage" id="html">`
+Evidence: `lang="translanguage"`
+Problem: "translanguage" is not a valid BCP47 language subtag, so the declared document language is invalid and assistive technology/browsers cannot determine the correct pronunciation/locale.
+Fix: Replace with a real language code (e.g. `lang="en"`) matching the actual content language.
+
+Location: `<title id="head-title"></title>` in `<head>`
+Evidence: `<title id="head-title"></title>`
+Problem: The page title is empty, so the browser tab, bookmarks, and screen reader announcements on page load have no label.
+Fix: Add descriptive title text, e.g. "Rider service updates".
+
+Location: `s1-img1` in section `s1`
+Evidence: `<img src="/img/platform-update.jpg" id="s1-img1">`
+Problem: The image has no `alt` attribute at all, which fails accessibility requirements since screen readers will announce the filename or nothing meaningful.
+Fix: Add an `alt` attribute describing the image, or `alt=""` if purely decorative.
+
+Location: `s1-p2` in section `s1`
+Evidence: "Riders can check real time arrivals at any station kiosk. Station staff can also help with the same request in person."
+Problem: The second sentence is copy-pasted from `s1-p1` (about fare-adjustment requests) and doesn't logically follow from checking real-time arrivals at a kiosk — it reads as a templating/content-assembly error.
+Fix: Write a sentence relevant to checking real-time arrivals, or remove the mismatched trailing sentence.
+
+Location: `s2-h` heading in section `s2`
+Evidence: `<h4 id="s2-h">Accessibility improvements</h4>`
+Problem: This heading jumps from `<h2>` (in `s1`/`s3`) to `<h4>`, skipping `<h3>` and breaking the document's heading hierarchy, which disorients screen reader users navigating by heading level.
+Fix: Change to `<h2>` to match sibling sections, or restructure heading levels consistently.
+
+Location: `s2-p1` in section `s2`
+Evidence: "Passengers can report a service issue by calling rider services. Updates post to the schedule page within one business day."
+Problem: The content has nothing to do with the "Accessibility improvements" heading above it, and the second sentence (schedule updates) doesn't logically follow from reporting a service issue by phone — another mismatched sentence pairing.
+Fix: Replace with content actually describing accessibility improvements, or rename the heading to match the real content.
+
+Location: `s2-table1` in section `s2`
+Evidence: `<table id="s2-table1"><tr><th scope="col">Zone</th><th scope="col">Status</th></tr>...`
+Problem: The table has no `<caption>`, so screen reader users are not told what the table represents before navigating its cells.
+Fix: Add a `<caption>` such as "Zone status" describing the table's purpose.
+
+Location: `s3-statuscard` in section `s3`
+Evidence: `<div class="status-card" role="status" id="s3-statuscard">`
+Problem: `role="status"` marks this as a live region meant for dynamically announced updates, but it wraps static page content, which can cause unwanted/confusing announcements and misuses the ARIA role.
+Fix: Remove `role="status"` unless this content is actually updated dynamically and needs live announcement.
+
+Location: `s3-statuscard` paragraph in section `s3`
+Evidence: "Local residents can check real time arrivals through the online portal. A confirmation message follows once the request is processed."
+Problem: The second sentence implies a submitted "request" being "processed," which doesn't match checking real-time arrivals — the same mismatched-sentence pattern seen elsewhere in the document.
+Fix: Replace the second sentence with one relevant to checking arrivals (e.g., how often data refreshes).
+
+Location: `s3-banner` in section `s3`
+Evidence: "Route adjustments take effect on the posted effective date."
+Problem: The sentence is circular/vague — it says the date is "the posted effective date" without stating what that date actually is or where it's posted.
+Fix: State the actual effective date or link to where it's posted.
+
+Location: `s3-customcontrol` in section `s3`
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item" id="s3-customcontrol">`
+Problem: This is a custom div-based button for deleting an unspecified "item," but nothing on the page presents a list of items to delete, making its purpose and target unclear; it also reimplements button semantics with a `div` instead of a native `<button>`.
+Fix: Use a native `<button>` element, and either remove this control if unused or clarify (via context/label) what it deletes.
+
+Location: `s3-wizard` in section `s3`
+Evidence: `<div class="step" id="s3-step1">Choose a plan</div>` ... "Enter payment details" ... "Confirm your order"
+Problem: This checkout-style wizard is unrelated to the "Station updates" section topic (fares/schedules/kiosks), appears to be leftover/misplaced content, and lacks semantic list markup or `aria-current` to indicate the active step.
+Fix: Remove this unrelated wizard block, or if intentional, mark it up as an ordered list with `aria-current="step"` on the active step and align its content with the page topic.
+
+Location: `s3-link1` in section `s3`
+Evidence: `<a href="/fares/history" id="s3-link1">click here</a>`
+Problem: "click here" is non-descriptive link text, which fails accessibility guidance since screen reader users browsing a list of links out of context get no information about the destination.
+Fix: Change the link text to something descriptive, e.g. "view the full list of upcoming adjustments".
+
+Location: `s3-form-phone-label` in form `s3-form`
+Evidence: `<label for="phone" id="s3-form-phone-label">Phone number (required)</label><input id="phone" type="tel" autocomplete="tel">`
+Problem: The label text declares the field required, but the corresponding `<input>` has no `required` or `aria-required="true"` attribute, so assistive technology and form validation won't enforce or expose this requirement.
+Fix: Add `required` (and/or `aria-required="true"`) to the `#phone` input.
+
+Location: promo input in form `s3-form`
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: `aria-invalid="true"` is hardcoded in the static markup, so the field is announced as invalid by default before the user has entered anything or submitted the form.
+Fix: Set `aria-invalid="false"` (or omit it) by default, updating it to `"true"` only after validation fails.
+
+Location: `s3-form-promo-error` in form `s3-form`
+Evidence: `<input id="promo" type="text" aria-invalid="true"><span class="error-text" aria-live="polite" id="s3-form-promo-error">`
+Problem: The error message span is not programmatically associated with the `#promo` input (no `aria-describedby`), so screen reader users focused on the field won't hear the error text.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the `#promo` input.

@@ -1,0 +1,226 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`@media (orientation: portrait) { #main-content { display: none; } }`",
+      "fix": "Remove this rule or replace it with responsive layout CSS that never sets `display:none` on the primary content landmark.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "<head><style> element, media query for #main-content",
+      "severity": 3,
+      "violation": "The entire main content region is hidden whenever the viewport is in portrait orientation, which includes virtually all phones held normally - the page becomes blank for most mobile users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">Accessibility</a>`",
+      "fix": "Delete the inline `style=\"outline:none\"` and rely on the default/custom focus style used elsewhere.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "header nav, \"Accessibility\" link (`#nav-link1`)",
+      "severity": 3,
+      "violation": "Removing the focus outline strips the visible keyboard-focus indicator from this link, harming keyboard users - ironic given the link's destination is the accessibility page - and it's inconsistently applied (the adjacent link keeps its outline)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Commuters can report a service issue by calling rider services. The change takes effect on the following service day.\"",
+      "fix": "Replace with copy that actually describes the weekend service update, or specify what change is being referenced.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Section \"Weekend service\", `#s1-p1`",
+      "severity": 3,
+      "violation": "The paragraph is about reporting issues, not about weekend service, and \"The change\" has no antecedent - it doesn't refer to anything mentioned so far, so the sentence is ungrounded under this heading."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Passengers should review the updated schedule through the mobile app. A confirmation message follows once the request is processed.\"",
+      "fix": "Remove the confirmation-message sentence or rewrite the paragraph to match the informational (non-transactional) context.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Section \"Weekend service\", `#s1-p2`",
+      "severity": 3,
+      "violation": "No request has been made by the reader at this point in the document, so \"A confirmation message follows once the request is processed\" is a non sequitur - it reads like leftover form-submission boilerplate pasted into informational copy."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "alt=\"A newly installed tactile paving strip along the platform edge.\"",
+      "fix": "Move this image to the \"Accessibility improvements\" section, or replace it with an image relevant to weekend service.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Section \"Weekend service\", image `#s1-img1`",
+      "severity": 3,
+      "violation": "This image and its alt text describe an accessibility/platform infrastructure change, which has nothing to do with the \"Weekend service\" heading it's placed under."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Riders can check real time arrivals through the online portal. Station staff can also help with the same request in person.\"",
+      "fix": "Rewrite to describe the actual schedule changes, or retitle the section to match this content.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Section \"Schedule changes\", `#s2-p1`",
+      "severity": 3,
+      "violation": "The paragraph describes checking real-time arrivals, not schedule changes, so it doesn't match its section heading."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Table headers \"Zone\" / \"Status\" with rows \"North - On time\", \"South - On time\"",
+      "fix": "Either add actual schedule-change data (old/new times, affected routes) or rename the heading to \"Service status,\" and add a `<caption>` element to the table.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Section \"Schedule changes\", `#s2-table1`",
+      "severity": 3,
+      "violation": "A status-only table with no schedule data (no times, routes, or before/after comparison) does not substantiate a heading of \"Schedule changes,\" and the table also has no `<caption>` describing its purpose for screen reader users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Local residents should review the updated schedule through the online portal. A confirmation message follows once the request is processed.\"",
+      "fix": "Replace with content specific to accessibility improvements (e.g., ramps, tactile paving, elevator status).",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Section \"Accessibility improvements\", `#s3-p1`",
+      "severity": 3,
+      "violation": "This is near-duplicate boilerplate of `#s1-p2` and is unrelated to accessibility improvements, the section's stated topic."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Riders can report a service issue by calling rider services. Station staff can also help with the same request in person.\"",
+      "fix": "Replace with accessibility-specific content, or remove if redundant with `#s1-p1`.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Section \"Accessibility improvements\", `#s3-p2`",
+      "severity": 3,
+      "violation": "This duplicates the first sentence of `#s1-p1` almost verbatim and, like `#s3-p1`, has no connection to accessibility improvements."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Route adjustments take effect on the posted effective date.\"",
+      "fix": "State the actual effective date or link directly to where it is listed.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "Section \"Accessibility improvements\", `#s3-banner` (promo-banner)",
+      "severity": 3,
+      "violation": "The sentence is circular and uninformative - it says the date is \"the posted effective date\" without ever stating what that date is or where it's posted."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Your changes are saved.\"",
+      "fix": "Remove this static message or make it appear only after an actual save action via dynamic update.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "Section \"Accessibility improvements\", `#s3-statuscard`",
+      "severity": 3,
+      "violation": "This status message appears unconditionally in static markup with no preceding user action (no form has been submitted yet), so it falsely claims a save occurred."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"width:16px;height:16px\"` on a `role=\"button\"` element labeled \"Delete item\"",
+      "fix": "Increase the hit target to at least 24×24px (e.g., via padding) and place it next to the specific item it deletes.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "Section \"Accessibility improvements\", `#s3-customcontrol`",
+      "severity": 3,
+      "violation": "A 16×16px interactive control is below the WCAG 2.2 minimum target size of 24×24 CSS pixels, making it hard to activate via touch or for users with motor impairments; it also appears with no associated list item for context, so it's unclear what it deletes."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Steps \"Choose a plan\", \"Enter payment details\", \"Confirm your order\"",
+      "fix": "Remove the wizard block entirely, or replace it with content actually relevant to the page.",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "Section \"Accessibility improvements\", `#s3-wizard`",
+      "severity": 3,
+      "violation": "This is e-commerce checkout wizard content with no relevance to a transit service-announcements page; it appears to be leftover template/placeholder markup."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"For the full list of upcoming adjustments, <a href=\\\"/fares/history\\\">check the current station closures</a>.\"",
+      "fix": "Align link text, surrounding sentence, and href to describe the same thing (e.g., link text \"view fare history\" pointing to `/fares/history`, or link to an actual closures page if that's intended).",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "Section \"Accessibility improvements\", `#s3-linkpara`",
+      "severity": 3,
+      "violation": "The link text (\"station closures\") doesn't match the surrounding sentence's topic (\"upcoming adjustments\") nor its destination URL (\"/fares/history\"), leaving the actual target unclear."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label for=\"phone\" ...>Phone number (required)</label>` paired with `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">`",
+      "fix": "Add `required` (or at least `aria-required=\"true\"`) to the `#phone` input.",
+      "id": "F-015",
+      "lane": "judged",
+      "location": "Form in `#s3-form`, phone field label",
+      "severity": 3,
+      "violation": "The label visually states the field is required, but the input has no `required` or `aria-required=\"true\"` attribute, so assistive technology and form validation won't enforce or announce this."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">`",
+      "fix": "Set `aria-invalid=\"false\"` (or omit it) by default and toggle it to `true` only after failed validation.",
+      "id": "F-016",
+      "lane": "judged",
+      "location": "Form in `#s3-form`, promo code field",
+      "severity": 3,
+      "violation": "`aria-invalid=\"true\"` is hard-coded in the markup before any user interaction or validation has occurred, so screen reader users are told the field is invalid on page load despite having entered nothing."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" ...><span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">Enter a 6 character code...</span>`",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to the `#promo` input.",
+      "id": "F-017",
+      "lane": "judged",
+      "location": "Form in `#s3-form`, promo error text",
+      "severity": 3,
+      "violation": "The error message is not programmatically associated with the `#promo` input (no `aria-describedby`), so screen reader users focused on the field won't hear the validation requirement."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"s3-form\">` with no `action` or `method` attributes",
+      "fix": "Add appropriate `action` and `method` attributes (or wire up a submit handler if this is meant to be JS-driven).",
+      "id": "F-018",
+      "lane": "judged",
+      "location": "`#s3-form` element",
+      "severity": 3,
+      "violation": "Without an `action`/`method`, the form's submission target and behavior are undefined, so clicking \"Submit\" will not reliably do anything meaningful."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T01:57:02Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 18,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

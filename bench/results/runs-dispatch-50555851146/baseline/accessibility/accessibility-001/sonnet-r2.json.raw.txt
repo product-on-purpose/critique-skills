@@ -1,0 +1,94 @@
+Location: `<html lang="translanguage" id="html">`
+Evidence: `lang="translanguage"`
+Problem: "translanguage" is not a valid BCP47 language code, so assistive technology and browsers cannot determine the page's language for pronunciation/translation purposes.
+Fix: Set `lang` to the actual language of the content, e.g. `lang="en"`.
+
+Location: `<title id="head-title">` in `<head>`
+Evidence: `<title id="head-title"></title>`
+Problem: The title element is empty, so the browser tab and screen readers have no page name to announce.
+Fix: Add a descriptive title, e.g. "Rider Service Updates".
+
+Location: `#s1-img1` inside section `#s1`
+Evidence: `<img src="/img/platform-update.jpg" id="s1-img1">`
+Problem: The image has no `alt` attribute at all, so screen readers will announce the filename or fail to convey its purpose.
+Fix: Add an `alt` attribute describing the image content, or `alt=""` if it is purely decorative.
+
+Location: `#s1-p1` and `#s1-p2`
+Evidence: Both end with "Station staff can also help with the same request in person."
+Problem: The identical boilerplate sentence is reused for two different requests (calling about a fare adjustment vs. a kiosk arrival check), suggesting a copy-paste error rather than content tailored to each action.
+Fix: Write a distinct closing sentence for each paragraph that accurately reflects the in-person alternative for that specific request.
+
+Location: `#s2-h` ("Accessibility improvements")
+Evidence: `<h4 id="s2-h">Accessibility improvements</h4>` follows `<h2 id="s1-h">Fare adjustments</h2>`
+Problem: The heading level jumps from h2 to h4, skipping h3, which breaks the document outline for screen reader users navigating by heading level.
+Fix: Change `#s2-h` to an `<h2>` (or insert the correct intermediate level) to keep heading levels sequential.
+
+Location: `#s2-p1` vs `#s3-p1`
+Evidence: "Passengers can report a service issue by calling rider services." vs "Passengers can report a service issue at any station kiosk."
+Problem: Two sections give contradictory instructions for the same action (reporting a service issue) without clarifying that both channels are valid, which reads as inconsistent guidance.
+Fix: Combine or cross-reference the two channels in one place, e.g. "by calling rider services or at any station kiosk."
+
+Location: `#s2-p1` and `#s3-p2`
+Evidence: Both end with "Updates post to the schedule page within one business day."
+Problem: The same timing sentence is reused for two unrelated actions (reporting an issue vs. reviewing the schedule), making it unclear which action the one-business-day timeline actually applies to.
+Fix: Tailor each sentence to its own context, or remove the duplicate if it doesn't actually apply to the issue-report case.
+
+Location: `#s2-table1`
+Evidence: `<table id="s2-table1"><tr><th scope="col">Zone</th>...`
+Problem: The table has no `<caption>`, so screen reader users don't get a programmatic description of what the table represents before hearing its data.
+Fix: Add a `<caption>` such as "Current zone status" inside the table.
+
+Location: `#s3-p1` and `#s3-statuscard`
+Evidence: Both end with "A confirmation message follows once the request is processed."
+Problem: The same "confirmation message" sentence is applied both to reporting a service issue and to checking real-time arrivals, but a status check would not typically generate a "confirmation" of a "processed request."
+Fix: Remove or rewrite the sentence in `#s3-statuscard` to match what actually happens when checking arrivals.
+
+Location: `#s1-p2` vs `#s3-statuscard`
+Evidence: "Riders can check real time arrivals at any station kiosk." vs "Local residents can check real time arrivals through the online portal."
+Problem: Two sections describe different, contradictory channels for the same action (checking real-time arrivals) without acknowledging both exist.
+Fix: State both channels together in one consistent sentence, or clarify why they differ.
+
+Location: Throughout `#s1-p1`, `#s1-p2`, `#s2-p1`, `#s3-p1`, `#s3-p2`, `#s3-statuscard`
+Evidence: "Riders", "Passengers", "Commuters", and "Local residents" are each used to refer to the same audience.
+Problem: Inconsistent terminology for the same user group makes the page read as stitched together from different sources rather than a single coherent document.
+Fix: Standardize on one term (e.g., "riders") throughout the page.
+
+Location: `#s3-banner`
+Evidence: "Route adjustments take effect on the posted effective date."
+Problem: The statement references "the posted effective date" without stating the date or linking to where it is posted, so it conveys no actionable information.
+Fix: Include the actual date or a link to the page where it is posted.
+
+Location: `#s3-customcontrol`
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item" id="s3-customcontrol">`
+Problem: A non-semantic `<div>` is used to simulate a button via `role="button"` and `tabindex="0"` instead of a native `<button>`, which loses built-in keyboard activation (Space/Enter handling) and other default button semantics; it's also unclear why a "Delete item" control appears on a rider-information page.
+Fix: Replace with a native `<button>` element, and clarify/remove the control if it has no defined purpose on this page.
+
+Location: `#s3-wizard`
+Evidence: `<div class="wizard-steps" id="s3-wizard">` containing `#s3-step1`, `#s3-step2`, `#s3-step3`
+Problem: The steps are marked up as plain `<div>`s with no list semantics and no indication of which step is current (no `aria-current`), and the content ("Choose a plan", "Enter payment details", "Confirm your order") describes a checkout flow unrelated to the surrounding rider-service/station-update content.
+Fix: Mark up as an ordered list with `aria-current="step"` on the active step, and replace the content with something relevant to this page, or remove the component if it doesn't belong here.
+
+Location: `#s3-link1`
+Evidence: `<a href="/fares/history" id="s3-link1">click here</a>`
+Problem: "Click here" is not descriptive out of context, which is a known accessibility issue for screen reader users who navigate via a links list.
+Fix: Change the link text to something descriptive, e.g. "view the full list of upcoming adjustments".
+
+Location: `#s3-form` inputs and select (`#topic`, `#email`, `#phone`, `#promo`)
+Evidence: `<select id="topic">...`, `<input id="email" type="email" autocomplete="email">`, `<input id="phone" type="tel" autocomplete="tel">`, `<input id="promo" type="text" aria-invalid="true">`
+Problem: None of the form controls has a `name` attribute, so their values would not be included when the form is submitted.
+Fix: Add a `name` attribute to the select and each input (e.g. `name="route"`, `name="email"`, `name="phone"`, `name="promo"`).
+
+Location: `#s3-form-phone-label` / `#phone`
+Evidence: Label text "Phone number (required)" but `<input id="phone" type="tel" autocomplete="tel">`
+Problem: The label tells the user the field is required, but the input has no `required` or `aria-required="true"` attribute, so assistive technology and browser validation won't enforce or announce that.
+Fix: Add `required` (and/or `aria-required="true"`) to the phone input.
+
+Location: `#promo`
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: `aria-invalid="true"` is hardcoded in the markup, meaning the field is announced as invalid even before the user has entered anything, which is incorrect default state.
+Fix: Only set `aria-invalid="true"` dynamically once validation actually fails; default to `aria-invalid="false"` or omit the attribute.
+
+Location: `#promo` and `#s3-form-promo-error`
+Evidence: `<input id="promo" ...>` followed by `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Enter a 6 character code using letters and numbers only.</span>`
+Problem: The error message is not programmatically associated with the `promo` input (no `aria-describedby`), so screen reader users focused on the field won't hear the error text.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the `#promo` input.

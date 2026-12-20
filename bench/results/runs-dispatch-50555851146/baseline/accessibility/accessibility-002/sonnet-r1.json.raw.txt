@@ -1,0 +1,89 @@
+Location: head-viewport meta tag
+Evidence: `content="width=device-width, initial-scale=1, user-scalable=no"`
+Problem: `user-scalable=no` disables pinch-to-zoom, which prevents low-vision users from enlarging content and violates WCAG 1.4.4 (Resize Text).
+Fix: Remove `user-scalable=no` (and any `maximum-scale=1`) from the viewport meta tag.
+
+Location: section s1, paragraph s1-p1
+Evidence: `style="color:#999999"` on white background
+Problem: #999999 text on a white background yields a contrast ratio of roughly 2.8:1, failing WCAG AA's 4.5:1 minimum for normal text.
+Fix: Change the text color to a value with at least 4.5:1 contrast against the background (e.g. #595959 or darker), or remove the inline color override entirely.
+
+Location: section s1, heading "Accessibility improvements" (s1-h) and paragraphs s1-p1/s1-p2
+Evidence: Heading reads "Accessibility improvements" but body text reads "Passengers should review the updated schedule at any station kiosk" and "Local residents may request a fare adjustment through the mobile app."
+Problem: Neither paragraph under this heading discusses accessibility improvements; the content doesn't match the section heading.
+Fix: Replace the paragraph content with text actually describing accessibility improvements, or rename the heading to match the existing content.
+
+Location: s1-p1 and s1-p2
+Evidence: Both paragraphs end with the identical sentence "Updates post to the schedule page within one business day."
+Problem: The sentence is duplicated verbatim across two unrelated paragraphs, reading as templated filler rather than intentional content.
+Fix: Remove the duplicate sentence from one paragraph or rewrite each paragraph with content-specific closing text.
+
+Location: s1-img1
+Evidence: `alt="A transit operator inspecting the platform screen doors before the morning shift."`
+Problem: The alt text describes a maintenance/operations scene unrelated to the "Accessibility improvements" section it illustrates, giving screen reader users irrelevant information.
+Fix: Replace the alt text with a description relevant to the accessibility improvement being announced, or replace the image itself.
+
+Location: section s2, heading "Schedule changes" (s2-h) and paragraph s2-p1
+Evidence: Heading is "Schedule changes" but text reads "Local residents can check real time arrivals through the mobile app. A confirmation message follows once the request is processed."
+Problem: The content is about checking real-time arrivals, not schedule changes, and the second sentence ("confirmation message... request is processed") doesn't logically follow from "checking arrivals," which isn't a request.
+Fix: Rewrite the paragraph to describe actual schedule changes, or move this content under a heading about real-time arrival lookups and fix the internal inconsistency.
+
+Location: s2-table1
+Evidence: `<table id="s2-table1"><tr><th scope="col">Zone</th>...`
+Problem: The table has no `<caption>` identifying its purpose for screen reader users navigating by table list.
+Fix: Add a `<caption>` such as "Current zone status" inside the table.
+
+Location: section s3, paragraph s3-p1
+Evidence: "Passengers may request a fare adjustment through the mobile app. The change takes effect on the following service day." under heading "Weekend service"
+Problem: This duplicates the fare-adjustment content already stated in s1-p2 and has nothing to do with "Weekend service."
+Fix: Remove the duplicated fare-adjustment text from this section and replace with weekend-service-specific content.
+
+Location: s3-p2 and s3-statuscard
+Evidence: s3-p2 says "Local residents can report a service issue by calling rider services," while s3-statuscard says "Riders can report a service issue through the online portal."
+Problem: Two adjacent elements give contradictory instructions (phone call vs. online portal) for the same action without reconciling them.
+Fix: Consolidate into a single consistent instruction, or explicitly state both channels are valid in one place.
+
+Location: s3-banner
+Evidence: `style="width:960px"`
+Problem: A fixed pixel width will overflow the viewport on mobile screens narrower than 960px, causing horizontal scrolling, especially since zoom is also disabled.
+Fix: Replace the fixed width with a responsive value (e.g. `max-width:960px; width:100%`).
+
+Location: s3-statuscard
+Evidence: `role="status"` combined with `style="height:60px;overflow:hidden"`
+Problem: A fixed-height, overflow-hidden container on a live status region risks clipping dynamically updated or enlarged (zoomed) text, hiding information from sighted and low-vision users alike.
+Fix: Remove the fixed height/overflow clipping and let the container grow to fit its content.
+
+Location: s3-button1
+Evidence: `style="border:1px solid #9d9d9d"` on `class="btn-secondary"`
+Problem: The border color #9d9d9d against a white background is roughly 2.3:1 contrast, failing the WCAG 1.4.11 non-text contrast minimum of 3:1 for UI component boundaries.
+Fix: Darken the border color to reach at least 3:1 contrast, e.g. #767676 or darker.
+
+Location: s3-customcontrol
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item" id="s3-customcontrol">`
+Problem: A delete action is implemented as a `div` with `role="button"` instead of a native `<button>`, which won't get default keyboard activation (Enter/Space) or button semantics without additional script support, and its purpose is unexplained in context.
+Fix: Replace with a native `<button type="button" aria-label="Delete item">` element, and clarify what item it deletes in this section.
+
+Location: s3-wizard
+Evidence: Steps "Choose a plan", "Enter payment details", "Confirm your order"
+Problem: This checkout-flow wizard is unrelated to transit service announcements content and appears to be leftover/misplaced template markup; it also uses unordered `div`s rather than a semantic step list.
+Fix: Remove this block if it's not relevant to the page, or if intentional, replace with an `<ol>` and add `aria-current="step"` to the active step.
+
+Location: s3-linkpara
+Evidence: `<a href="/fares/history" id="s3-link1">read the accessibility improvements list</a>` inside "For the full list of upcoming adjustments..."
+Problem: The link text says "accessibility improvements list" but points to a fare history page and the surrounding sentence refers to "upcoming adjustments," so the link's destination doesn't match its text or context, violating WCAG 2.4.4 (Link Purpose).
+Fix: Change the link text to accurately describe the fare history destination (e.g. "view the fare adjustment history") or point the href to an actual accessibility improvements page.
+
+Location: s3-form, label s3-form-topic-label and select#topic
+Evidence: `<label for="topic-alt" id="s3-form-topic-label">Route</label>` followed by `<select id="topic">`
+Problem: The label's `for` attribute references `topic-alt`, which doesn't exist, so it is not programmatically associated with the `select#topic` element.
+Fix: Change the label's `for` attribute to `topic` to match the select's id.
+
+Location: s3-form, label s3-form-phone-label and input#phone
+Evidence: `<label for="phone" ...>Phone number (required)</label>` followed by `<input id="phone" type="tel" autocomplete="tel">`
+Problem: The label text visually indicates the field is required, but the input has no `required` or `aria-required="true"` attribute, so assistive technology won't convey that requirement.
+Fix: Add `required` (or `aria-required="true"`) to the phone input.
+
+Location: s3-form, input#promo
+Evidence: `<input id="promo" type="text" aria-invalid="true">` paired with error text "Enter a 6 character code using letters and numbers only."
+Problem: `aria-invalid="true"` is hardcoded in the markup so the field is flagged as invalid before the user has entered anything, prematurely announcing an error on page load.
+Fix: Set `aria-invalid="false"` (or omit it) by default and only toggle it to `true` via script after validating user input.

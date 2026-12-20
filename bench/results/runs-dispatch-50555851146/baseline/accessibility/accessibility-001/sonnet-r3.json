@@ -1,0 +1,237 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`lang=\"translanguage\"`",
+      "fix": "Set `lang=\"en\"` (or the correct locale code for the actual content language).",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<html lang=\"translanguage\" id=\"html\">`",
+      "severity": 3,
+      "violation": "\"translanguage\" is not a valid BCP 47 language code, so assistive technology and browsers cannot correctly determine the page's language (the content is plainly English)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<title id=\"head-title\"></title>`",
+      "fix": "Add descriptive text, e.g. `<title>Rider Service Updates</title>`.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<title id=\"head-title\">` in `<head>`",
+      "severity": 3,
+      "violation": "The page title is empty, which breaks browser tabs, bookmarks, screen reader page announcements, and search results."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Both paragraphs end with the identical sentence \"Station staff can also help with the same request in person.\"",
+      "fix": "Write a distinct, context-appropriate closing sentence for each paragraph, or remove the repeated sentence if it doesn't apply.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`#s1-p1` and `#s1-p2`",
+      "severity": 3,
+      "violation": "The same boilerplate sentence is reused verbatim for two unrelated requests (phone fare adjustment vs. kiosk real-time arrivals), which reads as a templating error rather than intentional content and is confusing/redundant."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<img src=\"/img/platform-update.jpg\" id=\"s1-img1\">`",
+      "fix": "Add a descriptive `alt` attribute (or `alt=\"\"` if the image is purely decorative).",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`#s1-img1`",
+      "severity": 3,
+      "violation": "The image has no `alt` attribute, so screen reader users get no information about its content and it fails WCAG 1.1.1."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<h4 id=\"s2-h\">Accessibility improvements</h4>` follows `<h2 id=\"s1-h\">`",
+      "fix": "Change `#s2-h` to `<h2>` (matching the sibling section headings) or insert the correct intermediate level.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`#s2-h`",
+      "severity": 3,
+      "violation": "The heading level jumps from h2 to h4, skipping h3, which breaks the logical outline screen reader users rely on to navigate."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Updates post to the schedule page within one business day.\" (also appears verbatim in `#s3-p2`)",
+      "fix": "Replace the sentence in `#s2-p1` with one describing what actually happens after a service issue is reported.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`#s2-p1`",
+      "severity": 3,
+      "violation": "This sentence is reused for \"report a service issue\" (#s2-p1) even though that action has nothing to do with the schedule page; the real match is `#s3-p2` (\"review the updated schedule\"), indicating a copy/paste or templating mismatch."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<table id=\"s2-table1\">...<tr><th scope=\"col\">Zone</th><th scope=\"col\">Status</th></tr>...`",
+      "fix": "Add a `<caption>` such as \"Current zone status\".",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`#s2-table1`",
+      "severity": 3,
+      "violation": "The table has no `<caption>`, so its purpose isn't announced to screen reader users navigating the table directly."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Table of \"Zone/Status\" (\"On time\") sits under the heading \"Accessibility improvements\" and the paragraph about reporting service issues",
+      "fix": "Move the table to a relevant section (e.g., \"Station updates\") or add introductory text connecting it to \"Accessibility improvements.\"",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`#s2-table1` within `#s2`",
+      "severity": 3,
+      "violation": "The table's content (route on-time status) is unrelated to the section's heading and preceding paragraph, suggesting it was placed in the wrong section."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Both contain \"A confirmation message follows once the request is processed.\"",
+      "fix": "Remove or rewrite the sentence in `#s3-statuscard` to accurately describe real-time arrival checks.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`#s3-p1` and `#s3-statuscard`",
+      "severity": 3,
+      "violation": "This sentence is reused for reporting a service issue (#s3-p1) and for checking real-time arrivals (#s3-statuscard), but checking arrivals is a read-only lookup with no \"request processed\" confirmation step, indicating mismatched boilerplate."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Route adjustments take effect on the posted effective date.\"",
+      "fix": "State the actual effective date or add a link to where riders can find it.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "`#s3-banner`",
+      "severity": 3,
+      "violation": "The sentence is circular and uninformative - it refers to \"the posted effective date\" without stating the date or linking to where it is posted."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"status-card\" role=\"status\" id=\"s3-statuscard\">`",
+      "fix": "Remove `role=\"status\"` unless this content is actually updated dynamically via script.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "`#s3-statuscard`",
+      "severity": 3,
+      "violation": "`role=\"status\"` is an ARIA live region meant for dynamically-updating status announcements; applying it to static, unchanging content is a misuse of ARIA that can cause unexpected or redundant screen reader announcements."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" ...>`",
+      "fix": "Replace the `<div>` with a `<button type=\"button\" aria-label=\"Delete item\">` containing the icon.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "`#s3-customcontrol`",
+      "severity": 3,
+      "violation": "A `<div>` is reinvented as a button using ARIA instead of using a native `<button>`, which loses built-in keyboard activation (Enter/Space), form semantics, and focus styling that native buttons provide for free."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"wizard-steps\">` containing three `<div class=\"step\">` items with no list markup or current-step indicator",
+      "fix": "Mark the steps up as an ordered list and add `aria-current=\"step\"` to the active step.",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "`#s3-wizard`",
+      "severity": 3,
+      "violation": "The steps are plain, unordered `<div>`s with no `<ol>/<li>` structure and no `aria-current=\"step\"` on the active step, so screen reader users can't tell how many steps exist or which one is current."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Steps read \"Choose a plan\", \"Enter payment details\", \"Confirm your order\"",
+      "fix": "Remove the wizard or replace its steps with content relevant to station updates.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "`#s3-wizard`",
+      "severity": 3,
+      "violation": "This checkout-style wizard content is thematically unrelated to the rest of the \"Station updates\" section (fare/schedule/arrival information), suggesting a stray component inserted on the wrong page."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a href=\"/fares/history\" id=\"s3-link1\">click here</a>`",
+      "fix": "Use descriptive text, e.g. \"view the full list of upcoming fare adjustments\".",
+      "id": "F-015",
+      "lane": "judged",
+      "location": "`#s3-linkpara`",
+      "severity": 3,
+      "violation": "\"click here\" is non-descriptive link text; screen reader users who navigate by a links list hear only \"click here\" with no indication of the destination."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"s3-form\">` ... `<select id=\"topic\">` ... `<input id=\"email\" type=\"email\" ...>` (no `name` attributes anywhere, and no `action`/`method` on the form)",
+      "fix": "Add appropriate `name` attributes to each control and set `action`/`method` on the form (or confirm submission is fully handled by script, in which case `name` attributes are still needed if the data is read via `FormData`).",
+      "id": "F-016",
+      "lane": "judged",
+      "location": "`#s3-form`",
+      "severity": 3,
+      "violation": "None of the form controls have `name` attributes and the form has no `action`/`method`, so a native form submission would send no field data anywhere."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Label text \"Phone number (required)\" on `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">`",
+      "fix": "Add `required` (and optionally `aria-required=\"true\"`) to the phone input.",
+      "id": "F-017",
+      "lane": "judged",
+      "location": "`#s3-form-phone-label` / `#phone`",
+      "severity": 3,
+      "violation": "The label visually states the field is required, but the input has no `required` or `aria-required=\"true\"` attribute, so the requirement isn't enforced or conveyed to assistive technology."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">`",
+      "fix": "Remove the hardcoded `aria-invalid=\"true\"` and set it dynamically only after validation fails.",
+      "id": "F-018",
+      "lane": "judged",
+      "location": "`#promo`",
+      "severity": 3,
+      "violation": "`aria-invalid=\"true\"` is hardcoded in the static markup, so the field is announced as invalid to screen reader users on page load before any user interaction has occurred."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" ...>` and `<span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">`",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to the `#promo` input.",
+      "id": "F-019",
+      "lane": "judged",
+      "location": "`#promo` and `#s3-form-promo-error`",
+      "severity": 3,
+      "violation": "The error message is not programmatically associated with the input (no `aria-describedby`), so screen reader users focusing the field won't hear why it's invalid."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-001.html",
+    "artifact_sha256": "b77434495ba317f02a2893c44d8492c53a53179dc8963e2b24e68c0f2ada10b5",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T00:09:54Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 19,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

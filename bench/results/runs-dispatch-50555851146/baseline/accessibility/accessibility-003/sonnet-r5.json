@@ -1,0 +1,182 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Riders may request a fare adjustment through the mobile app. Station staff can also help with the same request in person.\"",
+      "fix": "Replace with content actually describing accessibility improvements, or move this paragraph to a fares-related section and remove the duplicate.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "<section id=\"s1\"> (Accessibility improvements), <p id=\"s1-p1\">",
+      "severity": 3,
+      "violation": "This paragraph is about fare adjustments, not accessibility, and is a near-duplicate of the \"Weekend service\" paragraph (s2-p1) - content appears copy-pasted into the wrong section."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Passengers can check real time arrivals by calling rider services. Updates post to the schedule page within one business day.\"",
+      "fix": "Replace with accessibility-specific content, and separate the real-time-arrivals claim from the one-business-day update claim since they describe different things.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "<section id=\"s1\">, <p id=\"s1-p2\">",
+      "severity": 3,
+      "violation": "Unrelated to the \"Accessibility improvements\" heading, and internally inconsistent - \"real time arrivals\" contradicts \"within one business day.\" It's also a near-duplicate of the status card text in s3 (s3-statuscard)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "alt=\"Crews repainting the accessible parking spaces near the station entrance.\"",
+      "fix": "Add a caption or body text that introduces/explains the image, or move the image next to relevant accessibility content.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "<section id=\"s1\">, <img id=\"s1-img1\">",
+      "severity": 3,
+      "violation": "Nothing in the surrounding section text references this image or explains what it illustrates; it's an orphaned image whose topic doesn't connect to either paragraph above it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Passengers may request a fare adjustment through the mobile app. Station staff can also help with the same request in person.\"",
+      "fix": "Write weekend-service-specific content or remove this paragraph.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "<section id=\"s2\"> (Weekend service), <p id=\"s2-p1\">",
+      "severity": 3,
+      "violation": "Identical boilerplate to s1-p1 (just \"Riders\"→\"Passengers\"), unrelated to \"Weekend service,\" indicating a copy-paste error rather than real weekend-service content."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<table id=\"s2-table1\"><tr><th scope=\"col\">Zone</th><th scope=\"col\">Status</th></tr>...`",
+      "fix": "Add a `<caption>` such as \"Weekend service status by zone.\"",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "<section id=\"s2\">, <table id=\"s2-table1\">",
+      "severity": 3,
+      "violation": "The table has no `<caption>`, so screen reader users get no accessible description of what the table represents."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Local residents should review the updated schedule through the mobile app. Station staff can also help with the same request in person.\"",
+      "fix": "Remove the dangling \"same request\" sentence or rewrite it to actually refer to schedule review assistance.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "<section id=\"s3\"> (Schedule changes), <p id=\"s3-p1\">",
+      "severity": 3,
+      "violation": "\"the same request\" has no antecedent - the sentence talks about reviewing a schedule, not making a request, revealing a leftover copy-pasted fragment from the fare-adjustment boilerplate."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Passengers should review the updated schedule through the mobile app. The change takes effect on the following service day.\"",
+      "fix": "Merge the two paragraphs into one, keeping only the non-redundant details (who should check, and the effective-date rule).",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "<section id=\"s3\">, <p id=\"s3-p2\">",
+      "severity": 3,
+      "violation": "Redundant with the immediately preceding s3-p1, which already instructs readers to review the updated schedule via the mobile app."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Local residents can check real time arrivals by calling rider services. Updates post to the schedule page within one business day.\"",
+      "fix": "De-duplicate this content across sections and resolve the real-time-vs-one-day contradiction.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "<section id=\"s3\">, <div id=\"s3-statuscard\">",
+      "severity": 3,
+      "violation": "Near-duplicate of s1-p2 (subject swapped \"Passengers\"→\"Local residents\") and repeats the same internal inconsistency between \"real time\" and \"within one business day,\" now placed in the unrelated \"Schedule changes\" section."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" id=\"s3-customcontrol\"><img src=\"/img/trash-icon.svg\" alt=\"\"></div>`",
+      "fix": "Use a `<button>` element with a descriptive `aria-label` (e.g., \"Delete\") instead of a bare `<div>`/`<img alt=\"\">`.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "<section id=\"s3\">, <div id=\"s3-customcontrol\">",
+      "severity": 3,
+      "violation": "This appears to be an interactive delete control implemented as a non-interactive `<div>` with a decorative (empty-alt) icon, giving it no accessible name, no keyboard focusability, and no role - it's invisible to assistive tech and keyboard users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "DOM order is `s3-step3` (\"Confirm your order\", order:3), `s3-step2` (\"Enter payment details\", order:2), `s3-step1` (\"Choose a plan\", order:1)",
+      "fix": "Reorder the markup to match the intended reading sequence (step1, step2, step3) instead of relying on CSS `order` to fix visual order.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "<section id=\"s3\">, <div id=\"s3-wizard\">",
+      "severity": 3,
+      "violation": "The CSS `order` property visually reorders the steps to 1→2→3, but the underlying DOM/reading order is 3→2→1, so screen reader and keyboard tab order present the steps in reverse of what sighted users see (WCAG 1.3.2 Meaningful Sequence violation)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a href=\"/fares/history\" id=\"s3-link1\">read the accessibility improvements list</a>` inside \"For the full list of upcoming adjustments, ...\"",
+      "fix": "Change the link text to describe the actual target, e.g., \"read the list of upcoming schedule adjustments,\" and verify the href is correct.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "<section id=\"s3\">, <p id=\"s3-linkpara\">",
+      "severity": 3,
+      "violation": "The link text says \"accessibility improvements list\" but the surrounding sentence is about schedule adjustments and the href points to \"/fares/history\" - the link text doesn't match its destination or context."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label for=\"phone\" id=\"s3-form-phone-label\" style=\"color:#cc0000\">Phone number</label>`",
+      "fix": "Add a text or symbol indicator (e.g., \"Phone number (required)\") in addition to or instead of the color styling.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "<section id=\"s3\">, <form id=\"s3-form\">, label id=\"s3-form-phone-label\"",
+      "severity": 3,
+      "violation": "The label is distinguished only by color (red) with no text or icon indicating why (e.g., required/invalid), violating WCAG 1.4.1 (use of color) for users who can't perceive color differences."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\"><span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">Error.</span>`",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to the input and replace \"Error.\" with a specific message (e.g., \"Promo code is not valid\").",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "<section id=\"s3\">, <form id=\"s3-form\">, input#promo and span#s3-form-promo-error",
+      "severity": 3,
+      "violation": "The error text \"Error.\" is not descriptive of what's wrong, and the input has no `aria-describedby=\"s3-form-promo-error\"` to programmatically associate the error message with the field, so screen reader users may never hear it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button type=\"submit\" class=\"btn-primary\" id=\"s3-form-submit\" aria-label=\"Send form now\">Submit</button>`",
+      "fix": "Remove the `aria-label` (visible text \"Submit\" is already a sufficient accessible name) or change it to include the visible text, e.g., `aria-label=\"Submit form\"`.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "<section id=\"s3\">, <form id=\"s3-form\">, button#s3-form-submit",
+      "severity": 3,
+      "violation": "The accessible name (\"Send form now\") does not contain the visible label text (\"Submit\"), violating WCAG 2.5.3 Label in Name and breaking speech-input users who say \"click Submit.\""
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-003.html",
+    "artifact_sha256": "7ad3072277b31cd7db1dfee70f10f145cbd05c22e1b19371b3c74e700fa2323c",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T01:20:48Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 14,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.1",
+      "evidence": "<body id=\"body\">; 2 focusable element(s) precede the first heading",
+      "fix": "Add a <main> element wrapping the primary content, or a skip link as the first focusable element linking to it.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "#body, <body> opening tag, line 8",
+      "severity": 3,
+      "violation": "The page provides neither a main landmark (a <main> element or role=\"main\") nor a leading same-page skip link."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.2",
+      "evidence": "<title></title>",
+      "fix": "Give the page a specific <title> describing its topic or purpose.",
+      "id": "F-002",
+      "lane": "scripted",
+      "location": "#head-title, <title> element, line 6",
+      "severity": 3,
+      "violation": "The page has no usable title: the title element is missing or empty."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.5",
+      "evidence": "<nav id=\"nav\"><a href=\"/plan\" id=\"nav-link1\">Plan a trip</a><a href=\"/accessibility\" id=\"nav-link2\">Accessibility</a></nav>",
+      "fix": "Add a second, independent way-finding mechanism, such as a site search form or a sitemap link, or a breadcrumb trail distinct from the primary navigation menu.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#nav, <nav> element, header navigation, line 10",
+      "severity": 3,
+      "violation": "The page exposes exactly one way-finding mechanism, a two-link primary navigation menu; it carries no site search, no sitemap link, and no breadcrumb trail, and the page's own content does not mark it as one step in a linear process, so a reader who lands on it directly has exactly one way to find any related page."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-3.1.1",
+      "evidence": "<html lang=\"translanguage\" id=\"html\">",
+      "fix": "Set lang to a well-formed BCP 47 tag identifying the page's default language, for example lang=\"en\".",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "#html, <html> element, line 2",
+      "severity": 3,
+      "violation": "The <html> element's lang attribute 'translanguage' is not a well-formed BCP 47 language tag."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.1.1",
+      "evidence": "<img src=\"/img/platform-update.jpg\" id=\"s1-img1\">",
+      "fix": "Add an alt attribute (or aria-label) describing the image, or mark it decorative with alt=\"\".",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "#s1-img1, <img> element, line 21",
+      "severity": 2,
+      "violation": "No text alternative is present and the element is not marked decorative."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.1",
+      "evidence": "<h4 id=\"s2-h\">",
+      "fix": "Change this heading to <h3>, or add the missing intervening heading level.",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "#s2-h, <h4> heading, 'Accessibility improvements', line 24",
+      "severity": 2,
+      "violation": "Heading level skips from <h2> to <h4> with no intervening level."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.4",
+      "evidence": "<a href=\"/fares/history\" id=\"s3-link1\">click here</a>",
+      "fix": "Rewrite the link text to describe its destination or purpose, or add an aria-label.",
+      "id": "F-007",
+      "lane": "scripted",
+      "location": "#s3-link1, <a> link, text 'click here', line 57",
+      "severity": 2,
+      "violation": "The link's accessible name is a generic phrase that gives no clue to its destination out of context."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.6",
+      "evidence": "<h4 id=\"s2-h\">Accessibility improvements</h4><p id=\"s2-p1\">Passengers can report a service issue by calling rider services. Updates post to the schedule page within one business day.</p><table id=\"s2-table1\">...Zone / Status / North / On time / South / On time...</table>",
+      "fix": "Retitle the heading to describe what the section actually covers (for example 'Service issues and zone status'), or move genuine accessibility-improvements content under it.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "#s2-h, <h4> heading, 'Accessibility improvements', line 24",
+      "severity": 2,
+      "violation": "The heading's wording promises content about accessibility improvements, but the section underneath it covers reporting a service issue and a table of zone-by-zone on-time status, neither of which relates to accessibility; a reader scanning headings to find accessibility information is misled into opening this section expecting it."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-001.html",
+    "artifact_sha256": "b77434495ba317f02a2893c44d8492c53a53179dc8963e2b24e68c0f2ada10b5",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T00:08:25Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 4,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

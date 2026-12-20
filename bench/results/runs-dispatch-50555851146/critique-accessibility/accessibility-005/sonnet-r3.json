@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.4",
+      "evidence": "@media (orientation: portrait) { #main-content { display: none; } }",
+      "fix": "Remove the portrait-only display:none rule (or replace it with layout-only adjustments that keep #main-content visible and operable in both orientations), since nothing about rider service announcements or the request form is essential to one orientation.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#main-content, <main> landmark, hidden by the #head-style media query in portrait orientation, line 7",
+      "severity": 4,
+      "violation": "The page's own declared CSS hides the entire #main-content landmark, which carries the whole page's content and its only form, whenever the viewport is in portrait orientation, with no equivalent rule restoring it and no stated reason a single orientation is essential to this content."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.5",
+      "evidence": "<nav id=\"nav\"><a href=\"/accessibility\">Accessibility</a><a href=\"/fares\">Fares and passes</a></nav>",
+      "fix": "Add a second independent way to locate this page or its related pages, such as a site search form or a breadcrumb trail, alongside the existing navigation menu.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#nav, <nav> landmark, the page's only navigation mechanism, lines 12-15",
+      "severity": 3,
+      "violation": "The page exposes no site search, sitemap, or breadcrumb trail, so a reader who lands on this service-announcements page directly has exactly one mechanism, the two-link primary navigation menu, for finding any other page, and the page is not itself one step in a linear process that would exempt it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.6",
+      "evidence": "<h2 id=\"s3-h\">Accessibility improvements</h2> introduces two generic process paragraphs, a promo banner, a status card, a refresh button, a custom delete control, a three-step wizard, a link, and the page's entire contact/request form (route, email, phone, promo code).",
+      "fix": "Replace the heading with one naming what the section actually contains (for example, a heading naming the request/change form), and give any genuine accessibility-improvements content, if it exists elsewhere, its own correctly labeled section.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#s3-h, <h2> heading, text 'Accessibility improvements', line 35",
+      "severity": 3,
+      "violation": "Nothing under this heading is about accessibility improvements: the section instead holds the page's only form and several unrelated interactive controls, so a reader scanning headings to find the form, the wizard, or any of this section's actual controls has no way to predict they are here, and a reader who does open it looking for accessibility information finds none."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.5",
+      "evidence": "<input id=\"email\" type=\"email\">",
+      "fix": "Set the field's autocomplete attribute to email, or the matching standard token for this input purpose.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "#email, <input> field, input purpose email, line 64",
+      "severity": 2,
+      "violation": "This field's type, name, or id identifies the email input purpose, but it carries no autocomplete token, so the purpose is not programmatically determinable."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.6",
+      "evidence": "<h2 id=\"s1-h\">Weekend service</h2> followed by \"Commuters can report a service issue by calling rider services...\" and \"Passengers should review the updated schedule through the mobile app...\" and an image of tactile paving.",
+      "fix": "Retitle the heading to match what the section actually covers (for example, something naming the reporting process and the platform update shown in the image), or move its content under a heading that already matches.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#s1-h, <h2> heading, text 'Weekend service', line 20",
+      "severity": 2,
+      "violation": "The heading promises weekend-specific service information, but the section it introduces is generic issue-reporting and schedule-review process text plus an unrelated platform-accessibility image, none of it about weekend service specifically, so a reader scanning headings cannot predict this section's actual content."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.7",
+      "evidence": "<a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">Accessibility</a>",
+      "fix": "Remove the inline outline:none, or if an outline must be suppressed, add a replacement focus style (a visible border, background change, or box-shadow) on this link's focus state.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "#nav-link1, <a> link, visible text 'Accessibility', line 13",
+      "severity": 2,
+      "violation": "This link's own inline style removes its focus outline with no replacement border, background, box-shadow, or outline supplied in its place, so a keyboard user tabbing through the header cannot see that this link currently holds focus."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.5.8",
+      "evidence": "<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" id=\"s3-customcontrol\" style=\"width:16px;height:16px\">",
+      "fix": "Increase this control's declared width and height to at least 24 CSS pixels, or add enough surrounding spacing that a 24-pixel-diameter circle centered on it touches no neighboring target.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "#s3-customcontrol, <div role=\"button\"> control, accessible name 'Delete item', line 45",
+      "severity": 2,
+      "violation": "This pointer-operable custom control's declared CSS sets it to 16 by 16 CSS pixels, below the 24 by 24 minimum, and nothing in the markup or declared CSS shows adjacent spacing, an equivalent full-size control elsewhere, inline-text placement, or a stated essential reason that would excuse the size."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-4.1.3",
+      "evidence": "<div class=\"status-card\" id=\"s3-statuscard\"> Your changes are saved. </div>",
+      "fix": "Add role=\"status\" (or aria-live=\"polite\") to this element so assistive technology announces the confirmation when it appears.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "#s3-statuscard, <div> status region, text 'Your changes are saved.', lines 41-43",
+      "severity": 2,
+      "violation": "This element reads as a status confirmation that appears without moving keyboard focus, but it carries no status or alert role and no aria-live attribute, so a screen-reader user is never told the change was saved unless they happen to navigate back onto this element afterward."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T02:01:10Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 2,
+      "4": 1
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

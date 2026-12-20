@@ -1,0 +1,84 @@
+Location: `<head>` style block, `#head-style`
+Evidence: `@media (orientation: portrait) { #main-content { display: none; } }`
+Problem: This rule hides the entire main content whenever the viewport is in portrait orientation, which includes most phones held normally — the page becomes blank for a large share of mobile users.
+Fix: Remove this media query or scope it to something other than hiding the entire main content region.
+
+Location: Header nav, `#nav-link1` ("Accessibility")
+Evidence: `style="outline:none"`
+Problem: Removing the focus outline on the link to the accessibility page strips the visible keyboard-focus indicator, harming the exact keyboard users this page is meant to serve.
+Fix: Delete the inline `outline:none` style (or replace with a visible custom focus style).
+
+Location: Section "Weekend service", `#s1-p1`
+Evidence: "Commuters can report a service issue by calling rider services. The change takes effect on the following service day."
+Problem: The second sentence refers to "the change" with no antecedent — nothing in this paragraph or heading establishes what change is being described, making the text incoherent.
+Fix: Either remove the dangling sentence or specify what change it refers to (e.g. "Schedule changes reported this way take effect on the following service day").
+
+Location: Section "Weekend service", `#s1-p2`
+Evidence: "A confirmation message follows once the request is processed."
+Problem: "The request" has no referent — no prior request/submission is described in this paragraph or section, so the sentence is meaningless in context.
+Fix: Either remove this sentence or tie it to an actual described action (e.g. a schedule-change request).
+
+Location: Section "Weekend service", image `#s1-img1`
+Evidence: alt="A newly installed tactile paving strip along the platform edge."
+Problem: The image's content (tactile paving, an accessibility feature) does not match the section it's placed in ("Weekend service"); it belongs in the "Accessibility improvements" section instead.
+Fix: Move the image to the "Accessibility improvements" section or replace it with imagery relevant to weekend service changes.
+
+Location: Section "Schedule changes", `#s2-p1`
+Evidence: "Riders can check real time arrivals through the online portal. Station staff can also help with the same request in person."
+Problem: This paragraph is about checking arrivals, not about "schedule changes" as the heading promises, and it is near-duplicate boilerplate of text reused in `#s3-p2`.
+Fix: Rewrite the paragraph to actually describe schedule changes, and de-duplicate the repeated "station staff can also help" boilerplate across sections.
+
+Location: Section "Schedule changes", `#s2-table1`
+Evidence: `<table id="s2-table1"><tr><th scope="col">Zone</th><th scope="col">Status</th></tr>...`
+Problem: The table has no `<caption>` or accessible name describing what it shows, so screen-reader users get no context for the data.
+Fix: Add a `<caption>` (e.g. "Current zone status") to the table.
+
+Location: Section "Accessibility improvements", `#s3-p1`
+Evidence: "Local residents should review the updated schedule through the online portal. A confirmation message follows once the request is processed."
+Problem: This is a near-verbatim duplicate of `#s1-p2`'s content (just "Passengers" swapped for "Local residents"), repeating the same unresolved "the request" dangling reference, and it has nothing to do with accessibility improvements.
+Fix: Remove the duplicated boilerplate and write content actually describing accessibility improvements.
+
+Location: Section "Accessibility improvements", `#s3-p2`
+Evidence: "Riders can report a service issue by calling rider services. Station staff can also help with the same request in person."
+Problem: This duplicates the content/intent of `#s1-p1` and `#s2-p1` almost verbatim and is unrelated to the "Accessibility improvements" heading.
+Fix: Remove the repeated boilerplate paragraph or replace with accessibility-specific content.
+
+Location: Section "Accessibility improvements", `#s3-banner` promo banner
+Evidence: "Route adjustments take effect on the posted effective date."
+Problem: This statement is circular/tautological ("the effective date" is "effective" by definition) and conveys no actual information to the rider.
+Fix: State the concrete effective date or rule, e.g. "Route adjustments take effect the Monday after they are posted."
+
+Location: Section "Accessibility improvements", `#s3-statuscard`
+Evidence: "Your changes are saved."
+Problem: This confirmation message appears with no preceding user action, form submission, or editable setting on the page — it's an orphaned status with no context for what was saved.
+Fix: Remove the status card or place it only after a real save action (e.g. after the form below is submitted), tied to that action's result.
+
+Location: Section "Accessibility improvements", `#s3-button1`
+Evidence: `<button type="button" class="btn-secondary" id="s3-button1">Refresh status</button>`
+Problem: The button isn't associated with any described status display on the page (the nearby "status card" just says changes are saved, not a refreshable status), so its purpose and effect are unclear.
+Fix: Either connect this button explicitly to a specific status element (e.g. via `aria-controls`) or remove it if unused.
+
+Location: Section "Accessibility improvements", `#s3-customcontrol`
+Evidence: `style="width:16px;height:16px"` on a `role="button"` delete control
+Problem: A 16×16px interactive control is well below recommended minimum touch-target size (typically 24×24px or 44×44px), making it hard to activate, especially for users with motor impairments — ironic in an "Accessibility improvements" section.
+Fix: Increase the clickable area to at least 24×24px (e.g. via padding) while keeping the icon itself small if needed.
+
+Location: Section "Accessibility improvements", `#s3-wizard`
+Evidence: `<div class="step" id="s3-step1">Choose a plan</div>` ... (three `<div class="step">` siblings)
+Problem: The sequential wizard steps are marked up as plain `<div>`s with no list semantics (`<ol>`) and no indication of which step is current (no `aria-current`), so assistive technology can't convey step order or progress.
+Fix: Mark the steps up as an ordered list and add `aria-current="step"` to the active step.
+
+Location: Section "Accessibility improvements", `#s3-linkpara`
+Evidence: `<a href="/fares/history" id="s3-link1">check the current station closures</a>`
+Problem: The link text promises "current station closures" but the href points to `/fares/history`, a mismatch between link text and destination that misleads users, including screen-reader users navigating by link list.
+Fix: Point the href to the actual station-closures page, or change the link text to match where `/fares/history` actually goes.
+
+Location: Form in `#s3-form`, phone field
+Evidence: `<label for="phone" ...>Phone number (required)</label>` paired with `<input id="phone" type="tel" autocomplete="tel">`
+Problem: The label text tells users the field is required, but the input has no `required` or `aria-required="true"` attribute, so assistive technology and browser validation won't actually treat it as required.
+Fix: Add `required` (and/or `aria-required="true"`) to the phone input.
+
+Location: Form in `#s3-form`, promo code field
+Evidence: `<input id="promo" type="text" aria-invalid="true">` with sibling `<span class="error-text" aria-live="polite" id="s3-form-promo-error">`
+Problem: `aria-invalid="true"` is hardcoded from page load before any user input, falsely announcing an error on a pristine field, and the input has no `aria-describedby="s3-form-promo-error"` linking it to the error text for screen-reader users.
+Fix: Set `aria-invalid` dynamically based on actual validation state (default to `false` or omit it), and add `aria-describedby="s3-form-promo-error"` to the input.

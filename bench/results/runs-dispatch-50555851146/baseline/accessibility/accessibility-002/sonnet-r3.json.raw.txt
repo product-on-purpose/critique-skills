@@ -1,0 +1,99 @@
+Location: `<meta name="viewport" ...>` in `<head>`
+Evidence: `content="width=device-width, initial-scale=1, user-scalable=no"`
+Problem: Disabling user scaling prevents pinch-zoom, which blocks low-vision users from magnifying content (WCAG 1.4.4 failure).
+Fix: Remove `user-scalable=no` (and any `maximum-scale` restriction) from the viewport meta tag.
+
+Location: Section `#s1`, heading `#s1-h`
+Evidence: Heading reads "Accessibility improvements" but `#s1-p1` and `#s1-p2` discuss checking schedules at kiosks and requesting fare adjustments via the app.
+Problem: The section heading does not describe its actual content — nothing about accessibility (ramps, elevators, screen readers, etc.) is mentioned.
+Fix: Either rewrite the heading to match the content (e.g., "Schedule and fare updates") or replace the paragraphs with actual accessibility-related content.
+
+Location: `#s1-p1`
+Evidence: `style="color:#999999"`
+Problem: Light gray text on a white background yields a contrast ratio of roughly 2.7:1, failing the WCAG AA minimum of 4.5:1 for normal text.
+Fix: Remove the inline style or change the color to one meeting at least a 4.5:1 contrast ratio against the background.
+
+Location: `#s1-p1` and `#s1-p2`
+Evidence: Both end with the identical sentence "Updates post to the schedule page within one business day."
+Problem: The same boilerplate sentence is pasted into two adjacent paragraphs about unrelated topics (kiosk schedule review vs. fare adjustment requests), suggesting a copy-paste error rather than intentional content.
+Fix: Remove the duplicated sentence from one or both paragraphs, or replace with content specific to each paragraph's topic.
+
+Location: `#s1-img1`
+Evidence: `alt="A transit operator inspecting the platform screen doors before the morning shift."`
+Problem: The alt text describes an unrelated staff activity with no connection to the "Accessibility improvements" heading or surrounding text, providing no useful information to screen reader users.
+Fix: Replace the alt text with a description relevant to the section's actual topic, or mark the image decorative (`alt=""`) if it conveys no meaningful information.
+
+Location: `#s2-p1`
+Evidence: "Local residents can check real time arrivals through the mobile app. A confirmation message follows once the request is processed."
+Problem: Checking real-time arrivals is a passive lookup, not a submitted "request" — the second sentence doesn't logically follow and appears to be mismatched boilerplate from a form-submission context.
+Fix: Remove or rewrite the second sentence so it accurately describes what happens after checking arrivals.
+
+Location: `#s2-table1`
+Evidence: `<table id="s2-table1">` with header row `<th scope="col">Zone</th><th scope="col">Status</th>` and no caption
+Problem: The table has no `<caption>` or accessible name, so screen reader users aren't told what the table represents when navigating to it directly.
+Fix: Add a `<caption>` element (e.g., "Current zone status") inside the table.
+
+Location: `#s3-p1`
+Evidence: "Passengers may request a fare adjustment through the mobile app. The change takes effect on the following service day."
+Problem: This duplicates the fare-adjustment content already given in `#s1-p2`, and appears under the unrelated "Weekend service" heading.
+Fix: Remove the duplicate fare-adjustment text from this section or move genuine weekend-service content here instead.
+
+Location: `#s3-p2`
+Evidence: "Local residents can report a service issue by calling rider services. Station staff can also help with the same request in person."
+Problem: This content is unrelated to "Weekend service" and duplicates the reporting instructions given later in `#s3-statuscard` (which says to use the online portal instead), creating conflicting channels for the same action.
+Fix: Consolidate the service-issue reporting instructions into one consistent location/channel and move it out of the "Weekend service" section.
+
+Location: `#s3-banner`
+Evidence: `style="width:960px"`
+Problem: A fixed pixel width on a promo banner breaks responsive layout on viewports narrower than 960px, causing horizontal overflow/clipping on mobile devices (especially since pinch-zoom is also disabled).
+Fix: Replace the fixed width with a responsive value (e.g., `max-width:960px; width:100%`).
+
+Location: `#s3-statuscard`
+Evidence: `style="height:60px;overflow:hidden"` combined with `role="status"`
+Problem: A fixed height with `overflow:hidden` on a live status region risks silently clipping longer status messages, hiding information from all users (not just assistive tech).
+Fix: Remove the fixed height/overflow restriction or use `min-height` so content isn't truncated.
+
+Location: `#s3-statuscard`
+Evidence: "Riders can report a service issue through the online portal. Updates post to the schedule page within one business day."
+Problem: The trailing sentence is the same boilerplate reused from `#s1-p1`, unrelated to reporting a service issue, reinforcing that this sentence is being copy-pasted indiscriminately across unrelated contexts.
+Fix: Remove the irrelevant trailing sentence from this status card.
+
+Location: `#s3-button1`
+Evidence: `style="border:1px solid #9d9d9d"`
+Problem: The border color against a white background produces roughly a 2.6:1 contrast ratio, failing the WCAG 1.4.11 non-text contrast minimum of 3:1, making the button boundary hard to perceive.
+Fix: Darken the border color to achieve at least 3:1 contrast against the adjacent background.
+
+Location: `#s3-customcontrol`
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item">`
+Problem: A custom div is reimplementing native button semantics (focus, keyboard activation for Enter/Space, disabled state) that a `<button>` element provides for free, and it has no clear referent for what "item" it deletes in this context.
+Fix: Replace the div with a native `<button>` element and clarify (via visible context or a more specific `aria-label`) what item is being deleted.
+
+Location: `#s3-wizard`
+Evidence: `<div class="wizard-steps">` containing three `<div class="step">` elements with no current-step indicator
+Problem: The multi-step sequence isn't marked up as an ordered list and has no `aria-current="step"` or equivalent, so assistive technology users can't tell how many steps there are or which step is active.
+Fix: Use an `<ol>` for the steps and add `aria-current="step"` to the active step.
+
+Location: `#s3-linkpara`
+Evidence: `<a href="/fares/history" id="s3-link1">read the accessibility improvements list</a>` in the sentence "For the full list of upcoming adjustments, read the accessibility improvements list."
+Problem: The link text "accessibility improvements list" doesn't match the surrounding topic ("upcoming adjustments") or its destination ("/fares/history"), which is misleading for users who navigate by link text, including screen reader users browsing a links list.
+Fix: Change the link text to accurately describe the destination, e.g., "view fare adjustment history."
+
+Location: `#s3-form`, Route field
+Evidence: `<label for="topic-alt" id="s3-form-topic-label">Route</label>` paired with `<select id="topic">`
+Problem: The label's `for` attribute ("topic-alt") doesn't match the select's `id` ("topic"), so clicking the label won't focus the control and screen readers won't announce the association.
+Fix: Change the label's `for` attribute to `topic` (or change the select's `id` to `topic-alt`) so they match.
+
+Location: `#s3-form`, Phone field
+Evidence: `<label for="phone" ...>Phone number (required)</label>` followed by `<input id="phone" type="tel" autocomplete="tel">` with no `required` attribute
+Problem: The label visually states the field is required, but the input lacks the `required` attribute, so validation and assistive technology won't actually treat it as mandatory.
+Fix: Add the `required` attribute (and `aria-required="true"` if needed) to the phone input.
+
+Location: `#s3-form`, Promo code field
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: The field is marked invalid by default before the user has entered anything, which will cause screen readers to announce an error on page load for a field no one has touched yet.
+Fix: Remove the hardcoded `aria-invalid="true"` and set it dynamically only after validation fails.
+
+Location: `#s3-form`, Promo code field
+Evidence: `<input id="promo" ...>` followed by `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Enter a 6 character code...</span>`
+Problem: The error message isn't programmatically associated with the input via `aria-describedby`, so screen reader users focused on the field won't hear the error text.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the `#promo` input.

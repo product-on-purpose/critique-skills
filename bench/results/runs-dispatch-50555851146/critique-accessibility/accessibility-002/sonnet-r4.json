@@ -1,0 +1,127 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.4.10",
+      "evidence": "declared width: 960px",
+      "fix": "Cap the element's width with a relative max-width (a percentage or viewport unit), or add a media query that shrinks it below 320px.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "#s3-banner, <div> element, line 37",
+      "severity": 3,
+      "violation": "A fixed width of 960px forces horizontal scrolling once the viewport narrows to 320px, with no responsive override."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.4.3",
+      "evidence": "text color #999999 on background #ffffff, contrast ratio 2.85:1",
+      "fix": "Darken the text or lighten the background until the ratio reaches at least 4.5:1.",
+      "id": "F-002",
+      "lane": "scripted",
+      "location": "#s1-p1, <p> element, text 'Passengers should review the updated schedule at any station kiosk. Updates p...', line 20",
+      "severity": 3,
+      "violation": "Contrast ratio 2.85:1 is below the 4.5:1 AA minimum for normal text."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.4.4",
+      "evidence": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\" id=\"head-viewport\">",
+      "fix": "Remove user-scalable=no so readers can zoom the page.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "#head-viewport, <meta> viewport element, line 5",
+      "severity": 3,
+      "violation": "The viewport meta tag sets user-scalable=no, disabling browser zoom entirely."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.5",
+      "evidence": "<nav id=\"nav\"><a href=\"/accessibility\">Accessibility</a><a href=\"/fares\">Fares and passes</a></nav> is the only navigation mechanism in the document; no search form, sitemap link, or breadcrumb trail appears anywhere in the markup.",
+      "fix": "Add a second, independent way to locate this page, such as a site search form, a sitemap link in the footer, or a breadcrumb trail reflecting this page's place in the site.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#nav, <nav> element, line 11",
+      "severity": 3,
+      "violation": "The page can only be found through one mechanism, a two-link primary navigation menu, with no search, sitemap, or breadcrumb trail present anywhere, so a reader who lands on it directly has no second independent path to it or from it to other pages."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.4.11",
+      "evidence": "boundary color #9d9d9d against adjacent background #ffffff, contrast ratio 2.71:1",
+      "fix": "Darken the border or outline color, or change the adjacent background, until the ratio reaches at least 3:1.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "#s3-button1, <button> element boundary, line 43",
+      "severity": 2,
+      "violation": "Component boundary contrast ratio 2.71:1 is below the 3:1 AA minimum."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.4.12",
+      "evidence": "height: 60px; overflow: hidden",
+      "fix": "Remove the fixed height so the element grows with its content, or replace the clipped overflow with visible or auto.",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "#s3-statuscard, <div> element, line 40",
+      "severity": 2,
+      "violation": "A fixed height combined with clipped overflow truncates this element's text once a reader applies wider line, paragraph, letter, or word spacing."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.6",
+      "evidence": "Heading \"Accessibility improvements\" (#s1-h) is followed by: \"Passengers should review the updated schedule at any station kiosk.\" (#s1-p1) and \"Local residents may request a fare adjustment through the mobile app.\" (#s1-p2).",
+      "fix": "Rename the heading to match its actual content (for example \"Schedule and fare-adjustment updates\"), or replace the body copy with content that actually describes accessibility improvements.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "#s1-h, <h2> element, line 19",
+      "severity": 2,
+      "violation": "The heading reads \"Accessibility improvements\" but neither paragraph beneath it describes an accessibility feature; only the section's image is tangentially related, so a reader scanning headings for genuine accessibility information is misdirected."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.6",
+      "evidence": "Heading \"Weekend service\" (#s3-h) introduces fare-adjustment and service-issue-reporting text plus a wizard reading \"Choose a plan\", \"Enter payment details\", \"Confirm your order\" (#s3-wizard).",
+      "fix": "Rename the heading to describe what the section actually covers (for example \"Request a fare adjustment or report a service issue\"), or move the unrelated purchase-wizard content into its own appropriately titled section.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "#s3-h, <h2> element, line 34",
+      "severity": 2,
+      "violation": "The heading reads \"Weekend service\" but none of the section's content, fare adjustments, service-issue reporting, a route-adjustment banner, or a plan/payment/confirm purchase wizard, describes weekend-specific service, so a reader scanning headings for weekend schedule information is misdirected."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-3.3.2",
+      "evidence": "<select id=\"topic\">",
+      "fix": "Add a <label for> pointing at this control's id, wrap the control in a <label>, or set aria-label.",
+      "id": "F-009",
+      "lane": "scripted",
+      "location": "#topic, <select> control, line 61",
+      "severity": 2,
+      "violation": "No label, aria-label, aria-labelledby, or title identifies what this control expects."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-002.html",
+    "artifact_sha256": "77a0e7586bb29a0807dde74bad599c5697360ab159315d8c672e432e2dedf0fd",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T00:42:57Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 6,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 1
+  }
+}
