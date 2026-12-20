@@ -1,0 +1,95 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-CONSISTENT-TERMS",
+      "evidence": "\"the home-office equipment stipend\" (line 11), \"a stipend request\" (line 19), \"every stipend item\" (line 33), \"the reimbursement log\" (line 5), \"the stipend item\" used three times and \"the request log\" (line 51)",
+      "fix": "Assign one term to each distinct concept (for example \"stipend request\" for the claim, \"equipment\" for the purchased item, \"reimbursement log\" for the tracking record), use each term only for that concept throughout, and have Terminology Notes state the mapping explicitly rather than repeating one undefined term.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Line 11 (\"the home-office equipment stipend\"), line 19 (\"a stipend request\"), line 33 (\"every stipend item\"), line 5 (\"the reimbursement log\"), line 51 (\"the stipend item\" x3, \"the request log\")",
+      "severity": 3,
+      "violation": "PLAIN-CONSISTENT-TERMS requires one term per concept; \"stipend,\" \"stipend request,\" \"stipend item,\" \"reimbursement log,\" and \"request log\" are used interchangeably for what may be the claim, the purchased equipment, or the tracking record without ever being defined or distinguished. The section titled \"Terminology Notes\" (line 49), the one place a reader would expect this resolved, instead repeats \"the stipend item\" three times without defining it or relating it to \"equipment,\" \"stipend request,\" or \"reimbursement log\" used elsewhere."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-ORGANIZE",
+      "evidence": "\"How to Apply\" (line 17) and \"Approval Timeline\" (line 25) open the document's procedural thread, but \"Request Steps\" (line 55) and \"Program Coordination\" (line 63) revisit the same submission-and-approval process only after \"Required Documentation,\" \"Reimbursement Amounts,\" \"Restrictions and Exceptions,\" and \"Terminology Notes\" have intervened.",
+      "fix": "Consolidate How to Apply, Approval Timeline, Request Steps, Program Coordination, and Review Responsibility into one continuous section ordered as the reader proceeds (start request, complete required steps, manager review, finance review, payout), and move reference-only material (Questions and Updates) to the end.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Headings \"How to Apply\" (line 17), \"Approval Timeline\" (line 25), \"Request Steps\" (line 55), \"Program Coordination\" (line 63), \"Review Responsibility\" (line 67), \"Questions and Updates\" (line 71)",
+      "severity": 3,
+      "violation": "PLAIN-ORGANIZE requires section order to track the reader's actual task sequence rather than being split by unrelated material; the single task of submitting and getting a stipend request approved is fragmented across six non-adjacent sections with four unrelated sections interleaved between them, so a reader cannot read the procedure in one pass and must assemble it from scattered fragments."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-COHERENCE",
+      "evidence": "How to Apply: \"Employees start a stipend request in the benefits portal... the portal saves a draft automatically... the employee reviews the confirmation summary before submitting the final request\" (lines 19-23). Request Steps: \"Completing the request begins with confirming eligibility, and uploading the receipt.\" (line 57)",
+      "fix": "Merge Request Steps into How to Apply as a single ordered sequence, or state explicitly how confirming eligibility and uploading the receipt fit into the four steps already described there.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Line 19-23 (How to Apply) versus line 57 (Request Steps)",
+      "severity": 3,
+      "violation": "The two sections state different, non-overlapping sequences for the same \"request\" process (one is start/draft/review/submit, the other is confirm-eligibility/upload-receipt) with no stated relationship between them, so a reader cannot tell which sequence is the actual procedure or how the two relate."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-COHERENCE",
+      "evidence": "\"The IT asset group tracks the equipment catalog on the first business day of the month\" (line 6-7); \"The finance liaison publishes the equipment catalog at the start of the fiscal year\" (line 61); \"The benefits team reviews the equipment catalog at the start of the fiscal year\" (line 73)",
+      "fix": "State the catalog's owner and update cadence once, in Program Overview, and either remove the conflicting claims in Special Cases and Questions and Updates or rewrite them to cross-reference that single statement instead of restating it differently.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Line 6-7 (Program Overview), line 61 (Special Cases), line 73 (Questions and Updates)",
+      "severity": 3,
+      "violation": "WILLIAMS-COHERENCE requires a passage covering one theme to resolve to a consistent, limited set of facts; these three sections name three different owners (IT asset group, finance liaison, benefits team) and two different cadences (monthly versus start of fiscal year) for the identical \"equipment catalog\" with nothing reconciling them, so a reader cannot determine who maintains the catalog or how often it changes."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "PLAIN-AUDIENCE",
+      "evidence": "\"You must keep your equipment in good working condition and we may ask for a brief photo check\" (line 45); \"You record the stipend item on the request form... Also, you submit the request in the portal\" (lines 51-53), against \"Full-time employees who have completed 90 days\" (line 11) and \"Employees start a stipend request\" (line 19) elsewhere.",
+      "fix": "Pick one mode of address, either direct second person or third person, and use it consistently across every section.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Line 45 (Restrictions and Exceptions), line 51-53 (Terminology Notes), versus line 11, 19, 27 elsewhere",
+      "severity": 2,
+      "violation": "The document addresses the employee in the third person everywhere else but switches unexplained to direct second-person address in Restrictions and Exceptions and Terminology Notes, leaving it momentarily unclear whether \"you\" names the same reader as \"the employee\"/\"employees\" used throughout the rest of the document."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WILLIAMS-COHESION",
+      "evidence": "\"You must keep your equipment in good working condition and we may ask for a brief photo check once a year. Similarly, the policy applies to one device per category per employee.\"",
+      "fix": "Replace \"Similarly\" with a transition that states the actual relationship, such as \"In addition\" or \"The policy also limits,\" or state the relationship explicitly.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Line 45-47 (Restrictions and Exceptions)",
+      "severity": 2,
+      "violation": "The transition \"Similarly\" asserts the one-device-per-category limit is like the condition/photo-check requirement in the prior sentence, but the two are unrelated kinds of restriction (a maintenance obligation versus a quantity cap), so the transition misrepresents how the sentence relates to what came before it."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/clarity/clarity-004.md",
+    "artifact_sha256": "1b91bbd4d62f348ad0b0760933515d3704a42a18c42826b29e83cf27de9da23a",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "PLAIN",
+      "WILLIAMS"
+    ],
+    "skill": "critique-clarity",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T00:09:04Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

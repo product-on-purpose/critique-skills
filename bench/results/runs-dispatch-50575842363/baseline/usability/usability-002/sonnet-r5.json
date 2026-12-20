@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 5 projects, synced last week.\" followed by a `<ul>` with only 4 `<li>` entries (Support Backlog Triage, Beta Launch Plan, Partner Integration Pilot, Mobile App Revamp)",
+      "fix": "Either add the missing fifth project to the list (e.g., \"Customer Migration,\" which is referenced elsewhere) or correct the count in the paragraph text.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<p>` inside `#workspace-overview`",
+      "severity": 3,
+      "violation": "The stated project count (5) does not match the number of projects actually listed (4)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>`",
+      "fix": "Add visible button text (e.g., \"Duplicate\") and wire it to an actual action/section rather than leaving it as an inert control.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`#project-settings`, `<button id=\"project-settings-duplicate-btn\">`",
+      "severity": 3,
+      "violation": "The button has no visible text content, only an `aria-label`, so sighted users see a blank, unlabeled control with no indication of its purpose or destination."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a id=\"project-settings-archive-link\" href=\"#project-archived\">Archive project</a>`",
+      "fix": "Change the href to `#archive-confirm` so the destructive action is confirmed before the project is archived.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`#project-settings`, `<a id=\"project-settings-archive-link\">`",
+      "severity": 3,
+      "violation": "This link jumps directly to the \"Project archived\" result screen, bypassing the \"Archive this project?\" confirmation screen (`#archive-confirm`) that exists elsewhere in the document for exactly this purpose."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Separate `<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>` and `<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>`",
+      "fix": "Remove the redundant \"Continue\" link and have the Save button's submission lead to `#invite-sent`, or clarify that Save must succeed before Continue is enabled.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`#invite-member`",
+      "severity": 3,
+      "violation": "\"Continue\" navigates straight to the \"Invite sent\" confirmation regardless of whether \"Save\" was ever submitted, so a user can reach a page claiming the invite was sent without actually submitting the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"An invite was sent to the address entered above.\"",
+      "fix": "Rephrase to not depend on prior-page layout, e.g., \"An invite was sent to the address you entered,\" or display the actual address on this screen.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`#invite-sent`",
+      "severity": 3,
+      "violation": "\"Above\" refers to the email field on the previous (`#invite-member`) screen, which is not visible or present on this page, so the reference is broken/confusing in context."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<section id=\"archive-confirm\">` - no `href=\"#archive-confirm\"` appears anywhere else in the document",
+      "fix": "Point `project-settings-archive-link`'s href to `#archive-confirm` so this section becomes reachable as intended.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`#archive-confirm`",
+      "severity": 3,
+      "violation": "This confirmation section is unreachable; no link in the document points to it, making it dead content (compounding the issue where `project-settings-archive-link` skips it)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"You can restore it at any time from the archived projects list.\"",
+      "fix": "Either add an archived-projects-list section/link or remove this claim from the copy.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`#archive-confirm`, `<p id=\"archive-confirm-copy\">`",
+      "severity": 3,
+      "violation": "The document has no \"archived projects list\" page or section, so this references a feature that doesn't exist anywhere in the mockup."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"notification-settings-save-btn\" type=\"submit\">Submit</button>` versus \"Save\" used on the analogous buttons in `#project-settings` and `#invite-member`",
+      "fix": "Rename this button to \"Save\" to match the terminology used elsewhere.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`#notification-settings`, `<button id=\"notification-settings-save-btn\">`",
+      "severity": 3,
+      "violation": "Inconsistent button labeling for the same kind of action (saving a form) across the document."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-002.html",
+    "artifact_sha256": "2fce17d6fd41a6114edd843e45c8025be3cd45b75306d739e7fa283c922ebbf6",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T04:37:40Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

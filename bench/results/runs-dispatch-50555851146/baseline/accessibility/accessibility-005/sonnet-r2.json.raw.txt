@@ -1,0 +1,89 @@
+Location: <head><style> element, media query for #main-content
+Evidence: `@media (orientation: portrait) { #main-content { display: none; } }`
+Problem: The entire main content region is hidden whenever the viewport is in portrait orientation, which includes virtually all phones held normally — the page becomes blank for most mobile users.
+Fix: Remove this rule or replace it with responsive layout CSS that never sets `display:none` on the primary content landmark.
+
+Location: header nav, "Accessibility" link (`#nav-link1`)
+Evidence: `<a href="/accessibility" id="nav-link1" style="outline:none">Accessibility</a>`
+Problem: Removing the focus outline strips the visible keyboard-focus indicator from this link, harming keyboard users — ironic given the link's destination is the accessibility page — and it's inconsistently applied (the adjacent link keeps its outline).
+Fix: Delete the inline `style="outline:none"` and rely on the default/custom focus style used elsewhere.
+
+Location: Section "Weekend service", `#s1-p1`
+Evidence: "Commuters can report a service issue by calling rider services. The change takes effect on the following service day."
+Problem: The paragraph is about reporting issues, not about weekend service, and "The change" has no antecedent — it doesn't refer to anything mentioned so far, so the sentence is ungrounded under this heading.
+Fix: Replace with copy that actually describes the weekend service update, or specify what change is being referenced.
+
+Location: Section "Weekend service", `#s1-p2`
+Evidence: "Passengers should review the updated schedule through the mobile app. A confirmation message follows once the request is processed."
+Problem: No request has been made by the reader at this point in the document, so "A confirmation message follows once the request is processed" is a non sequitur — it reads like leftover form-submission boilerplate pasted into informational copy.
+Fix: Remove the confirmation-message sentence or rewrite the paragraph to match the informational (non-transactional) context.
+
+Location: Section "Weekend service", image `#s1-img1`
+Evidence: alt="A newly installed tactile paving strip along the platform edge."
+Problem: This image and its alt text describe an accessibility/platform infrastructure change, which has nothing to do with the "Weekend service" heading it's placed under.
+Fix: Move this image to the "Accessibility improvements" section, or replace it with an image relevant to weekend service.
+
+Location: Section "Schedule changes", `#s2-p1`
+Evidence: "Riders can check real time arrivals through the online portal. Station staff can also help with the same request in person."
+Problem: The paragraph describes checking real-time arrivals, not schedule changes, so it doesn't match its section heading.
+Fix: Rewrite to describe the actual schedule changes, or retitle the section to match this content.
+
+Location: Section "Schedule changes", `#s2-table1`
+Evidence: Table headers "Zone" / "Status" with rows "North — On time", "South — On time"
+Problem: A status-only table with no schedule data (no times, routes, or before/after comparison) does not substantiate a heading of "Schedule changes," and the table also has no `<caption>` describing its purpose for screen reader users.
+Fix: Either add actual schedule-change data (old/new times, affected routes) or rename the heading to "Service status," and add a `<caption>` element to the table.
+
+Location: Section "Accessibility improvements", `#s3-p1`
+Evidence: "Local residents should review the updated schedule through the online portal. A confirmation message follows once the request is processed."
+Problem: This is near-duplicate boilerplate of `#s1-p2` and is unrelated to accessibility improvements, the section's stated topic.
+Fix: Replace with content specific to accessibility improvements (e.g., ramps, tactile paving, elevator status).
+
+Location: Section "Accessibility improvements", `#s3-p2`
+Evidence: "Riders can report a service issue by calling rider services. Station staff can also help with the same request in person."
+Problem: This duplicates the first sentence of `#s1-p1` almost verbatim and, like `#s3-p1`, has no connection to accessibility improvements.
+Fix: Replace with accessibility-specific content, or remove if redundant with `#s1-p1`.
+
+Location: Section "Accessibility improvements", `#s3-banner` (promo-banner)
+Evidence: "Route adjustments take effect on the posted effective date."
+Problem: The sentence is circular and uninformative — it says the date is "the posted effective date" without ever stating what that date is or where it's posted.
+Fix: State the actual effective date or link directly to where it is listed.
+
+Location: Section "Accessibility improvements", `#s3-statuscard`
+Evidence: "Your changes are saved."
+Problem: This status message appears unconditionally in static markup with no preceding user action (no form has been submitted yet), so it falsely claims a save occurred.
+Fix: Remove this static message or make it appear only after an actual save action via dynamic update.
+
+Location: Section "Accessibility improvements", `#s3-customcontrol`
+Evidence: `style="width:16px;height:16px"` on a `role="button"` element labeled "Delete item"
+Problem: A 16×16px interactive control is below the WCAG 2.2 minimum target size of 24×24 CSS pixels, making it hard to activate via touch or for users with motor impairments; it also appears with no associated list item for context, so it's unclear what it deletes.
+Fix: Increase the hit target to at least 24×24px (e.g., via padding) and place it next to the specific item it deletes.
+
+Location: Section "Accessibility improvements", `#s3-wizard`
+Evidence: Steps "Choose a plan", "Enter payment details", "Confirm your order"
+Problem: This is e-commerce checkout wizard content with no relevance to a transit service-announcements page; it appears to be leftover template/placeholder markup.
+Fix: Remove the wizard block entirely, or replace it with content actually relevant to the page.
+
+Location: Section "Accessibility improvements", `#s3-linkpara`
+Evidence: "For the full list of upcoming adjustments, <a href=\"/fares/history\">check the current station closures</a>."
+Problem: The link text ("station closures") doesn't match the surrounding sentence's topic ("upcoming adjustments") nor its destination URL ("/fares/history"), leaving the actual target unclear.
+Fix: Align link text, surrounding sentence, and href to describe the same thing (e.g., link text "view fare history" pointing to `/fares/history`, or link to an actual closures page if that's intended).
+
+Location: Form in `#s3-form`, phone field label
+Evidence: `<label for="phone" ...>Phone number (required)</label>` paired with `<input id="phone" type="tel" autocomplete="tel">`
+Problem: The label visually states the field is required, but the input has no `required` or `aria-required="true"` attribute, so assistive technology and form validation won't enforce or announce this.
+Fix: Add `required` (or at least `aria-required="true"`) to the `#phone` input.
+
+Location: Form in `#s3-form`, promo code field
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: `aria-invalid="true"` is hard-coded in the markup before any user interaction or validation has occurred, so screen reader users are told the field is invalid on page load despite having entered nothing.
+Fix: Set `aria-invalid="false"` (or omit it) by default and toggle it to `true` only after failed validation.
+
+Location: Form in `#s3-form`, promo error text
+Evidence: `<input id="promo" ...><span class="error-text" aria-live="polite" id="s3-form-promo-error">Enter a 6 character code...</span>`
+Problem: The error message is not programmatically associated with the `#promo` input (no `aria-describedby`), so screen reader users focused on the field won't hear the validation requirement.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the `#promo` input.
+
+Location: `#s3-form` element
+Evidence: `<form id="s3-form">` with no `action` or `method` attributes
+Problem: Without an `action`/`method`, the form's submission target and behavior are undefined, so clicking "Submit" will not reliably do anything meaningful.
+Fix: Add appropriate `action` and `method` attributes (or wire up a submit handler if this is meant to be JS-driven).

@@ -1,0 +1,34 @@
+Location: s1-p1 paragraph
+Evidence: style="color:#999999"
+Problem: Gray text (#999999) has insufficient contrast against the light background, failing WCAG AA color contrast requirements of at least 4.5:1 for normal text.
+Fix: Use a darker color such as #333333 or #474747 to meet the 4.5:1 contrast ratio minimum.
+
+Location: s3-statuscard div
+Evidence: role="status" ... style="height:60px;overflow:hidden"
+Problem: A live region (role="status") with overflow:hidden may clip content and prevent status updates from being fully visible or announced.
+Fix: Remove overflow:hidden or change to overflow:visible to allow full content display.
+
+Location: s3-customcontrol div
+Evidence: <div class="icon-delete" role="button" tabindex="0" aria-label="Delete item">
+Problem: Custom button elements must respond to keyboard events (Enter and Space keys), but this div lacks keyboard event handlers.
+Fix: Either convert the div to a <button> element, or add JavaScript to handle keydown events for Enter (keyCode 13) and Space (keyCode 32).
+
+Location: s3-form-topic-label
+Evidence: <label for="topic-alt"> paired with <select id="topic">
+Problem: The label's for attribute references "topic-alt" but the select element has id="topic", so the label is not properly associated with the select.
+Fix: Change the label's for attribute from "topic-alt" to "topic".
+
+Location: s3-form phone input
+Evidence: <label>Phone number (required)</label> paired with <input id="phone" type="tel">
+Problem: The label text indicates the phone field is required, but the input element lacks a required attribute to enforce or communicate this requirement.
+Fix: Add required attribute to the input element.
+
+Location: s3-form-promo input
+Evidence: <input id="promo" type="text" aria-invalid="true">
+Problem: The promo input has aria-invalid permanently set to "true", which signals to assistive technology that the field is always in an error state regardless of actual validation.
+Fix: Dynamically set aria-invalid based on actual validation results using JavaScript.
+
+Location: s3-form-promo input and error message
+Evidence: <input id="promo" type="text" aria-invalid="true"> paired with <span class="error-text" aria-live="polite" id="s3-form-promo-error">
+Problem: The error message is not explicitly associated with the promo input using aria-describedby, so assistive technology users cannot reliably determine which field the error applies to.
+Fix: Add aria-describedby="s3-form-promo-error" to the promo input element.

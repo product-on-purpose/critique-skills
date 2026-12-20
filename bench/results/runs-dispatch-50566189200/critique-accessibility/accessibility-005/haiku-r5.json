@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.4",
+      "evidence": "@media (orientation: portrait) { #main-content { display: none; } }",
+      "fix": "Remove the orientation media query that hides content, or add a CSS rule that restores main-content visibility in portrait alongside a stated reason in the page content explaining why that orientation is essential to the content.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#main-content, <main> landmark, orientation-locked by CSS media query, line 7",
+      "severity": 3,
+      "violation": "The page's declared CSS hides main-content when viewport is in portrait orientation, locking the page to landscape, with no stated reason within the page content that a single orientation is essential."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.5",
+      "evidence": "<input id=\"email\" type=\"email\">",
+      "fix": "Set the field's autocomplete attribute to email, or the matching standard token for this input purpose.",
+      "id": "F-002",
+      "lane": "scripted",
+      "location": "#email, <input> field, input purpose email, line 64",
+      "severity": 2,
+      "violation": "This field's type, name, or id identifies the email input purpose, but it carries no autocomplete token, so the purpose is not programmatically determinable."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.7",
+      "evidence": "<a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">Accessibility</a>",
+      "fix": "Either remove the outline:none style, or add a replacement focus style such as a box-shadow, background-color change, or outline with a visible color to this link's :focus state.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#nav-link1, <a> link to Accessibility, navigation menu, line 13",
+      "severity": 2,
+      "violation": "This link has an outline:none style that removes the focus indicator with no declared replacement focus style (changed border, background, box-shadow, or outline)."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.5.8",
+      "evidence": "<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" id=\"s3-customcontrol\" style=\"width:16px;height:16px\">",
+      "fix": "Increase the button's width and height to at least 24 CSS pixels, or if that size is not feasible, provide an equivalent delete function through another control that meets the 24 by 24 CSS pixel minimum.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#s3-customcontrol, <div role=\"button\"> custom delete control, 16×16 CSS pixels, line 45",
+      "severity": 2,
+      "violation": "This pointer-activated button renders at 16 by 16 CSS pixels, below the 24 by 24 CSS pixel minimum size required, with no documented exception: no sufficient spacing from neighbour controls, no equivalent full-size control elsewhere on the page, no placement inline within running text, and no stated essential reason."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-4.1.3",
+      "evidence": "<div class=\"status-card\" id=\"s3-statuscard\"> Your changes are saved. </div>",
+      "fix": "Add role=\"status\" or aria-live=\"polite\" to this div to mark it as a status region that assistive technology should announce when its content changes.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#s3-statuscard, <div> status message, \"Your changes are saved\", line 41",
+      "severity": 2,
+      "violation": "This element displays a status message that appears without moving keyboard focus, but carries no live-region mechanism such as role=\"status\", role=\"alert\", or aria-live attribute, so assistive technology cannot announce it unasked."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T02:35:36Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 4,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Verification codes are 6 digits long, and this one has 5.\"",
+      "fix": "Make the count dynamic, e.g. \"Verification codes are 6 digits long, and this one has {n}.\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Two-factor setup, verification code - message 1",
+      "severity": 3,
+      "violation": "The message hardcodes \"5\" as the wrong count, so it will be factually wrong whenever the actual mistake produces a different length (4, 7, 8 digits, etc.), since this is meant to cover the general digit-count-mismatch case."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Check the message again and enter all six.\"",
+      "fix": "Name the source explicitly, e.g. \"Check the text message or email with your code and enter all six digits.\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Two-factor setup, verification code - message 1",
+      "severity": 3,
+      "violation": "\"the message\" is ambiguous - it could be read as referring to this very inline error text rather than the original SMS/email that contained the code, leaving the user unsure what to go recheck."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "the section contains only a digit-count-mismatch message and an expired-code message",
+      "fix": "Add an entry for \"code entered does not match the code sent\" alongside the format and expiry cases.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Two-factor setup, verification code (section)",
+      "severity": 3,
+      "violation": "The most common and predictable 2FA failure - a correctly-formatted, non-expired code that simply doesn't match the one sent - has no corresponding entry, leaving a gap in coverage for this screen."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"selectable, offers a resend code button in place of the message\"",
+      "fix": "Split into two explicit recommendations, e.g. \"Keep the explanatory text, and add a resend-code button beneath it\" - and drop or clarify the \"selectable\" note.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Two-factor setup, verification code - message 2, Suggested fix",
+      "severity": 3,
+      "violation": "The recommendation conflates two unrelated changes (making something \"selectable\" and replacing the explanatory text with a button) without saying what becomes selectable, and implies dropping the security rationale rather than supplementing it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Fires: on-submit vs. Fires: on-blur",
+      "fix": "Align the firing moment for expiry-based checks, or document why the two cases should differ.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "compare \"This verification code expired...\" (Fires: on-submit) with \"This promo code ended on 30 June...\" (Fires: on-blur)",
+      "severity": 3,
+      "violation": "Both messages depend on server-known expiry state, yet one is surfaced on blur and the other only on submit, with no stated reason for the differing timing."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "digit-count mismatch and plan mismatch are marked \"Predictable mistake: yes\"; both expiry messages are marked \"Predictable mistake: no\"",
+      "fix": "Re-apply a consistent predictability criterion across all four entries, or state explicitly why expiry differs from mismatch cases.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "\"Predictable mistake\" field across all four entries",
+      "severity": 3,
+      "violation": "Entering a stale/expired code (verification or promo) is at least as common and anticipatable as the format/plan mismatches, so the \"no\" classification for both expiry cases looks inconsistent rather than principled."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"bold text set larger than the field label, icon\" repeated identically in all four entries",
+      "fix": "Reserve the strongest signal (bold + icon) for blocking errors and use a lighter signal for advisory/non-blocking promo-code notices.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "\"Signal\" field across all four entries",
+      "severity": 3,
+      "violation": "The two 2FA messages block submission while the two billing messages are advisory (the user can continue without the code, or just pick a different plan), yet both severities get the identical, most emphatic visual treatment."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "the section contains only an expired-code message and a plan-mismatch message",
+      "fix": "Add an entry for \"promo code not recognized\" alongside the expired and plan-mismatch cases.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Billing, promo code (section)",
+      "severity": 3,
+      "violation": "There is no entry for a simply invalid or nonexistent promo code, a state at least as likely as the two covered here, leaving the same kind of coverage gap noted in the two-factor section."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-004.md",
+    "artifact_sha256": "c8f58456a4deb36595b0ac00fe364b68e80445e939d7293d2db8d8f1a42ac91b",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:59:13Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

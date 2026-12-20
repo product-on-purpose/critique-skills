@@ -1,0 +1,127 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`lang=\"translanguage\"`",
+      "fix": "Replace with a valid language tag such as `lang=\"en\"` or `lang=\"en-US\"`.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<html lang=\"translanguage\">`",
+      "severity": 3,
+      "violation": "\"translanguage\" is not a valid IETF language tag. The lang attribute requires a valid language code."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Title element is completely empty",
+      "fix": "Add descriptive page content such as `<title>Rider Service Updates</title>`.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<title id=\"head-title\"></title>`",
+      "severity": 3,
+      "violation": "Every HTML page must have a descriptive title for accessibility and SEO."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Image tag with no alt attribute",
+      "fix": "Add an alt attribute describing the image: `<img src=\"/img/platform-update.jpg\" id=\"s1-img1\" alt=\"Platform update information\">`.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`<img src=\"/img/platform-update.jpg\" id=\"s1-img1\">`",
+      "severity": 3,
+      "violation": "The alt attribute is required for all images to provide text alternatives for screen readers."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Heading hierarchy goes h1 → h2 → h4 → h2",
+      "fix": "Change the h4 to h3: `<h3 id=\"s2-h\">Accessibility improvements</h3>`.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`<h4 id=\"s2-h\">Accessibility improvements</h4>`",
+      "severity": 3,
+      "violation": "The heading hierarchy skips h3, jumping from h2 directly to h4, which breaks proper document outline."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`aria-invalid=\"true\"` set by default on empty input",
+      "fix": "Remove the aria-invalid attribute or set it to false unless validation has actually failed.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">`",
+      "severity": 3,
+      "violation": "The aria-invalid attribute should only be true when the input has actually failed validation, not by default."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Input and error message are not explicitly associated; error message is `<span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">`",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to the promo input element.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Promo code input field",
+      "severity": 3,
+      "violation": "The input field lacks an aria-describedby attribute to associate it with the error message, reducing accessibility."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Using a `<div>` element with `role=\"button\"` instead of a native button",
+      "fix": "Replace with a semantic button element: `<button class=\"icon-delete\" aria-label=\"Delete item\" id=\"s3-customcontrol\">`.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" id=\"s3-customcontrol\">`",
+      "severity": 3,
+      "violation": "A div styled as a button requires JavaScript to handle keyboard events (Enter and Space keys), whereas a native button handles this automatically."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Label states \"(required)\" but input element has no required attribute",
+      "fix": "Add the required attribute: `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\" required>`.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`<label for=\"phone\" id=\"s3-form-phone-label\">Phone number (required)</label>` and `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">`",
+      "severity": 3,
+      "violation": "The label indicates the field is required, but the HTML input lacks the required attribute to enforce or programmatically indicate this."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Form element has no method attribute",
+      "fix": "Add `method=\"POST\"` and an action attribute: `<form id=\"s3-form\" method=\"POST\" action=\"/submit-form\">`.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`<form id=\"s3-form\">`",
+      "severity": 3,
+      "violation": "Without a method attribute, the form defaults to GET, which is insecure for forms collecting personal data like email and phone numbers."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-001.html",
+    "artifact_sha256": "b77434495ba317f02a2893c44d8492c53a53179dc8963e2b24e68c0f2ada10b5",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T01:49:07Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 9,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

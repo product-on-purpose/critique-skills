@@ -1,0 +1,54 @@
+Location: Signup form, email field — first message ("The connection dropped before this finished.")
+Evidence: "The connection dropped before this finished."
+Problem: The pronoun "this" has no clear antecedent, so it's unclear what operation actually failed (saving the address, checking availability, sending a confirmation, etc.).
+Fix: Name the specific action that failed, e.g. "The connection dropped before we could save your email."
+
+Location: Signup form, email field — first message, "Predictable mistake" field
+Evidence: "Predictable mistake: yes" for a dropped connection, versus "Predictable mistake: no" for the checkout form's "Something went wrong" message
+Problem: Both messages describe the same category of failure (an infrastructure/network error, not a user action), yet they're classified oppositely, suggesting an inconsistent application of the "predictable mistake" criterion.
+Fix: Reclassify this entry as "no," or document the distinguishing criterion that makes one system error predictable and the other not.
+
+Location: Signup form, email field — first message, "Suggested fix" field
+Evidence: "Suggested fix: selectable, offers the one available next step as a direct action"
+Problem: Every other "Suggested fix" entry in the document is simply "none," but this one uses an ambiguous two-part description without naming the actual action or button label, so it's unclear what is being proposed.
+Fix: State the concrete action (e.g. a "Try again" button) or use "none" to match the document's convention.
+
+Location: Signup form, email field — second message (email format)
+Evidence: "Enter an email address that includes an at sign and a domain, for example name@example.com"
+Problem: This is the only message covering malformed email addresses, but it only describes one failure mode (missing @ sign/domain); other invalid formats would still surface this same text even though it doesn't describe their actual problem.
+Fix: Broaden the message to cover invalid formats generally, or add a separate message for other malformed-email cases.
+
+Location: Checkout form, payment method — first message ("Something went wrong")
+Evidence: "Placement: in a banner directly above the payment method selector..." listed alongside "Container: inline"
+Problem: A banner that persists above the form is a distinct, non-inline container type, so labeling its Container as "inline" contradicts the Placement description.
+Fix: Change Container to "banner" (or the appropriate non-inline type), or rewrite Placement to describe an inline treatment.
+
+Location: Checkout form, payment method — first message, "Suggested fix" field
+Evidence: "Something went wrong. Contact support if this continues." / "Suggested fix: none"
+Problem: This is the vaguest, least actionable message in the document, yet it's the entry where a concrete next step (e.g. retry) would matter most, and none is offered.
+Fix: Add a suggested fix such as a retry action, consistent with how the signup connection-drop error offers one.
+
+Location: Checkout form, payment method — second message (expiry date), "Fires" field
+Evidence: "Fires: after-field-complete"
+Problem: Every other field-level validation message in the document fires "on-blur"; this is the only entry using "after-field-complete," with no explanation of how the two triggers differ.
+Fix: Standardize on one trigger term across all field-level messages, or add a note explaining why expiry-date validation differs.
+
+Location: Checkout form, payment method, vs. Signup and Profile sections — "Signal" field wording
+Evidence: "one step bolder and larger than the field label" (signup) vs. "bold text set larger than the surrounding form labels" (checkout, first message) vs. "bold text set larger than the field label" (checkout second message, both profile messages)
+Problem: The same apparent visual treatment is described with three different phrasings across sections, making it unclear whether the styling actually differs or the documentation is simply inconsistent.
+Fix: Standardize the Signal field wording to a single phrase for a given visual treatment throughout the document.
+
+Location: Profile settings, phone number — first message ("You keep entering the wrong value")
+Evidence: "You keep entering the wrong value. Re-enter it to continue."
+Problem: The message never states what is actually wrong with the value, making it impossible for the user to correct the mistake, unlike the email-format message in the signup section, which states the exact rule.
+Fix: Replace with a specific description of the validation rule that failed, e.g. "Enter a phone number with area code, like 555-123-4567."
+
+Location: Profile settings, phone number — first message
+Evidence: "You keep entering the wrong value."
+Problem: The phrasing implies the system is tracking a history of prior failed attempts and addresses the user in an accusatory tone, but no other entry in the document implies attempt-history tracking, making this an unexplained, out-of-pattern behavior.
+Fix: Rephrase to address only the current submission (e.g. "That doesn't look like a valid phone number") unless attempt tracking is an intended, documented feature.
+
+Location: Profile settings, phone number — second message (duplicate phone number), "Input on resubmission" field
+Evidence: "Input on resubmission: cleared"
+Problem: This is the only entry in the document where input is cleared rather than preserved, even though the entered phone number is valid (just already associated with another account), forcing the user to retype a correct value for no protective benefit.
+Fix: Set "Input on resubmission: preserved" to match every other entry, since the value isn't erroneous and the user may need it again to contact support.

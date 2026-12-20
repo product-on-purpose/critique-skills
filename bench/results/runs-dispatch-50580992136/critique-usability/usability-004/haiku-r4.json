@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "Form with email input, 'Save' button, and separate 'Continue' link; artifact does not specify what happens after Save is clicked or whether Continue depends on Save having been clicked first",
+      "fix": "Clarify the interaction: either merge Save and Continue into a single action with clear feedback before transitioning to invite-sent, or define what state follows the Save button and what state the form is in if Continue is clicked without Save",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "invite-member state: email submission form",
+      "severity": 2,
+      "violation": "Save button target state unspecified; the form has both a Save submit button and a Continue link, creating ambiguity about whether Save sends the invite, and no feedback is defined for either action"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "Form with select dropdown and 'Save' button at notification-settings; no defined state transition or success/failure message follows clicking Save",
+      "fix": "Define feedback for the Save action: show confirmation that the preference was updated, return to project-settings with indication of success, or display a toast message",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "notification-settings state: digest frequency form",
+      "severity": 2,
+      "violation": "Save button target state unspecified; artifact does not define what feedback or next state the user sees after submitting the digest preference"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "Form with 'Save' button at project-settings; no defined state transition or success/failure message follows clicking Save",
+      "fix": "Define feedback for the Save action: either show a success message in-place, navigate to a confirmation state, or display a toast/banner indicating the change was saved",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "project-settings state: project name form",
+      "severity": 2,
+      "violation": "Save button target state unspecified; artifact does not define what feedback or next state the user sees after submitting the project name change"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "Invite workflow concludes at invite-sent confirmation state; no revoke, cancel, or unsend control is defined in the artifact, and the message does not mention ability to cancel the invite",
+      "fix": "Add a revoke or cancel control to the invite-sent state, or add an invitations management section to project-settings where sent invites can be cancelled before acceptance",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "invite-sent state: after invite is sent",
+      "severity": 2,
+      "violation": "No reversal path specified for the send invite action; the artifact defines no way to revoke or cancel the sent invite"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "Save button in project-settings form changes stored project name; no edit, undo, or return-to-edit path appears in the artifact after the name is saved",
+      "fix": "Either return to project-settings after save with the new name visible and editable, define an undo control, or add an edit action on the project-settings state",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "project-settings state: project name after save",
+      "severity": 2,
+      "violation": "No reversal path specified for the project name change action; the artifact defines no way to edit or undo the name after it is saved"
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-004.html",
+    "artifact_sha256": "1f9a3a218edd2e0b388c6cf21a4d8405b6481a00abff29e574797380a9734380",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T05:25:11Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 0,
+      "4": 0
+    },
+    "gate": "pass",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

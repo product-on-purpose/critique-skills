@@ -1,0 +1,49 @@
+Location: HTML lang attribute
+Evidence: lang="translanguage"
+Problem: "translanguage" is not a valid language code and will not be recognized by browsers or assistive technologies.
+Fix: Change to a valid language code such as lang="en"
+
+Location: Title element in head
+Evidence: <title id="head-title"></title>
+Problem: Title is empty, providing no meaningful information to users, search engines, or assistive technologies.
+Fix: Add descriptive text: <title>Rider Service Updates</title>
+
+Location: Image in section 1
+Evidence: <img src="/img/platform-update.jpg" id="s1-img1">
+Problem: Image is missing the required alt attribute, making it inaccessible to screen reader users.
+Fix: Add alt attribute: <img src="/img/platform-update.jpg" id="s1-img1" alt="Platform update illustration">
+
+Location: Section 2 heading
+Evidence: <h4 id="s2-h">Accessibility improvements</h4>
+Problem: Heading hierarchy is broken; h4 appears after h2, skipping h3.
+Fix: Change to <h2 id="s2-h">Accessibility improvements</h2>
+
+Location: Custom button control in section 3
+Evidence: <div class="icon-delete" role="button" tabindex="0" aria-label="Delete item">
+Problem: Interactive control uses div with role="button" instead of native button element, limiting functionality and accessibility.
+Fix: Replace with <button class="icon-delete" aria-label="Delete item" type="button">
+
+Location: Link in section 3
+Evidence: <a href="/fares/history" id="s3-link1">click here</a>
+Problem: Link text "click here" is not descriptive and provides no context about where the link leads.
+Fix: Change to descriptive text: <a href="/fares/history" id="s3-link1">View full list of upcoming adjustments</a>
+
+Location: Select element in form
+Evidence: <select id="topic"><option>Northbound</option><option>Southbound</option></select>
+Problem: Select element is missing the name attribute required for form submission.
+Fix: Add name attribute: <select id="topic" name="topic">
+
+Location: Phone input in form
+Evidence: <input id="phone" type="tel" autocomplete="tel">
+Problem: Input is marked as required in the label but lacks the required HTML attribute.
+Fix: Add required attribute: <input id="phone" type="tel" autocomplete="tel" required>
+
+Location: Promo input in form
+Evidence: <input id="promo" type="text" aria-invalid="true">
+Problem: aria-invalid is set to true by default on page load when no validation error exists yet, which misleads users.
+Fix: Set to false initially: <input id="promo" type="text" aria-invalid="false">
+
+Location: Promo input error message in form
+Evidence: <input id="promo" type="text" aria-invalid="true"> followed by <span class="error-text" aria-live="polite" id="s3-form-promo-error">
+Problem: Input lacks aria-describedby attribute to associate it with the error message, breaking semantic connection.
+Fix: Add aria-describedby: <input id="promo" type="text" aria-invalid="false" aria-describedby="s3-form-promo-error">

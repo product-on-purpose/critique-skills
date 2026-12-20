@@ -1,0 +1,171 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Riders should review the updated schedule at any station kiosk. Station staff can also help with the same request in person.\"",
+      "fix": "Rewrite as \"Station staff can also help with this in person\" or remove the second sentence if it adds nothing new.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<p id=\"s1-p1\">`",
+      "severity": 3,
+      "violation": "\"the same request\" doesn't fit - reviewing a schedule isn't a \"request,\" so the sentence reads as a mismatched template filler rather than natural copy."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Commuters can report a service issue by calling rider services. Station staff can also help with the same request in person.\"",
+      "fix": "Vary or cut the boilerplate closing sentence per section instead of repeating it verbatim.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<p id=\"s1-p2\">`",
+      "severity": 3,
+      "violation": "This is the third near-identical \"Station staff can also help...\" sentence appended to an unrelated action (reporting an issue vs. reviewing a schedule), making the content feel auto-generated/templated rather than written for the specific instruction."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "alt=\"Crews repainting the accessible parking spaces near the station entrance.\"",
+      "fix": "Replace with an image relevant to the section's content (e.g., a kiosk or schedule display), or update the alt text/caption to explain why a repainting photo appears here.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`<img ... id=\"s1-img1\">` in section `s1`",
+      "severity": 3,
+      "violation": "The image's alt text describes parking-lot repainting, which has no connection to the surrounding \"Station updates\" text about schedules and reporting issues."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Passengers can check real time arrivals through the online portal. Station staff can also help with the same request in person.\"",
+      "fix": "Deduplicate - state the \"staff can help in person\" note once (e.g., in a general FAQ) rather than repeating it after every action.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`<p id=\"s2-p1\">`",
+      "severity": 3,
+      "violation": "This is the same boilerplate sentence reused a third time across different sections/actions, indicating low-effort duplicated content rather than section-specific guidance."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<tr><th scope=\"col\">Zone</th><th scope=\"col\">Status</th></tr>` with no `<caption>`, `<thead>`, or `<tbody>`",
+      "fix": "Add `<caption>Zone status</caption>` and wrap the header row in `<thead>` and data rows in `<tbody>`.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`<table id=\"s2-table1\">`",
+      "severity": 3,
+      "violation": "The table has no caption describing its purpose and no thead/tbody structure, making it harder for screen reader users to understand what the table represents."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Both contain the identical sentence \"Updates post to the schedule page within one business day.\"",
+      "fix": "Remove the duplicate and state the one-business-day posting timeline only once in the section.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`<p id=\"s3-p1\">` and `<div class=\"status-card\" id=\"s3-statuscard\">`",
+      "severity": 3,
+      "violation": "The exact same sentence is duplicated in two different places in the same section, which is redundant and suggests copy-paste content rather than distinct information."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Route adjustments take effect on the posted effective date.\"",
+      "fix": "State the actual effective date or link directly to where it's listed, e.g., \"Route adjustments take effect on the date shown on the schedule page.\"",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`<div class=\"promo-banner\" id=\"s3-banner\">`",
+      "severity": 3,
+      "violation": "\"the posted effective date\" is circular and uninformative - it doesn't say where that date is posted or what it actually is, giving the reader no usable information."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`role=\"status\"` wrapping static page content present at load time",
+      "fix": "Remove `role=\"status\"` unless this content is updated dynamically via JS; if it is dynamic, only set the role at the point of update, not on static markup.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`<div class=\"status-card\" role=\"status\" id=\"s3-statuscard\">`",
+      "severity": 3,
+      "violation": "`role=\"status\"` is an ARIA live region meant for dynamically updated content; applying it to text that is static on page load will cause screen readers to announce it unexpectedly or inconsistently without any actual status change occurring."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\">` with a trash icon",
+      "fix": "Use a native `<button>` element, and give it a label that matches an actual action on this page (or remove the control if it's leftover/irrelevant).",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" id=\"s3-customcontrol\">`",
+      "severity": 3,
+      "violation": "This is a custom-built button (div + role + tabindex) instead of a native `<button>`, and \"Delete item\" has no clear referent on a route-updates page - it's unclear what \"item\" would be deleted."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Steps listed: \"Choose a plan\", \"Enter payment details\", \"Confirm your order\"",
+      "fix": "Remove this wizard block or replace it with content actually relevant to fare adjustments (e.g., steps for requesting a fare correction).",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "`<div class=\"wizard-steps\" id=\"s3-wizard\">`",
+      "severity": 3,
+      "violation": "This is checkout/payment wizard content, entirely unrelated to a transit \"Fare adjustments\" section about route changes and schedules."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Link text \"read the accessibility improvements list\" points to `href=\"/fares/history\"`",
+      "fix": "Change the link text to match the destination, e.g., \"read the full list of fare adjustments.\"",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "`<p id=\"s3-linkpara\">` / `<a href=\"/fares/history\" id=\"s3-link1\">`",
+      "severity": 3,
+      "violation": "The link text describes an \"accessibility improvements list\" but the destination URL and surrounding context (\"full list of upcoming adjustments\") are about fare history, not accessibility - the link text is misleading about where it goes."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Label text \"Phone number (required)\" but the input has no `required` or `aria-required` attribute",
+      "fix": "Add `required` (and/or `aria-required=\"true\"`) to the `#phone` input to match the label text.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "`<label for=\"phone\" id=\"s3-form-phone-label\">` / `<input id=\"phone\" type=\"tel\" ...>`",
+      "severity": 3,
+      "violation": "The label visually/textually marks the field as required, but the underlying input isn't actually marked required, so validation and assistive technology won't enforce or announce it as such."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`aria-invalid=\"true\"` on the promo input and a visible error message, both present in the initial markup before any user input",
+      "fix": "Set `aria-invalid=\"false\"` (or omit it) and hide the error message until actual validation fails after user input.",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">` and `<span ... id=\"s3-form-promo-error\">`",
+      "severity": 3,
+      "violation": "The field is marked invalid and displays an error message by default on page load, even though the user hasn't entered anything yet - this is incorrect and confusing initial state."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-004.html",
+    "artifact_sha256": "4febe21b95880d7b0b385588ebdc9c800b2c010b439206d51d6b790cb76d11c3",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T01:31:24Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 13,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

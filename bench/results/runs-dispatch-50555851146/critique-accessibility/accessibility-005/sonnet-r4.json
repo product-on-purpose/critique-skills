@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.4",
+      "evidence": "@media (orientation: portrait) { #main-content { display: none; } }",
+      "fix": "Remove the display: none rule, or replace the whole media query with layout-only styling that keeps #main-content's content and functionality reachable in both portrait and landscape orientation.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#head-style, <style> element, media rule hiding #main-content in portrait orientation, line 7",
+      "severity": 3,
+      "violation": "This rule hides the entire #main-content landmark, which carries every section of rider updates and the request form, whenever the viewport is in portrait orientation, and no content on the page states a reason a single orientation is essential."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.5",
+      "evidence": "<nav id=\"nav\"><a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">Accessibility</a><a href=\"/fares\" id=\"nav-link2\">Fares and passes</a></nav>",
+      "fix": "Add a second, independent way to reach this page, such as a site search form or a breadcrumb trail that does not just duplicate the primary navigation's own links.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#nav, <nav> element, line 12",
+      "severity": 3,
+      "violation": "The document offers only this primary navigation menu as a way to locate the page; there is no search form, sitemap link, or breadcrumb trail anywhere else in the page, and nothing in the page's own content marks it as one step of a linear process that would exempt it from needing a second mechanism."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.6",
+      "evidence": "<h2 id=\"s3-h\">Accessibility improvements</h2> followed by a promo banner, a \"Your changes are saved\" status card, a \"Refresh status\" button, a \"Delete item\" control, a three-step plan/payment/order wizard, and a route/email/phone/promo contact form",
+      "fix": "Retitle the heading to describe what the section actually contains, or move genuine accessibility-improvement content (such as the tactile-paving photo currently under \"Weekend service\") into the section this heading introduces.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#s3-h, <h2> heading, text \"Accessibility improvements\", line 35",
+      "severity": 3,
+      "violation": "The heading promises information about accessibility improvements, but none of the content that follows it concerns accessibility in any sense; a reader scanning headings to find accessibility-related information opens this section and finds a promo banner, a status card, a refresh button, a delete control, a payment wizard, and an unrelated contact form instead."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.5",
+      "evidence": "<input id=\"email\" type=\"email\">",
+      "fix": "Set the field's autocomplete attribute to email, or the matching standard token for this input purpose.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "#email, <input> field, input purpose email, line 64",
+      "severity": 2,
+      "violation": "This field's type, name, or id identifies the email input purpose, but it carries no autocomplete token, so the purpose is not programmatically determinable."
+    },
+    {
+      "confidence": "low",
+      "criterion": "WCAG-2.4.6",
+      "evidence": "<h2 id=\"s1-h\">Weekend service</h2> ... <img src=\"/img/platform-update.jpg\" alt=\"A newly installed tactile paving strip along the platform edge.\" id=\"s1-img1\">",
+      "fix": "Move this image into the accessibility-improvements section it actually documents, or reword the Weekend service heading or lead paragraph so it accounts for the image.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#s1-img1, <img> element, line 23",
+      "severity": 2,
+      "violation": "The \"Weekend service\" heading gives a reader scanning headings no reason to expect a photo documenting a tactile-paving platform installation, an accessibility-infrastructure topic unrelated to weekend scheduling."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.7",
+      "evidence": "<a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">Accessibility</a>",
+      "fix": "Remove outline:none, or pair it with a replacement focus style, such as a visible border or box-shadow applied on :focus.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "#nav-link1, <a> element, visible text \"Accessibility\", line 13",
+      "severity": 2,
+      "violation": "This link's own inline style removes its focus outline, and no replacement border, background, or box-shadow is declared anywhere that would still show focus once the outline is gone, so a keyboard user tabbing through the header cannot see that this link is focused."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.5.8",
+      "evidence": "<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" id=\"s3-customcontrol\" style=\"width:16px;height:16px\">",
+      "fix": "Increase the control's declared width and height to at least 24 CSS pixels, or add enough margin around it that its effective hit area reaches an equivalent size.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "#s3-customcontrol, <div role=\"button\"> control, visible label \"Delete item\", line 45",
+      "severity": 2,
+      "violation": "This pointer-operable control is declared at 16 by 16 CSS pixels, below the 24 by 24 pixel minimum, with no declared spacing from a neighbouring control, no equivalent full-size control elsewhere on the page performing the same delete function, no inline-text placement, and no stated essential-size reason."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-3.3.1",
+      "evidence": "<input id=\"promo\" type=\"text\" aria-invalid=\"true\"><span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">Enter a 6 character code using letters and numbers only.</span>",
+      "fix": "Add aria-describedby=\"s3-form-promo-error\" to the #promo input so its error text is exposed as part of the field's own accessible description.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "#promo, <input> field, line 68",
+      "severity": 2,
+      "violation": "The promo field is marked aria-invalid and an error message sits next to it in the markup, but the input carries no aria-describedby referencing #s3-form-promo-error, so the error text is not programmatically associated with the field it describes for a screen-reader user who tabs to the field directly rather than catching the live-region announcement at the moment it first appears."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T02:06:46Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 6,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 1
+  }
+}

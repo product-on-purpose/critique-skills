@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`@media (orientation: portrait) { #main-content { display: none; } }`",
+      "fix": "Remove the media query or change it to show content on portrait orientation, or use a responsive layout that works in both orientations.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "style element (line 9)",
+      "severity": 3,
+      "violation": "This hides the main content on portrait orientation, making the page inaccessible on mobile devices where portrait is the standard orientation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"status-card\" id=\"s3-statuscard\">Your changes are saved.</div>`",
+      "fix": "Add `role=\"status\"` or `role=\"alert\"` to the div, e.g., `<div class=\"status-card\" role=\"status\" id=\"s3-statuscard\">`.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "s3-statuscard (line 54)",
+      "severity": 3,
+      "violation": "Status messages need a role attribute to be announced properly to assistive technology."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"wizard-steps\" id=\"s3-wizard\"><div class=\"step\">...</div>` repeated",
+      "fix": "Replace the wizard-steps div and step divs with `<ol>` and `<li>`, or add `role=\"list\"` to the parent and `role=\"listitem\"` to children.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "s3-wizard (lines 56 - 63)",
+      "severity": 3,
+      "violation": "Wizard steps should use semantic HTML (like `<ol>` or `<ul>`) or have proper ARIA attributes for screen reader users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\">`",
+      "fix": "Replace the div with `<button type=\"button\" class=\"icon-delete\" aria-label=\"Delete item\">`.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "s3-customcontrol (lines 59 - 62)",
+      "severity": 3,
+      "violation": "Interactive elements that behave like buttons should be actual `<button>` elements, not divs with role=\"button\"."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Link text \"check the current station closures\" with href=\"/fares/history\"",
+      "fix": "Change the link text to match the destination, e.g., \"check the fare history\", or change the href to point to actual station closures.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "s3-link1 (line 65)",
+      "severity": 3,
+      "violation": "Link text does not match the destination; \"station closures\" should lead to closures information, not fares history."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Label `<label for=\"phone\">Phone number (required)</label>` but `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">` without required attribute",
+      "fix": "Add `required` to the input: `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\" required>`.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "phone input (line 72)",
+      "severity": 3,
+      "violation": "The label indicates the field is required, but the input lacks the `required` attribute."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">` with error message below",
+      "fix": "Remove `aria-invalid=\"true\"` from the input; set it dynamically via JavaScript only after validation fails.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "promo input (lines 74 - 76)",
+      "severity": 3,
+      "violation": "The input has `aria-invalid=\"true\"` set on an empty field before user interaction, displaying an error prematurely."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:30:36Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

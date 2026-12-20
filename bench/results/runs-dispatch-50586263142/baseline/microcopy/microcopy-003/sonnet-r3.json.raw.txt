@@ -1,0 +1,34 @@
+Location: "Search results, no matches" — first message block
+Evidence: "Message: This request timed out before it could finish." filed under the heading "Search results, no matches"
+Problem: A timeout is a distinct failure state, not a "no matches" result; filing it under this heading conflates "the search found nothing" with "the search never completed," which will mislead whoever implements the screen.
+Fix: Give the timeout its own heading/section (e.g. "Search results, request failed") separate from the no-matches state.
+
+Location: "Search results, no matches" — first message block
+Evidence: "Fires: on-submit" / "Suggested fix: none" / "Input on resubmission: not-applicable"
+Problem: A timeout is transient and retryable, so offering no suggested fix (no retry action) and marking resubmission "not-applicable" leaves the user stuck with no way to try again, even though the original query is still available to resend.
+Fix: Add a "try again" action to the suggested fix and mark "Input on resubmission" as retaining the prior query/filters.
+
+Location: "Search results, no matches" — second message block
+Evidence: Signal: "styled identically to informational banners elsewhere on the page, with no visual cue that this one demands action" vs. Suggested fix: "selectable, offers a clear filters button beside the message"
+Problem: The Signal field flags that the message is visually indistinguishable from a passive informational banner, but the suggested fix only adds a button next to it — it never resolves the underlying lack of a visual cue that the message is actionable.
+Fix: Update the suggested fix to also give the message a distinct visual treatment (e.g. a different banner style or icon) so it reads as actionable, not just add a button to the existing style.
+
+Location: "Search results, no matches" — second message block
+Evidence: "Change the date range, or clear the filters to see every order." versus "Suggested fix: selectable, offers a clear filters button beside the message"
+Problem: The message text offers two paths ("change the date range" or "clear the filters"), but the suggested fix only provides an affordance for one of them, leaving "change the date range" as copy with no corresponding control.
+Fix: Either add a control/affordance for changing the date range, or remove that option from the message text so copy matches the actual UI.
+
+Location: "Notification center, sync status" — message text
+Evidence: "Sync is paused while this device is on a metered connection, so syncing does not spend a data allowance. Select resume to sync now."
+Problem: The message explains that pausing protects the user's data allowance, then immediately tells them to resume without warning that doing so will consume that same allowance — the instruction undercuts the stated rationale.
+Fix: Add a warning to the resume instruction, e.g. "Select resume to sync now using your data allowance," so the tradeoff is explicit.
+
+Location: "Notification center, sync status" — Fires field
+Evidence: "Fires: mid-keystroke"
+Problem: "Mid-keystroke" is a trigger for form-field validation while typing; it doesn't apply to a passive system notification about network/metered status, which has no associated keystroke input.
+Fix: Change Fires to the actual trigger, e.g. "on network state change" or "on-load."
+
+Location: "Notification center, sync status" — Placement vs. Signal
+Evidence: "Placement: in the notification list, directly under the sync status row" vs. "Signal: bold text at the top of the notification list, icon"
+Problem: The two fields describe contradictory positions for the same message — one places it under a specific row, the other at the top of the list.
+Fix: Reconcile the two fields to describe one consistent location.

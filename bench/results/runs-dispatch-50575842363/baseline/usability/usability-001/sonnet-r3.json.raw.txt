@@ -1,0 +1,44 @@
+Location: `#workspace-overview`, intro paragraph and recent-projects list
+Evidence: "This workspace holds 3 projects, synced last week." followed by a list with only "Data Warehouse Cutover" and "Mobile App Revamp"
+Problem: The stated count of 3 projects doesn't match the 2 items shown, and the third project referenced later in the document (Design System Refresh, in project-settings) has no visible entry in this list or link tied to it.
+Fix: Either list all 3 projects here or adjust the stated count, and give each listed project a direct link into its own settings page.
+
+Location: `#workspace-overview-promo-referral`
+Evidence: "Invite 3 teammates this month to unlock the advanced reporting add-on."
+Problem: The promo references a cumulative goal ("3 teammates this month") but nothing in the document tracks progress toward it, and the invite flow only supports inviting one teammate at a time with no counter or link back to this goal.
+Fix: Add a progress indicator (e.g., "1 of 3 invited") or remove the specific count if it isn't tracked anywhere.
+
+Location: `#project-settings`, Save button
+Evidence: `<button id="project-settings-save-btn" type="submit">Save</button>` has no form action and no linked resulting state
+Problem: Saving the project name has no visible effect in the prototype — unlike Archive or Invite, there's no confirmation state reachable after this action.
+Fix: Add a confirmation page/toast state that this button leads to, matching the pattern used elsewhere (e.g., archive-confirm → project-archived).
+
+Location: `#project-settings`, duplicate button
+Evidence: `<button id="project-settings-duplicate-btn" type="button"></button>`
+Problem: The button has no visible label text, so a user can't tell what action it performs.
+Fix: Add label text such as "Duplicate project".
+
+Location: `#invite-member`
+Evidence: form with `<button id="invite-member-save-btn" type="submit">Save</button>` plus a separate `<a id="invite-member-continue-link" href="#invite-sent">Continue</a>`
+Problem: Two different controls appear to complete the same invite action (Save vs. Continue) with no explanation of how they relate, making the flow ambiguous.
+Fix: Remove the redundant Save button, or make clear that Continue is the only control that submits the invite.
+
+Location: `#invite-sent`
+Evidence: "An invite was sent to the address entered above."
+Problem: "above" refers to the email input on the previous section, which isn't present on this page — the wording only works if sections are read as one continuous scroll, not as separate screens in a flow.
+Fix: Reference the submitted address explicitly (e.g., interpolate the entered email) instead of using positional language like "above."
+
+Location: `#invite-sent`
+Evidence: Section contains only an `<h2>` and a `<p>`, no links
+Problem: This page is a dead end — there is no way to navigate back to project settings or the workspace from here.
+Fix: Add a link back to project settings or workspace overview, consistent with other terminal states like `#project-archived`.
+
+Location: `#archive-confirm`
+Evidence: "You can restore it at any time from the archived projects list."
+Problem: No "archived projects list" page, section, or link exists anywhere in the document, so this references an unreachable feature.
+Fix: Add an archived-projects-list section with a restore path, or remove the claim from the copy.
+
+Location: `#notification-settings`, Save button
+Evidence: `<button id="notification-settings-save-btn" type="submit">Save</button>` with no resulting confirmation state
+Problem: Like the project-settings Save button, this gives no feedback or navigation after saving, leaving the user unsure whether the digest frequency was updated.
+Fix: Add a confirmation state or inline success message after saving.

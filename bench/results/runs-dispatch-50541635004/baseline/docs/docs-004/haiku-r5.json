@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The endpoint_url field accepts an HTTPS URL that receives the webhook payload for each triggered alert.\"",
+      "fix": "Add clarity on required status, URL validation rules, timeout behavior, and acceptable HTTP response codes.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "endpoint_url section",
+      "severity": 3,
+      "violation": "No specification of whether this field is required, what constitutes a valid URL beyond \"HTTPS\", or what occurs if the URL is unreachable or returns an error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The signing_secret field accepts a string used to verify the payload signature on receipt.\"",
+      "fix": "Document the specific signature algorithm, expected secret format, and how to validate signatures using the secret.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "signing_secret section",
+      "severity": 3,
+      "violation": "Does not specify the algorithm used for signature verification (e.g., HMAC-SHA256), the format of the secret (hex, base64, plaintext), or how to implement verification."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The retry_policy field accepts one of none, linear, or exponential, and the default value is exponential.\"",
+      "fix": "Specify the retry intervals for each strategy (e.g., \"exponential: 1s, 2s, 4s, 8s\" and \"linear: 5s, 5s, 5s\") and the maximum number of retries attempted.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "retry_policy section",
+      "severity": 3,
+      "violation": "The terms \"linear\" and \"exponential\" are not defined with concrete intervals, maximum retry counts, or timing rules."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Document mentions \"triggered alert\" but provides no context about what system these webhooks belong to or what constitutes an alert.",
+      "fix": "Add an introduction explaining the webhook system, the conditions that trigger delivery, and the complete structure of webhook payloads and configuration.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Document scope",
+      "severity": 3,
+      "violation": "The reference lacks introductory context explaining the webhook delivery system, what triggers webhooks, and what fields make up the webhook payload."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "No mention of HTTP method, headers, or expected response format.",
+      "fix": "Document the HTTP method used for delivery, any required headers, content-type, and what response indicates successful delivery.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Missing HTTP details",
+      "severity": 3,
+      "violation": "Implementation details necessary for consuming webhooks are absent (POST vs PUT, authentication headers, content-type, expected response format)."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-004.md",
+    "artifact_sha256": "7f41536ab3c3f7bc93a3dde86b8e81cee5dab0339f2b1d472e9222a20b42d7ae",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T21:50:20Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

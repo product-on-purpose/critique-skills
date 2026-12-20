@@ -1,0 +1,69 @@
+Location: <section id="s1"> (Accessibility improvements), <p id="s1-p1">
+Evidence: "Riders may request a fare adjustment through the mobile app. Station staff can also help with the same request in person."
+Problem: This paragraph is about fare adjustments, not accessibility, and is a near-duplicate of the "Weekend service" paragraph (s2-p1) — content appears copy-pasted into the wrong section.
+Fix: Replace with content actually describing accessibility improvements, or move this paragraph to a fares-related section and remove the duplicate.
+
+Location: <section id="s1">, <p id="s1-p2">
+Evidence: "Passengers can check real time arrivals by calling rider services. Updates post to the schedule page within one business day."
+Problem: Unrelated to the "Accessibility improvements" heading, and internally inconsistent — "real time arrivals" contradicts "within one business day." It's also a near-duplicate of the status card text in s3 (s3-statuscard).
+Fix: Replace with accessibility-specific content, and separate the real-time-arrivals claim from the one-business-day update claim since they describe different things.
+
+Location: <section id="s1">, <img id="s1-img1">
+Evidence: alt="Crews repainting the accessible parking spaces near the station entrance."
+Problem: Nothing in the surrounding section text references this image or explains what it illustrates; it's an orphaned image whose topic doesn't connect to either paragraph above it.
+Fix: Add a caption or body text that introduces/explains the image, or move the image next to relevant accessibility content.
+
+Location: <section id="s2"> (Weekend service), <p id="s2-p1">
+Evidence: "Passengers may request a fare adjustment through the mobile app. Station staff can also help with the same request in person."
+Problem: Identical boilerplate to s1-p1 (just "Riders"→"Passengers"), unrelated to "Weekend service," indicating a copy-paste error rather than real weekend-service content.
+Fix: Write weekend-service-specific content or remove this paragraph.
+
+Location: <section id="s2">, <table id="s2-table1">
+Evidence: `<table id="s2-table1"><tr><th scope="col">Zone</th><th scope="col">Status</th></tr>...`
+Problem: The table has no `<caption>`, so screen reader users get no accessible description of what the table represents.
+Fix: Add a `<caption>` such as "Weekend service status by zone."
+
+Location: <section id="s3"> (Schedule changes), <p id="s3-p1">
+Evidence: "Local residents should review the updated schedule through the mobile app. Station staff can also help with the same request in person."
+Problem: "the same request" has no antecedent — the sentence talks about reviewing a schedule, not making a request, revealing a leftover copy-pasted fragment from the fare-adjustment boilerplate.
+Fix: Remove the dangling "same request" sentence or rewrite it to actually refer to schedule review assistance.
+
+Location: <section id="s3">, <p id="s3-p2">
+Evidence: "Passengers should review the updated schedule through the mobile app. The change takes effect on the following service day."
+Problem: Redundant with the immediately preceding s3-p1, which already instructs readers to review the updated schedule via the mobile app.
+Fix: Merge the two paragraphs into one, keeping only the non-redundant details (who should check, and the effective-date rule).
+
+Location: <section id="s3">, <div id="s3-statuscard">
+Evidence: "Local residents can check real time arrivals by calling rider services. Updates post to the schedule page within one business day."
+Problem: Near-duplicate of s1-p2 (subject swapped "Passengers"→"Local residents") and repeats the same internal inconsistency between "real time" and "within one business day," now placed in the unrelated "Schedule changes" section.
+Fix: De-duplicate this content across sections and resolve the real-time-vs-one-day contradiction.
+
+Location: <section id="s3">, <div id="s3-customcontrol">
+Evidence: `<div class="icon-delete" id="s3-customcontrol"><img src="/img/trash-icon.svg" alt=""></div>`
+Problem: This appears to be an interactive delete control implemented as a non-interactive `<div>` with a decorative (empty-alt) icon, giving it no accessible name, no keyboard focusability, and no role — it's invisible to assistive tech and keyboard users.
+Fix: Use a `<button>` element with a descriptive `aria-label` (e.g., "Delete") instead of a bare `<div>`/`<img alt="">`.
+
+Location: <section id="s3">, <div id="s3-wizard">
+Evidence: DOM order is `s3-step3` ("Confirm your order", order:3), `s3-step2` ("Enter payment details", order:2), `s3-step1` ("Choose a plan", order:1)
+Problem: The CSS `order` property visually reorders the steps to 1→2→3, but the underlying DOM/reading order is 3→2→1, so screen reader and keyboard tab order present the steps in reverse of what sighted users see (WCAG 1.3.2 Meaningful Sequence violation).
+Fix: Reorder the markup to match the intended reading sequence (step1, step2, step3) instead of relying on CSS `order` to fix visual order.
+
+Location: <section id="s3">, <p id="s3-linkpara">
+Evidence: `<a href="/fares/history" id="s3-link1">read the accessibility improvements list</a>` inside "For the full list of upcoming adjustments, ..."
+Problem: The link text says "accessibility improvements list" but the surrounding sentence is about schedule adjustments and the href points to "/fares/history" — the link text doesn't match its destination or context.
+Fix: Change the link text to describe the actual target, e.g., "read the list of upcoming schedule adjustments," and verify the href is correct.
+
+Location: <section id="s3">, <form id="s3-form">, label id="s3-form-phone-label"
+Evidence: `<label for="phone" id="s3-form-phone-label" style="color:#cc0000">Phone number</label>`
+Problem: The label is distinguished only by color (red) with no text or icon indicating why (e.g., required/invalid), violating WCAG 1.4.1 (use of color) for users who can't perceive color differences.
+Fix: Add a text or symbol indicator (e.g., "Phone number (required)") in addition to or instead of the color styling.
+
+Location: <section id="s3">, <form id="s3-form">, input#promo and span#s3-form-promo-error
+Evidence: `<input id="promo" type="text" aria-invalid="true"><span class="error-text" aria-live="polite" id="s3-form-promo-error">Error.</span>`
+Problem: The error text "Error." is not descriptive of what's wrong, and the input has no `aria-describedby="s3-form-promo-error"` to programmatically associate the error message with the field, so screen reader users may never hear it.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the input and replace "Error." with a specific message (e.g., "Promo code is not valid").
+
+Location: <section id="s3">, <form id="s3-form">, button#s3-form-submit
+Evidence: `<button type="submit" class="btn-primary" id="s3-form-submit" aria-label="Send form now">Submit</button>`
+Problem: The accessible name ("Send form now") does not contain the visible label text ("Submit"), violating WCAG 2.5.3 Label in Name and breaking speech-input users who say "click Submit."
+Fix: Remove the `aria-label` (visible text "Submit" is already a sufficient accessible name) or change it to include the visible text, e.g., `aria-label="Submit form"`.

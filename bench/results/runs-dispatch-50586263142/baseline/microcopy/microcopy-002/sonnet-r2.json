@@ -1,0 +1,149 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Placement: directly below the shipping address block\" vs \"Signal: bold text set above the address block at a larger size than its labels, icon\"",
+      "fix": "Make Placement and Signal agree on one position for this message.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Checkout form, shipping address > second entry (Error code: 502 message)",
+      "severity": 3,
+      "violation": "Placement states the message appears below the address block while the signal description places the bold text above the block, contradicting each other about where the message actually sits."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Message: Please correct the highlighted field. Error code: 502.\" / \"Predictable mistake: yes\"",
+      "fix": "Reclassify this as not a predictable mistake and rewrite the message to identify the specific field and an actionable recovery step instead of a raw error code.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Checkout form, shipping address > second entry (Error code: 502 message)",
+      "severity": 3,
+      "violation": "A 502 is a server/gateway failure, not something caused by a predictable user input mistake, so marking it \"predictable mistake: yes\" misclassifies a backend error; the message is also too generic to tell the user which field to fix."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: described, names the one available alternative but requires the reader to enter it by hand\"",
+      "fix": "Either revise the message to name a concrete alternative, or correct the suggested-fix description to state that no alternative is offered.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "File upload, receipts > first entry (10 MB limit message)",
+      "severity": 3,
+      "violation": "The message (\"Reduce the file size and upload it again\") never names any alternative, and \"requires the reader to enter it by hand\" implies a typed value or field that doesn't exist for a file-size error, so this description doesn't match the message or scenario."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: selectable, offers a convert and retry action in place of the message\" vs \"Change this file to one of those formats and upload it again, or select a different receipt.\"",
+      "fix": "Either implement the convert-and-retry control and drop the instructional text, or correct the suggested-fix field to reflect that the message is text-only.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "File upload, receipts > second entry (PDF/PNG format message)",
+      "severity": 3,
+      "violation": "The suggested-fix field claims a selectable \"convert and retry\" action replaces the message, but the message is plain instructional text with no such action present."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "first entry \"Fires: after-field-complete\" vs second entry \"Fires: on-submit\"",
+      "fix": "Fire both checks at the same point, immediately after file selection, rather than deferring the format check to on-submit.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "File upload, receipts (both entries)",
+      "severity": 3,
+      "violation": "Both file size and file format are knowable immediately upon file selection, yet the format check is deferred until submission while the size check fires right after selection, inconsistently delaying feedback that could be given at the same moment."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Placement: at the top of a long form, requiring the reader to scroll up to see it, though the field itself stays visible on the page\"",
+      "fix": "Move the message to directly below (or above) the password field itself.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Password reset, new password > first entry (8-character message)",
+      "severity": 3,
+      "violation": "Placing the error far from the field it describes forces the reader to scroll away from the very field they need to fix, breaking the adjacency other entries in this document rely on."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Container: toast\" vs \"Placement: in a dialog centered on the password reset step, over the new password field it blocks\"",
+      "fix": "Set Container to \"dialog\" (or \"modal\") to match the described blocking, centered presentation.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Password reset, new password > second entry (expired link message)",
+      "severity": 3,
+      "violation": "A toast is a transient, non-blocking notification, but the described behavior is a centered, blocking modal dialog, so the container type contradicts the described presentation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: on-focus\"",
+      "fix": "Trigger this message on page load / step entry instead of on-focus.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Password reset, new password > second entry (expired link message)",
+      "severity": 3,
+      "violation": "Link expiration is already known before any user interaction, so waiting for the user to focus the field before showing the error needlessly delays discovery of a condition that could be surfaced immediately."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Message: The last changes were not saved and cannot be recovered.\" / \"Predictable mistake: yes\"",
+      "fix": "Reclassify this message as not a predictable mistake.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Account settings, username (unsaved changes message)",
+      "severity": 3,
+      "violation": "Irrecoverable data loss is a system failure, not a predictable mistake the user made, so this classification is inconsistent with the nature of the event (mirroring the 502 misclassification above)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: on-blur\"",
+      "fix": "Trigger this message when the save failure actually occurs (e.g., after a failed save attempt), not on field blur.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "Account settings, username (unsaved changes message)",
+      "severity": 3,
+      "violation": "Losing previously saved, unrecoverable changes has no logical connection to the user blurring the username field, so this trigger doesn't match the event being reported."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Signal: bold text set larger than the field label, icon\" - identical to the signal used for the 30-character limit message in the checkout section",
+      "fix": "Escalate the presentation (e.g., a blocking dialog) to match the severity of permanent, unrecoverable data loss.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "Account settings, username (unsaved changes message)",
+      "severity": 3,
+      "violation": "An irrecoverable data-loss event is given the same low-key inline treatment as a minor validation error, under-representing its severity."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-002.md",
+    "artifact_sha256": "7cb1b1d826480c691801e8371cfc3581fb30860d7865c406f1b3cae8e8d69b26",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:13:20Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 11,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

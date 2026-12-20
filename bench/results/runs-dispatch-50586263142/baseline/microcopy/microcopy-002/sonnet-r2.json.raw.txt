@@ -1,0 +1,54 @@
+Location: Checkout form, shipping address > second entry (Error code: 502 message)
+Evidence: "Placement: directly below the shipping address block" vs "Signal: bold text set above the address block at a larger size than its labels, icon"
+Problem: Placement states the message appears below the address block while the signal description places the bold text above the block, contradicting each other about where the message actually sits.
+Fix: Make Placement and Signal agree on one position for this message.
+
+Location: Checkout form, shipping address > second entry (Error code: 502 message)
+Evidence: "Message: Please correct the highlighted field. Error code: 502." / "Predictable mistake: yes"
+Problem: A 502 is a server/gateway failure, not something caused by a predictable user input mistake, so marking it "predictable mistake: yes" misclassifies a backend error; the message is also too generic to tell the user which field to fix.
+Fix: Reclassify this as not a predictable mistake and rewrite the message to identify the specific field and an actionable recovery step instead of a raw error code.
+
+Location: File upload, receipts > first entry (10 MB limit message)
+Evidence: "Suggested fix: described, names the one available alternative but requires the reader to enter it by hand"
+Problem: The message ("Reduce the file size and upload it again") never names any alternative, and "requires the reader to enter it by hand" implies a typed value or field that doesn't exist for a file-size error, so this description doesn't match the message or scenario.
+Fix: Either revise the message to name a concrete alternative, or correct the suggested-fix description to state that no alternative is offered.
+
+Location: File upload, receipts > second entry (PDF/PNG format message)
+Evidence: "Suggested fix: selectable, offers a convert and retry action in place of the message" vs "Change this file to one of those formats and upload it again, or select a different receipt."
+Problem: The suggested-fix field claims a selectable "convert and retry" action replaces the message, but the message is plain instructional text with no such action present.
+Fix: Either implement the convert-and-retry control and drop the instructional text, or correct the suggested-fix field to reflect that the message is text-only.
+
+Location: File upload, receipts (both entries)
+Evidence: first entry "Fires: after-field-complete" vs second entry "Fires: on-submit"
+Problem: Both file size and file format are knowable immediately upon file selection, yet the format check is deferred until submission while the size check fires right after selection, inconsistently delaying feedback that could be given at the same moment.
+Fix: Fire both checks at the same point, immediately after file selection, rather than deferring the format check to on-submit.
+
+Location: Password reset, new password > first entry (8-character message)
+Evidence: "Placement: at the top of a long form, requiring the reader to scroll up to see it, though the field itself stays visible on the page"
+Problem: Placing the error far from the field it describes forces the reader to scroll away from the very field they need to fix, breaking the adjacency other entries in this document rely on.
+Fix: Move the message to directly below (or above) the password field itself.
+
+Location: Password reset, new password > second entry (expired link message)
+Evidence: "Container: toast" vs "Placement: in a dialog centered on the password reset step, over the new password field it blocks"
+Problem: A toast is a transient, non-blocking notification, but the described behavior is a centered, blocking modal dialog, so the container type contradicts the described presentation.
+Fix: Set Container to "dialog" (or "modal") to match the described blocking, centered presentation.
+
+Location: Password reset, new password > second entry (expired link message)
+Evidence: "Fires: on-focus"
+Problem: Link expiration is already known before any user interaction, so waiting for the user to focus the field before showing the error needlessly delays discovery of a condition that could be surfaced immediately.
+Fix: Trigger this message on page load / step entry instead of on-focus.
+
+Location: Account settings, username (unsaved changes message)
+Evidence: "Message: The last changes were not saved and cannot be recovered." / "Predictable mistake: yes"
+Problem: Irrecoverable data loss is a system failure, not a predictable mistake the user made, so this classification is inconsistent with the nature of the event (mirroring the 502 misclassification above).
+Fix: Reclassify this message as not a predictable mistake.
+
+Location: Account settings, username (unsaved changes message)
+Evidence: "Fires: on-blur"
+Problem: Losing previously saved, unrecoverable changes has no logical connection to the user blurring the username field, so this trigger doesn't match the event being reported.
+Fix: Trigger this message when the save failure actually occurs (e.g., after a failed save attempt), not on field blur.
+
+Location: Account settings, username (unsaved changes message)
+Evidence: "Signal: bold text set larger than the field label, icon" — identical to the signal used for the 30-character limit message in the checkout section
+Problem: An irrecoverable data-loss event is given the same low-key inline treatment as a minor validation error, under-representing its severity.
+Fix: Escalate the presentation (e.g., a blocking dialog) to match the severity of permanent, unrecoverable data loss.

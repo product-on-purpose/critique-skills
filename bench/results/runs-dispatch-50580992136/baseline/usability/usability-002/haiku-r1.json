@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 5 projects\" but the list contains only 4 items",
+      "fix": "Add a fifth project to the list or change the count to 4",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "workspace-overview section, `<p>` tag and `<ul>` list",
+      "severity": 3,
+      "violation": "The stated count does not match the actual list of projects"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a id=\"project-settings-archive-link\" href=\"#project-archived\">Archive project</a>` links directly to the archived state, while an `#archive-confirm` section exists but is not referenced",
+      "fix": "Change the href to `#archive-confirm` so the confirmation page displays before archiving",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "project-settings section, archive link",
+      "severity": 3,
+      "violation": "The archive action skips the confirmation step and goes directly to the success state"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>` is empty with no visible content",
+      "fix": "Add visible text content, such as `<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\">Duplicate</button>`",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "project-settings section, duplicate button",
+      "severity": 3,
+      "violation": "The button has no visible text for sighted users, only an aria-label for screen readers"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form>` without `method` or `action` attributes",
+      "fix": "Add `method` and `action` attributes to each form, for example `<form method=\"post\" action=\"/api/save-settings\">`",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "All form elements (project-settings, invite-member, notification-settings)",
+      "severity": 3,
+      "violation": "Forms lack the method and action attributes needed to specify submission behavior"
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-002.html",
+    "artifact_sha256": "2fce17d6fd41a6114edd843e45c8025be3cd45b75306d739e7fa283c922ebbf6",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T04:44:30Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

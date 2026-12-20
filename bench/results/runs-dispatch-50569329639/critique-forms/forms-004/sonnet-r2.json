@@ -1,0 +1,100 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<label id=\"website-label\" for=\"website-input\">Company website</label><input id=\"website-input\" name=\"website\" type=\"url\" required> on a consumer sign-up form whose heading is \"Set up your account\" and whose task, named by the submit button \"Create account\", is to create a personal account.",
+      "fix": "Remove the required Company website field, or make it optional and relevant only to a business-account path that the form does not otherwise offer.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#website-input, <input> field, label 'Company website', line 36",
+      "rubric_source": "bundled",
+      "severity": 3,
+      "violation": "Creating a personal account does not need a company website, and the field is required with type=url, so a person with no company or website cannot satisfy it with a value the browser's URL validation will accept, which FORMS-FIELD-NECESSITY rules out as a field the task cannot use."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button> sits beside <button id=\"submit-btn\" type=\"submit\">Create account</button>, which carries no style attribute at all.",
+      "fix": "Remove the explicit padding and font-size styling from #viewdetails-btn (or style it as a plain text link or outline button), and give #submit-btn a filled, prominent style, so the primary action is clearly the most prominent control in the form.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> element, text \"View details\", line 73",
+      "rubric_source": "bundled",
+      "severity": 2,
+      "violation": "The secondary action (View details) is styled with explicit padding and font size, while the primary action (Create account, the form's one submit control) has no declared styling to make it the most prominent control, so the secondary action is at least as visually prominent as the primary rather than visibly lesser."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<label id=\"acctnum-label\" for=\"acctnum-input\">Account number</label><input id=\"acctnum-input\" name=\"account_number\" type=\"text\" inputmode=\"numeric\" required>, the same required-but-not-yet-existing problem as the membership number field, on the same account-creation form.",
+      "fix": "Remove the required Membership number field from account creation, or, if it identifies an existing loyalty member, make it optional and explain in nearby text that it is only for linking an existing membership.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#acctnum-input, <input> field, label 'Account number', line 45",
+      "rubric_source": "bundled",
+      "severity": 2,
+      "violation": "The task named by the form, creating an account, cannot use an existing membership number when no prior relationship or membership is established elsewhere in the form, so requiring it asks for an answer the stated task does not need."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<label id=\"contacttime-label\" for=\"contacttime-input\" style=\"display:block\">Preferred contact time</label><input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required> is required to create an account.",
+      "fix": "Remove the required Preferred contact time field from account creation, or move it to the account's profile settings as an optional preference.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#contacttime-input, <input> field, label 'Preferred contact time', line 71",
+      "rubric_source": "bundled",
+      "severity": 2,
+      "violation": "A preferred-contact-time preference is not needed to create an account and could be asked later, if and when the person is actually contacted, which FORMS-FIELD-NECESSITY rules out as an answer that could wait until after the task is done."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<label id=\"legalname-label\" for=\"legalname-input\">Your name</label><input id=\"legalname-input\" name=\"legal_name\" type=\"text\" autocomplete=\"name\" required> appears after <label id=\"name-label\" for=\"name-input\">Full name</label><input id=\"name-input\" name=\"full_name\" type=\"text\" autocomplete=\"name\" required>, earlier in the same form.",
+      "fix": "Remove #legalname-input and its row, and use the single 'Full name' field (#name-input) everywhere the form or the account record needs the person's name.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#legalname-input, <input> field, label 'Your name', line 62",
+      "rubric_source": "bundled",
+      "severity": 2,
+      "violation": "The form already asked for the person's name in the required 'Full name' field, then asks again, also as required, in a separately labelled 'Your name' field, which FORMS-FIELD-NECESSITY rules out as asking again for something the form already asked."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<label id=\"member-label\" for=\"member-input\">Membership number (8 digits)</label><input id=\"member-input\" name=\"membership_number\" type=\"text\" inputmode=\"numeric\" placeholder=\"Must be 8 digits\" required> appears on a form whose task is to create a new account, with no indication anywhere in the form of how a person would already hold a membership number before the account exists.",
+      "fix": "Remove the required Membership number field from account creation, or, if it identifies an existing loyalty member, make it optional and explain in nearby text that it is only for linking an existing membership.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "#member-input, <input> field, label 'Membership number (8 digits)', line 41",
+      "rubric_source": "bundled",
+      "severity": 2,
+      "violation": "The task named by the form, creating an account, cannot use an existing membership number when no prior relationship or membership is established elsewhere in the form, so requiring it asks for an answer the stated task does not need."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:05:49Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 8,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 3
+  }
+}

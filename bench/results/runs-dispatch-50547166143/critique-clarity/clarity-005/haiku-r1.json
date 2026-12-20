@@ -1,0 +1,84 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-AUDIENCE",
+      "evidence": "Required Documentation section: 'The manager approves items pursuant to internal discretion, notwithstanding the standard review checklist. Additionally, employees must retain receipts for one year after the purchase date.' Approval Timeline section: 'The manager reviews the request within two business days... The requester gets an automatic reminder after three days.'",
+      "fix": "Separate employee-facing content from internal-process content. Create distinct sections for employee instructions and administrative procedures, or clearly label which audience each paragraph addresses.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Required Documentation, Approval Timeline, Reimbursement Amounts, Review Responsibility sections",
+      "severity": 2,
+      "violation": "Multiple sections address both employee readers and internal team members (manager, benefits team, finance office) within the same paragraphs without signaling which instructions apply to whom. An employee reader has to work through descriptions of what managers and finance teams do to extract what they themselves must do."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-CONSISTENT-TERMS",
+      "evidence": "Line 11: 'The stipend covers one claim per employee per benefit year.' Line 19: 'Employees start a stipend request in the benefits portal.' Line 51: 'You record the stipend item on the request form. Finance reconciles the stipend item against the request log each month. Payroll releases the stipend item amount after that monthly review.' Line 73: 'The finance liaison updates the reimbursement log'",
+      "fix": "Choose one primary term for the artifact being submitted (e.g., 'request') and use it consistently throughout. Define any secondary terms as synonyms on first use.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Throughout document",
+      "severity": 2,
+      "violation": "The document uses 'claim', 'request', 'stipend request', 'stipend item', and 'reimbursement' interchangeably for what appears to be the same concept. A reader cannot tell whether these terms name the same thing or distinct steps in a process, forcing checking against later context."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-HEADINGS",
+      "evidence": "heading: Overview",
+      "fix": "Replace the heading with text specific enough to be found by scanning.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "the Overview heading",
+      "severity": 2,
+      "violation": "The heading text matches the fixed list of non-specific heading labels, so a reader scanning headings cannot tell whether the section applies to them."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-JARGON",
+      "evidence": "The manager approves items pursuant to internal discretion, notwithstanding the standard review checklist.",
+      "fix": "Replace the jargon term with a plain equivalent, or define it at first use.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "Required Documentation, paragraph 1",
+      "severity": 2,
+      "violation": "The sentence uses a legal or foreign-language jargon term from the fixed list with no plain-language definition in the same or the following sentence."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-ORGANIZE",
+      "evidence": "Request Steps section (line 55-57): 'Completing the request begins with confirming eligibility, and uploading the receipt.' This section appears after Reimbursement Amounts (line 37), Restrictions and Exceptions (line 43), and Terminology Notes (line 49), but describes essential first steps a reader needs before applying.",
+      "fix": "Move the Request Steps section into or immediately after the How to Apply section so readers understand the required steps before attempting to follow other procedures.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Request Steps section appears at line 55",
+      "severity": 2,
+      "violation": "A section stating the fundamental steps required to complete the request (confirming eligibility and uploading receipt) appears late in the document, after sections describing payment amounts and restrictions. A reader must read through most of the document before learning what the basic steps actually are."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/clarity/clarity-005.md",
+    "artifact_sha256": "d485c68a9281bf40b7a93734fe2478b3e19d4665a4e6ebe66d0ba088c44c744e",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "PLAIN",
+      "WILLIAMS"
+    ],
+    "skill": "critique-clarity",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-19T23:18:32Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 7,
+      "3": 0,
+      "4": 0
+    },
+    "gate": "pass",
+    "severity_3_threshold": 0,
+    "suppressed_count": 2
+  }
+}

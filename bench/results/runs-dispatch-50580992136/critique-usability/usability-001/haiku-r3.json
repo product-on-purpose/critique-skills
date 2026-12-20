@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-DEADEND",
+      "evidence": "the \"invite-sent\" section defines 0 controls whose target names another defined state (1 incoming link from elsewhere in the artifact).",
+      "fix": "Add a control inside the \"invite-sent\" section whose target is another state the artifact defines, for example a back, cancel, or continue control.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "the \"invite-sent\" section",
+      "severity": 3,
+      "violation": "This state offers no control whose target names another state the artifact defines, so a user who reaches it has no path to leave it within the artifact."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "project-archived section says 'You can restore it at any time from the archived projects list' but no screen defining this list exists in the artifact.",
+      "fix": "Either show the archived projects list as a reachable screen in the workspace-overview or another defined section, with a restore control visible, or remove the claim about restoration if it is not part of this design.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the \"project-archived\" section",
+      "severity": 3,
+      "violation": "The artifact states that an archived project 'can be restored...from the archived projects list', but that archived projects list and restoration path are never shown or defined anywhere in the artifact, so the user has no visible way to execute the described reversal."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "The button's target is not specified; no form submission state or success message is defined in the artifact.",
+      "fix": "Specify what the user sees while the save is processing and after it completes (success message, error handling, or confirmation).",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "This save operation has no specified success, failure, or loading feedback, so the user cannot tell whether the save succeeded or failed."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "The button's target is not specified; no form submission state or success message is defined in the artifact.",
+      "fix": "Specify what the user sees while the save is processing (loading state) and after it completes (success message or confirmation that the form is saved).",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "This save operation has no specified success, failure, or loading feedback, so the user cannot tell whether the save succeeded or failed."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H6-LABELED",
+      "evidence": "<button> with no text content and no accessible-name attribute",
+      "fix": "Add visible text to this control, or an aria-label attribute naming what it does.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-duplicate-btn\" button",
+      "severity": 2,
+      "violation": "This control has neither visible text nor an accessible-name attribute, so nothing on screen names what the control does."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "The invite-sent section says 'An invite was sent to the address entered above. It expires in 5 days if not accepted.' but the email address value is not repeated on this screen.",
+      "fix": "Display the email address on the invite-sent confirmation screen so the user can verify that the correct address was invited without navigating back.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "the \"invite-sent\" section",
+      "severity": 2,
+      "violation": "This confirmation references information ('the address entered above') from a previous screen but does not display that information, so the user must remember or navigate back to verify what was sent."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H8",
+      "evidence": "workspace-overview-promo-referral div appears in document order alongside workspace-overview-recent (project list), suggesting they would appear as competing elements on the page.",
+      "fix": "Move the referral promotion to the sidebar, footer, or a less prominent area of the workspace overview, or conditionally show it only after the user has viewed their projects.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "the \"workspace-overview\" section",
+      "severity": 2,
+      "violation": "The workspace-overview mixes the referral promotion ('Invite 3 teammates this month to unlock the advanced reporting add-on') with the primary project list in the same section, potentially competing for the user's attention and obscuring the main task of viewing projects."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-001.html",
+    "artifact_sha256": "c05697abd728a7e12a024d9a66262daeab848086127c7feea4823812a595a2e6",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:35:41Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

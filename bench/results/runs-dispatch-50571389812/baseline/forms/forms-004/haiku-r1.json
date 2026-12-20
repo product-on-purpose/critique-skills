@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"name-input\" name=\"full_name\"...>` and `<input id=\"legalname-input\" name=\"legal_name\"...>`",
+      "fix": "Remove one of the duplicate name fields, or clarify the specific purpose of each if both are intentionally different.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "\"Full name\" (row-name) and \"Your name\" (row-legalname)",
+      "severity": 3,
+      "violation": "The form asks for the user's name twice with different field names, creating confusion and redundancy."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` and label text \"(8 digits)\" but `type=\"text\" inputmode=\"numeric\"` with no maxlength or pattern",
+      "fix": "Add `maxlength=\"8\" pattern=\"\\d{8}\"` to enforce the 8-digit format requirement.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Membership number input (row-member)",
+      "severity": 3,
+      "violation": "The field requires 8 digits according to its label and placeholder, but has no validation to enforce this constraint."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Change to `type=\"time\"` to provide native time selection.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Preferred contact time input (row-contacttime)",
+      "severity": 3,
+      "violation": "Using type=\"text\" for a time field does not provide proper time input functionality or format validation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Overnight</option>` and `<option>Next-day</option>`",
+      "fix": "Remove one option or clarify the distinction between them in the option labels.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Shipping speed select options (row-shipspeed)",
+      "severity": 3,
+      "violation": "Both options refer to essentially the same delivery timeframe, creating user confusion."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"font-size:16px\"` and `style=\"display:block\"` respectively",
+      "fix": "Remove inline styles and define all form styling in a CSS file for consistency and maintainability.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Organization name input (row-org) and contact time label (row-contacttime)",
+      "severity": 3,
+      "violation": "Inline styles appear on only these two elements while all other form elements have no inline styles, indicating inconsistent or ad-hoc modifications."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Standard</option>`, `<option>Express</option>`, etc. with no value attributes",
+      "fix": "Add value attributes to each option, e.g., `<option value=\"standard\">Standard</option>`.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Shipping speed select options (row-shipspeed)",
+      "severity": 3,
+      "violation": "Select options lack explicit value attributes, so the submitted values will be the display text, making the form fragile if display text changes."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:16:49Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 6,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

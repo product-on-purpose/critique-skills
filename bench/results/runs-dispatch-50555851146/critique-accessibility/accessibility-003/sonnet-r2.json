@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-1.3.2",
+      "evidence": "DOM order is id=\"s3-step3\" style=\"order:3\" (Confirm your order), then id=\"s3-step2\" style=\"order:2\" (Enter payment details), then id=\"s3-step1\" style=\"order:1\" (Choose a plan).",
+      "fix": "Reorder the three div.step elements in the DOM to match the intended sequence (Choose a plan, then Enter payment details, then Confirm your order), and use the CSS order property only for additional visual presentation on top of that, never as the sole carrier of the sequence.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#s3-wizard, <div class=\"wizard-steps\"> containing #s3-step3, #s3-step2, #s3-step1, lines 47 to 57",
+      "severity": 3,
+      "violation": "WCAG-1.3.2 requires a meaningful sequence to survive in the underlying order. The three step divs encode the intended reading sequence only through the CSS order property (1, 2, 3), while the DOM itself places them in the reverse sequence (3, 2, 1), so a reader who receives the content linearized, such as a screen reader or any context where the order property does not apply, is told to confirm the order before being told what plan is being chosen or what payment is being entered."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.5",
+      "evidence": "<nav id=\"nav\"><a href=\"/plan\" id=\"nav-link1\">Plan a trip</a><a href=\"/alerts\" id=\"nav-link2\">Service alerts</a></nav> is the only wayfinding mechanism in the document; #footer carries only \"Privacy policy\" and \"Terms of service\" links, and no search form, sitemap link, or breadcrumb trail appears anywhere.",
+      "fix": "Add a second independent mechanism for finding this page, such as a site search form or a breadcrumb trail, so a reader who lands on this page directly has more than one way to find related pages.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#nav, <nav> landmark, lines 11 to 14",
+      "severity": 3,
+      "violation": "WCAG-2.4.5 requires at least two independent mechanisms for locating this page within its site, unless the page is one step of a linear process. This page (\"Rider service updates\") is a standalone content page with exactly one mechanism, the primary navigation menu, and no second independent path."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-3.3.1",
+      "evidence": "<input id=\"promo\" type=\"text\" aria-invalid=\"true\"> is paired with <span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">Error.</span>",
+      "fix": "Replace \"Error.\" with text naming the field and the specific problem, for example \"Promo code is not recognized. Check the code and try again.\", and associate it with the input via aria-describedby.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#s3-form-promo-error, <span class=\"error-text\"> for #promo, line 68",
+      "severity": 3,
+      "violation": "WCAG-3.3.1 requires the error text accompanying an invalid field to identify the item and describe what is wrong with it. \"Error.\" names neither the field nor the nature of the problem, so a reader who triggers this validation state learns only that something failed, with nothing to act on."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-4.1.2",
+      "evidence": "<div class=\"icon-delete\" id=\"s3-customcontrol\"><img src=\"/img/trash-icon.svg\" alt=\"\"></div> carries no role, no tabindex, and no accessible name; its only content is an image with an empty alt attribute.",
+      "fix": "Replace the div with a native <button> element carrying an accessible name describing the action, for example aria-label=\"Delete\", or add role=\"button\", tabindex=\"0\", a keyboard handler, and an accessible name to the existing div.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#s3-customcontrol, <div class=\"icon-delete\"> control, line 44",
+      "severity": 3,
+      "violation": "WCAG-4.1.2 requires a custom interactive component to expose a programmatically determinable role and name. This div, styled and imaged as a delete control, exposes neither, and offers no keyboard handler, so assistive technology cannot detect that a control exists here, let alone what activating it does."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-1.4.1",
+      "evidence": "<label for=\"phone\" id=\"s3-form-phone-label\" style=\"color:#cc0000\">Phone number</label>, the only label in the form carrying an inline color style; the sibling labels #s3-form-topic-label, #s3-form-email-label, and #s3-form-promo-label carry none.",
+      "fix": "Add a visible text cue (for example, a word such as \"required\" or an explanation) alongside the label, or remove the color styling if it is not meant to signal anything, so the distinction does not depend on color perception.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#s3-form-phone-label, <label> for #phone, line 64",
+      "severity": 2,
+      "violation": "WCAG-1.4.1 requires that any distinction a color conveys also be carried by a non-color signal. This label is singled out from its siblings by color alone, with no accompanying text, asterisk, or icon stating why, so a reader who cannot perceive that color cannot tell the field apart from the others or know what the distinction means."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.6",
+      "evidence": "<h2 id=\"s1-h\">Accessibility improvements</h2> is followed by #s1-p1 (\"Riders may request a fare adjustment through the mobile app...\") and #s1-p2 (\"Passengers can check real time arrivals by calling rider services...\"), neither of which concerns accessibility.",
+      "fix": "Rename the heading to describe what the section actually covers, for example \"Fare adjustments and real-time arrivals\", or move genuine accessibility-improvement content into this section so the heading matches it.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "#s1-h, <h2> heading, line 19",
+      "severity": 2,
+      "violation": "WCAG-2.4.6 requires a heading's wording to predict the content that follows it. \"Accessibility improvements\" misdescribes this section, whose actual content is a fare-adjustment process and a real-time arrivals line, so a reader scanning headings for accessibility information is misdirected into this section and still finds none there."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.5.3",
+      "evidence": "visible text 'Submit', accessible name 'Send form now'",
+      "fix": "Include the visible label text at the start of the aria-label value, or remove the aria-label and rely on the visible text.",
+      "id": "F-007",
+      "lane": "scripted",
+      "location": "#s3-form-submit, <button> control, visible label 'Submit', line 69",
+      "severity": 2,
+      "violation": "The control's visible text does not appear within its accessible name, so a voice-control user naming the visible label cannot activate it."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-003.html",
+    "artifact_sha256": "7ad3072277b31cd7db1dfee70f10f145cbd05c22e1b19371b3c74e700fa2323c",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T01:02:23Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

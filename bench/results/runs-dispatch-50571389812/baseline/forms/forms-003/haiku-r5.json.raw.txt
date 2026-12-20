@@ -1,0 +1,39 @@
+Location: `<form id="form">` opening tag
+Evidence: Form element lacks both action and method attributes
+Problem: The form has no action attribute, so submitting it will reload the current page. It should specify where to send the data via POST or GET.
+Fix: Add `action="/api/signup"` (or appropriate endpoint) and `method="POST"` to the form tag.
+
+Location: Inside `<div id="row-phone">`, line 32
+Evidence: `<p>Thanks for signing up.</p>` appears between the phone input and the next form row
+Problem: A success message appears in the middle of an active form, suggesting the form has already been submitted when the user is still filling it out.
+Fix: Remove this paragraph; it should only appear on a separate confirmation page after successful submission.
+
+Location: `<select id="shipspeed-select">` options (line 85-88)
+Evidence: `<option>Standard</option>` with no value attribute
+Problem: Select options lack value attributes, so the form will submit the visible text instead of standardized values, making data inconsistent.
+Fix: Add value attributes: `<option value="standard">Standard</option>`, `<option value="express">Express</option>`, `<option value="overnight">Overnight</option>`.
+
+Location: `<input id="contacttime-input">` (line 101)
+Evidence: `type="text"` for "Preferred contact time"
+Problem: Text input is inappropriate for time data; it cannot validate time format and provides poor UX without a time picker.
+Fix: Change `type="text"` to `type="time"`.
+
+Location: `<input id="member-input">` (line 94)
+Evidence: `placeholder="Must be 8 digits"` with no validation attributes
+Problem: The placeholder promises 8-digit validation but the input lacks a pattern or length constraints to enforce it.
+Fix: Add `pattern="\d{8}"` and `maxlength="8"` to enforce the stated requirement.
+
+Location: `<button id="viewdetails-btn">` (line 106)
+Evidence: `style="padding:1px 2px;font-size:11px"`
+Problem: Inline styling makes this button nearly invisible and unusable—padding of 1px and 11px font are too small.
+Fix: Remove inline style and add proper styling via CSS, e.g., `padding: 8px 12px; font-size: 14px;` or use a CSS class.
+
+Location: `<input id="org-input">` (line 103)
+Evidence: `style="font-size:16px"` inline attribute
+Problem: Inline styles should not be used; they bypass the stylesheet and make maintenance difficult.
+Fix: Move to a CSS rule (likely this targets iOS to prevent zoom on input focus, which should be handled via viewport meta tag instead).
+
+Location: `<div id="row-name">` and `<div id="row-legalname">` (lines 10–14 and lines 99–102)
+Evidence: "Full name" field and "Your name" field collecting the same data with different names
+Problem: Two separate name fields serve the same purpose, creating redundancy and confusion about which is the primary name field.
+Fix: Keep only one name field or clarify the purpose of each (e.g., "Full name" vs "Legal name for contracts").

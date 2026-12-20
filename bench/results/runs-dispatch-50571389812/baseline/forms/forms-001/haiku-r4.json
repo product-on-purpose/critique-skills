@@ -1,0 +1,138 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`autocomplete=\"e-mail\"`",
+      "fix": "Change `autocomplete=\"e-mail\"` to `autocomplete=\"email\"`",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Email address input field",
+      "severity": 3,
+      "violation": "The autocomplete value should be \"email\" (without hyphen), not \"e-mail\", according to HTML specification standards."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"confirm-password-input\" name=\"password_again\" type=\"password\" autocomplete=\"new-password\" required=\"\">`",
+      "fix": "Add `minlength=\"8\"` to the confirm password input element.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Confirm password input field",
+      "severity": 3,
+      "violation": "This field lacks the `minlength=\"8\"` constraint that the initial password field has, creating inconsistent validation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no additional constraints",
+      "fix": "Add `pattern=\"[0-9]{8}\"` and `maxlength=\"8\"` to enforce exactly 8 digits, or use `minlength=\"8\" maxlength=\"8\"`.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Membership number input field",
+      "severity": 3,
+      "violation": "The placeholder states \"Must be 8 digits\" but provides no actual validation (no pattern, minlength, or maxlength attribute to enforce it)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"shipspeed-select\" required=\"\">`",
+      "fix": "Add `name=\"shipping_speed\"` to the select element.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Preferred shipping speed select element",
+      "severity": 3,
+      "violation": "The select element is missing a `name` attribute, so its value will not be submitted with the form data."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Label says \"Your name\" with `name=\"legal_name\"`, following an earlier \"Full name\" field with `name=\"full_name\"`",
+      "fix": "Remove the \"Your name\" (legal_name) field or clarify its distinct purpose if it differs from \"Full name\".",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Legal name input field (row-legalname)",
+      "severity": 3,
+      "violation": "There are two name fields collecting essentially the same information, which is redundant and confusing for users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"font-size:16px\"`",
+      "fix": "Remove the inline style attribute and define font-size for form inputs in a CSS stylesheet.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Organization name input field",
+      "severity": 3,
+      "violation": "Inline style is inconsistently applied compared to other form fields and should be managed in a stylesheet."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"display:block\"`",
+      "fix": "Remove the inline style attribute and manage label styling in a CSS stylesheet.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Preferred contact time label",
+      "severity": 3,
+      "violation": "Unnecessary inline style that should be in a stylesheet; labels should be styled consistently via CSS."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Change `type=\"text\"` to `type=\"time\"`.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Preferred contact time input field",
+      "severity": 3,
+      "violation": "Using `type=\"text\"` for a time input requires users to type the time manually, when `type=\"time\"` would provide a proper time picker interface."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button>`",
+      "fix": "Either remove the button if it serves no purpose, or implement its intended functionality with JavaScript.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "View details button",
+      "severity": 3,
+      "violation": "This button has no `onclick` handler or associated JavaScript, making it non-functional and appearing as dead code."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"hear-select\" required=\"\">`",
+      "fix": "Add `name=\"how_heard\"` (or similar) to the select element.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "How did you hear about us select element",
+      "severity": 3,
+      "violation": "The select element is missing a `name` attribute, so its value will not be submitted with the form data."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-001.html",
+    "artifact_sha256": "531c999912c0ab6c8224cbeb2347e7644d493a84e3a9461a434deaf5f2f09cdd",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:48:08Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 10,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

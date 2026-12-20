@@ -1,0 +1,138 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 5 projects\" but the list below contains only 4 items",
+      "fix": "Either add the 5th project to the list or change \"5 projects\" to \"4 projects\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`#workspace-overview` section, paragraph starting with \"This workspace holds\"",
+      "severity": 3,
+      "violation": "The stated count doesn't match the actual list - either one project is missing from the list or the count is wrong."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a id=\"project-settings-archive-link\" href=\"#project-archived\">Archive project</a>` links directly to `#project-archived`",
+      "fix": "Change `href=\"#project-archived\"` to `href=\"#archive-confirm\"`",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`#project-settings`, the archive link",
+      "severity": 3,
+      "violation": "The link skips the `#archive-confirm` confirmation dialog, so users cannot review the warning before archiving."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form>` with no `action` attribute and a submit button",
+      "fix": "Add an `action` attribute, e.g., `<form action=\"/save-project\">`",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`#project-settings` form",
+      "severity": 3,
+      "violation": "The form has no destination for submission."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>` contains no visible text or placeholder",
+      "fix": "Add visible text content, e.g., \"Duplicate\" or an icon inside the button",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`#project-settings`, the duplicate button",
+      "severity": 3,
+      "violation": "Sighted users cannot see what this button does; it appears empty."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<p id=\"archive-confirm-copy\">Archiving \"Customer Migration\"...`",
+      "fix": "Replace the hardcoded name with a placeholder or template variable, e.g., `Archiving \"{{ projectName }}\"`",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`#archive-confirm`, the confirmation paragraph",
+      "severity": 3,
+      "violation": "The project name is hardcoded, so this section cannot be reused for other projects."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<p>\"Customer Migration\" has been moved to archived projects...`",
+      "fix": "Replace the hardcoded name with a placeholder or template variable, e.g., `\"{{ projectName }}\" has been moved`",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`#project-archived`, the success paragraph",
+      "severity": 3,
+      "violation": "The project name is hardcoded, so this section cannot be reused for other projects."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form>` with no `action` attribute and a submit button",
+      "fix": "Add an `action` attribute, e.g., `<form action=\"/send-invite\">`",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`#invite-member` form",
+      "severity": 3,
+      "violation": "The form has no destination for submission."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Form with \"Save\" button but also a \"Continue\" link that navigates to `#invite-sent`",
+      "fix": "Either remove the \"Continue\" link and rely on form submission, or convert the form to a single step without the separate \"Continue\" action",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`#invite-member` section, interaction flow",
+      "severity": 3,
+      "violation": "The workflow is unclear - a user could click \"Continue\" without submitting the form, and the email might not be sent."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form>` with no `action` attribute and a submit button",
+      "fix": "Add an `action` attribute, e.g., `<form action=\"/save-notification-settings\">`",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`#notification-settings` form",
+      "severity": 3,
+      "violation": "The form has no destination for submission."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"every other row was imported\"",
+      "fix": "Change to \"all other rows were imported\" or be more explicit, e.g., \"all rows except 63, 71, and 82 were imported\"",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "`#import-status`, the message paragraph",
+      "severity": 3,
+      "violation": "This phrase is ambiguous - it could mean rows were imported in an alternating pattern, but that's not what happened (only 3 rows were skipped)."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-002.html",
+    "artifact_sha256": "2fce17d6fd41a6114edd843e45c8025be3cd45b75306d739e7fa283c922ebbf6",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T04:47:16Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 10,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

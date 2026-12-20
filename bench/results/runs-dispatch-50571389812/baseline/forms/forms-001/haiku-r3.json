@@ -1,0 +1,138 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"shipspeed-select\" required=\"\">`",
+      "fix": "Add `name=\"preferred_shipping_speed\"` to the select element.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Preferred shipping speed select element",
+      "severity": 3,
+      "violation": "The select element is missing a `name` attribute, so this field's value will not be submitted with the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"hear-select\" required=\"\">`",
+      "fix": "Add `name=\"how_did_you_hear\"` to the select element.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "How did you hear about us select element",
+      "severity": 3,
+      "violation": "The select element is missing a `name` attribute, so this field's value will not be submitted with the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "No `<meta name=\"viewport\">` tag present",
+      "fix": "Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` to the head section.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Head section",
+      "severity": 3,
+      "violation": "The page lacks a viewport meta tag, which is essential for responsive design on mobile devices."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`autocomplete=\"e-mail\"`",
+      "fix": "Change `autocomplete=\"e-mail\"` to `autocomplete=\"email\"`.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Email address input",
+      "severity": 3,
+      "violation": "\"e-mail\" is not a standard autocomplete value according to HTML standards; it should be \"email\"."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"confirm-password-input\" name=\"password_again\" type=\"password\" autocomplete=\"new-password\" required=\"\">`",
+      "fix": "Add `minlength=\"8\"` to the confirm-password-input element.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Confirm password input",
+      "severity": 3,
+      "violation": "The password field specifies `minlength=\"8\"` but the confirm password field lacks this constraint, creating validation inconsistency."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Change `type=\"text\"` to `type=\"time\"`.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Preferred contact time input",
+      "severity": 3,
+      "violation": "Using `type=\"text\"` for a time preference does not provide appropriate input controls or validation for time values."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no `pattern`, `minlength`, or `maxlength`",
+      "fix": "Add `pattern=\"\\d{8}\"` and `maxlength=\"8\"` attributes to enforce the 8-digit requirement.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Membership number input",
+      "severity": 3,
+      "violation": "The label and placeholder indicate 8 digits are required, but no validation attributes enforce this constraint."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`name=\"full_name\"` and `name=\"legal_name\"` both with `type=\"text\"` and `autocomplete=\"name\"`",
+      "fix": "Remove one of the duplicate name fields, or if both are necessary, clarify their distinct purposes with different labels.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Full name and Your name fields",
+      "severity": 3,
+      "violation": "Two separate fields asking for essentially the same information (a person's name) is redundant and creates confusion about what should be entered in each."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Standard</option>` and similar options without value attributes",
+      "fix": "Add `value` attributes to all options, e.g. `<option value=\"standard\">Standard</option>`.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Shipping speed and How did you hear about us options",
+      "severity": 3,
+      "violation": "Select options lack explicit `value` attributes, so the form will submit the visible text rather than explicit data values."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Inline `style` attributes: `style=\"padding:12px 20px;font-size:16px\"`, `style=\"font-size:16px\"`, `style=\"display:block\"`",
+      "fix": "Move all inline styles to a `<style>` block in the head or external stylesheet.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "View details button, organization input, and contact time label",
+      "severity": 3,
+      "violation": "Inline styles are scattered across individual elements, making the form harder to maintain and style consistently."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-001.html",
+    "artifact_sha256": "531c999912c0ab6c8224cbeb2347e7644d493a84e3a9461a434deaf5f2f09cdd",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:45:58Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 10,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -560,7 +560,7 @@ def check(artifact):
 def main(argv=None):
     return run_scripted_lane(
         skill_name="critique-microcopy",
-        skill_version="0.1.2",
+        skill_version="0.1.3",
         # The criterion namespace, not the rubric_sources.id: NNG-EM-* IDs
         # carry namespace NNG (the text before the FIRST hyphen), shared on
         # purpose with critique-usability's NNG-H* IDs. See

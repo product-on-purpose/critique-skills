@@ -1,0 +1,54 @@
+Location: Signup form, email field — first message entry ("The connection dropped before this finished."), Predictable mistake field
+Evidence: "Predictable mistake: yes"
+Problem: A dropped connection is a network/system failure outside the user's control, not a preventable user mistake, yet it's marked "yes" the same way as the genuinely preventable malformed-email error listed right below it.
+Fix: Change this entry's "Predictable mistake" to "no," matching how the comparable system-error entry in the checkout section ("Something went wrong") is marked.
+
+Location: Signup form, email field — first message entry ("The connection dropped before this finished."), Fires field
+Evidence: "Fires: on-blur"
+Problem: A connection drop happens during a submission/network request, not when the email field loses focus, so "on-blur" is the wrong trigger for this message.
+Fix: Change "Fires" to "on-submit," matching the trigger used for the equivalent system-error message in the checkout section.
+
+Location: Signup form, email field — first message entry, Message text
+Evidence: "The connection dropped before this finished."
+Problem: "this" has no stated antecedent, so the user can't tell which operation (the signup submission, an email verification call, etc.) was interrupted.
+Fix: Name the interrupted action explicitly, e.g., "The connection dropped before your signup finished."
+
+Location: Signup form, email field — comparing both message entries' Signal field
+Evidence: first entry "Signal: one step bolder and larger than the field label, icon"; second entry "Signal: one step bolder and larger than the field label, none"
+Problem: Two messages attached to the same field use different icon treatment with no stated rationale, undermining a consistent visual-severity convention for that field.
+Fix: Either add an icon to both messages or document why the connection-drop error warrants one and the format error doesn't.
+
+Location: Checkout form, payment method — first message entry ("Something went wrong..."), Container field
+Evidence: "Placement: in a banner directly above the payment method selector..." paired with "Container: inline"
+Problem: Placement describes a banner, but Container is labeled "inline," directly contradicting it, since a banner is a distinct container type from an inline field message.
+Fix: Change "Container" to "banner" for this entry.
+
+Location: Checkout form, payment method — first message entry, Suggested fix field
+Evidence: "Message: Something went wrong. Contact support if this continues." / "Suggested fix: none"
+Problem: The message gives no indication of what failed or what the user can do beyond contacting support, yet it's marked as needing no fix, with no explanation for why this vague wording is acceptable.
+Fix: Either name the failure category (e.g., card declined vs. network error) in the message or record a concrete suggested fix instead of "none."
+
+Location: Checkout form, payment method — first message entry, Placement field
+Evidence: "staying on screen until another method is chosen"
+Problem: The dismissal rule doesn't cover the common case of the user retrying the same payment method successfully, implying the banner would stay on screen indefinitely in that scenario.
+Fix: Update the rule to also dismiss the banner on a successful resubmission with the same method.
+
+Location: Checkout form, payment method — second message entry (card expiry), Fires field
+Evidence: "Fires: after-field-complete" versus "Fires: on-blur" used for analogous field-level validation elsewhere (signup email, profile phone number)
+Problem: The document uses two different trigger terms for what appears to be the same kind of event (local validation once a field's input is done), with no definition distinguishing them, so it's unclear if this is deliberate or inconsistent terminology.
+Fix: Use one consistent trigger term throughout, or define how "after-field-complete" differs from "on-blur."
+
+Location: Profile settings, phone number — first message entry, Message text and Suggested fix field
+Evidence: "Message: You keep entering the wrong value. Re-enter it to continue." / "Suggested fix: none"
+Problem: The message never states what's wrong with the value and reads as blaming the user, yet no fix is suggested despite being clearly worse than the detailed, specific email-format message earlier in the document.
+Fix: Rewrite to state the specific rule violated (e.g., required format or digit count) and remove the accusatory framing.
+
+Location: Profile settings, phone number — first message entry, Message text vs. Fires field
+Evidence: "You keep entering the wrong value" (implies repeated prior failures) paired with "Fires: on-blur" (no repetition qualifier)
+Problem: The wording presumes the user has already failed more than once, but the trigger as documented would fire on the very first blur, meaning the message could misstate the user's history on their first attempt.
+Fix: Either reword the message to not assume prior attempts, or specify in "Fires" that this message only appears after a repeated failure (e.g., "on-blur, 2nd+ invalid attempt").
+
+Location: Profile settings, phone number — second message entry (duplicate phone number), Input on resubmission field
+Evidence: "Input on resubmission: cleared" (every other entry in the document says "preserved")
+Problem: Clearing the phone number after this error is inconsistent with the rest of the document and makes it harder for the user to verify what they typed or reference it when contacting support, as the message itself instructs.
+Fix: Change "Input on resubmission" to "preserved," matching every other entry.

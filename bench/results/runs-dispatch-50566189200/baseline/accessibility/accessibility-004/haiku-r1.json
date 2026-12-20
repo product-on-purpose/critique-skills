@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Link text reads \"read the accessibility improvements list\" but href=\"/fares/history\"",
+      "fix": "Either change the link text to match the destination (e.g., \"read the fare adjustment history\") or change the href to point to an accessibility page.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "In section \"Fare adjustments\", in the paragraph with text \"For the full list of upcoming adjustments...\"",
+      "severity": 3,
+      "violation": "The link text describes accessibility improvements, but the URL points to fare history. Users clicking this link will not find what the link text promises."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Label reads \"Phone number (required)\" but the input element lacks the required attribute",
+      "fix": "Add required attribute to the input: `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\" required>`",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "In the form in section \"Fare adjustments\", the phone number input",
+      "severity": 3,
+      "violation": "The label indicates the field is required, but the HTML input element doesn't have the required attribute, so browsers won't enforce validation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Input has `aria-invalid=\"true\"` before the user has entered anything",
+      "fix": "Change aria-invalid to false, or only set it to true after validation: `<input id=\"promo\" type=\"text\" aria-invalid=\"false\">`",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "In the form in section \"Fare adjustments\", the promo code input",
+      "severity": 3,
+      "violation": "The aria-invalid attribute is set to true on page load, creating a false error state before any user interaction or validation has occurred."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Input with id=\"promo\" is not linked to the error span with id=\"s3-form-promo-error\"",
+      "fix": "Add aria-describedby attribute to the input: `<input id=\"promo\" type=\"text\" aria-describedby=\"s3-form-promo-error\">`",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "In the form in section \"Fare adjustments\", the promo code input and error message",
+      "severity": 3,
+      "violation": "The input does not reference the error message using aria-describedby, so screen readers won't associate the error text with the input field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Element is `<div class=\"icon-delete\" role=\"button\" tabindex=\"0\">` instead of a button element",
+      "fix": "Replace the div with a button element: `<button type=\"button\" class=\"icon-delete\" aria-label=\"Delete item\">` and use a background image or nested icon instead of an img element.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "In section \"Fare adjustments\", before the form, the div containing a trash icon",
+      "severity": 3,
+      "violation": "A div with role=\"button\" should handle keyboard events (Enter and Space keys), but no JavaScript is visible to do so. This element should be a semantic button element."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-004.html",
+    "artifact_sha256": "4febe21b95880d7b0b385588ebdc9c800b2c010b439206d51d6b790cb76d11c3",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:17:52Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

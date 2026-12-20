@@ -1,0 +1,19 @@
+Location: endpoint_url section
+Evidence: "The endpoint_url field accepts an HTTPS URL that receives the webhook payload for each triggered alert."
+Problem: Does not specify which HTTP method will be used to deliver the webhook.
+Fix: Add "The webhook is delivered using the HTTP POST method" or specify the actual method.
+
+Location: signing_secret section
+Evidence: "The signing_secret field accepts a string used to verify the payload signature on receipt."
+Problem: Does not explain the signature algorithm, the header name containing the signature, or how to perform the verification.
+Fix: Add details such as "The payload signature is computed using HMAC-SHA256 and transmitted in the X-Webhook-Signature header."
+
+Location: retry_policy section
+Evidence: "The retry_policy field accepts one of none, linear, or exponential, and the default value is exponential."
+Problem: Does not define what "linear" and "exponential" mean, including retry intervals or maximum attempts, nor does it explain the behavior when set to "none".
+Fix: Add definitions such as "linear: retry at fixed intervals; exponential: retry with exponentially increasing intervals; none: attempt delivery only once."
+
+Location: Document scope
+Evidence: The document lists endpoint_url, signing_secret, and retry_policy without indicating their status.
+Problem: Does not specify which fields are required and which are optional.
+Fix: Add a column or note indicating the required/optional status of each field.

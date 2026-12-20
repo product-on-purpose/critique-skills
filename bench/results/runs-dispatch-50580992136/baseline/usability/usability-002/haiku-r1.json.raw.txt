@@ -1,0 +1,19 @@
+Location: workspace-overview section, `<p>` tag and `<ul>` list
+Evidence: "This workspace holds 5 projects" but the list contains only 4 items
+Problem: The stated count does not match the actual list of projects
+Fix: Add a fifth project to the list or change the count to 4
+
+Location: project-settings section, archive link
+Evidence: `<a id="project-settings-archive-link" href="#project-archived">Archive project</a>` links directly to the archived state, while an `#archive-confirm` section exists but is not referenced
+Problem: The archive action skips the confirmation step and goes directly to the success state
+Fix: Change the href to `#archive-confirm` so the confirmation page displays before archiving
+
+Location: project-settings section, duplicate button
+Evidence: `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project"></button>` is empty with no visible content
+Problem: The button has no visible text for sighted users, only an aria-label for screen readers
+Fix: Add visible text content, such as `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project">Duplicate</button>`
+
+Location: All form elements (project-settings, invite-member, notification-settings)
+Evidence: `<form>` without `method` or `action` attributes
+Problem: Forms lack the method and action attributes needed to specify submission behavior
+Fix: Add `method` and `action` attributes to each form, for example `<form method="post" action="/api/save-settings">`

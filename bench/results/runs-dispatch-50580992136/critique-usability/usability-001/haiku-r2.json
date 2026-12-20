@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "The form element (line 67-74) contains a submit button but the artifact does not define what screen or state follows, and specifies no loading indication.",
+      "fix": "Add a next screen section the form links to, and specify visible feedback while the save is in progress (loading state, spinner) and upon completion (success or error message).",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "the \"notification-settings\" section, the notification settings form",
+      "severity": 3,
+      "violation": "This form submission specifies an action that changes state but names neither in-progress feedback nor a result state, so the user cannot tell whether the save succeeded or what screen they are on."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "The form element (line 24-28) contains a submit button but the artifact does not define what screen or state follows, and specifies no loading indication.",
+      "fix": "Add a next screen section the form links to, and specify visible feedback while the save is in progress (loading state, spinner) and upon completion (success or error message).",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the project name form",
+      "severity": 3,
+      "violation": "This form submission specifies an action that changes state but names neither in-progress feedback nor a result state, so the user cannot tell whether the save succeeded or what screen they are on."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-DEADEND",
+      "evidence": "the \"invite-sent\" section defines 0 controls whose target names another defined state (1 incoming link from elsewhere in the artifact).",
+      "fix": "Add a control inside the \"invite-sent\" section whose target is another state the artifact defines, for example a back, cancel, or continue control.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "the \"invite-sent\" section",
+      "severity": 3,
+      "violation": "This state offers no control whose target names another state the artifact defines, so a user who reaches it has no path to leave it within the artifact."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H6-LABELED",
+      "evidence": "<button> with no text content and no accessible-name attribute",
+      "fix": "Add visible text to this control, or an aria-label attribute naming what it does.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-duplicate-btn\" button",
+      "severity": 2,
+      "violation": "This control has neither visible text nor an accessible-name attribute, so nothing on screen names what the control does."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-001.html",
+    "artifact_sha256": "c05697abd728a7e12a024d9a66262daeab848086127c7feea4823812a595a2e6",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:33:37Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

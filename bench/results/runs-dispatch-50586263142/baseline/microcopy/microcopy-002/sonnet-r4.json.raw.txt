@@ -1,0 +1,59 @@
+Location: Checkout form, shipping address — first message block (30-character limit)
+Evidence: "Placement: directly below the postal code field" paired with "Message: This field takes a maximum of 30 characters."
+Problem: Following the document's own convention (inline errors sit directly below the field they report on), this message would apply to the postal code field, but a 30-character maximum does not match any real postal/zip code format.
+Fix: Either name the field this message actually validates (e.g., "address line 2") or correct the limit to one plausible for a postal code field.
+
+Location: Checkout form, shipping address — first message block, Message text
+Evidence: "Shorten the entry and save again."
+Problem: "Save again" uses autosave/draft terminology inside a checkout flow, which is submission-based elsewhere in the document (the save/draft pattern is used only in Account settings).
+Fix: Use submission-appropriate wording, e.g., "Shorten the entry and continue" or "...and try again."
+
+Location: Checkout form, shipping address — second message block (error code 502)
+Evidence: "Placement: directly below the shipping address block" vs "Signal: bold text set above the address block at a larger size than its labels, icon"
+Problem: Placement and signal contradict each other — one places the message below the address block, the other places the bold signal text above it.
+Fix: Make both fields describe the same position (e.g., both "below").
+
+Location: Checkout form, shipping address — second message block, Message text
+Evidence: "Please correct the highlighted field. Error code: 502."
+Problem: A 502 is a server/gateway error unrelated to any user-correctable field, yet the message tells the user to fix a "highlighted field" and exposes a raw backend status code with no plain-language explanation.
+Fix: Replace with wording appropriate to a server failure (e.g., "Something went wrong on our end. Please try again shortly.") and remove the internal status code from user-facing text.
+
+Location: Checkout form, shipping address — second message block, "Predictable mistake" field
+Evidence: "Predictable mistake: yes" next to "Error code: 502."
+Problem: A 502 server error is not a predictable user mistake, which is inconsistent with the document's own use of "no" for the other system-triggered message (the expired reset link).
+Fix: Change to "Predictable mistake: no."
+
+Location: Checkout form, shipping address — second message block, "Fires" field
+Evidence: "Fires: on-blur" on a 502 server-error message
+Problem: on-blur is a client-side field trigger, but a 502 originates from a failed server request and would not plausibly be detected by a field losing focus.
+Fix: Change the trigger to "on-submit" or an equivalent server-response event.
+
+Location: File upload, receipts — first message block (10 MB limit), "Suggested fix" field
+Evidence: "Suggested fix: described, names the one available alternative but requires the reader to enter it by hand" paired with "Reduce the file size and upload it again."
+Problem: The message never actually names an alternative (no target size, compression method, or tool), so the classification's claim that an alternative is "named" does not match the message text.
+Fix: Either add a concrete alternative to the message (e.g., a target size) or change the classification to reflect that none is named.
+
+Location: Password reset, new password — first message block (8-character minimum), "Placement" field
+Evidence: "Placement: at the top of a long form, requiring the reader to scroll up to see it, though the field itself stays visible on the page" combined with "Fires: after-field-complete"
+Problem: The error is triggered at the password field but renders far away at the top of the form, forcing the user to scroll away from the field they just interacted with.
+Fix: Move the message to appear directly adjacent to the password field, as is done for every other inline message in this document.
+
+Location: Password reset, new password — second message block (expired link)
+Evidence: "Container: toast" vs "Placement: in a dialog centered on the password reset step, over the new password field it blocks"
+Problem: "Toast" and "dialog" describe incompatible UI patterns — a toast is a transient, non-blocking notification, while the placement describes a modal dialog that blocks the field.
+Fix: Correct "Container" to "dialog," or change the placement to match an actual non-blocking toast.
+
+Location: Account settings, username — message block, "Predictable mistake" field
+Evidence: "Predictable mistake: yes" next to "The last changes were not saved and cannot be recovered."
+Problem: An unrecoverable save failure is a system/backend fault, not a predictable user mistake, inconsistent with the document marking the other system failure (expired link) as "no."
+Fix: Change to "Predictable mistake: no."
+
+Location: Account settings, username — message block, "Fires" field
+Evidence: "Fires: on-blur" on a message describing an already-failed, unrecoverable save
+Problem: on-blur implies detection by simply leaving the field, but a save failure would only be discovered after a save/submit action was attempted and failed.
+Fix: Change the trigger to "on-submit" or a save-specific event such as "on-save-failure."
+
+Location: Account settings, username — message block, "Input on resubmission" field
+Evidence: "Input on resubmission: preserved" next to "...cannot be recovered."
+Problem: Describing the input as "preserved" sits oddly against a message insisting the change "cannot be recovered," leaving it ambiguous whether anything was actually lost.
+Fix: Clarify whether the displayed value is the safe unsaved draft (preserved) or a separate, truly lost prior change, so the two fields don't appear contradictory.

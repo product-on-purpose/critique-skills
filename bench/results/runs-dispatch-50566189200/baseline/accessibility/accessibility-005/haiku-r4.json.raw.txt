@@ -1,0 +1,29 @@
+Location: `<style id="head-style">` element
+Evidence: `@media (orientation: portrait) { #main-content { display: none; } }`
+Problem: This CSS hides all main content when viewing on portrait-oriented devices, making the page completely unusable on phones held vertically
+Fix: Remove this media query entirely, or replace it with a responsive layout adjustment (e.g., adjusting font sizes or margins) instead of hiding content
+
+Location: First navigation link
+Evidence: `<a href="/accessibility" id="nav-link1" style="outline:none">Accessibility</a>`
+Problem: Removes the focus outline without providing an alternative focus indicator, breaking keyboard navigation visibility for users relying on keyboard navigation
+Fix: Remove the `style="outline:none"` attribute, or provide a visible alternative focus indicator through CSS (e.g., a colored background or border on :focus)
+
+Location: Promo code input field in form
+Evidence: `<input id="promo" type="text" aria-invalid="true">` with error `<span class="error-text" aria-live="polite" id="s3-form-promo-error">`
+Problem: The input is marked as invalid but the error message is not formally connected to the input, making it unclear to screen reader users which error applies to which field
+Fix: Add `aria-describedby="s3-form-promo-error"` to the input element to link it to the error message
+
+Location: Link in section s3 paragraph
+Evidence: `For the full list of upcoming adjustments, <a href="/fares/history">check the current station closures</a>`
+Problem: Link text "check the current station closures" does not accurately describe what the link goes to, conflicting with the surrounding context about "upcoming adjustments"
+Fix: Change the link text to match the context, such as "review the adjustment history" or "view upcoming changes"
+
+Location: Delete item control in section s3
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item" style="width:16px;height:16px">`
+Problem: Using a div with role="button" instead of a native button element means Space and Enter keys won't work without JavaScript, making keyboard navigation incomplete
+Fix: Replace with a proper button element: `<button class="icon-delete" aria-label="Delete item"><img src="/img/trash-icon.svg" alt=""></button>`
+
+Location: Form element in section s3
+Evidence: `<form id="s3-form">` with no action or method attributes
+Problem: The form has a submit button but no action attribute specifying where the form data should be sent
+Fix: Add an action attribute, e.g., `<form id="s3-form" action="/subscribe-alerts">`

@@ -1,0 +1,89 @@
+Location: `<html lang="translanguage" id="html">`
+Evidence: `lang="translanguage"`
+Problem: "translanguage" is not a valid BCP 47 language subtag, so assistive tech and browsers cannot determine the page's actual language.
+Fix: Set `lang` to the real content language, e.g. `lang="en"`.
+
+Location: `<title id="head-title"></title>` in `<head>`
+Evidence: `<title id="head-title"></title>`
+Problem: The title element is empty, so the browser tab, bookmarks, and screen readers have no page name to announce.
+Fix: Add descriptive text, e.g. `<title>Rider Service Updates</title>`.
+
+Location: `s1-img1` image in section s1
+Evidence: `<img src="/img/platform-update.jpg" id="s1-img1">`
+Problem: The image has no `alt` attribute at all, which fails accessibility requirements and leaves screen reader users with no description (or a fallback of the raw filename in some tools).
+Fix: Add an `alt` attribute describing the image content, or `alt=""` if it is purely decorative.
+
+Location: s1-p1 and s1-p2
+Evidence: Both paragraphs end with the identical sentence "Station staff can also help with the same request in person."
+Problem: The same boilerplate closing sentence is reused for two unrelated requests (fare adjustment vs. checking arrivals), making it unclear whether station staff can actually help with both or if this is a copy-paste error.
+Fix: Write a distinct, accurate closing sentence for each paragraph or remove the sentence where it doesn't apply.
+
+Location: s2-h heading in section s2
+Evidence: `<h4 id="s2-h">Accessibility improvements</h4>` following an `<h2>` in s1 with no `<h3>` used anywhere
+Problem: The heading hierarchy skips from h2 directly to h4, breaking the document outline that screen reader users rely on for navigation.
+Fix: Change `s2-h` to `<h3>` (or restructure headings so levels increase by one).
+
+Location: s2-p1 (compare with s3-p2)
+Evidence: "Updates post to the schedule page within one business day." appears verbatim in both s2-p1 (about reporting a service issue) and s3-p2 (about reviewing the schedule)
+Problem: The same timing claim is copy-pasted onto two different actions, one of which (reporting an issue) has no clear relationship to "the schedule page."
+Fix: Replace the reused sentence in s2-p1 with a statement specific to how/when issue reports are addressed.
+
+Location: `s2-table1`
+Evidence: `<table id="s2-table1"><tr><th scope="col">Zone</th>...`
+Problem: The table has no `<caption>` explaining its purpose and no `<thead>`/`<tbody>` structure, reducing clarity for screen reader users navigating by table semantics.
+Fix: Add a `<caption>` (e.g. "Zone status") and wrap the header row in `<thead>` and data rows in `<tbody>`.
+
+Location: s3-p1
+Evidence: "Passengers can report a service issue at any station kiosk." vs. s2-p1's "Passengers can report a service issue by calling rider services."
+Problem: Two sections give conflicting instructions for the same action (reporting a service issue) without clarifying that both channels are valid, which reads as inconsistent content.
+Fix: Combine or cross-reference the two channels explicitly (e.g. "by calling rider services or at any station kiosk") instead of stating them as separate, unrelated facts.
+
+Location: `s3-statuscard`
+Evidence: "Local residents can check real time arrivals through the online portal. A confirmation message follows once the request is processed."
+Problem: This conflicts with s1-p2's claim that arrivals are checked "at any station kiosk," and the "confirmation message... once the request is processed" sentence makes no sense for a read-only arrivals lookup.
+Fix: Reconcile the channel description with s1-p2, and remove or correct the confirmation-message sentence so it matches an actual request/processing flow.
+
+Location: `s3-statuscard` div
+Evidence: `<div class="status-card" role="status" ...>`
+Problem: `role="status"` is meant for live regions announcing dynamic status changes, but this div contains static descriptive text that never changes, which is a misuse of the ARIA role.
+Fix: Remove `role="status"` (or apply it only to content that is dynamically updated, e.g. via JS).
+
+Location: `s3-customcontrol`
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item" ...>`
+Problem: A generic `<div>` is used to simulate a button instead of a native `<button>` element, which typically requires manual keydown handling (Enter/Space) to behave correctly for keyboard and assistive-tech users.
+Fix: Replace the div with a native `<button>` element styled as the icon-delete control.
+
+Location: `s3-wizard` step indicator
+Evidence: `<div class="step" id="s3-step1">Choose a plan</div>` ... `s3-step3`
+Problem: The wizard steps are unrelated to the "Station updates" rider-service content, use generic `<div>`s instead of a list, and give no indication of which step is current (no `aria-current`).
+Fix: Remove this unrelated payment-wizard block from the page, or if intentional, mark it up as an ordered list with `aria-current="step"` on the active step.
+
+Location: s3-linkpara
+Evidence: `click here</a>`
+Problem: "click here" is non-descriptive link text that gives screen reader users (navigating by link list) and SEO crawlers no indication of the link's destination.
+Fix: Replace with descriptive text, e.g. "View the full list of upcoming fare adjustments."
+
+Location: `s3-form-phone-label` / `phone` input
+Evidence: Label text "Phone number (required)" but `<input id="phone" type="tel" autocomplete="tel">` has no `required` or `aria-required` attribute
+Problem: The label visually/verbally states the field is required, but the input itself carries no required semantics, so assistive tech and form validation won't enforce or announce it.
+Fix: Add `required` (and/or `aria-required="true"`) to the `#phone` input.
+
+Location: `promo` input
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: The field is marked invalid by default before any user interaction, which will cause screen readers to announce an error on page load for a field the user hasn't touched yet.
+Fix: Remove `aria-invalid="true"` from the initial markup and set it dynamically only after validation fails.
+
+Location: `s3-form-promo-error` / `promo` input
+Evidence: `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Enter a 6 character code...</span>` with no corresponding attribute on `#promo`
+Problem: The error message is not programmatically associated with the promo input (no `aria-describedby`), so screen reader users focused on the field won't hear the error text.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the `#promo` input.
+
+Location: `<div id="main-content">`
+Evidence: `<div id="main-content">`
+Problem: The primary content region uses a generic `<div>` instead of the `<main>` landmark element, making it harder for assistive technology users to skip directly to main content.
+Fix: Replace `<div id="main-content">` with `<main id="main-content">` (and close with `</main>`).
+
+Location: `<nav id="nav">`
+Evidence: Only two links (`/plan`, `/accessibility`) directly after `<body>`, no skip link before `<nav>`
+Problem: There is no "skip to main content" link, forcing keyboard users to tab through navigation on every page load before reaching the content.
+Fix: Add a visually-hidden skip link (e.g. `<a href="#main-content" class="skip-link">Skip to main content</a>`) as the first focusable element in `<body>`.

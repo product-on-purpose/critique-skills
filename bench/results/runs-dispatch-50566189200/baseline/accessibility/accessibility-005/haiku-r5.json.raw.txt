@@ -1,0 +1,39 @@
+Location: style element in head (head-style)
+Evidence: `@media (orientation: portrait) { #main-content { display: none; } }`
+Problem: This CSS hides all main content when viewed in portrait orientation, making the entire page inaccessible on mobile devices where users most need transit information.
+Fix: Remove this media query or redesign it to display content appropriately on portrait viewports.
+
+Location: Navigation accessibility link (nav-link1)
+Evidence: `<a href="/accessibility" id="nav-link1" style="outline:none">Accessibility</a>`
+Problem: The inline style removes the focus outline, making the link invisible to keyboard navigation users.
+Fix: Remove the `style="outline:none"` attribute from the link.
+
+Location: Status card section (s3-statuscard)
+Evidence: `<div class="status-card" id="s3-statuscard">Your changes are saved.</div>`
+Problem: Dynamic status messages won't be announced to screen reader users; the message needs to be in a live region to alert users of state changes.
+Fix: Add `role="status" aria-live="polite"` to the div.
+
+Location: Delete control in accessibility improvements section (s3-customcontrol)
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item"...>`
+Problem: Using a div with role="button" instead of a semantic button element won't function without custom JavaScript; click and keyboard handlers are missing.
+Fix: Replace with a semantic `<button type="button" class="icon-delete" aria-label="Delete item">` element.
+
+Location: Wizard steps in accessibility improvements section (s3-wizard)
+Evidence: Three divs `<div class="step">` with no aria-current attribute or indication of which step is active.
+Problem: Users cannot determine which step in the wizard process is currently active; there is no programmatic indication of state.
+Fix: Add `aria-current="step"` to the active step and add `aria-label="Step N of 3"` to each step div.
+
+Location: Link in accessibility improvements section (s3-linkpara)
+Evidence: `<a href="/fares/history" id="s3-link1">check the current station closures</a>`
+Problem: Link text says "station closures" but the URL destination is "/fares/history", creating a mismatch between the stated and actual destination.
+Fix: Change link text to "check the fares history" or update the href to match the text.
+
+Location: Phone number field in form (s3-form)
+Evidence: `<label for="phone">Phone number (required)</label>` with `<input id="phone" type="tel" autocomplete="tel">` missing required attribute.
+Problem: The label indicates the field is required but the input element doesn't programmatically enforce or communicate this requirement.
+Fix: Add the `required` attribute to the phone input element.
+
+Location: Promo code field in form (s3-form)
+Evidence: `<input id="promo" type="text" aria-invalid="true">` with error message `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Enter a 6 character code using letters and numbers only.</span>`
+Problem: The error message is not programmatically associated with the input field, so screen readers won't announce the relationship.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the promo input element.

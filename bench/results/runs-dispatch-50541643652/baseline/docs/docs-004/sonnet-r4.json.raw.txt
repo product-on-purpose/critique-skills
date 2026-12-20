@@ -1,0 +1,19 @@
+Location: ## endpoint_url
+Evidence: "The endpoint_url field accepts an HTTPS URL that receives the webhook payload for each triggered alert."
+Problem: Doesn't state whether the field is required, whether it has a default, or what validation constraints apply (e.g., max length, whether localhost/private addresses are rejected).
+Fix: Add a sentence specifying required/optional status and any URL validation rules (e.g., "Required. Must be a publicly routable HTTPS URL; maximum 2048 characters.").
+
+Location: ## signing_secret
+Evidence: "The signing_secret field accepts a string used to verify the payload signature on receipt."
+Problem: Doesn't specify the signing algorithm, which HTTP header carries the signature, or any constraints on the secret (minimum length, allowed characters, required/optional, rotation behavior), so a reader cannot actually implement signature verification from this description.
+Fix: Document the algorithm (e.g., "HMAC-SHA256 of the raw request body"), the header name carrying the signature (e.g., "X-Webhook-Signature"), and the secret's length/format requirements.
+
+Location: ## retry_policy
+Evidence: "The retry_policy field accepts one of none, linear, or exponential, and the default value is exponential."
+Problem: The terms "linear" and "exponential" are never defined (interval/base/multiplier), and there's no mention of the maximum number of retry attempts or total retry window, so the actual delivery behavior for each option is unspecified.
+Fix: Add a table or sentences giving the concrete retry schedule for each policy, e.g., attempt count, delay formula, and max total retry duration.
+
+Location: Whole document
+Evidence: The document only contains sections for endpoint_url, signing_secret, and retry_policy.
+Problem: A "Webhook delivery reference" never describes the payload schema, which HTTP response codes/timeouts count as delivery success vs. failure (triggering retries), or delivery guarantees (at-least-once, ordering), leaving critical delivery semantics undocumented.
+Fix: Add sections covering the payload body/headers format, the response status codes and timeout that determine success/failure, and the delivery ordering/at-least-once guarantees.

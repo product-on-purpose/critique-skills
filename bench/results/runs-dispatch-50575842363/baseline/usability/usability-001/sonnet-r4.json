@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"holds 3 projects\" followed immediately by a list containing only \"Data Warehouse Cutover\" and \"Mobile App Revamp\"",
+      "fix": "Either add the third project to the list or change the list heading/copy to clarify it only shows a subset (e.g., \"Recently opened\" with a \"view all\" link), and make the count match what's shown.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "section#workspace-overview, paragraph \"This workspace holds 3 projects, synced last week.\"",
+      "severity": 3,
+      "violation": "The stated project count (3) doesn't match the number of projects actually listed (2), and nothing marks the list as partial (e.g., \"recent\" or \"showing 2 of 3\"), so it reads as a contradiction."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<li>Data Warehouse Cutover</li>` and `<li>Mobile App Revamp</li>` are plain text with no links, while the only reachable project-settings page (via \"Open project settings\") shows a different project, \"Design System Refresh\"",
+      "fix": "Make each list item a link to its own project's settings, and ensure \"Open project settings\" either lets the user choose a project or links to one that's actually listed.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "section#workspace-overview, div#workspace-overview-recent",
+      "severity": 3,
+      "violation": "The listed projects aren't clickable, so there's no way to reach their settings; meanwhile the single \"Open project settings\" link leads to a project that isn't even shown in the list, breaking the expected navigation flow."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Invite 3 teammates this month to unlock the advanced reporting add-on.\"",
+      "fix": "Wrap the promo text in a link/button to the invite flow (e.g., point to #invite-member) or remove the promo if it's not actionable in this mockup.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "section#workspace-overview, div#workspace-overview-promo-referral",
+      "severity": 3,
+      "violation": "This promo has no associated link or button, so there's no way to act on it (e.g., no path to an invite flow) directly from this message."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\"></button>`",
+      "fix": "Add a visible label (e.g., \"Duplicate project\") and either link/wire it to a duplicate-confirmation flow or remove it if out of scope.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "section#project-settings, button#project-settings-duplicate-btn",
+      "severity": 3,
+      "violation": "The button has no text content, leaving it with no visible or accessible label, and it has no associated destination or behavior described anywhere in the document."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "form contains `<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>` with no form action, plus a separate `<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>`",
+      "fix": "Collapse this to one action - either make \"Save\" the button that submits and redirects to #invite-sent, or remove the redundant \"Continue\" link.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "section#invite-member",
+      "severity": 3,
+      "violation": "Two competing calls to action appear to do the same job (complete the invite) - the submit button goes nowhere (no form action) while the \"Continue\" link is what actually advances the flow, which is confusing and inconsistent with how a single primary action should work."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Section contains only `<h2>Invite sent</h2>` and a `<p>`, with no links or buttons at all",
+      "fix": "Add a link back to #project-settings or #workspace-overview, consistent with every other terminal state in the document (e.g., #project-archived).",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "section#invite-sent",
+      "severity": 3,
+      "violation": "This is a dead-end screen - there is no way to navigate back to project settings, the workspace, or anywhere else from here."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"You can restore it at any time from the archived projects list.\"",
+      "fix": "Add an \"archived projects\" section/link (e.g., from #workspace-overview or #project-archived) or remove the claim if that view isn't part of this mockup.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "section#archive-confirm, p#archive-confirm-copy",
+      "severity": 3,
+      "violation": "No \"archived projects list\" page or link exists anywhere in the document, so this references a feature that isn't reachable, leaving users with no way to act on the stated restore capability."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"will remove it from the active projects list for everyone on the team\" / \"It no longer appears in the active projects list for anyone on the team\" vs. the top-level heading \"Your projects\"",
+      "fix": "Align the language - either rename \"Your projects\" to something like \"Team projects\" or adjust the archive copy to match the personal framing used elsewhere.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "section#archive-confirm and section#project-archived",
+      "severity": 3,
+      "violation": "The workspace overview frames projects as personal (\"Your projects\"), but the archive copy describes a shared, team-wide list, creating an inconsistent mental model of whether projects are personal or team-shared."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-001.html",
+    "artifact_sha256": "c05697abd728a7e12a024d9a66262daeab848086127c7feea4823812a595a2e6",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:55:57Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

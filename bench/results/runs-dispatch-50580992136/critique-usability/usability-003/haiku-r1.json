@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "After archiving a project, the artifact displays the confirmation 'Project archived' and states the project 'will remove it from the active projects list for everyone on the team.' However, no unarchive or restore control appears anywhere in the artifact. No archived projects view or unarchive mechanism is shown.",
+      "fix": "Show an unarchive control either in the project-archived confirmation state or in an archived projects view that the artifact defines and links to",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "project-archived state; archive workflow",
+      "severity": 3,
+      "violation": "Archive action changes stored state and is reasonably reversible in this product, but the artifact provides no visible path to reverse it"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H9-IDENTIFY",
+      "evidence": "Error message reads: 'Import failed. Error code IMP-500. Contact support if this continues.' The message names what failed (import) but provides only an opaque error code, not an explanation of the specific problem",
+      "fix": "Replace the generic error code with specific, plain-language information explaining the failure, such as 'File format not supported', 'Authentication failed', or 'Network connection lost'",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "import-status state",
+      "severity": 2,
+      "violation": "Error text does not say in plain language what specifically went wrong or what user action or entry caused it, so the user cannot distinguish between file format issues, authentication problems, network errors, or other causes"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "Error message suggests 'Contact support if this continues' but no visible support contact control or link appears on the screen. The available recovery action on the screen is a link labeled 'Back to your projects,' which is not mentioned in the error message, leaving recovery implicit rather than explicit",
+      "fix": "Either add a visible link or form to contact support, or revise the message to mention the available recovery action: 'Go back to projects to try importing again' or add a Retry button on this screen",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "import-status state",
+      "severity": 2,
+      "violation": "Error text points to a next step (contact support) that is not available on the screen and does not mention the available recovery path"
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-003.html",
+    "artifact_sha256": "1059f20a086f45858944a5a7c7ff90352e2597fe939718b96a02737951845aee",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:57:38Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

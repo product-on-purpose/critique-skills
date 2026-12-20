@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"color:#999999\"` on text \"Passengers should review the updated schedule at any station kiosk...\"",
+      "fix": "Change the color to a darker shade such as #333333 or #595959, or remove the inline color style.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "First paragraph of \"Accessibility improvements\" section (s1-p1)",
+      "severity": 3,
+      "violation": "Gray text (#999999) has a contrast ratio of approximately 1.9:1 against a light background, failing WCAG AA standards which require at least 4.5:1 for normal text."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"height:60px;overflow:hidden\"`",
+      "fix": "Remove the fixed height and overflow:hidden styles to allow the content to display fully.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Status card in \"Weekend service\" section (s3-statuscard)",
+      "severity": 3,
+      "violation": "Fixed height of 60px with overflow hidden will cut off the paragraph content below it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label for=\"topic-alt\"...>Route</label>` paired with `<select id=\"topic\">`",
+      "fix": "Change the label's for attribute from \"topic-alt\" to \"topic\" to match the select's id.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "First form field (Route label and select)",
+      "severity": 3,
+      "violation": "The label's for attribute references \"topic-alt\" but the select element has id=\"topic\", breaking the label-input association."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">` followed by `<span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">`",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to the input element.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Promo code input field",
+      "severity": 3,
+      "violation": "Input with aria-invalid=\"true\" lacks an aria-describedby attribute to associate it with the error message, so screen readers cannot link the validation error to this field."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-002.html",
+    "artifact_sha256": "77a0e7586bb29a0807dde74bad599c5697360ab159315d8c672e432e2dedf0fd",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T01:58:19Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

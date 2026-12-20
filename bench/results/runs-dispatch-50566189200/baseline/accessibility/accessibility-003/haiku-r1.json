@@ -1,0 +1,127 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Both read \"Riders/Passengers may request a fare adjustment through the mobile app. Station staff can also help with the same request in person.\"",
+      "fix": "Consolidate or differentiate these paragraphs to have distinct meaning appropriate to their sections.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Section 1 (Accessibility improvements) paragraph 1 and Section 2 (Weekend service) paragraph 1",
+      "severity": 3,
+      "violation": "Nearly identical content in different sections suggests copy-paste error or unintended duplication."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Both contain the sentence \"Updates post to the schedule page within one business day.\"",
+      "fix": "Remove the duplicate sentence or rewrite the status card paragraph with unique content.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Section 1 paragraph 2 and Section 3 status card",
+      "severity": 3,
+      "violation": "Duplicated content in different sections makes the page redundant and potentially confusing."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a href=\"/fares/history\" id=\"s3-link1\">read the accessibility improvements list</a>`",
+      "fix": "Change link text to match the section topic, such as \"read the schedule adjustments history\" or \"view the full list of route adjustments\".",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Section 3 (Schedule changes), link paragraph",
+      "severity": 3,
+      "violation": "Link text references \"accessibility improvements\" but this is in the Schedule changes section and links to a fares history page; the text does not match the context or destination."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"step\" id=\"s3-step3\" style=\"order:3\">Confirm your order</div>` appears first in DOM but styled `order:3`; `<div class=\"step\" id=\"s3-step1\" style=\"order:1\">Choose a plan</div>` appears last in DOM but styled `order:1`",
+      "fix": "Reorder the HTML elements in the DOM to match the intended sequence (Choose, Enter, Confirm) and remove or align the CSS order properties.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Section 3, wizard-steps div",
+      "severity": 3,
+      "violation": "CSS `order` property reverses visual order opposite to DOM order, breaking accessibility because screen readers read in DOM order while sighted users see visual order."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" id=\"s3-customcontrol\"><img src=\"/img/trash-icon.svg\" alt=\"\"></div>`",
+      "fix": "Convert this to a proper button element: `<button type=\"button\" class=\"icon-delete\" aria-label=\"Delete\"><img src=\"/img/trash-icon.svg\" alt=\"\" aria-hidden=\"true\"></button>`",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Section 3, custom delete control",
+      "severity": 3,
+      "violation": "A functional delete control is semantically a div with no interactive role or label, and the image has empty alt text, making it inaccessible and non-interactive for keyboard users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">Error.</span>`",
+      "fix": "Replace with a specific, actionable error message such as \"Invalid promo code format\" or \"This promo code has expired\".",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Section 3, form promo code error message",
+      "severity": 3,
+      "violation": "Error message is too vague; just saying \"Error.\" does not tell users what went wrong or how to fix it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label for=\"phone\" id=\"s3-form-phone-label\" style=\"color:#cc0000\">Phone number</label>`",
+      "fix": "Add a visual text indicator such as an asterisk or the word \"required\", and use CSS or an aria-required attribute to communicate the requirement programmatically: `<label for=\"phone\">Phone number <span aria-label=\"required\">*</span></label>`",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Section 3, form phone number label",
+      "severity": 3,
+      "violation": "Red color alone is insufficient to indicate a required field for accessibility; color-coding is not perceivable to colorblind users and not conveyed to screen readers."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button type=\"submit\" class=\"btn-primary\" id=\"s3-form-submit\" aria-label=\"Send form now\">Submit</button>`",
+      "fix": "Remove the aria-label to let the button text speak for itself, or update both to match: either keep \"Submit\" for both or change button text to \"Send form now\".",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Section 3, form submit button",
+      "severity": 3,
+      "violation": "Button text reads \"Submit\" but aria-label reads \"Send form now\"; screen reader users hear one label while sighted users see another, causing confusion."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"s3-form\">` with no action attribute",
+      "fix": "Add an action attribute pointing to the endpoint that should receive the form data, for example: `<form id=\"s3-form\" action=\"/api/subscribe\" method=\"post\">`",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Section 3, form opening tag",
+      "severity": 3,
+      "violation": "Form has no action attribute, so submitting it will not send data anywhere."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-003.html",
+    "artifact_sha256": "7ad3072277b31cd7db1dfee70f10f145cbd05c22e1b19371b3c74e700fa2323c",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:04:05Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 9,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

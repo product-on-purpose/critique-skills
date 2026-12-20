@@ -1,0 +1,160 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"form\">`",
+      "fix": "Add `action=\"/accounts/create\"` (or the real endpoint) and `method=\"post\"` to the form tag.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<form id=\"form\">` opening tag",
+      "severity": 3,
+      "violation": "The form has no `action` or `method` attribute, so there is no defined endpoint or HTTP method for submitting this account-creation data."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"password-input\" name=\"password\" type=\"password\" autocomplete=\"new-password\" minlength=\"8\" required=\"\">`",
+      "fix": "Add visible helper text under the field, e.g. `<p>Must be at least 8 characters.</p>`, matching the pattern used for the phone field's helper text.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`row-password` / `password-input`",
+      "severity": 3,
+      "violation": "The 8-character minimum is enforced only via the invisible `minlength` attribute; there is no visible label text or helper text telling the user the requirement before they get a validation error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"phone2-input\" name=\"phone_secondary\" type=\"tel\" autocomplete=\"tel\">` vs. primary `<input id=\"phone-input\" name=\"phone\" type=\"tel\" autocomplete=\"tel\">`",
+      "fix": "Use distinct tokens, e.g. `autocomplete=\"tel\"` for the primary and remove autocomplete (or use a non-standard custom name) for the secondary, or label them with `tel-national`/section prefixes per the HTML autofill spec.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`row-phone2` / `phone2-input`",
+      "severity": 3,
+      "violation": "Both the primary and secondary phone fields use the identical `autocomplete=\"tel\"` token, so browsers cannot distinguish which stored number belongs in which field and may autofill the same number into both."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"website-label\" for=\"website-input\">Company website</label> ... required=\"\">`",
+      "fix": "Remove this field, or make it optional and only show it when the user indicates they're signing up as a business.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`row-website` / `website-input`",
+      "severity": 3,
+      "violation": "A required \"Company website\" field has no place in a consumer outfitters account signup and will block individual customers from completing the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"member-input\" ... placeholder=\"Must be 8 digits\" required=\"\">`",
+      "fix": "Add `pattern=\"\\d{8}\"` and `maxlength=\"8\"`, and move the \"Must be 8 digits\" text into visible label/helper text rather than the placeholder alone.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`row-member` / `member-input`",
+      "severity": 3,
+      "violation": "The 8-digit requirement is communicated only through a placeholder (which disappears on input and isn't reliably read by screen readers) and is not actually enforced by any `pattern` or `maxlength` attribute."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"acctnum-label\" for=\"acctnum-input\">Account number</label> ... required=\"\">`",
+      "fix": "Remove the field, or if it refers to an existing loyalty/membership account, clarify the label and make it optional.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`row-acctnum` / `acctnum-input`",
+      "severity": 3,
+      "violation": "A required \"Account number\" field is unexplained and nonsensical during new account creation, since the user doesn't have an account number yet."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Overnight</option> ... <option>Next-day</option>`",
+      "fix": "Remove one of the two redundant options, or rename them to be clearly distinct (e.g., \"Overnight\" vs. \"2-Day\").",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`row-shipspeed` / `shipspeed-select`",
+      "severity": 3,
+      "violation": "\"Overnight\" and \"Next-day\" are overlapping/duplicate shipping-speed concepts, which will confuse users choosing between them."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"legalname-label\" for=\"legalname-input\">Your name</label> ... name=\"legal_name\" ... autocomplete=\"name\" ... required=\"\">`",
+      "fix": "Remove the duplicate \"Your name\" field, or if a separate legal name is genuinely needed, rename the first field (e.g., \"Preferred name\") and explain the distinction, with distinct autocomplete handling.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`row-legalname` / `legalname-input`",
+      "severity": 3,
+      "violation": "This duplicates the \"Full name\" field collected earlier (`row-name`/`name-input`), asking for the same information twice with the same `autocomplete=\"name\"` token, which will also cause browsers to try autofilling both fields identically."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"org-input\" name=\"organization\" type=\"text\" style=\"font-size:16px\" required=\"\">`",
+      "fix": "Make the field optional (or remove it) and add `autocomplete=\"organization\"` for consistency with the rest of the form.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`row-org` / `org-input`",
+      "severity": 3,
+      "violation": "A required \"Organization name\" field is out of place on a personal consumer signup form and is missing an `autocomplete=\"organization\"` attribute that the other fields consistently provide."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Replace with a `<select>` of defined time windows or a `type=\"time\"` input.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "`row-contacttime` / `contacttime-input`",
+      "severity": 3,
+      "violation": "\"Preferred contact time\" is collected as unconstrained free text, making the data unreliable to parse or act on, unlike the structured `<select>` used for shipping speed."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button>`",
+      "fix": "Either remove the button or specify what it does (e.g., open a modal/panel) and wire up the corresponding handler or `aria-controls` target.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "`viewdetails-btn`",
+      "severity": 3,
+      "violation": "The button has no associated script, link, or described behavior, so its purpose (\"View details\" of what?) is undefined within the document."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "No `<meta name=\"viewport\">` tag present",
+      "fix": "Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` to the `<head>`.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "`<head>`",
+      "severity": 3,
+      "violation": "Without a viewport meta tag, this lengthy form will render at desktop width and be unusably zoomed-out on mobile browsers, despite the form itself collecting a phone number for mobile delivery texts."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T04:06:56Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 12,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

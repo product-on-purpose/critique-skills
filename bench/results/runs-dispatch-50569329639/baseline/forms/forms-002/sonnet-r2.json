@@ -1,0 +1,204 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "no `<meta name=\"viewport\">` tag is present",
+      "fix": "Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` to the `<head>`.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<head>` section",
+      "severity": 3,
+      "violation": "Without a viewport meta tag, mobile browsers render the page at desktop width and scale it down, making this phone/SMS-oriented signup form hard to use on mobile devices."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"form\">` (no action or method attribute)",
+      "fix": "Add explicit `action=\"/signup\"` and `method=\"post\"` attributes (or wire up a submit handler).",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<form id=\"form\">` opening tag",
+      "severity": 3,
+      "violation": "Without action/method, submitting the form defaults to a GET request to the current page, reloading it and losing all entered data with no server-side handling."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`autocomplete=\"tel\"` on phone2-input, identical to phone-input's `autocomplete=\"tel\"`",
+      "fix": "Remove the autocomplete attribute from the secondary field, or set it to `autocomplete=\"off\"`.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "row-phone2 (Secondary phone)",
+      "severity": 3,
+      "violation": "Two different fields sharing the same autocomplete token causes browsers to autofill both phone fields with the same stored number, defeating the purpose of a distinct \"secondary phone.\""
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`pattern=\"[0-9]+\"`",
+      "fix": "Remove the pattern or broaden it to permit standard phone punctuation, e.g. `pattern=\"[0-9\\-\\+\\s()]+\"`.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "row-phone2 (Secondary phone)",
+      "severity": 3,
+      "violation": "The pattern rejects common phone formatting characters (spaces, dashes, parentheses) that type=\"tel\" normally allows, so plausible input like \"555-123-4567\" fails validation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"website-input\" name=\"website\" required=\"\" type=\"text\">`",
+      "fix": "Change `type=\"text\"` to `type=\"url\"`.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "row-website (Company website)",
+      "severity": 3,
+      "violation": "The field collects a URL but uses type=\"text\" instead of type=\"url\", losing built-in URL validation and the appropriate mobile keyboard."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "label \"Company website\" combined with `required=\"\"`",
+      "fix": "Make the field optional, or only require it when the user indicates they're signing up on behalf of a business.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "row-website (Company website)",
+      "severity": 3,
+      "violation": "Requiring a company website on a consumer account signup forces individual, non-business customers to fabricate data or abandon the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with `required=\"\"` and no `pattern` or `maxlength`",
+      "fix": "Make the field optional (for existing members only) and add `pattern=\"[0-9]{8}\" maxlength=\"8\"` to enforce the stated format.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "row-member (Membership number)",
+      "severity": 3,
+      "violation": "A brand-new signup form requires a pre-existing 8-digit membership number a new customer cannot have, and the stated 8-digit format isn't actually enforced."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"acctnum-label\" for=\"acctnum-input\">Account number</label>`",
+      "fix": "Clarify the label's purpose (e.g. \"Existing loyalty account number, if any\") and make the field optional.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "row-acctnum (Account number)",
+      "severity": 3,
+      "violation": "The label gives no context for what account this refers to, and requiring it on a new-account creation form is self-contradictory since no account yet exists."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`size=\"3\"`",
+      "fix": "Increase `size` to at least 10, or remove the attribute and size the field with CSS.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "row-postal (Postal code)",
+      "severity": 3,
+      "violation": "A 3-character-wide input is too narrow to comfortably display most real postal codes (e.g. US ZIP+4, Canadian \"A1A 1A1\"), causing entered text to scroll out of view."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Overnight</option>` and `<option>Next-day</option>`",
+      "fix": "Remove one of the duplicate options (e.g. keep only \"Overnight\").",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "row-shipspeed (Preferred shipping speed)",
+      "severity": 3,
+      "violation": "\"Overnight\" and \"Next-day\" describe the same delivery speed, so offering both as separate options is ambiguous and confusing."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`given_name`/`family_name` fields appear after the earlier `full_name` field in row-name",
+      "fix": "Pick one representation of the name (preferably first/last) and remove the other.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "row-legalname (First name / Last name)",
+      "severity": 3,
+      "violation": "The form collects the customer's name twice in incompatible formats (a combined \"Full name\" field and a separate first/last split), creating redundant, potentially conflicting data."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"font-size:13px\"` combined with `required=\"\"`",
+      "fix": "Make the field optional and remove the inline font-size override so it matches the rest of the form.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "row-org (Organization name)",
+      "severity": 3,
+      "violation": "The field forces a business-only attribute onto every signer and uses an inline font-size smaller than and inconsistent with every other input on the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Replace with a `<select>` of defined time ranges, or use `type=\"time\"` with a clear format hint.",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "row-contacttime (Preferred contact time)",
+      "severity": 3,
+      "violation": "The field is free text with no placeholder, pattern, or format hint, so there's no indication whether to enter \"9am,\" \"morning,\" or \"14:00,\" risking inconsistent, unparseable data."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button>`",
+      "fix": "Move the button out of the field sequence, give it a descriptive label, or remove it if unimplemented.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "`#viewdetails-btn`",
+      "severity": 3,
+      "violation": "The button doesn't indicate what details it shows, has no apparent associated behavior in the markup, and sits in the middle of the required-field sequence, interrupting the form's flow and tab order."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "each select's first option is a real value (`<option>1</option>`, `<option>January</option>`, `<option>1950</option>`) with no blank/placeholder option",
+      "fix": "Add a blank, disabled, selected placeholder option (e.g. `<option value=\"\" disabled selected>Day</option>`) to each select.",
+      "id": "F-015",
+      "lane": "judged",
+      "location": "row-dob (Date of birth selects)",
+      "severity": 3,
+      "violation": "Because the selects default to a real-looking date (1 January 1950) instead of a blank choice, a user who forgets to set their birth date submits incorrect data with no indication the field was skipped."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "year options range only from `<option>1950</option>` to `<option>2009</option>`",
+      "fix": "Extend the year range to cover a realistic full customer age span (e.g. 1920 through the current year minus a minimum signup age).",
+      "id": "F-016",
+      "lane": "judged",
+      "location": "row-dob (Year select)",
+      "severity": 3,
+      "violation": "Given the current date, this range only admits customers aged 17-76, silently excluding legitimate customers older than 76 or younger than 17."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-002.html",
+    "artifact_sha256": "c402bf683a5a9a9e9d9f498b6042debdaa0f274e09a1ca357c8408f8ce81bcb0",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:04:56Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 16,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

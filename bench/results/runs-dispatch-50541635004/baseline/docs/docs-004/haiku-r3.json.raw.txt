@@ -1,0 +1,19 @@
+Location: Section headers for endpoint_url, signing_secret, retry_policy
+Evidence: "## endpoint_url", "## signing_secret", "## retry_policy"
+Problem: Field names are not formatted as code, making them harder to distinguish as technical identifiers from surrounding prose.
+Fix: Use backticks in headers and descriptions: `## endpoint_url`, and in the descriptions write "The `endpoint_url` field accepts..."
+
+Location: retry_policy description
+Evidence: "accepts one of none, linear, or exponential"
+Problem: The retry strategy values are not explained—a reader doesn't know what "linear" or "exponential" mean in terms of actual timing or retry counts.
+Fix: Explain each strategy: "one of `none` (no retries), `linear` (fixed delay between retries), or `exponential` (increasing delay between retries)"
+
+Location: signing_secret description
+Evidence: "accepts a string used to verify the payload signature on receipt"
+Problem: The description does not explain the algorithm, where the signature appears in the request, or how to verify it—essential information for implementing webhook verification.
+Fix: Add details: "used to verify the HMAC-SHA256 signature included in the `X-Signature` header of each request"
+
+Location: endpoint_url description
+Evidence: "receives the webhook payload for each triggered alert"
+Problem: The phrase "triggered alert" is specific but the document is titled "Webhook delivery reference," implying broader scope; this creates ambiguity about whether this is alert-specific or general.
+Fix: Clarify the scope: either rename the reference to "Alert webhook delivery reference" or generalize to "receives the webhook payload for each event"

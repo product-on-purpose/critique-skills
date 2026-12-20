@@ -1,0 +1,74 @@
+Location: `<div id="row-name">` with `<input name="full_name">` and later `<div id="row-legalname">` with `<input name="given_name">` and `<input name="family_name">`
+Evidence: Form requests "Full name" in one field, then "First name" and "Last name" in separate fields later
+Problem: The same information is collected twice in two different formats, creating data duplication and potential sync issues.
+Fix: Either remove the full_name field and use only given_name/family_name, or remove the given_name/family_name fields and derive them from full_name in backend processing.
+
+Location: `<input id="website-input" name="website" required="" type="text">`
+Evidence: type="text" on a field labeled "Company website"
+Problem: Website fields should use type="url" for proper browser validation of URL format.
+Fix: Change type="text" to type="url"
+
+Location: `<input id="member-input" name="membership_number" type="text" inputmode="numeric" placeholder="Must be 8 digits" required="">`
+Evidence: Placeholder says "Must be 8 digits" but no pattern or maxlength attribute
+Problem: The field has no validation to enforce the 8-digit requirement, so users can submit any text.
+Fix: Add pattern="[0-9]{8}" and maxlength="8"
+
+Location: `<input id="postal-input" name="postal_code" type="text" autocomplete="postal-code" required="" size="3">`
+Evidence: size="3"
+Problem: The size attribute is too small for typical postal codes (US ZIP codes are 5 digits, Canadian are 6 characters), making the input appear unusably narrow.
+Fix: Change size="3" to size="10" or remove it and use CSS to set an appropriate width.
+
+Location: `<select id="shipspeed-select" required="">`
+Evidence: Select element has no name attribute
+Problem: Without a name attribute, the selected value won't be included in form submission.
+Fix: Add name="preferred_shipping_speed" (or similar) to the select element.
+
+Location: `<select id="shipspeed-select" required="">` opening option is `<option>Standard</option>`
+Evidence: First option has no value and no placeholder text
+Problem: The select has no empty/placeholder option, so the form defaults to "Standard" if the user doesn't explicitly change it, allowing accidental submission.
+Fix: Add `<option value="">Select a shipping speed</option>` as the first option.
+
+Location: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Evidence: type="text" with no format guidance
+Problem: The field provides no hint about expected format (time of day, e.g., "9am–5pm" or "14:00–18:00"), leading to inconsistent user input.
+Fix: Change to type="time" or add placeholder="e.g., 9am–5pm" and pattern to validate the expected format.
+
+Location: `<input id="org-input" name="organization" type="text" required="" style="font-size:13px">`
+Evidence: Inline style="font-size:13px"
+Problem: Inline styles should be moved to a stylesheet for maintainability and separation of concerns.
+Fix: Move the font-size declaration to a CSS rule (e.g., `#org-input { font-size: 13px; }`).
+
+Location: `<label id="contacttime-label" for="contacttime-input" style="display:inline-block;float:left;width:140px">`
+Evidence: style="display:inline-block;float:left;width:140px"
+Problem: Inline styles and outdated float-based layout should be replaced with modern CSS (flexbox/grid).
+Fix: Move styles to a CSS rule and replace float/width approach with flexbox layout.
+
+Location: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">`
+Evidence: style="padding:12px 20px;font-size:16px"
+Problem: Inline styles should be in a stylesheet.
+Fix: Move padding and font-size to a CSS rule for the button element.
+
+Location: `<select id="dob-day-select" autocomplete="bday-day" required="">`, `<select id="dob-month-select" autocomplete="bday-month" required="">`, `<select id="dob-year-select" autocomplete="bday-year" required="">`
+Evidence: Three select elements with no name attributes
+Problem: Without name attributes, the selected date values won't be submitted with the form.
+Fix: Add name="bday_day", name="bday_month", and name="bday_year" to the respective select elements.
+
+Location: `<select id="dob-day-select" autocomplete="bday-day" required="">` with first option `<option>1</option>`
+Evidence: First option is "1" with no empty option
+Problem: The select defaults to day 1 if not explicitly changed, allowing accidental submission of an unintended date.
+Fix: Add `<option value="">Day</option>` as the first option.
+
+Location: `<select id="dob-month-select" autocomplete="bday-month" required="">` with first option `<option>January</option>`
+Evidence: First option is "January" with no empty option
+Problem: The select defaults to January if not explicitly changed, allowing accidental submission of an unintended date.
+Fix: Add `<option value="">Month</option>` as the first option.
+
+Location: `<select id="dob-year-select" autocomplete="bday-year" required="">` with last option `<option>2009</option>`
+Evidence: Latest year in list is 2009
+Problem: The year range ends at 2009, making the minimum selectable age only 17 years old as of 2026, which may not meet intended age requirements.
+Fix: Extend the year options to include current/recent years, or document if 17+ is the intended minimum age.
+
+Location: `<select id="dob-year-select" autocomplete="bday-year" required="">` with first option `<option>1950</option>`
+Evidence: First option is "1950" with no empty option
+Problem: The select defaults to 1950 if not explicitly changed, allowing accidental submission of an unintended date.
+Fix: Add `<option value="">Year</option>` as the first option.

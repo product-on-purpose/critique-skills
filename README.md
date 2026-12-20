@@ -13,7 +13,7 @@ Every skill operationalizes a published external standard, cites a permanent cri
   <a href="https://product-on-purpose.github.io/critique-skills/contributing/"><img src="https://img.shields.io/badge/tier-convergent%20(Silver)-C0C0C0?style=flat-square" alt="Conformance tier: convergent (Silver)"></a>
   <a href="#-the-shelf"><img src="https://img.shields.io/badge/skills-6-brightgreen?style=flat-square" alt="Skills: 6"></a>
   <a href="https://product-on-purpose.github.io/critique-skills/reference/criteria/"><img src="https://img.shields.io/badge/criteria-120-brightgreen?style=flat-square" alt="Criteria: 120"></a>
-  <a href="#-the-scoreboard"><img src="https://img.shields.io/badge/run%20envelopes-1477-purple?style=flat-square" alt="Run envelopes: 1477"></a>
+  <a href="#-the-scoreboard"><img src="https://img.shields.io/badge/run%20envelopes-2074-purple?style=flat-square" alt="Run envelopes: 2074"></a>
   <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/spec-agentskills.io-orange?style=flat-square" alt="Agent Skills Spec"></a>
 </p>
 
@@ -24,11 +24,11 @@ Every skill operationalizes a published external standard, cites a permanent cri
 | You want to | Start at | Then |
 |---|---|---|
 | **Use it on something** | [Install](#-install), then [the shelf](#-the-shelf): seven skills, what each reviews, one prompt each | [`QUICKSTART.md`](QUICKSTART.md) for one run start to finish, [`examples/`](examples/) for a worked walkthrough per skill |
-| **Decide whether to believe it** | [The scoreboard](#-the-scoreboard): recall and precision per skill, both pinned model tiers | [The receipts explorer](https://product-on-purpose.github.io/critique-skills/receipts/) for all 58 measured cells, `bench/results/runs*/` for all 1477 run envelopes, [`bench/results/README.md`](bench/results/README.md) for the narrative, unflattering numbers first |
+| **Decide whether to believe it** | [The scoreboard](#-the-scoreboard): recall and precision per skill, both pinned model tiers | [The receipts explorer](https://product-on-purpose.github.io/critique-skills/receipts/) for all 100 measured cells, `bench/results/runs*/` for all 2074 run envelopes, [`bench/results/README.md`](bench/results/README.md) for the narrative, unflattering numbers first |
 | **Build on it or contribute** | [How a critique runs](#-how-a-critique-runs) and [where this stops](#-where-this-stops) | [The methodology](https://product-on-purpose.github.io/critique-skills/explanation/methodology/), the [Critique Contract](docs/reference/critique-contract.md), and [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 > [!NOTE]
-> **v0.3.2.** The finding contract, the severity scale, and the criterion IDs are stable commitments. The measured numbers are honest but young: one benchmark cycle on two pinned model tiers, with consistency floors set per tier at **0.404** on Sonnet and **0.357** on Haiku, well below the 0.7 proposed before any data existed ([ADR 0038](docs/internal/decisions/0038-consistency-threshold-v2-per-tier-floors.md), amended 2026-10-30).
+> **v0.3.2.** The finding contract, the severity scale, and the criterion IDs are stable commitments. The measured numbers are honest but young: one benchmark cycle on two pinned model tiers, with consistency floors set per tier at **0.409** on Sonnet and **0.323** on Haiku, well below the 0.7 proposed before any data existed ([ADR 0038](docs/internal/decisions/0038-consistency-threshold-v2-per-tier-floors.md), amended 2026-12-20). `critique-argument` reads 0.201 on Haiku, below that floor; as a stretch skill it sets no floor and blocks no release.
 
 ---
 
@@ -81,72 +81,72 @@ Every figure below is location-level, both pinned model tiers, k=5, against a se
 <!-- skill-shelf:start -->
 <!-- Hand-authored cards: name, rubric, version, one-line scope, a prompt to try, and the boundary against the sibling skill. NO MEASURED FIGURES LIVE HERE. They are in the generated scoreboard above and on each skill's own page, and a third hand-typed copy is exactly the drift this README is being rebuilt to remove. The real generated skill-catalog pair is kept below, collapsed. -->
 
-### `critique-accessibility` · WCAG 2.2 AA · v0.2.1
+### `critique-accessibility` · WCAG 2.2 AA · v0.2.2
 
 Reviews HTML pages and fragments (markdown where mappable) for contrast, alt text, heading hierarchy, link text, and keyboard and screen-reader access. It checks 27 of WCAG 2.2's 55 Level A and AA success criteria, so a clean report is not a conformance claim.
 
 **Try:** `review this page for accessibility problems`
-**Not this skill:** general interface flow, controls, and states, which is [`critique-usability`](#critique-usability--nielsens-10-usability-heuristics--v011).
+**Not this skill:** general interface flow, controls, and states, which is [`critique-usability`](#critique-usability--nielsens-10-usability-heuristics--v012).
 [SKILL.md](skills/critique-accessibility/SKILL.md) · [full page](https://product-on-purpose.github.io/critique-skills/skills/critique-accessibility/)
 
 ---
 
-### `critique-argument` · The Toulmin model · v0.1.2
+### `critique-argument` · The Toulmin model · v0.1.3
 
 Reviews argumentative prose (essays, proposals, position papers, recommendation memos, strategy docs, op-eds) for whether claim, grounds, warrant, backing, qualifier, and rebuttal are present, explicit, and actually hold together.
 
 **Try:** `check whether this proposal's argument actually holds together`
-**Not this skill:** prose readability or sentence mechanics, which is [`critique-clarity`](#critique-clarity--federal-plain-language--williams-style--v012).
+**Not this skill:** prose readability or sentence mechanics, which is [`critique-clarity`](#critique-clarity--federal-plain-language--williams-style--v013).
 [SKILL.md](skills/critique-argument/SKILL.md) · [full page](https://product-on-purpose.github.io/critique-skills/skills/critique-argument/)
 
 ---
 
-### `critique-clarity` · Federal Plain Language + Williams' *Style* · v0.1.2
+### `critique-clarity` · Federal Plain Language + Williams' *Style* · v0.1.3
 
 Reviews markdown or plain-text prose for readability, passive voice, sentence length, and nominalization density.
 
 **Try:** `give me a clarity pass on this memo before it goes out`
-**Not this skill:** whether an argument's claim is supported, which is [`critique-argument`](#critique-argument--the-toulmin-model--v012).
+**Not this skill:** whether an argument's claim is supported, which is [`critique-argument`](#critique-argument--the-toulmin-model--v013).
 [SKILL.md](skills/critique-clarity/SKILL.md) · [full page](https://product-on-purpose.github.io/critique-skills/skills/critique-clarity/)
 
 ---
 
-### `critique-docs` · Diataxis · v0.1.1
+### `critique-docs` · Diataxis · v0.1.2
 
 Reviews technical documentation pages and page trees in markdown for tutorial, how-to, reference, and explanation mode fit, plus heading structure, orphaned pages, cross-mode linking, and navigation-list length.
 
 **Try:** `does this documentation page match the mode it claims to be`
-**Not this skill:** prose quality inside a page, which is [`critique-clarity`](#critique-clarity--federal-plain-language--williams-style--v012).
+**Not this skill:** prose quality inside a page, which is [`critique-clarity`](#critique-clarity--federal-plain-language--williams-style--v013).
 [SKILL.md](skills/critique-docs/SKILL.md) · [full page](https://product-on-purpose.github.io/critique-skills/skills/critique-docs/)
 
 ---
 
-### `critique-forms` · FORMS, synthesized from 16 sources · v0.1.1
+### `critique-forms` · FORMS, synthesized from 16 sources · v0.1.2
 
 Reviews HTML forms for how easy they are to complete, especially on a phone: input types and mobile keyboards, autofill tokens, field widths, required and optional marking, password rules, button labels, and layout.
 
 **Try:** `check how easy this sign-up form is to fill in on a phone`
-**Not this skill:** WCAG conformance, which is [`critique-accessibility`](#critique-accessibility--wcag-22-aa--v021); the wording of error and validation messages, which is [`critique-microcopy`](#critique-microcopy--nng-error-message-guidelines--v012).
+**Not this skill:** WCAG conformance, which is [`critique-accessibility`](#critique-accessibility--wcag-22-aa--v022); the wording of error and validation messages, which is [`critique-microcopy`](#critique-microcopy--nng-error-message-guidelines--v013).
 [SKILL.md](skills/critique-forms/SKILL.md) · [full page](https://product-on-purpose.github.io/critique-skills/skills/critique-forms/)
 
 ---
 
-### `critique-microcopy` · NN/g error-message guidelines · v0.1.2
+### `critique-microcopy` · NN/g error-message guidelines · v0.1.3
 
 Reviews error messages, empty states, and other short microcopy strings for plain language, specificity, constructive next steps, neutral tone, and recovery grace.
 
 **Try:** `review these error messages`
-**Not this skill:** the surrounding screen's flow, controls, or confirmation behavior, which is [`critique-usability`](#critique-usability--nielsens-10-usability-heuristics--v011).
+**Not this skill:** the surrounding screen's flow, controls, or confirmation behavior, which is [`critique-usability`](#critique-usability--nielsens-10-usability-heuristics--v012).
 [SKILL.md](skills/critique-microcopy/SKILL.md) · [full page](https://product-on-purpose.github.io/critique-skills/skills/critique-microcopy/)
 
 ---
 
-### `critique-usability` · Nielsen's 10 usability heuristics · v0.1.1
+### `critique-usability` · Nielsen's 10 usability heuristics · v0.1.2
 
 Reviews HTML or markdown UI specs, wireframe write-ups, and page mockups for system status, user control and exits, consistency, error prevention, recognition over recall, and minimalist design. Static specs and mockups, **not** live running applications.
 
 **Try:** `run a heuristic evaluation on this wireframe spec`
-**Not this skill:** error and empty-state wording, which is [`critique-microcopy`](#critique-microcopy--nng-error-message-guidelines--v012); accessibility conformance, which is [`critique-accessibility`](#critique-accessibility--wcag-22-aa--v021).
+**Not this skill:** error and empty-state wording, which is [`critique-microcopy`](#critique-microcopy--nng-error-message-guidelines--v013); accessibility conformance, which is [`critique-accessibility`](#critique-accessibility--wcag-22-aa--v022).
 [SKILL.md](skills/critique-usability/SKILL.md) · [full page](https://product-on-purpose.github.io/critique-skills/skills/critique-usability/)
 <!-- skill-shelf:end -->
 
@@ -158,13 +158,13 @@ Reviews HTML or markdown UI specs, wireframe write-ups, and page mockups for sys
 
 | Skill | Reviews | Rubric | Version |
 |---|---|---|---|
-| [`critique-accessibility`](skills/critique-accessibility/SKILL.md) | Reviews HTML pages and fragments (markdown where mappable) against 27 of the 55 WCAG 2.2 Level A and AA success criteria: contrast, alt text, heading hierarchy for screen readers, link text, input purpose, target size, orientation, focus visibility, status messages, and keyboard and screen-reader access. Judges conformance against WCAG, not an interface's general usability, flow, or controls (critique-usability covers that), or how much effort a form's fields cost to fill in on a phone (critique-forms covers that). | WCAG | 0.2.1 |
-| [`critique-argument`](skills/critique-argument/SKILL.md) | Reviews argumentative prose - essays, proposals, position papers, recommendation memos, strategy docs, and op-eds - against the Toulmin model of argument: whether the claim, grounds, warrant, backing, qualifier, and rebuttal are present, explicit, and actually hold together. Judges the argument's structure, not prose readability or sentence mechanics (critique-clarity covers that). | TOULMIN | 0.1.2 |
-| [`critique-clarity`](skills/critique-clarity/SKILL.md) | Reviews markdown or plain-text prose for clarity against the Federal Plain Language Guidelines and Williams' Style: readability, passive voice, sentence length, and nominalization density. Judges sentence- and passage-level readability, not whether an argument's claim is supported or its structure holds together (critique-argument covers that). | PLAIN, WILLIAMS | 0.1.2 |
-| [`critique-docs`](skills/critique-docs/SKILL.md) | Reviews technical documentation pages and page trees written in markdown against the Diataxis framework: tutorial, how-to, reference, and explanation mode fit, plus heading structure, orphaned pages, cross-mode linking, and navigation-list length. | DIATAXIS | 0.1.1 |
-| [`critique-forms`](skills/critique-forms/SKILL.md) | Reviews the usability of HTML forms, meaning how easy they are to complete, especially on a phone: input types and mobile keyboards, autofill tokens, field widths, required and optional marking, password rules, button labels, and layout, against convergent research from Baymard, GOV.UK, web.dev, NN/g and others. Judges the cost of filling the form in from its markup, not WCAG conformance (critique-accessibility covers that), a whole interface's flow against Nielsen's heuristics (critique-usability covers that), or the wording of a form's error and validation messages, even as a list of strings (critique-microcopy covers that). | BAYMARD, GOOGLE, GOVUK, WHATWG, NNGROUP, ZUKO, WROBLEWSKI, SILVER, ALHARBI, PENZO, SPEERO, HUBSPOT, CXL, VENTUREHARBOUR, PASCHAL, DESIGNLAB | 0.1.1 |
-| [`critique-microcopy`](skills/critique-microcopy/SKILL.md) | Reviews error messages, empty states, and other short microcopy strings, including screens annotated with placement, container, timing, and behavior context, against NN/g's error-message guidelines: plain language, specificity, constructive next steps, neutral tone, and recovery grace. Judges the message text itself, not the surrounding screen's flow, controls, or confirmation behavior (critique-usability covers that), or a form's field types, autofill, and required-field marking (critique-forms covers that). | NNG-EM | 0.1.2 |
-| [`critique-usability`](skills/critique-usability/SKILL.md) | Reviews HTML or markdown UI specs, wireframe write-ups, and page mockups against Nielsen's 10 usability heuristics: system status, user control and exits, consistency, error prevention and recovery, recognition over recall, and minimalist design. Judges the interface's flow, controls, and states, not the wording of error or empty-state message text (critique-microcopy covers that), not conformance against accessibility standards such as contrast or screen-reader access (critique-accessibility covers that), and not how easy a single form is to fill in, such as its input types, autofill, and password rules (critique-forms covers that). | NNG-HEURISTICS, NNG-SEVERITY | 0.1.1 |
+| [`critique-accessibility`](skills/critique-accessibility/SKILL.md) | Reviews HTML pages and fragments (markdown where mappable) against 27 of the 55 WCAG 2.2 Level A and AA success criteria: contrast, alt text, heading hierarchy for screen readers, link text, input purpose, target size, orientation, focus visibility, status messages, and keyboard and screen-reader access. Judges conformance against WCAG, not an interface's general usability, flow, or controls (critique-usability covers that), or how much effort a form's fields cost to fill in on a phone (critique-forms covers that). | WCAG | 0.2.2 |
+| [`critique-argument`](skills/critique-argument/SKILL.md) | Reviews argumentative prose - essays, proposals, position papers, recommendation memos, strategy docs, and op-eds - against the Toulmin model of argument: whether the claim, grounds, warrant, backing, qualifier, and rebuttal are present, explicit, and actually hold together. Judges the argument's structure, not prose readability or sentence mechanics (critique-clarity covers that). | TOULMIN | 0.1.3 |
+| [`critique-clarity`](skills/critique-clarity/SKILL.md) | Reviews markdown or plain-text prose for clarity against the Federal Plain Language Guidelines and Williams' Style: readability, passive voice, sentence length, and nominalization density. Judges sentence- and passage-level readability, not whether an argument's claim is supported or its structure holds together (critique-argument covers that). | PLAIN, WILLIAMS | 0.1.3 |
+| [`critique-docs`](skills/critique-docs/SKILL.md) | Reviews technical documentation pages and page trees written in markdown against the Diataxis framework: tutorial, how-to, reference, and explanation mode fit, plus heading structure, orphaned pages, cross-mode linking, and navigation-list length. | DIATAXIS | 0.1.2 |
+| [`critique-forms`](skills/critique-forms/SKILL.md) | Reviews the usability of HTML forms, meaning how easy they are to complete, especially on a phone: input types and mobile keyboards, autofill tokens, field widths, required and optional marking, password rules, button labels, and layout, against convergent research from Baymard, GOV.UK, web.dev, NN/g and others. Judges the cost of filling the form in from its markup, not WCAG conformance (critique-accessibility covers that), a whole interface's flow against Nielsen's heuristics (critique-usability covers that), or the wording of a form's error and validation messages, even as a list of strings (critique-microcopy covers that). | BAYMARD, GOOGLE, GOVUK, WHATWG, NNGROUP, ZUKO, WROBLEWSKI, SILVER, ALHARBI, PENZO, SPEERO, HUBSPOT, CXL, VENTUREHARBOUR, PASCHAL, DESIGNLAB | 0.1.2 |
+| [`critique-microcopy`](skills/critique-microcopy/SKILL.md) | Reviews error messages, empty states, and other short microcopy strings, including screens annotated with placement, container, timing, and behavior context, against NN/g's error-message guidelines: plain language, specificity, constructive next steps, neutral tone, and recovery grace. Judges the message text itself, not the surrounding screen's flow, controls, or confirmation behavior (critique-usability covers that), or a form's field types, autofill, and required-field marking (critique-forms covers that). | NNG-EM | 0.1.3 |
+| [`critique-usability`](skills/critique-usability/SKILL.md) | Reviews HTML or markdown UI specs, wireframe write-ups, and page mockups against Nielsen's 10 usability heuristics: system status, user control and exits, consistency, error prevention and recovery, recognition over recall, and minimalist design. Judges the interface's flow, controls, and states, not the wording of error or empty-state message text (critique-microcopy covers that), not conformance against accessibility standards such as contrast or screen-reader access (critique-accessibility covers that), and not how easy a single form is to fill in, such as its input types, autofill, and password rules (critique-forms covers that). | NNG-HEURISTICS, NNG-SEVERITY | 0.1.2 |
 <!-- skill-catalog:end -->
 
 </details>
@@ -182,20 +182,20 @@ Receipts come before the claim, because that is the order that earns trust.
 
 | Skill | Recall, haiku | Recall, sonnet | Precision, haiku | Precision, sonnet | Versus rubric-free baseline |
 |---|---:|---:|---:|---:|---|
-| `critique-accessibility` 0.2.1 (measured on 0.2.0) | 0.936 | 0.945 | 0.904 | 0.646 | beats on both tiers |
-| `critique-argument` 0.1.2 (measured on 0.1.1) | 0.800 | 0.850 | 0.582 | 0.493 | beats on both tiers |
-| `critique-clarity` 0.1.2 (measured on 0.1.1) | 0.800 | 0.940 | 0.580 | 0.514 | beats on both tiers |
-| `critique-docs` 0.1.1 | 0.885 | 1.000 | 0.821 | 0.938 | ties on both tiers |
-| `critique-forms` 0.1.1 | 0.905 | 0.943 | 0.430 | 0.352 | beats on both tiers |
-| `critique-microcopy` 0.1.2 (measured on 0.1.1, carried by exception) | 0.840 | 0.947 | 0.829 | 0.910 | beats on haiku, no pass on sonnet |
-| `critique-usability` 0.1.1 | 0.767 | 0.800 | 0.267 | 0.159 | beats on haiku, below baseline on sonnet |
+| `critique-accessibility` 0.2.2 | 0.945 | 0.936 | 0.860 | 0.628 | beats on both tiers |
+| `critique-argument` 0.1.3 | 0.675 | 0.775 | 0.540 | 0.492 | beats on both tiers |
+| `critique-clarity` 0.1.3 | 0.860 | 0.980 | 0.462 | 0.412 | beats on haiku, no pass on sonnet |
+| `critique-docs` 0.1.2 | 0.917 | 1.000 | 0.880 | 0.968 | ties on both tiers |
+| `critique-forms` 0.1.2 | 0.905 | 0.943 | 0.419 | 0.343 | beats on both tiers |
+| `critique-microcopy` 0.1.3 | 0.893 | 0.960 | 0.744 | 0.900 | ties on both tiers |
+| `critique-usability` 0.1.2 | 0.743 | 0.857 | 0.271 | 0.167 | beats on haiku, below baseline on sonnet |
 
-_Location-level, shipped versions only, run set `pooled-2026-07-31-to-2026-10-28`. Every figure is computed from `bench/results/results.json`._
+_Location-level, shipped versions only, run set `pooled-2026-07-31-to-2026-12-19`. Every figure is computed from `bench/results/results.json`._
 <!-- bench-scoreboard:end -->
 
-Recall is the flattering half. Among shipped skills the lowest run-to-run consistency is `critique-argument` on Haiku at **0.343**, and precision falls to **0.159**, on `critique-usability` at Sonnet. Counting every version this library has measured, consistency falls to **0.309**, on `critique-clarity` 0.1.0 at Haiku, with its judged lane alone at **0.150**, and precision falls to **0.155**, on the retired `critique-accessibility` 0.1.0, which is the version [the failure below](#the-most-instructive-number-is-a-failure) is about. Both cuts are named because they are different questions: what you can install today, and what this library has ever measured.
+Recall is the flattering half. Among shipped skills the lowest run-to-run consistency is `critique-argument` on Haiku at **0.201**, and precision falls to **0.167**, on `critique-usability` at Sonnet. Counting every version this library has measured, nothing measured lower on consistency: the next lowest is **0.309**, on `critique-clarity` 0.1.0 at Haiku, with its judged lane alone at **0.150**, and precision falls to **0.155**, on the retired `critique-accessibility` 0.1.0, which is the version [the failure below](#the-most-instructive-number-is-a-failure) is about. Both cuts are named because they are different questions: what you can install today, and what this library has ever measured.
 
-Every measured cell, with the counts behind every ratio: the [receipts explorer](https://product-on-purpose.github.io/critique-skills/receipts/). Every per-run figure ([`variance.json`](bench/results/variance.json)) and all 1477 run envelopes (`bench/results/runs*/`) live in the repo, read unflattering numbers first by [`bench/results/README.md`](bench/results/README.md). Nothing lives only on the site.
+Every measured cell, with the counts behind every ratio: the [receipts explorer](https://product-on-purpose.github.io/critique-skills/receipts/). Every per-run figure ([`variance.json`](bench/results/variance.json)) and all 2074 run envelopes (`bench/results/runs*/`) live in the repo, read unflattering numbers first by [`bench/results/README.md`](bench/results/README.md). Nothing lives only on the site.
 
 ### The most instructive number is a failure
 
@@ -314,7 +314,7 @@ Everything on the site is a rendering of something in this repo. Nothing lives o
 | **Subagents** | 1 (`critique-critic`, clean-context) |
 | **Workflows** | 1 (`critique-revision-loop`) |
 | **Conformance** | convergent (Silver), 0 errors / 0 warnings; reproduce with `node scripts/check.mjs` |
-| **Measurement** | 1477 committed run envelopes, k=5, two pinned model tiers, 28-artifact seeded corpus |
+| **Measurement** | 2074 committed run envelopes, k=5, two pinned model tiers, 30-artifact seeded corpus |
 | **Tests** | 2768 Python, 209 Node; reproduce with `python -m pytest -q` and `npm test` |
 | **License** | [Apache-2.0](LICENSE) (code) / CC-BY-4.0 (corpus) |
 

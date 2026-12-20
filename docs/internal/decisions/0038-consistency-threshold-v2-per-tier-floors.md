@@ -15,6 +15,10 @@
 - **Ruled:** by the maintainer on 2026-10-15, choosing the recommended option on each of three
   decisions (scripted lane, judged lane, overall floor).
 - **Status:** Accepted (2026-10-15). Amends ADR 0022; does not supersede it.
+- **Amended 2026-12-20: both floors re-derived again, after E80's re-measure.** The sonnet floor
+  is now **0.409** and the haiku floor **0.323**, both `critique-clarity`, from run set
+  `bench-2026-12-19`. `critique-argument` reads 0.201 on haiku, 0.122 below. See the amendment
+  at the end.
 - **Amended 2026-10-30: both floors re-derived by this ADR's own rule.** The 2026-10-28 re-measure
   moved every core skill, so the sonnet floor is now **0.404** (`critique-clarity` 0.1.1) and the
   haiku floor is now **0.357** (`critique-usability` 0.1.1), both from run set `bench-2026-10-28`.
@@ -301,3 +305,68 @@ because ADR 0041 did not rule on it.
 **What this amendment does not decide.** Whether the output bound should rank scripted findings
 ahead of judged findings at equal severity. That would change what every skill reports, and it would
 need its own ruling and a measured run.
+
+### Amendment, 2026-12-20: both floors re-derived after E80's re-measure
+
+**What happened.** E80's re-measure, run set `bench-2026-12-19`, measured every skill at its new
+version on both tiers through the current harness, at k=5 under the pinned CLI 2.1.300. This ADR's
+method re-derives each tier's floor from the three core skills' new readings. The maintainer ruled
+on 2026-12-20 to apply the rule, to keep the 2026-11-03 ruling on stretch skills, and to disclose
+`critique-argument`'s margin wherever the floors are quoted.
+
+**The floors.**
+
+| Tier | Old floor | New floor | Source cell | Pairs | Other core skills |
+|---|---|---|---|---|---|
+| sonnet | 0.404 (`critique-clarity` 0.1.1) | **0.409** | `critique-clarity` 0.1.3 | 60 | usability 0.589, accessibility 0.790 |
+| haiku | 0.357 (`critique-usability` 0.1.1) | **0.323** | `critique-clarity` 0.1.3 | 60 | usability 0.371, accessibility 0.643 |
+
+Both figures are `consistency.value` on the `overall` entry for run set `bench-2026-12-19` in
+`bench/results/results.json`. The sonnet floor rose by 0.005 and the haiku floor fell by 0.034.
+
+**The instrument changed under the floors, so they are not a like-for-like series.** Four things
+changed between the two re-measures:
+
+- E80's lane slots in the output bound.
+- `metadata.chain` in every skill's `SKILL.md`, which the model reads.
+- The corpus re-plan of 2026-12-14, which changed two clarity artifacts and added two. That is why
+  clarity's cells now hold 60 pairs over six artifacts instead of 40 over four.
+- The Sonnet model is named by the alias `claude-sonnet-5`, which records no dated snapshot.
+
+**The shipped skills against the new floors.**
+
+| Skill | Sonnet | Margin vs 0.409 | Haiku | Margin vs 0.323 |
+|---|---|---|---|---|
+| `critique-accessibility` 0.2.2 | 0.790 | +0.381 | 0.643 | +0.320 |
+| `critique-argument` 0.1.3 | 0.647 | +0.238 | 0.201 | **-0.122** |
+| `critique-clarity` 0.1.3 | 0.409 | 0.000 | 0.323 | 0.000 |
+| `critique-docs` 0.1.2 | 0.967 | +0.558 | 0.856 | +0.533 |
+| `critique-forms` 0.1.2 | 0.704 | +0.295 | 0.717 | +0.394 |
+| `critique-microcopy` 0.1.3 | 0.951 | +0.542 | 0.752 | +0.429 |
+| `critique-usability` 0.1.2 | 0.589 | +0.180 | 0.371 | +0.048 |
+
+`critique-docs` on haiku covers 29 pairs, not 40, because three of its repetitions were refused
+(see `bench/results/README.md`, Known issues).
+
+**`critique-argument` on haiku is the one shipped cell below a floor.** It reads 0.201, down from
+0.343. That is 0.122 below the re-derived haiku floor and 0.156 below the floor it replaces. The
+2026-11-03 ruling still applies, by the maintainer's choice on 2026-12-20: argument is a stretch
+skill, so it sets no floor and its position below one blocks no release. The margin was 0.014 when
+that ruling was made, and it is now nine times larger, which is why it is disclosed beside every
+quoted floor.
+
+**What is known about argument's drop.** The output bound removed no finding from any
+`critique-argument` envelope, in October or in December, on either tier. E80 changes only which
+findings the bound removes, so it cannot have changed what argument shows. Argument's corpus did not
+change either. The recall figures behind the drop have overlapping bands between the two run sets
+(ADR 0031's method), so the recall fall reads as run-to-run spread. Consistency has no band, so the
+same cannot be said of 0.343 to 0.201 with any stated confidence. Its cause is not established.
+[E109 (critique-argument's Haiku consistency)](../backlog/enhancements.md) investigates it.
+
+**The scripted lane now reads 1.000 in 13 of 14 cells.** This is E80's own result: with its own
+slots below severity 3, the scripted lane no longer competes with the judged lane, so its findings
+repeat exactly. The exception is `critique-clarity` on haiku, at 0.950. One envelope,
+`clarity-003` haiku r3, shows no scripted finding below severity 3 and reports three suppressed. The
+committed `rank_and_bound` cannot produce that output, because when it suppresses scripted findings it
+keeps three. Its cause cannot be read back from the evidence (see `bench/results/README.md`, Known
+issues). Gating on the scripted lane stays undecided, as before.

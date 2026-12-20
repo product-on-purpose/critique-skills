@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 4 projects, synced this morning.\" followed by a list containing only \"Beta Launch Plan\", \"Holiday Campaign Assets\", \"Partner Integration Pilot\"",
+      "fix": "Either list all 4 projects, or add a visible label (e.g. \"Recently updated\") clarifying that the list is not the full set.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "section#workspace-overview, <p> element",
+      "severity": 3,
+      "violation": "The stated project count (4) doesn't match the number of items actually listed (3), and nothing labels the list as a partial/\"recent\" subset, so the discrepancy reads as an error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Open project settings\" links to #project-settings, which is hardcoded to \"Vendor Onboarding\"",
+      "fix": "Either make each listed project name a link into its own settings page, or rename the settings page's project to match one of the listed projects for consistency.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "section#workspace-overview, <a id=\"workspace-overview-projects-link\">",
+      "severity": 3,
+      "violation": "None of the three projects named in the overview list is \"Vendor Onboarding,\" so the only reachable project-settings page doesn't correspond to any project the user can see, and the list items themselves aren't links to anything."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>`",
+      "fix": "Add visible label text (e.g. \"Duplicate\") and link/wire it to a resulting state (e.g. a new \"project duplicated\" confirmation section), consistent with other actions in the flow.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "section#project-settings, <button id=\"project-settings-duplicate-btn\">",
+      "severity": 3,
+      "violation": "The button has no visible text content (only an aria-label) and no href, click target, or resulting state, so sighted users see a blank control that appears to do nothing."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-save-btn\" type=\"submit\">Save</button>` with no follow-up section or link",
+      "fix": "Add a confirmation state or at least an inline success message target reachable after Save.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "section#project-settings, <button id=\"project-settings-save-btn\">",
+      "severity": 3,
+      "violation": "Unlike every other terminal action in the document (invite → invite-sent, archive → project-archived, import → import-status), saving the project name produces no confirmation state, breaking the established feedback pattern."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Both `<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>` and `<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>` appear in the same form",
+      "fix": "Collapse this into a single action (e.g. remove the separate Continue link and have Save navigate to #invite-sent), matching the single-action pattern used elsewhere.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "section#invite-member",
+      "severity": 3,
+      "violation": "Two controls with overlapping, unclear purposes exist side by side - it's not evident whether Save alone sends the invite, or whether Continue is required, making the step's primary action ambiguous."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a id=\"archive-confirm-archive-link\" href=\"#project-archived\">Archive</a>` immediately after copy stating it \"will remove it from the active projects list for everyone on the team\"",
+      "fix": "Render the destructive action as a distinct `<button>` (not a same-style link) and/or require an explicit secondary confirmation step given the team-wide impact described.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "section#archive-confirm, <a id=\"archive-confirm-archive-link\">",
+      "severity": 3,
+      "violation": "A destructive, team-wide action is implemented as a plain anchor link identical in form to \"Cancel,\" with no distinguishing control type (e.g. button) or secondary safeguard, despite the copy emphasizing its impact."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"notification-settings-save-btn\" type=\"submit\">Save</button>` with no subsequent confirmation section",
+      "fix": "Add a confirmation state or inline success indicator after saving notification settings.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "section#notification-settings, <button id=\"notification-settings-save-btn\">",
+      "severity": 3,
+      "violation": "Same issue as the project-settings Save button - no resulting state or feedback after saving, inconsistent with the rest of the document's action→result pattern."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "project-archived's only exit link is `<a id=\"project-archived-exit-link\" href=\"#workspace-overview\">Back to your projects</a>`; workspace-overview has no link referencing archived projects",
+      "fix": "Add a link (e.g. \"View archived projects\") from workspace-overview, or an \"Unarchive\" action, so archived projects remain reachable.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Whole document (section#project-archived and section#workspace-overview)",
+      "severity": 3,
+      "violation": "Once a project is archived there is no path anywhere in the document to view, find, or restore it, creating a dead end for that project."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-003.html",
+    "artifact_sha256": "1059f20a086f45858944a5a7c7ff90352e2597fe939718b96a02737951845aee",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T04:52:18Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

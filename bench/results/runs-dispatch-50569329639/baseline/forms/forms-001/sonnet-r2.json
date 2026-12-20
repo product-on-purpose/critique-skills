@@ -1,0 +1,204 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<meta charset=\"utf-8\">` is the only meta tag present; no `<meta name=\"viewport\" ...>`",
+      "fix": "Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` to the head.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<head>` section",
+      "severity": 3,
+      "violation": "Without a viewport meta tag, this form will render at desktop scale and be hard to use on mobile browsers, which is especially likely for a shopping account signup."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`autocomplete=\"e-mail\"`",
+      "fix": "Change the attribute to `autocomplete=\"email\"`.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`row-email`, email-input",
+      "severity": 3,
+      "violation": "`\"e-mail\"` is not a valid autocomplete token; the spec-defined value is `\"email\"`, so browsers will ignore it and won't autofill the field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "House number row has no `autocomplete` attribute and is placed before the street address row, which carries `autocomplete=\"address-line1\"`",
+      "fix": "Combine into one street-address field with `autocomplete=\"address-line1\"`, or if kept separate, order street first and give the house-number field an appropriate token (e.g. `address-line2`).",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`row-housenumber` / `row-street`",
+      "severity": 3,
+      "violation": "Splitting house number from street without any autocomplete token on the house-number field (and reversing the normal street-then-number order) breaks address autofill, since browsers expect a single `address-line1`/`address-line2` pair in order."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Both `phone-input` and `phone2-input` use `autocomplete=\"tel\"`",
+      "fix": "Give the secondary field a distinguishing token, e.g. remove autocomplete or use `\"tel-national\"`/no autocomplete, so it isn't auto-filled identically to the primary number.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`row-phone2`, phone2-input",
+      "severity": 3,
+      "violation": "Two different fields sharing the same autocomplete token will cause browsers to autofill the same phone number into both, defeating the purpose of a distinct \"secondary phone\" field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"website-label\" for=\"website-input\">Company website</label>` ... `required=\"\"`",
+      "fix": "Remove this field, or make it optional and relabel it for business customers only.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`row-website`, website-input",
+      "severity": 3,
+      "violation": "A required \"Company website\" field has no relevance to a consumer clothing-outfitter account signup and will block individual customers from completing registration."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no `pattern` or `maxlength` attribute, and `required=\"\"`",
+      "fix": "Add `pattern=\"\\d{8}\"` and `maxlength=\"8\"` if the field is genuinely needed, and remove `required` (or the field entirely) since new users won't yet have a membership number.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`row-member`, member-input",
+      "severity": 3,
+      "violation": "The 8-digit constraint is communicated only via placeholder text (which disappears on input and isn't enforced), and requiring a pre-existing membership number on a brand-new account signup doesn't make sense."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"acctnum-label\" for=\"acctnum-input\">Account number</label>` ... `required=\"\"`",
+      "fix": "Remove this field or clarify its purpose; it should not be required during initial signup.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`row-acctnum`, acctnum-input",
+      "severity": 3,
+      "violation": "Like the membership number field, this requires an account number before the account has been created, which is contradictory and unexplained."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Overnight</option> <option>Next-day</option>`",
+      "fix": "Remove one of the two, or rename them to clearly distinct tiers (e.g. \"Overnight\" vs. \"2-Day\").",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`row-shipspeed`, shipspeed-select",
+      "severity": 3,
+      "violation": "\"Overnight\" and \"Next-day\" are effectively duplicate/synonymous shipping-speed options, which will confuse users choosing between them."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"shipspeed-select\" required=\"\">` with first option `<option>Standard</option>` and no blank/placeholder option",
+      "fix": "Add a disabled, selected placeholder option (e.g. `<option value=\"\" disabled selected>Select a shipping speed</option>`) so `required` is meaningful, or drop `required`.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`row-shipspeed`, shipspeed-select",
+      "severity": 3,
+      "violation": "Since the first `<option>` has no empty value and is selected by default, `required` has no effect - the field can never actually fail validation, making it misleading."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label ...>Your name</label>` with `name=\"legal_name\" autocomplete=\"name\"`, duplicating `row-name`'s `name=\"full_name\" autocomplete=\"name\"`",
+      "fix": "Remove the duplicate field, or relabel/repurpose it (e.g. \"Legal name, if different from above\") and explain the distinction.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "`row-legalname`, legalname-input",
+      "severity": 3,
+      "violation": "Two separate fields both labeled for the user's full name (with identical autocomplete tokens) will confuse users and cause browsers to autofill the same value into both without clarity on why two are needed."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"org-input\" name=\"organization\" type=\"text\" style=\"font-size:16px\" required=\"\">`",
+      "fix": "Remove the field (or make it optional and scoped to business accounts), add `autocomplete=\"organization\"` if kept, and move the font-size rule into a shared stylesheet applied to all inputs.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "`row-org`, org-input",
+      "severity": 3,
+      "violation": "An \"Organization name\" field is required but irrelevant for an individual consumer account, has no `autocomplete=\"organization\"` token, and carries an inline style not used consistently on other text inputs."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Replace with a `<select>` of time ranges or an `<input type=\"time\">`.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "`row-contacttime`, contacttime-input",
+      "severity": 3,
+      "violation": "\"Preferred contact time\" is captured as unconstrained free text instead of a structured control (e.g. a `<select>` or `<input type=\"time\">`), making the data inconsistent and hard to use."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button>` with no accompanying `<script>` anywhere in the document",
+      "fix": "Remove the button, or implement its intended behavior with a script and clarify what \"details\" it should reveal.",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "`viewdetails-btn`",
+      "severity": 3,
+      "violation": "This button has `type=\"button\"` (so it can't submit) and no JavaScript exists in the document to give it any behavior, leaving a dead, purposeless control embedded mid-form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"hear-select\" required=\"\">` with first option `<option>Search engine</option>` and no blank placeholder option",
+      "fix": "Add a disabled, selected empty-value placeholder option, or remove `required`.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "`row-hear`, hear-select",
+      "severity": 3,
+      "violation": "Same as the shipping-speed select - a default-selected first option makes `required` ineffective, so users can submit without consciously choosing an answer."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"confirm-password-input\" name=\"password_again\" type=\"password\" autocomplete=\"new-password\" required=\"\">` (no `minlength`, and no `<script>` tag exists anywhere in the document)",
+      "fix": "Add JavaScript to compare the two password values (e.g. via `setCustomValidity`) before submit, and apply the same `minlength=\"8\"` to the confirm field.",
+      "id": "F-015",
+      "lane": "judged",
+      "location": "`row-confirm-password`, confirm-password-input",
+      "severity": 3,
+      "violation": "There is no client-side logic anywhere in the page to verify the two password fields match, and the confirm field doesn't even share the `minlength=\"8\"` constraint of the original password field, so mismatched or malformed passwords can be submitted undetected."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"form\">` has no `action` or `method` attribute",
+      "fix": "Add appropriate `action=\"/signup\"` and `method=\"post\"` attributes (or wire up a submit handler via JavaScript).",
+      "id": "F-016",
+      "lane": "judged",
+      "location": "`<form id=\"form\">`",
+      "severity": 3,
+      "violation": "Without `action`/`method`, submitting the form will reload the current page with query parameters rather than sending data to a server endpoint."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-001.html",
+    "artifact_sha256": "531c999912c0ab6c8224cbeb2347e7644d493a84e3a9461a434deaf5f2f09cdd",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:30:44Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 16,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

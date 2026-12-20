@@ -1,0 +1,29 @@
+Location: "Full name" (row-name) and "Your name" (row-legalname)
+Evidence: `<input id="name-input" name="full_name"...>` and `<input id="legalname-input" name="legal_name"...>`
+Problem: The form asks for the user's name twice with different field names, creating confusion and redundancy.
+Fix: Remove one of the duplicate name fields, or clarify the specific purpose of each if both are intentionally different.
+
+Location: Membership number input (row-member)
+Evidence: `placeholder="Must be 8 digits"` and label text "(8 digits)" but `type="text" inputmode="numeric"` with no maxlength or pattern
+Problem: The field requires 8 digits according to its label and placeholder, but has no validation to enforce this constraint.
+Fix: Add `maxlength="8" pattern="\d{8}"` to enforce the 8-digit format requirement.
+
+Location: Preferred contact time input (row-contacttime)
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: Using type="text" for a time field does not provide proper time input functionality or format validation.
+Fix: Change to `type="time"` to provide native time selection.
+
+Location: Shipping speed select options (row-shipspeed)
+Evidence: `<option>Overnight</option>` and `<option>Next-day</option>`
+Problem: Both options refer to essentially the same delivery timeframe, creating user confusion.
+Fix: Remove one option or clarify the distinction between them in the option labels.
+
+Location: Organization name input (row-org) and contact time label (row-contacttime)
+Evidence: `style="font-size:16px"` and `style="display:block"` respectively
+Problem: Inline styles appear on only these two elements while all other form elements have no inline styles, indicating inconsistent or ad-hoc modifications.
+Fix: Remove inline styles and define all form styling in a CSS file for consistency and maintainability.
+
+Location: Shipping speed select options (row-shipspeed)
+Evidence: `<option>Standard</option>`, `<option>Express</option>`, etc. with no value attributes
+Problem: Select options lack explicit value attributes, so the submitted values will be the display text, making the form fragile if display text changes.
+Fix: Add value attributes to each option, e.g., `<option value="standard">Standard</option>`.

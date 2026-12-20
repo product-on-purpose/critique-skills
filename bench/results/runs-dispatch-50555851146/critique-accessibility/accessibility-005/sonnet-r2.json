@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.4",
+      "evidence": "@media (orientation: portrait) { #main-content { display: none; } }",
+      "fix": "Remove the orientation media query that hides #main-content, or replace it with layout-only responsive rules so the main landmark and everything inside it (the heading, every section, and the form) stays visible and operable in both portrait and landscape.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#main-content, <main> landmark, hidden by the portrait-orientation rule declared in #head-style, line 7",
+      "severity": 4,
+      "violation": "The page's own declared CSS locks all of #main-content to landscape display only, hiding it entirely under a portrait-orientation media query with no restoring rule for portrait and no content stating a reason one orientation is essential."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.5",
+      "evidence": "<nav id=\"nav\"><a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">Accessibility</a><a href=\"/fares\" id=\"nav-link2\">Fares and passes</a></nav>",
+      "fix": "Add a second, independent way to reach this page, such as a site search form or a breadcrumb trail, rather than relying solely on the #nav menu.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#nav, <nav> element, the page's only navigation mechanism, line 12",
+      "severity": 3,
+      "violation": "The page provides no site search, no sitemap link, and no breadcrumb trail, leaving the two-link #nav menu as the only mechanism that can lead a reader to this page, and the page's content does not mark it as one step in a linear process that would exempt it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.6",
+      "evidence": "<h2 id=\"s3-h\">Accessibility improvements</h2> introduces <div class=\"wizard-steps\" id=\"s3-wizard\"> (\"Choose a plan\", \"Enter payment details\", \"Confirm your order\") and <form id=\"s3-form\"> collecting route, email, phone, and promo code",
+      "fix": "Rename #s3-h to match what the section actually contains (for example, \"Update your route preferences\"), or move genuine accessibility-improvement content, such as the tactile-paving note in #s1, under this heading instead.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#s3-h, <h2> heading, text \"Accessibility improvements\", line 35",
+      "severity": 3,
+      "violation": "The heading's wording promises content about accessibility improvements, but the section it introduces actually covers a plan-selection wizard, a status card, and a route/contact/promo form, none of which describes any accessibility feature, so the heading misdescribes the content that follows it."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.5",
+      "evidence": "<input id=\"email\" type=\"email\">",
+      "fix": "Set the field's autocomplete attribute to email, or the matching standard token for this input purpose.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "#email, <input> field, input purpose email, line 64",
+      "severity": 2,
+      "violation": "This field's type, name, or id identifies the email input purpose, but it carries no autocomplete token, so the purpose is not programmatically determinable."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.7",
+      "evidence": "<a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">Accessibility</a>",
+      "fix": "Remove the inline outline:none from #nav-link1, or add a :focus rule that gives it a visible border, background, or box-shadow change when focused.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#nav-link1, <a> control, visible text \"Accessibility\", line 13",
+      "severity": 2,
+      "violation": "The link's own inline style sets outline:none with no other declared focus-state rule (border, background, or box-shadow change) replacing the indicator, so a keyboard user tabbing to it sees no visible change when it receives focus."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.5.8",
+      "evidence": "<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" id=\"s3-customcontrol\" style=\"width:16px;height:16px\">",
+      "fix": "Increase #s3-customcontrol's declared width and height to at least 24 CSS pixels each, or add enough margin that its effective 24-pixel target area does not overlap a neighbouring control.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "#s3-customcontrol, <div role=\"button\"> control, aria-label \"Delete item\", line 45",
+      "severity": 2,
+      "violation": "The control's declared CSS sizes it at 16 by 16 CSS pixels, below the standard's 24 by 24 CSS pixel minimum, and nothing in the markup or declared CSS shows adequate spacing, an equivalent full-size control, inline-text placement, a stated essential size, or a user-agent default excusing the smaller size."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-4.1.3",
+      "evidence": "<div class=\"status-card\" id=\"s3-statuscard\">Your changes are saved.</div>",
+      "fix": "Add role=\"status\" or aria-live=\"polite\" to #s3-statuscard so a screen reader announces the confirmation automatically when it appears.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "#s3-statuscard, <div> status region, text \"Your changes are saved.\", line 41",
+      "severity": 2,
+      "violation": "This confirmation message carries no status or alert role and no aria-live attribute, so assistive technology does not announce it on its own when it appears without a keyboard-focus change."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T01:55:50Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 4,
+      "3": 2,
+      "4": 1
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

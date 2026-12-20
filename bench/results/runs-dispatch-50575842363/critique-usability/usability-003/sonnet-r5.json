@@ -1,0 +1,97 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "Archiving \"Vendor Onboarding\" will remove it from the active projects list for everyone on the team. / \"Vendor Onboarding\" has been moved to archived projects. It no longer appears in the active projects list for anyone on the team.",
+      "fix": "Add a restore or unarchive control reachable from the project archived state, or from an archived projects list, so the action can be reversed without support intervention.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Archive this project state and Project archived state, archive action",
+      "severity": 3,
+      "violation": "Archiving commits immediately once confirmed, removing the project from every team member's active list, and the artifact names no unarchive, restore, or reactivate control anywhere, though archiving a shared project is a reasonably reversible action in this kind of product."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-IDENTIFY",
+      "evidence": "Import failed. Error code IMP-500. Contact support if this continues.",
+      "fix": "Replace or supplement the error code with a plain-language statement of what failed, for example which file or field was rejected and why, so the user can act on it without the code.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Import status state, import failure message",
+      "severity": 3,
+      "violation": "The message reports only that the import failed and surfaces a raw internal error code, IMP-500, rather than naming the user's action, file, or field that caused the failure, so the user cannot tell what to change."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "Import failed. Error code IMP-500. Contact support if this continues. The only control on this state is the 'Back to your projects' exit link.",
+      "fix": "Add a retry control that re-attempts the import from this state, and make 'contact support' an actual link or address rather than unlinked prose.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Import status state, import failure message",
+      "severity": 3,
+      "violation": "The message names a suggested step, contacting support, but provides no control, link, or address for it, and offers no retry control either, so the only reachable action abandons the import rather than recovering it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"project-settings-save-btn\" type=\"submit\">Save</button> with no success message, changed control state, or destination named anywhere in the section.",
+      "fix": "Specify a visible outcome for each Save control, such as a persisted confirmation message or a visibly updated field state, and specify a result for the Duplicate project control as well.",
+      "id": "F-004",
+      "instances": [
+        {
+          "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button> with no result specified before the separate Continue and Cancel links.",
+          "location": "Invite a team member state, Save control"
+        },
+        {
+          "evidence": "<button id=\"notification-settings-save-btn\" type=\"submit\">Save</button> with no result specified.",
+          "location": "Notification settings state, Save control"
+        },
+        {
+          "evidence": "<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>, with no destination, message, or new state named anywhere in the artifact.",
+          "location": "Project settings state, Duplicate project control"
+        }
+      ],
+      "lane": "judged",
+      "location": "Project settings state, Save control",
+      "severity": 2,
+      "violation": "Pressing Save is a state-changing action with no specified in-progress or result feedback: no confirmation message, no visibly changed state, and no named destination, so the user cannot tell whether the save took effect."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H5-PREVENT",
+      "evidence": "The email input carries no required or pattern constraint beyond type=\"email\", and 'Continue' is a plain link (href=\"#invite-sent\") rather than tied to the form's Save/submit control. Invite sent then reads: An invite was sent to the address entered above.",
+      "fix": "Gate Continue on a successful submission of a valid email, for example by disabling it until the form validates or by having the form's own submit lead to the confirmation, so Invite sent is reachable only after an address was actually entered and sent.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Invite a team member state, Continue control",
+      "severity": 2,
+      "violation": "The step ordering lets a user reach the Invite sent confirmation by following Continue alone, without the email form ever being submitted or validated, so the design does not prevent reaching a state that claims an invite was sent when one may never have been entered or sent."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-003.html",
+    "artifact_sha256": "1059f20a086f45858944a5a7c7ff90352e2597fe939718b96a02737951845aee",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T05:11:58Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,69 @@
+Location: `<head>` (missing viewport meta tag)
+Evidence: The `<head>` contains only `<meta charset="utf-8">` and a `<title>`, with no `<meta name="viewport" ...>`.
+Problem: Without a viewport meta tag, mobile browsers will render the page at desktop width and scale it down, making the form hard to use on phones — notably undercutting the `font-size:16px` applied to the organization field, which only exists to prevent iOS zoom-on-focus.
+Fix: Add `<meta name="viewport" content="width=device-width, initial-scale=1">` to the `<head>`.
+
+Location: `row-password` div
+Evidence: `<input id="password-input" name="password" type="password" autocomplete="new-password" minlength="8" required="">`
+Problem: There is no "confirm password" field anywhere in the form, so a typo in the password can't be caught before submission.
+Fix: Add a second password input (e.g. `password_confirm`) with matching validation, or implement a show/hide toggle in lieu of confirmation.
+
+Location: `row-street` div
+Evidence: Only `street-input` (autocomplete="address-line1") and, later, `postal-input` exist; there is no city, state/region, or country field.
+Problem: The address block is incomplete — a street address and postal code alone are not sufficient to ship an order in most countries.
+Fix: Add city, state/region, and country fields near the street address field.
+
+Location: `row-phone` div
+Evidence: `<input ... name="phone" type="tel" ... required=""><p>We will text you about delivery updates.</p>`
+Problem: The helper text frames the phone number as being for an optional notification service, yet the field is required with no way to decline SMS updates and still create an account.
+Fix: Either make the phone field optional, or reword the helper text to make clear the number is mandatory for account creation (not just notifications) and explain why.
+
+Location: `row-phone2` div
+Evidence: `<input id="phone2-input" name="phone_secondary" type="tel" autocomplete="tel">` (identical to `phone-input`'s `autocomplete="tel"`)
+Problem: Both the primary and secondary phone fields use the same generic `autocomplete="tel"` token, giving browsers no way to distinguish which should receive the primary vs. secondary number during autofill.
+Fix: Differentiate the tokens, e.g. use `tel` for the primary field and omit/alter autocomplete on the secondary field, or use `section-` prefixes to separate the two autofill contexts.
+
+Location: `row-website` div
+Evidence: `<label id="website-label" for="website-input">Company website</label> <input id="website-input" name="website" type="url" required="">`
+Problem: Requiring a company website to create a personal shopping account is inappropriate for a consumer retailer ("Meridian Outfitters") and will block individual customers who don't own a business from signing up at all.
+Fix: Remove this field, or make it optional and only relevant for a separate B2B/wholesale signup flow.
+
+Location: `row-member` div
+Evidence: `<input id="member-input" name="membership_number" type="text" inputmode="numeric" placeholder="Must be 8 digits" required="">`
+Problem: The field claims to require exactly 8 digits but has no `pattern` or `maxlength` to enforce that, and the requirement is communicated only via a placeholder, which disappears once the user starts typing and is not a substitute for persistent instructions.
+Fix: Add `pattern="\d{8}"` and `maxlength="8"`, and move the "must be 8 digits" guidance into visible help text (e.g. a `<p>` or `aria-describedby` element) rather than relying solely on the placeholder.
+
+Location: `row-acctnum` div
+Evidence: `<label id="acctnum-label" for="acctnum-input">Account number</label> <input id="acctnum-input" name="account_number" type="text" inputmode="numeric" required="">`
+Problem: It's unclear what this "account number" refers to (distinct from the membership number collected just above) during account creation, and no format or explanatory text is given for a required field.
+Fix: Either remove this field if it duplicates the membership number, or add label/help text clarifying what account number is expected and why a new user would already have one.
+
+Location: `row-shipspeed` div
+Evidence: `<option>Overnight</option> <option>Next-day</option>` alongside `<option>Express</option>`
+Problem: "Overnight" and "Next-day" are effectively the same shipping speed, and their relationship to "Express" is unclear, creating ambiguous, overlapping choices for the user.
+Fix: Consolidate to distinct, non-overlapping options (e.g. Standard, Express, Overnight) and remove the duplicate.
+
+Location: `row-legalname` div
+Evidence: `<label id="legalname-label" for="legalname-input">Your name</label> <input id="legalname-input" name="legal_name" type="text" autocomplete="name" ...>`
+Problem: This duplicates the "Full name" field collected earlier in the form (`row-name`), using the same `autocomplete="name"` token, forcing the user to re-enter identical information under a confusingly different label.
+Fix: Remove this field and reuse the existing full name field's value, or if a distinct legal name is genuinely needed, relabel both fields clearly (e.g. "Preferred name" vs. "Legal name") and explain the difference.
+
+Location: `row-org` div
+Evidence: `<label id="org-label" for="org-input">Organization name</label> <input id="org-input" name="organization" type="text" style="font-size:16px" required="">`
+Problem: Requiring an organization name for a consumer retail account signup is out of place and will block individual customers who have no organization to enter.
+Fix: Remove this field or make it optional, consistent with the fix suggested for "Company website".
+
+Location: `row-contacttime` div
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: A free-text input for "preferred contact time" will produce inconsistent, hard-to-parse values (e.g. "morning", "9am", "after 5") instead of structured, usable data.
+Fix: Replace with a `<select>` of defined time ranges or a `<input type="time">`/range picker.
+
+Location: `viewdetails-btn`
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">View details</button>`
+Problem: This button has no defined behavior (no handler, no indication of what "details" it reveals) and sits immediately next to the "Create account" submit button, risking accidental activation or user confusion about its purpose.
+Fix: Either wire up and clearly label its actual function (e.g. "View membership terms"), or remove it; if kept, visually separate it from the primary submit action.
+
+Location: `<form id="form">` opening tag
+Evidence: `<form id="form">`
+Problem: The form has no `action` or `method` attribute, so where and how the submitted data is sent is undefined.
+Fix: Add appropriate `action="..."` and `method="post"` attributes (or wire up a JS submit handler if this is a SPA form).

@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 3 projects, synced last week.\" followed by a list containing only \"Data Warehouse Cutover\" and \"Mobile App Revamp\"",
+      "fix": "Either add the missing third project to the list or change the text to clarify this is a partial/recent list (e.g., \"Here are your 2 most recent projects of 3\").",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "workspace-overview section, paragraph and project list",
+      "severity": 3,
+      "violation": "The stated project count (3) does not match the number of items actually listed (2), with nothing indicating the list is partial."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Invite 3 teammates this month to unlock the advanced reporting add-on.\"",
+      "fix": "Make the promo text a link to #invite-member, or add an explicit \"Invite teammates\" link/button next to it.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "workspace-overview section, #workspace-overview-promo-referral",
+      "severity": 3,
+      "violation": "This call-to-action gives no way to act on it - it isn't a link, even though an invite flow (#invite-member) exists elsewhere in the document."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Open project settings\" → #project-settings, which contains a name input valued \"Design System Refresh\"",
+      "fix": "Either add \"Design System Refresh\" to the visible project list so the link's destination is traceable, or scope the link text/target to a specific listed project (e.g., per-project settings links).",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "workspace-overview section, #workspace-overview-projects-link",
+      "severity": 3,
+      "violation": "The link is not tied to either project shown in the list above it, so it's unclear why it opens settings for an unrelated, unlisted project named \"Design System Refresh.\""
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\"></button>`",
+      "fix": "Add label text, e.g. \"Duplicate project\".",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "project-settings section, #project-settings-duplicate-btn",
+      "severity": 3,
+      "violation": "The button has no visible text or accessible label, so users cannot tell what it does."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "A \"Save\" submit button and a separate \"Continue\" link (`#invite-member-continue-link`) both present with no indication of how they relate",
+      "fix": "Remove the redundant control - either make \"Save\" the only action and have it navigate to #invite-sent, or remove the \"Save\" button and keep \"Continue\" as the sole submission action.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "invite-member section",
+      "severity": 3,
+      "violation": "It's unclear whether submitting the form via \"Save\" sends the invite, or whether \"Continue\" is required afterward - the two controls duplicate/conflict with each other's purpose, unlike other forms in the document which only have a single \"Save\" action."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"An invite was sent to the address entered above.\"",
+      "fix": "Rephrase without the positional reference, e.g. \"An invite was sent to the email address you entered.\"",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "invite-sent section",
+      "severity": 3,
+      "violation": "\"above\" refers to the email field on the previous (#invite-member) page, which is not present on this page, so the reference is dangling/confusing out of context."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Section contains only `<h2>Invite sent</h2>` and the confirmation paragraph, with no links",
+      "fix": "Add a link back to #project-settings or #workspace-overview, consistent with the other confirmation sections.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "invite-sent section",
+      "severity": 3,
+      "violation": "This page is a navigational dead end - unlike the other confirmation pages (#project-archived, #import-status), it provides no way to return to project settings or the workspace overview."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"You can restore it at any time from the archived projects list.\"",
+      "fix": "Either add an archived-projects-list section/link, or remove this sentence from the copy.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "archive-confirm section, #archive-confirm-copy",
+      "severity": 3,
+      "violation": "The document has no \"archived projects list\" page or link anywhere, so this references a feature that doesn't exist in the mockup."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-001.html",
+    "artifact_sha256": "c05697abd728a7e12a024d9a66262daeab848086127c7feea4823812a595a2e6",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:36:41Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

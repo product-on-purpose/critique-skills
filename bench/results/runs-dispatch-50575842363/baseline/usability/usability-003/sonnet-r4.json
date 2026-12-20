@@ -1,0 +1,127 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 4 projects, synced this morning.\" followed by only three `<li>` items (Beta Launch Plan, Holiday Campaign Assets, Partner Integration Pilot)",
+      "fix": "Either list all 4 projects or add a visible label such as \"Recent projects (3 of 4)\" to explain the subset.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`workspace-overview` section, intro paragraph and list",
+      "severity": 3,
+      "violation": "The stated count of 4 projects doesn't match the 3 items shown, and nothing in the visible text labels the list as a partial/\"recent\" subset to explain the discrepancy."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<li>Beta Launch Plan</li>`, `<li>Holiday Campaign Assets</li>`, `<li>Partner Integration Pilot</li>`",
+      "fix": "Wrap each list item in a link to that project's own settings/detail view, or clarify how the generic settings link relates to the listed projects.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`workspace-overview-recent` list",
+      "severity": 3,
+      "violation": "The project names are plain text, not links, so there is no way to open any specific project from the overview; the only outgoing link (\"Open project settings\") is a single generic link unconnected to any specific listed project."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>`",
+      "fix": "Add visible text (e.g. \"Duplicate\") or an icon to the button's content.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`project-settings` section, duplicate button",
+      "severity": 3,
+      "violation": "The button has no visible text or icon content, so sighted users have no way to see or identify it even though it has an accessible name via `aria-label`."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"project-settings-name-input\" type=\"text\" value=\"Vendor Onboarding\">` vs. the project names listed in `workspace-overview-recent`",
+      "fix": "Add \"Vendor Onboarding\" to the workspace-overview list, or rename the mock project in the settings flow to match one of the listed projects.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`project-settings` section, name input",
+      "severity": 3,
+      "violation": "\"Vendor Onboarding\" is the project being edited/archived throughout this flow, but it never appears in the workspace overview's project list, making it unclear which project the settings/archive flow actually belongs to."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>` and `<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>` both present",
+      "fix": "Remove the redundant Save button, or have it perform the navigation to `invite-sent` instead of the separate Continue link.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`invite-member` section",
+      "severity": 3,
+      "violation": "Two separate controls appear to perform the invite action - Save (a no-op form submit) and Continue (which actually navigates to the confirmation) - making it ambiguous which one actually sends the invite, unlike other forms in the document that pair Save with only a Cancel/Back link."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"An invite was sent to the address entered above.\" while `invite-member-email-input` has no `value` attribute set",
+      "fix": "Give the email input a sample value, or state the invited address explicitly in the invite-sent copy.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`invite-sent` section",
+      "severity": 3,
+      "violation": "The confirmation message refers to an address \"entered above\" but no address was ever entered or pre-filled, so the mockup cannot actually substantiate what was sent."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"has been moved to archived projects... It no longer appears in the active projects list for anyone on the team.\" with only an exit link back to `workspace-overview`",
+      "fix": "Add a link (e.g. from `workspace-overview`) to an archived-projects view that allows restoring a project.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`project-archived` section and overall document navigation",
+      "severity": 3,
+      "violation": "There is no link anywhere in the document to view, manage, or restore archived projects, so archiving is a one-way dead end."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Import failed. Error code IMP-500.\" compared with the workspace-overview text \"synced this morning\"",
+      "fix": "Make the overview's sync status consistent with the actual import result, or explicitly distinguish \"sync\" from \"import\" if they are different operations.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`import-status` section",
+      "severity": 3,
+      "violation": "The overview implies a successful sync happened this morning, while the import status reachable from the same page reports a failed import, contradicting each other."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"notification-settings-digest-input\"><option>Daily</option><option>Weekly</option></select>` with no `selected` option",
+      "fix": "Mark the project's current digest frequency with the `selected` attribute on the appropriate option.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`notification-settings` section, digest frequency select",
+      "severity": 3,
+      "violation": "Unlike the project name field, which is pre-filled with its current value (\"Vendor Onboarding\"), this field doesn't reflect any existing saved setting, breaking the document's own convention of showing current state in settings forms."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-003.html",
+    "artifact_sha256": "1059f20a086f45858944a5a7c7ff90352e2597fe939718b96a02737951845aee",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T05:06:37Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 9,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

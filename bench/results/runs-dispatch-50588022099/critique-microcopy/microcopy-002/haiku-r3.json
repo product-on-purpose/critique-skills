@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-GRACE",
+      "evidence": "The message reads 'The last changes were not saved and cannot be recovered. Contact support for assistance.' This is unrecoverable data loss with no Suggested fix offered and no other message on the screen providing a way forward. The wording is bare and technical with no acknowledgment of the user's loss or emotional impact of lost work.",
+      "fix": "Add a sincere acknowledgment of the reader's situation, e.g., 'We're sorry - your changes could not be saved. This is unusual and we want to help. Contact support with your account email, and we'll investigate what happened.'",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Account settings, username, message 7",
+      "severity": 3,
+      "violation": "A total and unrecoverable failure leaves the reader with no acknowledged goodwill or sincere acknowledgment of their situation, only a cold technical notice."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SEVERITY-CONTAINER",
+      "evidence": "The container is inline, placed directly below the username field. This treats the total loss of unsaved changes as a field-level validation error, when it is actually a critical system failure. The reader may miss or underestimate the importance of the message.",
+      "fix": "Use a modal dialog that halts the flow and requires explicit acknowledgment before the reader can proceed, ensuring they cannot miss or dismiss this critical failure.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Account settings, username, message 7",
+      "severity": 3,
+      "violation": "A total failure that blocks further progress uses an inline container that is not prominent enough to match the severity of unrecoverable data loss."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SEVERITY-CONTAINER",
+      "evidence": "The annotation states Container: toast, but the placement describes 'in a dialog centered on the password reset step, over the new password field it blocks.' If this is a self-clearing toast, a reader who looks away misses the only message explaining why they cannot proceed. If the annotation is incorrect and the actual container is a modal, then no violation occurs.",
+      "fix": "If this is a toast, change the container to modal so the message blocks further interaction until dismissed. If the annotation should read modal instead of toast, clarify the actual container type.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Password reset, new password, message 6",
+      "severity": 3,
+      "violation": "A fully blocking failure that halts the flow uses a self-clearing toast container, which disappears before the reader has a guaranteed opportunity to notice and act on it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-EXPLAIN",
+      "evidence": "The last changes were not saved and cannot be recovered. The message does not state whether the failure was a server error, network issue, client-side timeout, or other cause. Without knowing the reason, the reader cannot adjust their behavior to prevent a recurrence.",
+      "fix": "Explain what caused the failure when possible, e.g., 'Your session timed out before the changes could be saved' or 'A network error prevented the update. Please check your connection and try again.'",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Account settings, username, message 7",
+      "severity": 2,
+      "violation": "The message reports an unrecoverable failure but does not explain why the system behaved this way, leaving the reader with no way to understand or avoid the same problem again."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-EXPLAIN",
+      "evidence": "Please correct the highlighted field. Error code: 502. The 502 error code is not a plain-language explanation, and the message does not state which field is highlighted or what the actual problem is.",
+      "fix": "Replace the error code with a plain-language explanation of what went wrong in the address block, e.g., 'The address could not be validated. Please check the postal code and try again.'",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Checkout form, shipping address, message 2",
+      "severity": 2,
+      "violation": "The message reports a failure without explaining what went wrong or why the system behaved this way."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-PLAIN-LANGUAGE",
+      "evidence": "Please correct the highlighted field. Error code: 502.",
+      "fix": "Replace the code or jargon term with a plain-language sentence a non-technical reader can act on.",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "Checkout form, shipping address, message 2",
+      "severity": 2,
+      "violation": "The message text carries an internal error code, a code-style token, or an engineering-jargon term standing in for a plain-language explanation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-PREVENT",
+      "evidence": "The postal code field has a 30-character maximum. This limit is known during character entry and could display a character counter or prevent overlong input before the reader attempts to submit.",
+      "fix": "Show a character counter or prevent entry beyond 30 characters during keystroke, so the reader knows the limit before submitting.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Checkout form, shipping address, message 1",
+      "severity": 2,
+      "violation": "The message reports a predictable mistake only after the reader submitted, though the product could have warned during entry."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-PREVENT",
+      "evidence": "File size is a property known at selection time. The product could check the file size immediately after the user picks the file and warn before the upload attempt.",
+      "fix": "Show a file-size check immediately after the reader selects the file and warn if it exceeds 10 MB, allowing the reader to pick a different file without attempting upload.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "File upload, receipts, message 3",
+      "severity": 2,
+      "violation": "The message reports a predictable mistake only after the reader submitted the file, though the product could have warned during file selection."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-002.md",
+    "artifact_sha256": "7cb1b1d826480c691801e8371cfc3581fb30860d7865c406f1b3cae8e8d69b26",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-microcopy",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T06:10:59Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 10,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 5
+  }
+}

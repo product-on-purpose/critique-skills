@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.2",
+      "evidence": "div#s3-step3 (text \"Confirm your order\") carries style=\"order:3\"; div#s3-step2 (\"Enter payment details\") carries style=\"order:2\"; div#s3-step1 (\"Choose a plan\") carries style=\"order:1\". DOM order is Confirm your order, then Enter payment details, then Choose a plan, while the declared CSS order property renders them Choose a plan, then Enter payment details, then Confirm your order.",
+      "fix": "Reorder the three div.step elements in the DOM itself to match the intended sequence (Choose a plan, Enter payment details, Confirm your order) and remove the CSS order overrides, rather than relying on CSS alone to present the correct order.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#s3-wizard, <div> group of three step items, DOM order #s3-step3, #s3-step2, #s3-step1, line 47",
+      "severity": 3,
+      "violation": "The DOM order of the three wizard steps no longer matches the task sequence the CSS order property establishes visually, so a linearized reading, such as a screen reader's, announces the order-confirmation step before the plan-choice and payment-entry steps it depends on, reversing the actual decision sequence."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.5",
+      "evidence": "The only navigation mechanism anywhere in the document is #nav's two links. No search form, sitemap link, or breadcrumb trail appears anywhere in the page; the footer links #footer-link1 and #footer-link2 lead only to a privacy policy and terms of service page.",
+      "fix": "Add a second, independent wayfinding mechanism, such as a site search form or a breadcrumb trail back to the section this page belongs to, so a reader has more than one way to locate it.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#nav, <nav> element, links 'Plan a trip' and 'Service alerts', line 11",
+      "severity": 3,
+      "violation": "A reader who lands on this page has exactly one mechanism, the primary navigation menu, for finding any other page on the site, with no second, independent path such as a search form, sitemap, or breadcrumb trail, and nothing in the page's own content marks it as one step in a linear process that would exempt it from needing a second mechanism."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.6",
+      "evidence": "#s1-h reads \"Accessibility improvements\" but #s1's content (#s1-p1 fare-adjustment instructions, #s1-p2 real-time-arrival instructions, #s1-img1 a photo captioned as crews repainting accessible parking spaces) never describes an accessibility improvement. #s2-h reads \"Weekend service\" but #s2's content (#s2-p1, text nearly identical to #s1-p1's fare-adjustment instructions, and #s2-table1, a zone status table) says nothing specific to weekends. #s3-h reads \"Schedule changes\" but #s3 also holds a promo banner, a status card, a delete control, a four-step wizard about choosing a plan and paying, and a contact form, none of which concerns a schedule change.",
+      "fix": "Rewrite each h2 to name what its own section actually contains: for example, name fare adjustments and real-time arrivals for #s1-h, zone status for #s2-h, and move the wizard, delete control, and form in #s3 under their own headings naming what each actually does, leaving #s3-h to cover only the schedule-change paragraphs.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#s1-h, #s2-h, #s3-h, three <h2> section headings, lines 19, 25, 34",
+      "severity": 3,
+      "violation": "All three top-level section headings misdescribe the content that actually follows them, so a reader scanning headings alone, the way these headings exist to let them do, cannot predict any section's actual topic and must open every section to find out; the mismatch recurs at every heading on the page rather than being an isolated lapse."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-4.1.2",
+      "evidence": "div#s3-customcontrol carries no role, no tabindex, and no aria-label or other accessible-name source. Its only child is an img with alt=\"\", and the element's own class (icon-delete) and id (s3-customcontrol) name it as a control.",
+      "fix": "Give the element a real interactive role (a native button element, or role=\"button\" with tabindex=\"0\" and a keydown handler) and an accessible name describing the action, for example aria-label=\"Delete\".",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#s3-customcontrol, <div class=\"icon-delete\"> wrapping an icon-only <img alt=\"\">, line 44",
+      "severity": 3,
+      "violation": "If this element is the page's actual delete control, as its class and id suggest, it exposes no role, no accessible name, and no keyboard affordance in the markup, so a screen-reader or keyboard-only user cannot detect that a control exists here at all, let alone learn what activating it would do."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-1.4.1",
+      "evidence": "label#s3-form-phone-label carries style=\"color:#cc0000\" (red). Every sibling label in #s3-form (#s3-form-topic-label, #s3-form-email-label, #s3-form-promo-label) carries no color style, and the phone label itself carries no asterisk, no \"required\" text, and no icon alongside the color.",
+      "fix": "Add a visible, non-color indicator next to the red styling that states what makes this field different (for example, \"required\" text or an asterisk with a legend), or remove the color-only distinction if the field carries no special status.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#s3-form-phone-label, <label> for=\"phone\", text 'Phone number', line 64",
+      "severity": 2,
+      "violation": "The phone number label is visually singled out from every other label in the form by color alone, with no accompanying text, icon, or symbol stating what that distinction means, so a reader who cannot perceive the color difference has no way to learn whatever status the red color is meant to signal."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.5.3",
+      "evidence": "visible text 'Submit', accessible name 'Send form now'",
+      "fix": "Include the visible label text at the start of the aria-label value, or remove the aria-label and rely on the visible text.",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "#s3-form-submit, <button> control, visible label 'Submit', line 69",
+      "severity": 2,
+      "violation": "The control's visible text does not appear within its accessible name, so a voice-control user naming the visible label cannot activate it."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-3.3.1",
+      "evidence": "input#promo carries aria-invalid=\"true\". The only error text present, span#s3-form-promo-error, reads exactly \"Error.\" with no mention of the promo field or of what is wrong with the value entered.",
+      "fix": "Replace \"Error.\" with text that names the field and the specific problem, for example \"Promo code not recognized. Check for typos or whether it has expired.\"",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "#s3-form-promo-error, <span> error text 'Error.', paired with #promo, line 68",
+      "severity": 2,
+      "violation": "The error text shown for the invalid promo field names neither the field nor the nature of the problem, so a reader is told only that something failed, without enough information to know how to correct it."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-003.html",
+    "artifact_sha256": "7ad3072277b31cd7db1dfee70f10f145cbd05c22e1b19371b3c74e700fa2323c",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T01:19:33Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,54 @@
+Location: Section "Station updates" — paragraphs s1-p1, s1-p2, and Section "Schedule changes" — paragraph s2-p1
+Evidence: "Station staff can also help with the same request in person." appears verbatim in all three paragraphs
+Problem: The same boilerplate closing sentence is repeated unchanged for three different, unrelated actions (reviewing a schedule, reporting an issue, checking arrivals), which reads as templated filler rather than real content and adds no information.
+Fix: Write a distinct, specific sentence for each paragraph (or remove the sentence where it adds nothing).
+
+Location: img#s1-img1 in Section "Station updates"
+Evidence: src="/img/platform-update.jpg" but alt="Crews repainting the accessible parking spaces near the station entrance."
+Problem: The alt text describes parking-lot repainting, which has no connection to the "platform update" filename or to the surrounding content about checking schedules/reporting issues at the station.
+Fix: Replace the alt text with an accurate description of what the platform-update image actually shows, or move the image to a section about parking/accessibility work if that's what it depicts.
+
+Location: Paragraph s1-p2 ("Station updates") compared with paragraph s3-p1 ("Fare adjustments")
+Evidence: s1-p2: "Commuters can report a service issue by calling rider services." / s3-p1: "Riders can report a service issue by calling rider services."
+Problem: The identical "report a service issue" instruction is duplicated almost word-for-word under two unrelated headings, suggesting misplaced or copy-pasted content rather than fare-specific guidance.
+Fix: State the "report a service issue" instruction once in the appropriate section, and write fare-specific content for s3-p1.
+
+Location: Paragraph s2-p1 ("Schedule changes"), paragraph s3-p2, and div#s3-statuscard (both "Fare adjustments")
+Evidence: s2-p1/s3-p2: "check real time arrivals through the online portal" vs. s3-statuscard: "check real time arrivals at any station kiosk"
+Problem: The same action (checking real-time arrivals) is described as being done through two different, contradictory channels (online portal vs. station kiosk) in different places, which could confuse riders about where to actually look.
+Fix: Confirm the correct channel(s) and use consistent wording across all three instances.
+
+Location: Paragraph s3-p1 and div#s3-statuscard ("Fare adjustments")
+Evidence: "Updates post to the schedule page within one business day." appears verbatim in both
+Problem: Duplicate sentence repeated across a paragraph and an unrelated status card with no added context, another instance of templated filler content.
+Fix: Keep the sentence in one location and tailor the other to its actual purpose.
+
+Location: Paragraph s3-linkpara, link #s3-link1
+Evidence: Link text "read the accessibility improvements list" points to href="/fares/history"
+Problem: The link text describes accessibility improvements, but the destination is a fare history page; the text does not describe where the link actually goes, which is misleading and fails link-purpose accessibility guidance.
+Fix: Change the link text to accurately describe the fare-adjustments destination (e.g., "view the full fare adjustment schedule").
+
+Location: div#s3-customcontrol ("Fare adjustments")
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item">` with a trash icon
+Problem: A "Delete item" control is placed on a page with no list of items and nothing identifiable to delete, making it an orphaned, non-functional control that will confuse keyboard and screen-reader users.
+Fix: Remove the control if unused, or attach it to the specific item it is meant to delete with a more specific aria-label (e.g., "Remove promo code").
+
+Location: div#s3-wizard and its steps ("Fare adjustments")
+Evidence: "Choose a plan" / "Enter payment details" / "Confirm your order" rendered as plain `<div class="step">` elements
+Problem: This e-commerce-style checkout wizard is unrelated to a transit fare-adjustment notice, and the steps use no list semantics or `aria-current` to indicate progress, so assistive technology cannot convey that this is a multi-step sequence or which step is active.
+Fix: Remove the wizard if it doesn't belong on this page, or if it does, mark it up as an ordered list with `aria-current="step"` on the active step.
+
+Location: Form field s3-form-phone-label / input#phone ("Fare adjustments")
+Evidence: Label text "Phone number (required)" but `<input id="phone" type="tel" autocomplete="tel">` has no `required` or `aria-required` attribute
+Problem: The field is visually/textually marked required but is not enforced or exposed as required in markup, so validation and assistive technology won't treat it as mandatory.
+Fix: Add `required` (and/or `aria-required="true"`) to the phone input.
+
+Location: input#promo ("Fare adjustments" form)
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: aria-invalid is hardcoded to "true" regardless of state, so the field is announced as invalid even before the user has entered anything or submitted the form.
+Fix: Set aria-invalid dynamically based on actual validation state, defaulting to "false" (or omitted) until validation runs.
+
+Location: input#promo and span#s3-form-promo-error ("Fare adjustments" form)
+Evidence: `<input id="promo" ...>` has no `aria-describedby`, while the error text sits in a separate `<span id="s3-form-promo-error">`
+Problem: The error message is not programmatically associated with the promo input, so screen reader users focused on the field won't hear the error/requirement text.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the promo input.

@@ -1,0 +1,54 @@
+Location: Checkout form, shipping address — first entry
+Evidence: "This field takes a maximum of 30 characters... directly below the postal code field"
+Problem: A 30-character maximum is anomalously long for a postal/zip code value, suggesting the message is mismatched to the field it's documented against.
+Fix: Confirm which field this limit actually applies to, and correct the placement/field association if it's not the postal code field.
+
+Location: Checkout form, shipping address — second entry
+Evidence: "Placement: directly below the shipping address block" vs. "Signal: bold text set above the address block at a larger size than its labels, icon"
+Problem: Placement states the message appears below the address block while the signal description says the bold text is set above it — these directly contradict each other.
+Fix: Make Placement and Signal agree on whether the message sits above or below the address block.
+
+Location: Checkout form, shipping address — second entry
+Evidence: "Please correct the highlighted field. Error code: 502." / "Predictable mistake: yes"
+Problem: HTTP 502 is a server/gateway failure, not a user input error, so instructing the reader to "correct the highlighted field" is not actionable, and labeling it a "predictable mistake" mischaracterizes a backend outage as user error.
+Fix: Separate server-error handling from field-validation messaging, drop the raw error code from user-facing text, and relabel this as a system failure rather than a predictable mistake.
+
+Location: File upload, receipts — first entry
+Evidence: Message: "Reduce the file size and upload it again." / Suggested fix: "described, names the one available alternative but requires the reader to enter it by hand"
+Problem: The suggested-fix annotation claims the message names an available alternative, but the message text never names one — it only gives a generic instruction to reduce size.
+Fix: Either add a named alternative to the message (e.g., a specific compression method) or correct the Suggested fix annotation to reflect that none is named.
+
+Location: File upload, receipts — second entry
+Evidence: First entry "Fires: after-field-complete" vs. second entry "Fires: on-submit"
+Problem: File size and file format are both knowable the moment a file is selected, yet one error fires immediately (after-field-complete) and the other is deferred until submission, with no stated reason for the inconsistency.
+Fix: Fire both validations at the same point (immediately on file selection) unless there's a documented reason format can't be checked that early.
+
+Location: Password reset, new password — first entry
+Evidence: "Placement: at the top of a long form, requiring the reader to scroll up to see it, though the field itself stays visible on the page" / "Suggested fix: none"
+Problem: Placing the error away from the field it concerns, requiring a scroll to even read it, is a usability defect, yet it's marked as needing no fix.
+Fix: Move the message adjacent to the password field it describes, and update Suggested fix to reflect the needed change.
+
+Location: Password reset, new password — first entry
+Evidence: "Choose a password of at least 8 characters, long enough that a guessing attack cannot work through every combination."
+Problem: An 8-character minimum alone does not make a password resistant to brute-force/guessing attacks (e.g., an all-lowercase 8-character password is crackable quickly), so the justification clause is factually misleading.
+Fix: Remove or correct the justification so it doesn't overstate the security guarantee an 8-character minimum provides.
+
+Location: Password reset, new password — second entry
+Evidence: "Container: toast" vs. "Placement: in a dialog centered on the password reset step, over the new password field it blocks"
+Problem: A toast is a transient, non-blocking notification, but the described UI is a centered, blocking modal dialog — the container type contradicts its own placement description.
+Fix: Reclassify the container as a dialog/modal, or change the described behavior to match an actual toast (non-blocking, not centered).
+
+Location: Password reset, new password — second entry
+Evidence: "Fires: on-focus"
+Problem: Link expiration is a property of the reset token that would be known as soon as the page loads, not something that logically triggers on focusing the password field.
+Fix: Change the trigger to page-load/token-validation time rather than field focus.
+
+Location: Account settings, username
+Evidence: "The last changes were not saved and cannot be recovered. Contact support for assistance." / "Predictable mistake: yes"
+Problem: An unrecoverable save failure requiring a support contact reads as a server/system failure, not a user input mistake, so labeling it "Predictable mistake: yes" is inconsistent with how similar system-side failures (e.g., the 502 entry) should be categorized versus genuine user errors like length or format limits.
+Fix: Relabel this as a system failure rather than a predictable user mistake, consistent with how other non-user-caused errors should be classified.
+
+Location: Account settings, username
+Evidence: "Contact support for assistance." / "Suggested fix: none"
+Problem: Telling the user their change is permanently lost with no recourse but contacting support is a severe dead end for a routine username edit, yet it's marked as not needing improvement.
+Fix: Add an in-product remedy (e.g., automatic retry or re-save) before resorting to a support-contact message, and update Suggested fix accordingly.

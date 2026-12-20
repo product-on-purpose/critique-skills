@@ -1,0 +1,69 @@
+Location: `<head>` section
+Evidence: no `<meta name="viewport" ...>` tag present
+Problem: Without a viewport meta tag the form will not render responsively on mobile devices, which is especially relevant given the numeric/tel input types clearly intended for mobile keyboards.
+Fix: Add `<meta name="viewport" content="width=device-width, initial-scale=1">` to the `<head>`.
+
+Location: `<form id="form">` opening tag
+Evidence: `<form id="form">` has no `action` or `method` attribute
+Problem: Without `method="post"`, the form defaults to a GET submission, which would send the password, account number, and membership number as plaintext query parameters in the URL (exposed in browser history, server logs, and the Referer header).
+Fix: Add `method="post"` and an appropriate `action` attribute to the form.
+
+Location: row-password, `password-input`
+Evidence: `minlength="6"`
+Problem: A 6-character minimum is a weak password policy by current standards.
+Fix: Raise `minlength` to at least 8 and consider adding complexity guidance.
+
+Location: row-phone
+Evidence: `<p>Thanks for signing up.</p>` embedded inside the phone-number field's row, before the form has been submitted
+Problem: A completion/thank-you message is shown prematurely in the middle of an unsubmitted form, which is misleading and looks like a stray leftover fragment.
+Fix: Remove the message from this row, or move it to a post-submission confirmation state.
+
+Location: row-phone2, `phone2-input`
+Evidence: `autocomplete="tel"` (same token used on the primary `phone-input`)
+Problem: Using the identical `autocomplete="tel"` token for both the primary and secondary phone fields can cause browsers to autofill the same number into both, defeating the purpose of a "secondary" field.
+Fix: Use a distinguishing token such as `autocomplete="tel-national"` or omit autocomplete on the secondary field.
+
+Location: row-website, `website-input`
+Evidence: `<input id="website-input" name="website" type="url" required="">`
+Problem: Requiring a company website during personal account signup is an unnecessary barrier for most individual customers and will block signup for anyone without one.
+Fix: Make the website field optional, or remove it unless business accounts are the target audience.
+
+Location: row-member, `member-input`
+Evidence: `placeholder="Must be 8 digits"` with no `pattern` or `maxlength`/`minlength` attribute
+Problem: The digit-count requirement is only conveyed via placeholder text (which disappears on focus/input and isn't reliably exposed to assistive tech) and isn't actually enforced by validation.
+Fix: Add `pattern="\d{8}"` and `maxlength="8"`, and move the instruction into visible label/help text instead of relying on the placeholder.
+
+Location: row-member and row-acctnum
+Evidence: "Membership number" and "Account number" both marked `required=""` on a "Join / Set up your account" page
+Problem: A brand-new signee joining for the first time logically would not yet have a membership number or account number, so requiring them here contradicts the purpose of the form.
+Fix: Remove these fields from signup, make them optional, or clarify in the UI why an existing number would apply to a new signup.
+
+Location: row-acctnum, `acctnum-input`
+Evidence: `<input id="acctnum-input" name="account_number" type="text" required="">`
+Problem: No `autocomplete` attribute is set for this sensitive identifier, and combined with the missing form `method="post"` (see above), this value would be exposed in the URL on submission.
+Fix: Add `autocomplete="off"` and ensure the form posts over POST rather than GET.
+
+Location: row-legalname, `legalname-input`
+Evidence: `<label ...>Your name</label>` with `name="legal_name"` and `autocomplete="name"`, duplicating row-name's `name="full_name"` field also labeled for a person's name
+Problem: The form asks for a person's name twice under different labels ("Full name" vs. "Your name") with no explanation of how they differ, confusing users and risking inconsistent autofill.
+Fix: Merge into a single name field, or clearly relabel/explain the distinction (e.g., "Legal name (if different from full name)").
+
+Location: row-org, `org-input`
+Evidence: `style="font-size:16px"` applied only to this one input
+Problem: This is the only field with an inline font-size override, an inconsistent one-off style with no stated rationale, breaking visual consistency with the rest of the form.
+Fix: Remove the inline style or apply the same sizing consistently via a shared stylesheet rule if there's a real reason (e.g., preventing iOS zoom) that applies form-wide.
+
+Location: row-contacttime, `contacttime-input`
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">` and `style="display:block"` on its label
+Problem: Preferred contact time is collected as unconstrained free text instead of a structured time/select input, inviting inconsistent, unparseable values; the label also has a one-off inline style not used elsewhere.
+Fix: Use `<input type="time">` or a `<select>` of time ranges, and move the `display:block` styling into a shared stylesheet rule.
+
+Location: `viewdetails-btn`
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:1px 2px;font-size:11px">View details</button>` with no script on the page
+Problem: The button has `type="button"` (so it won't submit) but there is no JavaScript anywhere in the document to give it behavior, making it a dead control; its tiny padding/font size also make it hard to read or tap.
+Fix: Either implement the intended behavior with a script, or remove the button; if kept, size it to meet readable/tappable minimums (e.g., 16px font, adequate padding).
+
+Location: `reset-btn`
+Evidence: `<button id="reset-btn" type="reset">Clear form</button>`
+Problem: A reset button lets a user accidentally wipe every field they've filled in with a single misclick, a well-known UX anti-pattern, especially damaging on a long form like this one.
+Fix: Remove the reset button, or require confirmation before clearing the form.

@@ -1,0 +1,34 @@
+Location: `<html>` element, lang attribute
+Evidence: `lang="translanguage"`
+Problem: "translanguage" is not a valid language code and doesn't conform to BCP 47.
+Fix: Use a valid language tag such as `lang="en"` for English.
+
+Location: Section s1, img element with id="s1-img1"
+Evidence: `<img src="/img/platform-update.jpg" id="s1-img1">`
+Problem: The image lacks an alt attribute, making it inaccessible to screen reader users.
+Fix: Add an alt attribute describing the image content, e.g., `alt="Platform update diagram"`.
+
+Location: Section s2, h4 element with id="s2-h"
+Evidence: `<h4 id="s2-h">Accessibility improvements</h4>`
+Problem: The heading hierarchy is broken; an h4 appears between h2 elements, skipping h3 and creating an invalid outline.
+Fix: Change the h4 to h2 to maintain proper heading hierarchy.
+
+Location: Form in section s3 with id="s3-form"
+Evidence: Select, email, phone, and promo fields lack name attributes
+Problem: Form fields missing name attributes will not be submitted with the form data, making the form non-functional.
+Fix: Add name attributes to each field (e.g., `name="topic"`, `name="email"`, `name="phone"`, `name="promo"`).
+
+Location: Phone input with id="phone"
+Evidence: Label states `Phone number (required)` but input is `<input id="phone" type="tel" autocomplete="tel">`
+Problem: The label indicates this field is required, but the input element lacks a required attribute to enforce this.
+Fix: Add the required attribute: `<input id="phone" type="tel" autocomplete="tel" required>`.
+
+Location: Promo input with id="promo"
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: aria-invalid is hardcoded to "true", indicating the field is always invalid regardless of actual validation state.
+Fix: Remove aria-invalid or set it dynamically only when validation actually fails.
+
+Location: Promo input with id="promo" and error message with id="s3-form-promo-error"
+Evidence: Input has `aria-invalid="true"` but no connection to the error message; error message lacks aria-describedby reference
+Problem: The error message is not associated with the input field, so screen readers cannot connect them.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the input element.

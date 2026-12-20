@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`lang=\"translanguage\"`",
+      "fix": "Change `lang=\"translanguage\"` to `lang=\"en\"`",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<html lang=\"translanguage\">`",
+      "severity": 3,
+      "violation": "\"translanguage\" is not a valid language code. It should use a proper BCP 47 language tag like \"en\" for English."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<title id=\"head-title\"></title>`",
+      "fix": "Add descriptive content, e.g., `<title>Rider Service Updates</title>`",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<title>` element in `<head>`",
+      "severity": 3,
+      "violation": "The page title is empty, which affects accessibility and SEO."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<h4 id=\"s2-h\">Accessibility improvements</h4>`",
+      "fix": "Change to `<h2 id=\"s2-h\">Accessibility improvements</h2>`",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`<section id=\"s2\">` heading",
+      "severity": 3,
+      "violation": "This section uses `<h4>` while other sections use `<h2>`, breaking the document heading hierarchy."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<img src=\"/img/platform-update.jpg\" id=\"s1-img1\">`",
+      "fix": "Add an alt attribute, e.g., `<img src=\"/img/platform-update.jpg\" id=\"s1-img1\" alt=\"Platform update\">`",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`<section id=\"s1\">` image",
+      "severity": 3,
+      "violation": "The image lacks an alt attribute for accessibility."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">`",
+      "fix": "Change to `aria-invalid=\"false\"` or omit the attribute",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Promo code input field in the form",
+      "severity": 3,
+      "violation": "The field is marked as invalid by default on page load, which should only occur after a validation error occurs."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">` with error `<span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">`",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to the input element",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Promo code input and error message",
+      "severity": 3,
+      "violation": "The input does not use aria-describedby to associate it with the error message, making the relationship unclear to screen readers."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" id=\"s3-customcontrol\">`",
+      "fix": "Use `<button class=\"icon-delete\" aria-label=\"Delete item\" id=\"s3-customcontrol\"><img src=\"/img/trash-icon.svg\" alt=\"\"></button>`",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Delete icon in `<section id=\"s3\">`",
+      "severity": 3,
+      "violation": "A div with role=\"button\" should be replaced with a semantic `<button>` element for proper keyboard handling and accessibility."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">` with label \"Phone number (required)\"",
+      "fix": "Add the `required` attribute: `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\" required>`",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Phone number input in the form",
+      "severity": 3,
+      "violation": "The label indicates the field is required, but the input element lacks the required attribute."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-001.html",
+    "artifact_sha256": "b77434495ba317f02a2893c44d8492c53a53179dc8963e2b24e68c0f2ada10b5",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T01:52:17Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

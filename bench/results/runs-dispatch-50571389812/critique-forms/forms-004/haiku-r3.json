@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "Line 44 marks account number as required for account signup. This is an unusual prerequisite that should be verified or collected after account creation.",
+      "fix": "Make the account number optional or collect it in a later step, not during initial account creation.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#acctnum-input",
+      "severity": 3,
+      "violation": "Account number is required for account creation, which is atypical and not needed to create a basic account."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "Line 11 asks for 'Full name' (name-input), and line 62 asks for 'Your name' (legalname-input), requesting the same information.",
+      "fix": "Remove the duplicate 'Your name' field or consolidate into a single name field.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#legalname-input",
+      "severity": 3,
+      "violation": "The form asks for the person's name twice, once at the start and again partway through."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "Line 40 marks membership number as required for account signup. This is an unusual prerequisite that should be verified or collected after account creation.",
+      "fix": "Make the membership number optional or collect it in a later step, not during initial account creation.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#member-input",
+      "severity": 3,
+      "violation": "Membership number is required for account creation, which is atypical and not needed to create a basic account."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "The 'View details' button has explicit styling (padding: 12px 20px; font-size: 16px) while the 'Create account' submit button has no explicit styling, making the secondary action appear more prominent.",
+      "fix": "Remove explicit styling from the secondary action button, or apply styling to the primary submit button to make it clearly the most prominent action.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#viewdetails-btn",
+      "severity": 2,
+      "violation": "The secondary action button is styled more prominently than the primary submit button, making the form's action hierarchy unclear."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "Line 71. This field serves marketing or communication preferences, not account creation.",
+      "fix": "Move this field to a communication preferences step or collect it after account creation.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#contacttime-input",
+      "severity": 2,
+      "violation": "Preferred contact time is not needed to create an account and could be collected later."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "Line 66. The account signup form does not need organizational affiliation to authenticate the user.",
+      "fix": "Remove this field from account creation or move it to an optional profile setup step.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "#org-input",
+      "severity": 2,
+      "violation": "Organization name is not needed to create an account and could be collected in a profile completion step."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "Line 48. The form is for account setup, not order placement. Postal code is needed for shipping, not authentication.",
+      "fix": "Move the postal code field to a later checkout or delivery step.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "#postal-input",
+      "severity": 2,
+      "violation": "Postal code serves a later step (delivery/order processing) and could be asked after account creation."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "Line 51. The form is for account creation, not order placement. Shipping preference belongs in checkout, not signup.",
+      "fix": "Move the shipping speed selection to checkout or the order placement flow.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "#shipspeed-select",
+      "severity": 2,
+      "violation": "Preferred shipping speed serves a later step (order processing) and could be asked when placing an order."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T03:20:32Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 7,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 2
+  }
+}

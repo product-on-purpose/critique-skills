@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The endpoint_url field accepts an HTTPS URL that receives the webhook payload for each triggered alert.\"",
+      "fix": "Reword to something like \"...a URL whose endpoint receives the webhook payload...\" to attribute receipt to the server, not the URL string.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "## endpoint_url",
+      "severity": 3,
+      "violation": "The sentence attributes \"receiving the payload\" to the URL itself rather than to the server/endpoint behind it, which is imprecise."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The endpoint_url field accepts an HTTPS URL that receives the webhook payload for each triggered alert.\"",
+      "fix": "Add an explicit required/optional designation and describe the behavior when the field is empty.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "## endpoint_url",
+      "severity": 3,
+      "violation": "The field description never states whether endpoint_url is required or optional, or what happens if it is left unset."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"that receives the webhook payload for each triggered alert\"",
+      "fix": "Specify the expected response criteria (e.g., \"a non-2xx response is treated as a delivery failure and triggers retry_policy\").",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "## endpoint_url",
+      "severity": 3,
+      "violation": "The section doesn't state what response from the endpoint (e.g., HTTP status code) counts as a successful delivery versus a failure that should trigger retry_policy, even though retry_policy is documented later in the same reference."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The signing_secret field accepts a string used to verify the payload signature on receipt.\"",
+      "fix": "State the hashing/signing algorithm used and name the header or field where the computed signature is sent.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "## signing_secret",
+      "severity": 3,
+      "violation": "The signing algorithm (e.g., HMAC-SHA256) and the location of the resulting signature (e.g., which HTTP header) are not specified, so a reader cannot actually implement verification."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The signing_secret field accepts a string used to verify the payload signature on receipt.\"",
+      "fix": "Add a required/optional designation and describe behavior (e.g., no signature header sent) when signing_secret is unset.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "## signing_secret",
+      "severity": 3,
+      "violation": "Like endpoint_url, this section doesn't say whether the field is required or optional, or what happens to signing if it's left blank."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"accepts one of none, linear, or exponential\"",
+      "fix": "Document the concrete schedule for each option (e.g., fixed interval for linear, base interval and multiplier for exponential).",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "## retry_policy",
+      "severity": 3,
+      "violation": "The three retry strategies are named but never defined - there is no stated retry interval, backoff multiplier, or schedule for \"linear\" or \"exponential.\""
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"the default value is exponential\"",
+      "fix": "Specify the maximum retry count or cutoff duration after which delivery attempts stop.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "## retry_policy",
+      "severity": 3,
+      "violation": "No maximum number of attempts or total retry window is given, so it's unclear when exponential retries (the default) stop."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-004.md",
+    "artifact_sha256": "7f41536ab3c3f7bc93a3dde86b8e81cee5dab0339f2b1d472e9222a20b42d7ae",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T22:19:05Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

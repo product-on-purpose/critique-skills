@@ -1,0 +1,24 @@
+Location: In section "Fare adjustments", in the paragraph with text "For the full list of upcoming adjustments..."
+Evidence: Link text reads "read the accessibility improvements list" but href="/fares/history"
+Problem: The link text describes accessibility improvements, but the URL points to fare history. Users clicking this link will not find what the link text promises.
+Fix: Either change the link text to match the destination (e.g., "read the fare adjustment history") or change the href to point to an accessibility page.
+
+Location: In the form in section "Fare adjustments", the phone number input
+Evidence: Label reads "Phone number (required)" but the input element lacks the required attribute
+Problem: The label indicates the field is required, but the HTML input element doesn't have the required attribute, so browsers won't enforce validation.
+Fix: Add required attribute to the input: `<input id="phone" type="tel" autocomplete="tel" required>`
+
+Location: In the form in section "Fare adjustments", the promo code input
+Evidence: Input has `aria-invalid="true"` before the user has entered anything
+Problem: The aria-invalid attribute is set to true on page load, creating a false error state before any user interaction or validation has occurred.
+Fix: Change aria-invalid to false, or only set it to true after validation: `<input id="promo" type="text" aria-invalid="false">`
+
+Location: In the form in section "Fare adjustments", the promo code input and error message
+Evidence: Input with id="promo" is not linked to the error span with id="s3-form-promo-error"
+Problem: The input does not reference the error message using aria-describedby, so screen readers won't associate the error text with the input field.
+Fix: Add aria-describedby attribute to the input: `<input id="promo" type="text" aria-describedby="s3-form-promo-error">`
+
+Location: In section "Fare adjustments", before the form, the div containing a trash icon
+Evidence: Element is `<div class="icon-delete" role="button" tabindex="0">` instead of a button element
+Problem: A div with role="button" should handle keyboard events (Enter and Space keys), but no JavaScript is visible to do so. This element should be a semantic button element.
+Fix: Replace the div with a button element: `<button type="button" class="icon-delete" aria-label="Delete item">` and use a background image or nested icon instead of an img element.

@@ -1,0 +1,34 @@
+Location: style element (line 9)
+Evidence: `@media (orientation: portrait) { #main-content { display: none; } }`
+Problem: This hides the main content on portrait orientation, making the page inaccessible on mobile devices where portrait is the standard orientation.
+Fix: Remove the media query or change it to show content on portrait orientation, or use a responsive layout that works in both orientations.
+
+Location: s3-statuscard (line 54)
+Evidence: `<div class="status-card" id="s3-statuscard">Your changes are saved.</div>`
+Problem: Status messages need a role attribute to be announced properly to assistive technology.
+Fix: Add `role="status"` or `role="alert"` to the div, e.g., `<div class="status-card" role="status" id="s3-statuscard">`.
+
+Location: s3-wizard (lines 56–63)
+Evidence: `<div class="wizard-steps" id="s3-wizard"><div class="step">...</div>` repeated
+Problem: Wizard steps should use semantic HTML (like `<ol>` or `<ul>`) or have proper ARIA attributes for screen reader users.
+Fix: Replace the wizard-steps div and step divs with `<ol>` and `<li>`, or add `role="list"` to the parent and `role="listitem"` to children.
+
+Location: s3-customcontrol (lines 59–62)
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item">`
+Problem: Interactive elements that behave like buttons should be actual `<button>` elements, not divs with role="button".
+Fix: Replace the div with `<button type="button" class="icon-delete" aria-label="Delete item">`.
+
+Location: s3-link1 (line 65)
+Evidence: Link text "check the current station closures" with href="/fares/history"
+Problem: Link text does not match the destination; "station closures" should lead to closures information, not fares history.
+Fix: Change the link text to match the destination, e.g., "check the fare history", or change the href to point to actual station closures.
+
+Location: phone input (line 72)
+Evidence: Label `<label for="phone">Phone number (required)</label>` but `<input id="phone" type="tel" autocomplete="tel">` without required attribute
+Problem: The label indicates the field is required, but the input lacks the `required` attribute.
+Fix: Add `required` to the input: `<input id="phone" type="tel" autocomplete="tel" required>`.
+
+Location: promo input (lines 74–76)
+Evidence: `<input id="promo" type="text" aria-invalid="true">` with error message below
+Problem: The input has `aria-invalid="true"` set on an empty field before user interaction, displaying an error prematurely.
+Fix: Remove `aria-invalid="true"` from the input; set it dynamically via JavaScript only after validation fails.

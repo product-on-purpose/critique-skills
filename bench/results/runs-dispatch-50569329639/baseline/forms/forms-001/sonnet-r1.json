@@ -1,0 +1,226 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`autocomplete=\"e-mail\"`",
+      "fix": "Change the attribute to `autocomplete=\"email\"`.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<div id=\"row-email\">`, the `email-input` element",
+      "severity": 3,
+      "violation": "`\"e-mail\"` is not a valid HTML autocomplete token (the correct value is `\"email\"`), so browsers will not reliably autofill this field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"confirm-password-input\" name=\"password_again\" type=\"password\" autocomplete=\"new-password\" required=\"\">`",
+      "fix": "Add `minlength=\"8\"` for consistency, and add script-based (or `pattern`-based) validation that compares this field's value to `password-input` before allowing submit.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<div id=\"row-confirm-password\">`, the `confirm-password-input` element",
+      "severity": 3,
+      "violation": "There is no `minlength` matching the password field and no client-side mechanism (pattern, JS, or otherwise) to confirm the two password fields actually match before submission."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"phone-input\" ...><p>We will text you about delivery updates.</p>`",
+      "fix": "Give the `<p>` an `id` and reference it from `phone-input` via `aria-describedby`.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`<div id=\"row-phone\">`",
+      "severity": 3,
+      "violation": "The explanatory text is not programmatically associated with the input (no `aria-describedby`), so screen reader users won't hear it in context."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"phone-input\" ... autocomplete=\"tel\" ...>` and `<input id=\"phone2-input\" ... autocomplete=\"tel\">`",
+      "fix": "Differentiate the tokens, e.g. `autocomplete=\"tel\"` for the primary and `autocomplete=\"tel-national\"` or a custom disambiguating name for the secondary field.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`<div id=\"row-phone2\">`",
+      "severity": 3,
+      "violation": "Both the primary and secondary phone fields use the same `autocomplete=\"tel\"` token, so browser autofill cannot distinguish which number goes where."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"website-label\" ...>Company website</label> <input ... name=\"website\" type=\"url\" required=\"\">`",
+      "fix": "Remove the field or make it optional (`required` removed) and only show/require it for business accounts.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`<div id=\"row-website\">`",
+      "severity": 3,
+      "violation": "Requiring a \"Company website\" to create a personal retail account is irrelevant scope creep that will block individual customers who have no company site."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no `pattern` or `maxlength` attribute",
+      "fix": "Add `pattern=\"\\d{8}\"` and `maxlength=\"8\"`, and move the instruction into visible help text instead of relying solely on the placeholder.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`<div id=\"row-member\">`",
+      "severity": 3,
+      "violation": "The 8-digit requirement is only communicated via placeholder text, which disappears once the user types, and nothing actually enforces the length or numeric format."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"acctnum-label\" for=\"acctnum-input\">Account number</label>`",
+      "fix": "Either remove the redundant field or add label/help text clarifying how it differs from the membership number.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`<div id=\"row-acctnum\">`",
+      "severity": 3,
+      "violation": "\"Account number\" has no description of what it refers to and duplicates the purpose of the already-collected \"Membership number,\" confusing users about which identifier to provide."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "House number and street address appear early in the form, but postal code appears much later, after phone, website, membership number, and account number",
+      "fix": "Group house number, street address, city, state/region, and postal code together as one address section.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`<div id=\"row-postal\">` relative to `row-housenumber`/`row-street`",
+      "severity": 3,
+      "violation": "Address-related fields are scattered non-contiguously through the form, forcing users to jump between unrelated topics to complete one logical group (the mailing address), and the address also never collects city/state/country."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Overnight</option> <option>Next-day</option>`",
+      "fix": "Remove one of the duplicate options (or relabel one, e.g. \"Next-day\" only, and drop \"Overnight\").",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`<div id=\"row-shipspeed\">`",
+      "severity": 3,
+      "violation": "\"Overnight\" and \"Next-day\" describe the same shipping speed, creating a redundant/confusing choice in the dropdown."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"shipspeed-select\" required=\"\"><option>Standard</option>...`",
+      "fix": "Add a disabled, selected placeholder option (e.g. `<option value=\"\" disabled selected>Select a shipping speed</option>`) so `required` is meaningful.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "`<div id=\"row-shipspeed\">`",
+      "severity": 3,
+      "violation": "The select is marked `required` but the first option (\"Standard\") is selected by default with no empty/placeholder option, so `required` has no actual effect - the user is never forced to make an active choice."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"legalname-label\" for=\"legalname-input\">Your name</label> <input ... name=\"legal_name\" ... autocomplete=\"name\" ...>`",
+      "fix": "Remove the duplicate field, or if a legally distinct name is genuinely needed, relabel it to clarify the difference (e.g. \"Legal name, if different from above\") and make it optional.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "`<div id=\"row-legalname\">`",
+      "severity": 3,
+      "violation": "This duplicates the \"Full name\" field collected earlier (`row-name`), with no explanation of why a second name is needed, confusing users into entering redundant data."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"org-input\" name=\"organization\" type=\"text\" style=\"font-size:16px\" required=\"\">`",
+      "fix": "Remove the field or make it optional, shown only for business account types.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "`<div id=\"row-org\">`",
+      "severity": 3,
+      "violation": "Requiring an \"Organization name\" for what appears to be an individual consumer apparel account is irrelevant scope creep, similar to the company website field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"font-size:16px\"` on `org-input`, `style=\"display:block\"` on `contacttime-label`, `style=\"padding:12px 20px;font-size:16px\"` on `viewdetails-btn`",
+      "fix": "Move these styles into a stylesheet with consistent rules applied uniformly across all inputs/buttons, and remove the one-off inline styles.",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "`<div id=\"row-org\">` (and compare to `row-contacttime` label, `viewdetails-btn`)",
+      "severity": 3,
+      "violation": "Inline styles are applied haphazardly to only a few scattered elements while the rest of the form has none, indicating inconsistent/leftover styling rather than a deliberate design system."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Replace with a `<select>` of time-of-day ranges or a `<input type=\"time\">`/structured control.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "`<div id=\"row-contacttime\">`",
+      "severity": 3,
+      "violation": "\"Preferred contact time\" is collected as unconstrained free text with no format guidance (no placeholder, pattern, or select), so responses will be inconsistent and hard to process."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button>`",
+      "fix": "Either wire it up with the intended behavior (e.g. reveal detail text) or remove it from the form.",
+      "id": "F-015",
+      "lane": "judged",
+      "location": "`<button id=\"viewdetails-btn\">`",
+      "severity": 3,
+      "violation": "This button has no `onclick` handler and the document contains no `<script>`, and it has no clear association with any nearby content, making it a non-functional, purposeless element sitting inside the signup form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"hear-select\" required=\"\"><option>Search engine</option>...`",
+      "fix": "Add a non-selected placeholder option so the user must actively pick a value.",
+      "id": "F-016",
+      "lane": "judged",
+      "location": "`<div id=\"row-hear\">`",
+      "severity": 3,
+      "violation": "Same defaulted-required flaw as the shipping speed select - \"Search engine\" is pre-selected, so `required` never forces an intentional choice."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"form\">`",
+      "fix": "Add explicit `action=\"/signup\"` (or appropriate endpoint) and `method=\"post\"`.",
+      "id": "F-017",
+      "lane": "judged",
+      "location": "`<form id=\"form\">`",
+      "severity": 3,
+      "violation": "The form has no `action` or `method` attribute, so its submission destination and HTTP method are undefined, leaving behavior up to default (GET to current URL), which is unlikely to be correct for an account-creation flow."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Only `<label id=\"phone2-label\" for=\"phone2-input\">Secondary phone (optional)</label>` indicates optionality; every other field is silently `required`",
+      "fix": "Adopt a consistent convention, such as marking all required fields with a visible indicator (e.g. \"*\") or explicitly labeling optional fields, applied uniformly.",
+      "id": "F-018",
+      "lane": "judged",
+      "location": "whole form (compare `row-phone2` to all other required rows)",
+      "severity": 3,
+      "violation": "Required/optional status is inconsistently signaled - users have no visual cue (e.g. asterisk) for which fields are mandatory except the one field labeled \"(optional)\", making the rest ambiguous until validation fails."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-001.html",
+    "artifact_sha256": "531c999912c0ab6c8224cbeb2347e7644d493a84e3a9461a434deaf5f2f09cdd",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:24:59Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 18,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

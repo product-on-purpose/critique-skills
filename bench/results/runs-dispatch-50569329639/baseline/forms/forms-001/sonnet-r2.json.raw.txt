@@ -1,0 +1,79 @@
+Location: `<head>` section
+Evidence: `<meta charset="utf-8">` is the only meta tag present; no `<meta name="viewport" ...>`
+Problem: Without a viewport meta tag, this form will render at desktop scale and be hard to use on mobile browsers, which is especially likely for a shopping account signup.
+Fix: Add `<meta name="viewport" content="width=device-width, initial-scale=1">` to the head.
+
+Location: `row-email`, email-input
+Evidence: `autocomplete="e-mail"`
+Problem: `"e-mail"` is not a valid autocomplete token; the spec-defined value is `"email"`, so browsers will ignore it and won't autofill the field.
+Fix: Change the attribute to `autocomplete="email"`.
+
+Location: `row-housenumber` / `row-street`
+Evidence: House number row has no `autocomplete` attribute and is placed before the street address row, which carries `autocomplete="address-line1"`
+Problem: Splitting house number from street without any autocomplete token on the house-number field (and reversing the normal street-then-number order) breaks address autofill, since browsers expect a single `address-line1`/`address-line2` pair in order.
+Fix: Combine into one street-address field with `autocomplete="address-line1"`, or if kept separate, order street first and give the house-number field an appropriate token (e.g. `address-line2`).
+
+Location: `row-phone2`, phone2-input
+Evidence: Both `phone-input` and `phone2-input` use `autocomplete="tel"`
+Problem: Two different fields sharing the same autocomplete token will cause browsers to autofill the same phone number into both, defeating the purpose of a distinct "secondary phone" field.
+Fix: Give the secondary field a distinguishing token, e.g. remove autocomplete or use `"tel-national"`/no autocomplete, so it isn't auto-filled identically to the primary number.
+
+Location: `row-website`, website-input
+Evidence: `<label id="website-label" for="website-input">Company website</label>` ... `required=""`
+Problem: A required "Company website" field has no relevance to a consumer clothing-outfitter account signup and will block individual customers from completing registration.
+Fix: Remove this field, or make it optional and relabel it for business customers only.
+
+Location: `row-member`, member-input
+Evidence: `placeholder="Must be 8 digits"` with no `pattern` or `maxlength` attribute, and `required=""`
+Problem: The 8-digit constraint is communicated only via placeholder text (which disappears on input and isn't enforced), and requiring a pre-existing membership number on a brand-new account signup doesn't make sense.
+Fix: Add `pattern="\d{8}"` and `maxlength="8"` if the field is genuinely needed, and remove `required` (or the field entirely) since new users won't yet have a membership number.
+
+Location: `row-acctnum`, acctnum-input
+Evidence: `<label id="acctnum-label" for="acctnum-input">Account number</label>` ... `required=""`
+Problem: Like the membership number field, this requires an account number before the account has been created, which is contradictory and unexplained.
+Fix: Remove this field or clarify its purpose; it should not be required during initial signup.
+
+Location: `row-shipspeed`, shipspeed-select
+Evidence: `<option>Overnight</option> <option>Next-day</option>`
+Problem: "Overnight" and "Next-day" are effectively duplicate/synonymous shipping-speed options, which will confuse users choosing between them.
+Fix: Remove one of the two, or rename them to clearly distinct tiers (e.g. "Overnight" vs. "2-Day").
+
+Location: `row-shipspeed`, shipspeed-select
+Evidence: `<select id="shipspeed-select" required="">` with first option `<option>Standard</option>` and no blank/placeholder option
+Problem: Since the first `<option>` has no empty value and is selected by default, `required` has no effect — the field can never actually fail validation, making it misleading.
+Fix: Add a disabled, selected placeholder option (e.g. `<option value="" disabled selected>Select a shipping speed</option>`) so `required` is meaningful, or drop `required`.
+
+Location: `row-legalname`, legalname-input
+Evidence: `<label ...>Your name</label>` with `name="legal_name" autocomplete="name"`, duplicating `row-name`'s `name="full_name" autocomplete="name"`
+Problem: Two separate fields both labeled for the user's full name (with identical autocomplete tokens) will confuse users and cause browsers to autofill the same value into both without clarity on why two are needed.
+Fix: Remove the duplicate field, or relabel/repurpose it (e.g. "Legal name, if different from above") and explain the distinction.
+
+Location: `row-org`, org-input
+Evidence: `<input id="org-input" name="organization" type="text" style="font-size:16px" required="">`
+Problem: An "Organization name" field is required but irrelevant for an individual consumer account, has no `autocomplete="organization"` token, and carries an inline style not used consistently on other text inputs.
+Fix: Remove the field (or make it optional and scoped to business accounts), add `autocomplete="organization"` if kept, and move the font-size rule into a shared stylesheet applied to all inputs.
+
+Location: `row-contacttime`, contacttime-input
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: "Preferred contact time" is captured as unconstrained free text instead of a structured control (e.g. a `<select>` or `<input type="time">`), making the data inconsistent and hard to use.
+Fix: Replace with a `<select>` of time ranges or an `<input type="time">`.
+
+Location: `viewdetails-btn`
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">View details</button>` with no accompanying `<script>` anywhere in the document
+Problem: This button has `type="button"` (so it can't submit) and no JavaScript exists in the document to give it any behavior, leaving a dead, purposeless control embedded mid-form.
+Fix: Remove the button, or implement its intended behavior with a script and clarify what "details" it should reveal.
+
+Location: `row-hear`, hear-select
+Evidence: `<select id="hear-select" required="">` with first option `<option>Search engine</option>` and no blank placeholder option
+Problem: Same as the shipping-speed select — a default-selected first option makes `required` ineffective, so users can submit without consciously choosing an answer.
+Fix: Add a disabled, selected empty-value placeholder option, or remove `required`.
+
+Location: `row-confirm-password`, confirm-password-input
+Evidence: `<input id="confirm-password-input" name="password_again" type="password" autocomplete="new-password" required="">` (no `minlength`, and no `<script>` tag exists anywhere in the document)
+Problem: There is no client-side logic anywhere in the page to verify the two password fields match, and the confirm field doesn't even share the `minlength="8"` constraint of the original password field, so mismatched or malformed passwords can be submitted undetected.
+Fix: Add JavaScript to compare the two password values (e.g. via `setCustomValidity`) before submit, and apply the same `minlength="8"` to the confirm field.
+
+Location: `<form id="form">`
+Evidence: `<form id="form">` has no `action` or `method` attribute
+Problem: Without `action`/`method`, submitting the form will reload the current page with query parameters rather than sending data to a server endpoint.
+Fix: Add appropriate `action="/signup"` and `method="post"` attributes (or wire up a submit handler via JavaScript).

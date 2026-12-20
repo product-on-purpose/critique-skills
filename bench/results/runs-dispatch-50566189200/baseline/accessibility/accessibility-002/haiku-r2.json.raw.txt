@@ -1,0 +1,44 @@
+Location: s1-p1
+Evidence: style="color:#999999"
+Problem: Gray text (#999999) on white background fails WCAG contrast requirements, making it difficult for users with low vision to read.
+Fix: Remove the inline style or change the color to meet WCAG AA standards (minimum 4.5:1 contrast ratio for normal text).
+
+Location: s2-p1
+Evidence: "Local residents can check real time arrivals through the mobile app. A confirmation message follows once the request is processed."
+Problem: The text is contradictory—checking arrivals is a read-only action that shouldn't trigger a confirmation message for "once the request is processed."
+Fix: Clarify the actual user action and expected result, or align the text with what the feature actually does.
+
+Location: s3-banner
+Evidence: style="width:960px"
+Problem: Fixed pixel width is not responsive and will cause horizontal scrolling or overflow on smaller screens and cause layout issues.
+Fix: Use responsive CSS (e.g., max-width, percentage width, or remove the fixed width constraint) instead of a fixed 960px width.
+
+Location: s3-statuscard
+Evidence: style="height:60px;overflow:hidden"
+Problem: The fixed height with overflow:hidden will cut off and hide any content that exceeds 60 pixels, potentially hiding important status information from users.
+Fix: Remove the height and overflow constraints, or use a scrollable container if truncation is intentional, with a mechanism to reveal the hidden content.
+
+Location: s3-customcontrol
+Evidence: <div class="icon-delete" role="button" tabindex="0" aria-label="Delete item" id="s3-customcontrol">
+Problem: This div is styled as a button but is not a semantic button element and has no visible click or keyboard event handler, breaking keyboard navigation and screen reader functionality.
+Fix: Replace the div with a <button> element, or add proper keyboard event listeners (onkeydown for Enter/Space) and an onclick handler.
+
+Location: s3-linkpara
+Evidence: <a href="/fares/history" id="s3-link1">read the accessibility improvements list</a>
+Problem: The link text says "accessibility improvements list" but appears in the "Weekend service" section and links to "/fares/history", which is a fare-related page—the link text doesn't match the destination or section context.
+Fix: Either change the link text to match the destination (e.g., "read the fare history") or update the href to point to an actual accessibility improvements list.
+
+Location: s3-form
+Evidence: <label for="topic-alt" id="s3-form-topic-label">Route</label><select id="topic">
+Problem: The label's for attribute references "topic-alt" but the select element has id="topic"—the label will not associate with the form field.
+Fix: Change the label's for attribute to "topic" to match the select's id.
+
+Location: s3-form
+Evidence: <label for="phone" id="s3-form-phone-label">Phone number (required)</label><input id="phone" type="tel" autocomplete="tel">
+Problem: The label indicates the field is required, but the input element lacks a required attribute, so browsers won't enforce validation.
+Fix: Add the required attribute to the input: <input id="phone" type="tel" autocomplete="tel" required>.
+
+Location: s3-form
+Evidence: <input id="promo" type="text" aria-invalid="true"><span class="error-text" aria-live="polite" id="s3-form-promo-error">Enter a 6 character code using letters and numbers only.</span>
+Problem: The promo input has aria-invalid="true" and an error message displayed on initial page load, before the user has entered anything, creating a confusing experience.
+Fix: Set aria-invalid="false" or remove it initially, and only set aria-invalid="true" and show the error message after the user attempts to submit with an invalid code.

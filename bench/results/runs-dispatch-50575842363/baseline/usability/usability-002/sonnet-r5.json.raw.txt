@@ -1,0 +1,39 @@
+Location: `<p>` inside `#workspace-overview`
+Evidence: "This workspace holds 5 projects, synced last week." followed by a `<ul>` with only 4 `<li>` entries (Support Backlog Triage, Beta Launch Plan, Partner Integration Pilot, Mobile App Revamp)
+Problem: The stated project count (5) does not match the number of projects actually listed (4).
+Fix: Either add the missing fifth project to the list (e.g., "Customer Migration," which is referenced elsewhere) or correct the count in the paragraph text.
+
+Location: `#project-settings`, `<button id="project-settings-duplicate-btn">`
+Evidence: `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project"></button>`
+Problem: The button has no visible text content, only an `aria-label`, so sighted users see a blank, unlabeled control with no indication of its purpose or destination.
+Fix: Add visible button text (e.g., "Duplicate") and wire it to an actual action/section rather than leaving it as an inert control.
+
+Location: `#project-settings`, `<a id="project-settings-archive-link">`
+Evidence: `<a id="project-settings-archive-link" href="#project-archived">Archive project</a>`
+Problem: This link jumps directly to the "Project archived" result screen, bypassing the "Archive this project?" confirmation screen (`#archive-confirm`) that exists elsewhere in the document for exactly this purpose.
+Fix: Change the href to `#archive-confirm` so the destructive action is confirmed before the project is archived.
+
+Location: `#invite-member`
+Evidence: Separate `<button id="invite-member-save-btn" type="submit">Save</button>` and `<a id="invite-member-continue-link" href="#invite-sent">Continue</a>`
+Problem: "Continue" navigates straight to the "Invite sent" confirmation regardless of whether "Save" was ever submitted, so a user can reach a page claiming the invite was sent without actually submitting the form.
+Fix: Remove the redundant "Continue" link and have the Save button's submission lead to `#invite-sent`, or clarify that Save must succeed before Continue is enabled.
+
+Location: `#invite-sent`
+Evidence: "An invite was sent to the address entered above."
+Problem: "Above" refers to the email field on the previous (`#invite-member`) screen, which is not visible or present on this page, so the reference is broken/confusing in context.
+Fix: Rephrase to not depend on prior-page layout, e.g., "An invite was sent to the address you entered," or display the actual address on this screen.
+
+Location: `#archive-confirm`
+Evidence: `<section id="archive-confirm">` — no `href="#archive-confirm"` appears anywhere else in the document
+Problem: This confirmation section is unreachable; no link in the document points to it, making it dead content (compounding the issue where `project-settings-archive-link` skips it).
+Fix: Point `project-settings-archive-link`'s href to `#archive-confirm` so this section becomes reachable as intended.
+
+Location: `#archive-confirm`, `<p id="archive-confirm-copy">`
+Evidence: "You can restore it at any time from the archived projects list."
+Problem: The document has no "archived projects list" page or section, so this references a feature that doesn't exist anywhere in the mockup.
+Fix: Either add an archived-projects-list section/link or remove this claim from the copy.
+
+Location: `#notification-settings`, `<button id="notification-settings-save-btn">`
+Evidence: `<button id="notification-settings-save-btn" type="submit">Submit</button>` versus "Save" used on the analogous buttons in `#project-settings` and `#invite-member`
+Problem: Inconsistent button labeling for the same kind of action (saving a form) across the document.
+Fix: Rename this button to "Save" to match the terminology used elsewhere.

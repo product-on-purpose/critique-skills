@@ -1,0 +1,74 @@
+Location: <head> section
+Evidence: `<meta charset="utf-8">` and `<title>Create your Meridian Outfitters account</title>` are the only two head elements
+Problem: There is no viewport meta tag, yet the form shows mobile-targeted hacks elsewhere (e.g. 16px font-size on the organization input to prevent iOS zoom), so the page isn't actually set up to render correctly on mobile.
+Fix: Add `<meta name="viewport" content="width=device-width, initial-scale=1">` to the head.
+
+Location: row-email, email-input
+Evidence: `autocomplete="e-mail"`
+Problem: "e-mail" is not a valid WHATWG autocomplete token (the correct value is "email"), so browsers/password managers won't reliably autofill this field.
+Fix: Change the attribute to `autocomplete="email"`.
+
+Location: row-confirm-password, confirm-password-input
+Evidence: `<input id="password-input" ... minlength="8" required="">` vs `<input id="confirm-password-input" ... required="">` (no minlength)
+Problem: The confirm-password field lacks the same `minlength="8"` constraint as the password field, so native HTML validation can't catch an obviously-too-short confirmation value before any JS match-check runs.
+Fix: Add `minlength="8"` to confirm-password-input to mirror the password field's constraint.
+
+Location: row-housenumber, housenumber-input
+Evidence: `<input id="housenumber-input" name="house_number" type="text" required="">` has no `autocomplete` attribute, while the adjacent `street-input` has `autocomplete="address-line1"`
+Problem: The house number field is part of the same address block but isn't tagged for autofill, so browsers can't populate it along with the street field.
+Fix: Add an appropriate autocomplete token (e.g. `autocomplete="address-line2"` or merge house number into the address-line1 field) to keep address autofill consistent.
+
+Location: row-website, website-input
+Evidence: `<label ...>Company website</label> <input ... name="website" type="url" required="">`
+Problem: Requiring a company website to create a personal retail account blocks ordinary consumers who have no business/website from signing up at all.
+Fix: Make this field optional, or remove it unless the account is specifically a business account.
+
+Location: row-member, member-input
+Evidence: `<input id="member-input" name="membership_number" type="text" inputmode="numeric" placeholder="Must be 8 digits" required="">`
+Problem: The "8 digits" requirement is only communicated via placeholder text; there is no `pattern` or `maxlength`/`minlength` attribute actually enforcing it, so any length or non-numeric input will pass validation.
+Fix: Add `pattern="\d{8}"` and `maxlength="8"` to enforce the stated format.
+
+Location: row-acctnum, acctnum-input
+Evidence: `<label id="acctnum-label" for="acctnum-input">Account number</label>` with no helper text, directly following the "Membership number" field
+Problem: It's unclear what this "account number" is (loyalty account? payment account? the same as membership number?) — the field has no explanation and appears redundant with membership_number.
+Fix: Either remove this field if redundant, or add label/help text clarifying what distinct account it refers to.
+
+Location: row-shipspeed, shipspeed-select
+Evidence: `<option>Express</option><option>Overnight</option><option>Next-day</option>`
+Problem: "Overnight" and "Next-day" are overlapping/duplicate shipping-speed options, which will confuse users choosing between them.
+Fix: Consolidate into a single option (e.g. "Overnight/Next-day") or clearly differentiate them (e.g. by cutoff time).
+
+Location: row-shipspeed, shipspeed-select
+Evidence: `<option>International</option>` listed among Standard/Express/Overnight/Next-day
+Problem: "International" describes a shipping destination, not a shipping speed, so it doesn't belong in a "preferred shipping speed" list.
+Fix: Remove "International" from this select or move it to a separate destination/region field.
+
+Location: row-shipspeed and row-hear, both `<select ... required="">`
+Evidence: Neither `<select>` has a blank/placeholder `<option>`; the first real option ("Standard", "Search engine") is selected by default
+Problem: Since both selects are required but default to a real value, a user who never touches the dropdown will silently submit that default as if they'd chosen it.
+Fix: Add a disabled, selected, value-less placeholder option (e.g. `<option value="" selected disabled>Select one</option>`) to force an explicit choice.
+
+Location: row-legalname, legalname-input
+Evidence: `<label id="legalname-label" for="legalname-input">Your name</label> <input ... name="legal_name" type="text" autocomplete="name" ...>` appears after the earlier `<label id="name-label" for="name-input">Full name</label>` field
+Problem: The form asks for the user's name twice under different labels ("Full name" and "Your name") with no explanation of how they differ, which is redundant and confusing.
+Fix: Remove one of the two name fields, or relabel clearly if they serve different purposes (e.g. "Full name" vs "Legal name for billing").
+
+Location: row-org, org-input
+Evidence: `<input id="org-input" name="organization" type="text" style="font-size:16px" required="">`
+Problem: Requiring an organization name forces every individual consumer signing up for a retail account to provide a company/org name they may not have.
+Fix: Make this field optional or remove it for a consumer-facing signup form.
+
+Location: row-contacttime, contacttime-input
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: This is a free-text field with no placeholder, pattern, or format hint, so submitted values ("mornings", "9am", "anytime") will be inconsistent and hard to use.
+Fix: Replace with a `<select>` of fixed time-of-day ranges or a `<input type="time">`/structured control.
+
+Location: viewdetails-btn
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">View details</button>` placed between the "Preferred contact time" and "How did you hear about us?" rows
+Problem: This button has no associated handler, label context, or visible purpose in the document, and it interrupts the form's field flow.
+Fix: Remove the button, or clarify its purpose and wire it to the relevant action (e.g. toggling an order-details summary) near the content it affects.
+
+Location: entire `<form>`
+Evidence: Of 17 inputs/selects, 14 carry `required=""` (name, email, password, confirm, house number, street, phone, website, membership number, account number, postal code, shipping speed, legal name, organization, contact time, "how did you hear") with no asterisk, legend, or text marking them as required
+Problem: Required fields are enforced only via the HTML attribute with no visual cue for sighted users, so people can't tell which fields are mandatory before hitting submit and seeing validation errors.
+Fix: Add a visible required-field indicator (e.g. an asterisk plus a "* required" legend) next to each required label.

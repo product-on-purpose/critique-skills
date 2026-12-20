@@ -1,0 +1,128 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-AUDIENCE",
+      "evidence": "The document addresses employees (\"Employees start a stipend request\", \"You record the stipend item\", \"employees must retain receipts\") in sections like Eligibility and How to Apply, but also extensively describes internal processes (\"The benefits team coordinates every stipend request from intake to payout\", \"The finance office reviews every stipend request over 200 dollars\", \"The team logs each request the moment it arrives\"). These internal workflows are interleaved without signaling which parts are for employees and which describe what happens internally. The \"How to Apply\" section's third paragraph especially exemplifies this: \"Then, the review takes longer because the manager who normally handles it is traveling; the backup reviewer who covers for absences was not told that the request needs sign-off\" - this describes internal staffing issues irrelevant to someone filing a request.",
+      "fix": "Separate employee-facing sections from internal-process sections. Either move sections like \"Program Coordination\" and \"Review Responsibility\" to a separate internal documentation appendix, or clearly label them as descriptions of what happens after submission rather than instructions for the employee's own steps.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Throughout; most acute in How to Apply (paragraph 3), Program Coordination, Review Responsibility",
+      "severity": 3,
+      "violation": "The document addresses two identifiably different readers (employees making requests and internal staff processing them) in ways that make it unclear which instructions apply to which audience, violating the requirement that where a document serves two audiences each audience's content stays in its own section."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-SENTENCE-LENGTH",
+      "evidence": "36-word sentence, 4 subordinate-clause markers: Then, the review takes longer because the manager who normally handles it is traveling; the backup reviewer who covers for absences was not told that the request needs sign-off before the portal releases the confirmation email.",
+      "fix": "Split the sentence at a subordinate-clause boundary.",
+      "id": "F-002",
+      "lane": "scripted",
+      "location": "How to Apply, paragraph 3",
+      "severity": 3,
+      "violation": "The sentence runs to 36 words with 4 subordinate-clause markers, longer than the reader can hold in mind on a single pass."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-CHARACTER-ACTION",
+      "evidence": "Abstract nouns serve as subjects throughout the document rather than naming the real actors: 'the position counts as full-time, the stipend can apply' (lines 11; actors are the organization making this decision); 'The portal walks through each step in order' (line 20; the portal is a tool, the actors are designers or implementers); 'The request is reviewed within two business days' (line 27; the actor is the manager, not the request); 'an incomplete request pauses the timeline' (line 29; the actor is the reviewer, not the request); 'The stipend pays up to 500 dollars' (line 39; the actor is the finance office, not the stipend); 'the deposit happens in order to offset costs' (line 41; the actor is payroll or finance, not the deposit); 'the policy applies to one device' (line 47; the actor is the organization, not the policy).",
+      "fix": "Replace abstract subjects with the real actors who perform the action. For example: 'We consider your position full-time, your stipend can apply' → 'If your position is full-time, you become eligible'; 'The request is reviewed' → 'Your manager reviews the request'; 'The stipend pays up to 500 dollars' → 'We reimburse up to 500 dollars'.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Eligibility (lines 11), How to Apply (line 20), Approval Timeline (lines 27, 29), Reimbursement Amounts (lines 39, 41), Restrictions and Exceptions (line 47), and others",
+      "severity": 3,
+      "violation": "Multiple sentences throughout the document use abstract nouns as subjects rather than naming the real-world actors performing the actions, so a reader cannot consistently identify who is responsible for each step and decision."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-COHESION",
+      "evidence": "In 'How to Apply' (lines 19-23): 'Employees start a stipend request in the benefits portal. The portal walks through each step in order. / Also, the portal saves a draft automatically every few minutes. Employees can return to finish later without losing progress. / Then, the review takes longer because the manager who normally handles it is traveling; the backup reviewer who covers for absences was not told that the request needs sign-off before the portal releases the confirmation email.' The subjects jump: Employees → portal → portal → Employees → (implicit) review. The third paragraph introduces a wholly new topic (manager traveling, internal staffing issues) with the transition 'Then,' which signals continuity but delivers a disconnected idea. A reader expecting the paragraph to explain the application process finds it suddenly discussing internal delays.",
+      "fix": "Move the third paragraph out of the application instructions. Create a separate section explaining potential delays, or if that belongs in the instructions, begin that sentence with 'Note that' or 'If your manager is unavailable,' to signal the topic shift, and name the actual actor making the decision rather than framing it as a process problem.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "How to Apply, paragraph 3",
+      "severity": 3,
+      "violation": "Consecutive sentences' subjects shift without connection; the reader cannot tell whether each new thought adds to the topic just established or introduces an unrelated point, so the passage cannot be held as a coherent unit on a single read."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-ACTIVE",
+      "evidence": "The request is reviewed within two business days.",
+      "fix": "Rewrite the sentence in active voice, naming the actor that performs the action.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "Approval Timeline, paragraph 1",
+      "severity": 2,
+      "violation": "The sentence uses a be-verb plus past-participle passive construction in a context where the actor is recoverable and worth naming directly."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-CONCISE",
+      "evidence": "Also, the deposit happens in order to offset costs the employee already paid at this point in time.",
+      "fix": "Replace the wordy phrase with its plain equivalent (for example, because for due to the fact that).",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "Reimbursement Amounts, paragraph 2",
+      "severity": 2,
+      "violation": "The sentence uses a wordy construction from the fixed wordy-phrase list that a shorter equivalent would carry with no loss of meaning."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-DOUBLE-NEGATIVE",
+      "evidence": "However, reimbursement is not available without a completed receipt.",
+      "fix": "Restate the sentence with at most one negation, or recast it as a positive statement.",
+      "id": "F-007",
+      "lane": "scripted",
+      "location": "Eligibility, paragraph 2",
+      "severity": 2,
+      "violation": "2 negation markers from the fixed negation list co-occur in one clause, so the reader has to work out the statement's logical sign before understanding it."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-MAIN-IDEA-FIRST",
+      "evidence": "\"If the position counts as full-time, the stipend can apply. If the employee has completed 90 days of continuous service, the stipend can apply. If the request arrives before the benefit year ends, the stipend can apply. Only once every condition above is met does the home-office equipment stipend become available to the employee.\"",
+      "fix": "Open the paragraph with the governing rule: 'The home-office equipment stipend becomes available to you only when all three conditions are met: (1) your position is full-time, (2) you have completed 90 days of continuous service, and (3) your request arrives before the benefit year ends.' Then explain each condition if needed.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Eligibility, paragraph 1",
+      "severity": 2,
+      "violation": "The paragraph opens with three separate conditions rather than stating the governing rule first (that all must be met simultaneously), requiring re-reading to recover the main constraint."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-STRESS",
+      "evidence": "Line 23: 'Then, the review takes longer because the manager who normally handles it is traveling; the backup reviewer who covers for absences was not told that the request needs sign-off before the portal releases the confirmation email.' The newest and most actionable information - that the backup reviewer may not know to sign off, which will delay your request - lands in the middle of the sentence ('was not told that the request needs sign-off'). The sentence ends with 'before the portal releases the confirmation email,' a secondary procedural detail, so the reader's focus lands on the least critical part.",
+      "fix": "Reorganize to place the critical information at the end: 'If your manager is traveling, the backup reviewer may not have been told that your request needs sign-off before the portal releases the confirmation email, which may delay processing.'",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "How to Apply, paragraph 3",
+      "severity": 2,
+      "violation": "The sentence ends with material the reader already knew (the portal's role in releasing confirmation), not with the new information most critical to the reader's understanding (the sign-off gap that causes delays)."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/clarity/clarity-001.md",
+    "artifact_sha256": "358f6380ccc802cf2106e177cf910908da7f20c0a0200e475be25368c96d4d78",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "PLAIN",
+      "WILLIAMS"
+    ],
+    "skill": "critique-clarity",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-19T22:26:35Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

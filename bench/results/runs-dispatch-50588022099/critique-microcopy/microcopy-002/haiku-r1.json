@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-GRACE",
+      "evidence": "Suggested fix = none; no other message on this screen offers a way forward; message reports 'The last changes were not saved and cannot be recovered.' Tone is stark, offering only 'Contact support for assistance' with no empathy or acknowledgment.",
+      "fix": "Acknowledge the reader's loss and show empathy: 'We're sorry - your username change could not be saved and cannot be recovered. Contact support for assistance, or we'll help you try again.'",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Account settings, username, message 1",
+      "severity": 3,
+      "violation": "A total, unrecoverable failure leaves no goodwill; the message is a bare technical notice with no acknowledgment of the reader's situation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SEVERITY-CONTAINER",
+      "evidence": "Container = toast; Placement = 'in a dialog centered on the password reset step, over the new password field it blocks.' The reader cannot proceed without requesting a new link, but a toast self-clears.",
+      "fix": "Change container to modal, so the message persists and demands attention rather than self-clearing.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Password reset, new password, message 2",
+      "severity": 3,
+      "violation": "A fully blocking failure (the reader cannot proceed without resolving it) is presented in a self-clearing toast container."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SPECIFIC",
+      "evidence": "'The last changes were not saved and cannot be recovered.' Under 'Account settings, username,' the specific change (username change) should be named, not the generic 'changes.'",
+      "fix": "Name the specific field or change: 'Your username change was not saved and cannot be recovered. Contact support for assistance.'",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Account settings, username, message 1",
+      "severity": 3,
+      "violation": "The message names no field or specific problem, using a bare generic reference where a specific, nameable cause was available."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SPECIFIC",
+      "evidence": "Please correct the highlighted field. Error code: 502.",
+      "fix": "Replace the generic reference with a specific statement of the actual problem: name the field that failed or the reason it failed (e.g., 'Street address is invalid' or 'Server error - please try again').",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Checkout form, shipping address, message 2",
+      "severity": 3,
+      "violation": "The message text carries a bare generic statement with no specific field, value, or rule named."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-PLAIN-LANGUAGE",
+      "evidence": "Please correct the highlighted field. Error code: 502.",
+      "fix": "Replace the code or jargon term with a plain-language sentence a non-technical reader can act on.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "Checkout form, shipping address, message 2",
+      "severity": 2,
+      "violation": "The message text carries an internal error code, a code-style token, or an engineering-jargon term standing in for a plain-language explanation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-PREVENT",
+      "evidence": "Message fires on-submit; Predictable mistake = yes; file type (PDF or PNG) is a constraint the system already knows and can validate during file selection.",
+      "fix": "Validate file type before submission. Show inline guidance during file selection (e.g., 'PDF or PNG only') or reject the file immediately upon selection, before the form is submitted.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "File upload, receipts, message 2",
+      "severity": 2,
+      "violation": "A predictable, foreseeable mistake that the system can detect during entry is reported only after submission, not warned about before."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-PROXIMITY",
+      "evidence": "Placement: 'at the top of a long form, requiring the reader to scroll up to see it, though the field itself stays visible on the page.'",
+      "fix": "Move the message directly below the password field it concerns, so the reader can see both the message and the control without scrolling.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Password reset, new password, message 1",
+      "severity": 2,
+      "violation": "The message sits at a page location requiring scrolling away from the control it concerns, rather than immediately beside or below that control."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-002.md",
+    "artifact_sha256": "7cb1b1d826480c691801e8371cfc3581fb30860d7865c406f1b3cae8e8d69b26",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-microcopy",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T06:05:47Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

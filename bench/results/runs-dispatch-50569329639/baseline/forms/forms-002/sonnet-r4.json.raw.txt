@@ -1,0 +1,69 @@
+Location: row-website (Company website field)
+Evidence: `<label id="website-label" for="website-input">Company website</label>` paired with `<input id="website-input" name="website" required="" type="text">`
+Problem: Company website is marked required on what is otherwise a consumer account-signup form, forcing individual customers to supply a business URL they likely don't have.
+Fix: Remove the `required` attribute (or drop the field entirely) so individual customers aren't blocked from completing signup.
+
+Location: row-member (Membership number field)
+Evidence: `placeholder="Must be 8 digits"` with no `maxlength` or `pattern` attribute on `member-input`
+Problem: The 8-digit requirement is communicated only via placeholder text, which vanishes once typing starts, and nothing actually enforces an 8-digit value.
+Fix: Add `pattern="[0-9]{8}"` and `maxlength="8"`, and move the digit-count hint into persistent helper text instead of relying on the placeholder.
+
+Location: row-acctnum (Account number field)
+Evidence: `<input id="acctnum-input" name="account_number" type="text" inputmode="numeric" required="">`
+Problem: This required field gives no format guidance at all (no placeholder, pattern, or helper text), and collecting an account number during initial account creation is unusual without explanation of why it's needed.
+Fix: Either remove the field from signup or add explicit format guidance and a note on why it's required at this stage.
+
+Location: row-postal (Postal code field)
+Evidence: `size="3"` on `postal-input`
+Problem: Many valid postal codes (e.g., "SW1A 1AA") are far longer than 3 characters, so the input box is too narrow to display a typed value.
+Fix: Remove the `size="3"` attribute or set it wide enough for international postal codes.
+
+Location: row-shipspeed (Preferred shipping speed select)
+Evidence: `<option>Overnight</option>` and `<option>Next-day</option>`
+Problem: "Overnight" and "Next-day" describe the same shipping speed, giving users a confusing, redundant choice.
+Fix: Remove one of the duplicate options or rename them to clarify an actual difference (e.g., cutoff time).
+
+Location: row-shipspeed select and row-dob fieldset selects
+Evidence: The first `<option>` in each (`Standard`, `1`, `January`, `1950`) is selected by default, with no blank/placeholder option, while the select is `required`
+Problem: Because a real-looking value is pre-selected, the `required` attribute is satisfied even if the user never chooses a value, risking silent submission of an unintended shipping speed or birth date.
+Fix: Add a disabled, selected placeholder option (e.g., `<option value="" disabled selected>Select…</option>`) to each select so a deliberate choice is required.
+
+Location: row-legalname (First name / Last name fields)
+Evidence: `<label id="given-label" ...>First name</label>` and `<label id="family-label" ...>Last name</label>` appear later in the form, after `row-name`'s `<label id="name-label" ...>Full name</label>`
+Problem: The form collects a full name early on and then separately collects first and last name again, duplicating data collection in a way that can conflict.
+Fix: Remove the redundant full-name field (or the separate first/last name fields) so the name is captured only once.
+
+Location: row-org (Organization name field)
+Evidence: `<input id="org-input" name="organization" type="text" required="" style="font-size:13px">`
+Problem: The field is required on what appears to be a consumer form, and its inline `font-size:13px` shrinks its text below every other input with no apparent reason.
+Fix: Make organization name optional (or remove it) and drop the inline font-size override in favor of the form's shared styling.
+
+Location: row-contacttime (Preferred contact time field)
+Evidence: `style="display:inline-block;float:left;width:140px"` on `contacttime-label`, paired with a plain `type="text"` input with no placeholder
+Problem: The label uses an ad hoc inline float/width hack not used anywhere else in the form, and the input gives no hint of the expected time format.
+Fix: Remove the inline float styling to match the rest of the form's layout approach, and add a placeholder or helper text showing the expected format.
+
+Location: viewdetails-btn ("View details" button, between row-contacttime and the row-dob fieldset)
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">View details</button>`
+Problem: This button sits mid-form with no relation to any surrounding field and no indication of what "details" it shows, breaking the form's logical flow.
+Fix: Remove the button if unused, or relocate it with a label clarifying its purpose.
+
+Location: row-dob, dob-year-select
+Evidence: Year options run only from `<option>1950</option>` to `<option>2009</option>`
+Problem: This excludes any customer born before 1950 (older than 76 in 2026) from completing the required date-of-birth field.
+Fix: Extend the year range to realistically cover all customer ages, or generate it dynamically relative to the current year.
+
+Location: row-phone vs row-phone2
+Evidence: `pattern="[0-9]+"` is present on `phone2-input` but absent on `phone-input`
+Problem: The two phone fields validate inconsistently — the secondary phone restricts input to digits only while the primary phone field has no such restriction.
+Fix: Apply the same validation pattern (or none) to both phone fields for consistency.
+
+Location: `<form id="form">` opening tag
+Evidence: `<form id="form">` has no `action` or `method` attribute
+Problem: Without an action or method, the form's submission target and HTTP verb are undefined in markup, so account creation depends entirely on unspecified JavaScript with no non-JS fallback.
+Fix: Add explicit `action` and `method` attributes (e.g., `method="post" action="/signup"`).
+
+Location: `<head>`
+Evidence: The head contains only `<meta charset="utf-8">` and `<title>Join Meridian Outfitters</title>`
+Problem: There is no viewport meta tag, so the form will render at desktop scale on mobile devices, making it hard to use.
+Fix: Add `<meta name="viewport" content="width=device-width, initial-scale=1">` to the head.

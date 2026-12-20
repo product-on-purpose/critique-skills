@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-1.3.2",
+      "evidence": "DOM order is step3 (Confirm your order), step2 (Enter payment details), step1 (Choose a plan); CSS order properties (order:3, order:2, order:1) reverse visual display",
+      "fix": "Reorder the DOM elements to match the logical wizard sequence (Choose → Enter → Confirm), or add aria-label to each step to expose the correct sequence",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#s3-wizard, div.wizard-steps containing three step children, lines 47-56",
+      "severity": 3,
+      "violation": "The DOM order of wizard steps is reversed from the visual/logical sequence, so a screen-reader user hears steps in reverse order (Confirm, Enter, Choose) instead of the correct progression (Choose, Enter, Confirm)."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.4.1",
+      "evidence": "Label #s3-form-phone-label styled with color:#cc0000 (red); no asterisk, no (required) text, no required attribute, no other visual signal",
+      "fix": "Add a visible asterisk or '(required)' text to the label, or use the HTML required attribute, to provide a non-color signal alongside the red color",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#s3-form-phone-label, <label> element for phone field, line 64",
+      "severity": 3,
+      "violation": "The phone field label is marked as required using red color alone, with no asterisk, text, or other non-color indicator, so a color-blind reader cannot determine the field is required."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.5",
+      "evidence": "Page exposes only primary navigation menu (Plan a trip, Service alerts); no search form, no sitemap link, no breadcrumb trail, no related-links list",
+      "fix": "Add at least one additional navigation mechanism such as a site search form, a sitemap link, a breadcrumb trail, or related-pages section to provide multiple independent ways to locate this page",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "page-level navigation structure",
+      "severity": 3,
+      "violation": "The page offers no site search, no sitemap, and no breadcrumb trail, relying solely on a primary navigation menu, so a reader landing directly from a search engine has only one way to find other pages."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-3.3.1",
+      "evidence": "Error span #s3-form-promo-error contains only 'Error.' with no description of field or problem type; associated field #promo has aria-invalid='true'",
+      "fix": "Replace 'Error.' with a specific error message describing what is wrong, such as 'Promo code is invalid' or 'Enter a valid promo code format'",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#s3-form-promo-error, <span> error message, line 68",
+      "severity": 3,
+      "violation": "The error message is generic 'Error.' with no description of what failed or how to correct it, so a screen-reader user cannot determine what is wrong with the promo code field."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.5.3",
+      "evidence": "visible text 'Submit', accessible name 'Send form now'",
+      "fix": "Include the visible label text at the start of the aria-label value, or remove the aria-label and rely on the visible text.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "#s3-form-submit, <button> control, visible label 'Submit', line 69",
+      "severity": 2,
+      "violation": "The control's visible text does not appear within its accessible name, so a voice-control user naming the visible label cannot activate it."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-003.html",
+    "artifact_sha256": "7ad3072277b31cd7db1dfee70f10f145cbd05c22e1b19371b3c74e700fa2323c",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T02:14:01Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

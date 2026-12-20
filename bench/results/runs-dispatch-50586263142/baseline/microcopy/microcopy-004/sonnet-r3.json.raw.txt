@@ -1,0 +1,44 @@
+Location: Two-factor setup, verification code — first message, Signal field
+Evidence: "Signal: bold text set larger than the field label, icon"
+Problem: Sizing the error text larger than the field label inverts the normal visual hierarchy (the label should dominate), and this same heavy treatment is reused unchanged across all four messages regardless of severity.
+Fix: Size inline error text at or below the label's size and rely on color/icon/weight for emphasis rather than increasing font size.
+
+Location: Two-factor setup, verification code — first message, Message field
+Evidence: "Verification codes are 6 digits long, and this one has 5."
+Problem: The count "5" reads as hardcoded rather than reflecting the actual number of characters entered, so the message would be incorrect for any other invalid length (e.g., 3 or 8 digits).
+Fix: Make the count dynamic, e.g. "Verification codes are 6 digits long, and this one has {n}."
+
+Location: Two-factor setup, verification code — second message, Message field
+Evidence: "This verification code expired 10 minutes after it was sent, which stops an intercepted code from being reused later."
+Problem: The clause justifying the security rationale for the expiry policy is unnecessary context that lengthens an inline error meant to be scanned quickly, without helping the user take action.
+Fix: Trim to the actionable statement, e.g. "This code expired. Request a new one."
+
+Location: Two-factor setup, verification code — second message, Suggested fix field
+Evidence: "selectable, offers a resend code button in place of the message"
+Problem: The suggested fix text mixes in an unrelated attribute ("selectable") that reads like a stray value from the Signal field, obscuring the actual recommendation.
+Fix: Rewrite as a single clear recommendation, e.g. "Offer a resend-code button in place of the message," and remove or relocate "selectable."
+
+Location: Billing, promo code — first message, Message field
+Evidence: "This promo code ended on 30 June."
+Problem: The date omits the year, so the user can't tell how long ago the code expired or whether it could plausibly still be a recent offer.
+Fix: Include the year, e.g. "This promo code ended on 30 June 2026."
+
+Location: Billing, promo code — first message, Fires field (compare with Two-factor setup, second message)
+Evidence: "Fires: on-blur" for the promo expiry check vs. "Fires: on-submit" for the verification-code expiry check
+Problem: Both messages validate whether a time-limited code has expired, which plausibly requires checking server-held state, yet the two screens trigger this check at different points with no stated rationale for the difference.
+Fix: Standardize the firing time for code-expiry checks across both screens, or document why verification codes and promo codes are validated at different moments.
+
+Location: Billing, promo code — first message, Suggested fix field (compare with Two-factor setup, second message)
+Evidence: "Suggested fix: none" for the expired promo code vs. "Suggested fix: selectable, offers a resend code button in place of the message" for the expired verification code
+Problem: Both describe an expired time-limited code as a non-predictable mistake, but only one is given a remediation affordance; the promo message leaves the user without an equivalent next step (e.g., a link to current offers).
+Fix: Apply the same standard to both — either add a suggested fix to the promo message (e.g., a "Browse current offers" link) or explain why the two cases warrant different treatment.
+
+Location: Billing, promo code — second message, Fires field
+Evidence: "Fires: on-blur" paired with "This promo code applies to annual plans, and the selected plan is monthly."
+Problem: The check only fires on blur of the promo code field, so if the user changes the plan selection afterward, there's no stated trigger to re-validate, potentially leaving a stale, unflagged mismatch.
+Fix: Also trigger the mismatch check when the plan selector changes, not only on promo-code-field blur.
+
+Location: All four message entries, Signal field
+Evidence: "Signal: bold text set larger than the field label, icon" used identically for a one-digit typo, an expired security code, an expired promo, and a plan/code mismatch
+Problem: Giving a minor, easily self-corrected input mistake the same maximally emphatic treatment as a billing or security issue fails to differentiate severity, risking desensitization to the more urgent messages.
+Fix: Reserve the strongest signal (large bold text plus icon) for higher-severity or non-predictable errors, and use a lighter treatment for simple, predictable mistakes like the digit-count message.

@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "Form has two name fields: #name-input labeled 'Full name' (line 11) and #legalname-input labeled 'Your name' (line 62). Both fields collect a person's name.",
+      "fix": "Remove the duplicate #legalname-input field (lines 61 - 64), or if 'Your name' serves a different legal or formal purpose than 'Full name', clarify that purpose in the label text.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#legalname-input, <input> field, label 'Your name', line 62",
+      "severity": 3,
+      "violation": "The form asks for a person's name twice, once as 'Full name' and again as 'Your name', duplicating work and creating confusion about whether these should contain the same value."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "Secondary action #viewdetails-btn has declared style='padding:12px 20px;font-size:16px' (line 73). Primary action #submit-btn has no declared styling (line 74). Secondary button renders with explicit padding and font size; primary button uses default styling.",
+      "fix": "Move the styling from #viewdetails-btn to #submit-btn, or remove the styling from #viewdetails-btn and style #submit-btn to be visibly more prominent.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> element, label 'View details', line 73",
+      "severity": 2,
+      "violation": "The secondary action ('View details') is styled more prominently than the primary action ('Create account'), reversing the visual hierarchy. The primary submit should be the most prominent control."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-TOUCH-TARGET",
+      "evidence": "Button #viewdetails-btn has declared style='padding:12px 20px;font-size:16px'. Rendered height: 12px (top padding) + 16px (font size) + 12px (bottom padding) = 40 CSS pixels. This is below the 44 - 48 CSS pixel recommendation for mobile fingertip targets. Button #submit-btn immediately follows on line 74 with no space between them in markup.",
+      "fix": "Increase #viewdetails-btn padding or add line-height to reach ~44 pixels: change to style='padding:14px 20px;font-size:16px' or style='padding:12px 20px;font-size:16px;line-height:1.5'. Alternatively, increase vertical spacing between the two buttons by adding margin.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> element, label 'View details', line 73",
+      "severity": 2,
+      "violation": "Button height of 40 pixels is below the 44 - 48 pixel mobile-usability recommendation. Two adjacent buttons, both below the recommended size, create a risk that taps land on the wrong button."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T03:18:14Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

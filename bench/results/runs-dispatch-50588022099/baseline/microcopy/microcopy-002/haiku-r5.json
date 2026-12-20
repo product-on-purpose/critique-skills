@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Placement: directly below the shipping address block... Signal: bold text set above the address block\"",
+      "fix": "Correct the signal description to read \"bold text set below the address block at a larger size than its labels, icon\" to match the stated placement.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Checkout form, shipping address section, second message",
+      "severity": 3,
+      "violation": "The placement and signal descriptions contradict each other - placement states \"directly below\" while signal describes \"above the address block.\""
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Error code: 502\"",
+      "fix": "Replace the error code with user-friendly text, such as \"An error occurred while saving your address. Please try again or contact support.\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Checkout form, shipping address section, second message",
+      "severity": 3,
+      "violation": "HTTP error codes like 502 (Bad Gateway) are technical server errors that should not be shown to end users, as they provide no actionable guidance."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Message: Receipts upload as PDF or PNG only... Suggested fix: selectable, offers a convert and retry action\"",
+      "fix": "Update the message to mention the available action: \"Receipts upload as PDF or PNG only. We can convert this file for you - select 'Convert and retry' below.\"",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "File upload, receipts section, second message",
+      "severity": 3,
+      "violation": "The message instructs users to manually convert the file, but the suggested fix indicates an automated \"convert and retry action\" is available, creating a mismatch between what the message describes and what the system can do."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Placement: at the top of a long form, requiring the reader to scroll up to see it, though the field itself stays visible on the page\"",
+      "fix": "Place the error message directly below the password field, or implement auto-scroll to show both message and field together when the error fires.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Password reset, new password section, first message",
+      "severity": 3,
+      "violation": "The error message requires scrolling to see it while the related field stays visible, violating the principle that error messages should be immediately visible without scrolling."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Message: The last changes were not saved and cannot be recovered.\"",
+      "fix": "Move to a toast or dialog container and revise the message to be more helpful and accurate, such as \"Save failed. Your changes are shown below - try saving again or contact support.\"",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Account settings, username section",
+      "severity": 3,
+      "violation": "This critical data loss message is placed inline like a simple validation error rather than in a prominent container (toast or dialog), and the language is unnecessarily pessimistic given that input is preserved and can be retried."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-002.md",
+    "artifact_sha256": "7cb1b1d826480c691801e8371cfc3581fb30860d7865c406f1b3cae8e8d69b26",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:18:37Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

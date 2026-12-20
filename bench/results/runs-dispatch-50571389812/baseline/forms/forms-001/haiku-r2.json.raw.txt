@@ -1,0 +1,39 @@
+Location: `<head>` section
+Evidence: No `<meta name="viewport">` tag present
+Problem: The page lacks a viewport meta tag, which is essential for responsive design. Mobile browsers will render this page zoomed out without proper scaling.
+Fix: Add `<meta name="viewport" content="width=device-width, initial-scale=1.0">` before the closing `</head>` tag.
+
+Location: Email input row
+Evidence: `autocomplete="e-mail"`
+Problem: "e-mail" is not a valid HTML5 autocomplete value. The standard value is "email".
+Fix: Change `autocomplete="e-mail"` to `autocomplete="email"`.
+
+Location: Membership number input row
+Evidence: `placeholder="Must be 8 digits"` with no `maxlength` or `pattern` attribute
+Problem: The field's placeholder promises 8-digit validation but doesn't enforce it. Users can enter any number of digits and the form will accept it.
+Fix: Add `maxlength="8"` and optionally `pattern="[0-9]{8}"` to enforce exactly 8 digits.
+
+Location: Shipping speed select element
+Evidence: `<select id="shipspeed-select" required="">` with first option "Standard" and no placeholder
+Problem: There is no disabled placeholder option, so "Standard" is automatically selected. Users may submit the form without intentionally choosing a shipping speed.
+Fix: Add `<option value="" disabled selected hidden>Select a shipping speed</option>` as the first option.
+
+Location: Shipping speed select options
+Evidence: `<option>Standard</option>` and all other options lack `value` attributes
+Problem: Without explicit value attributes, the displayed text becomes the submitted value. Changes to display text later will change submitted values.
+Fix: Add explicit value attributes to each option, e.g., `<option value="standard">Standard</option>`.
+
+Location: Preferred contact time input
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: A text input for contact time with no format guidance is ambiguous. It's unclear if users should enter a time, time range, or days of the week.
+Fix: Change to `type="time"` for a time picker, or replace with a `<select>` containing predefined options like "Morning (8 AM - 12 PM)", "Afternoon (12 PM - 5 PM)", "Evening (5 PM - 8 PM)".
+
+Location: How did you hear about us select element
+Evidence: `<select id="hear-select" required="">` with first option "Search engine" and no placeholder
+Problem: There is no disabled placeholder option, so "Search engine" is automatically selected. Users may submit without intentionally choosing an option.
+Fix: Add `<option value="" disabled selected hidden>Select an option</option>` as the first option.
+
+Location: How did you hear about us select options
+Evidence: `<option>Search engine</option>` and all other options lack `value` attributes
+Problem: Without explicit value attributes, the displayed text becomes the submitted value. Changes to display text will change submitted values.
+Fix: Add explicit value attributes to each option, e.g., `<option value="search_engine">Search engine</option>`.

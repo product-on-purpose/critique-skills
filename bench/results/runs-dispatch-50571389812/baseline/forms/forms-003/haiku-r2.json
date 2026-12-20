@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<p>Thanks for signing up.</p>` is nested inside the phone input row div",
+      "fix": "Move the `<p>Thanks for signing up.</p>` outside the form or place it in a separate confirmation area after form submission",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<div id=\"row-phone\">`",
+      "severity": 3,
+      "violation": "The success confirmation message is placed inside a form field row instead of after the form submission"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"shipspeed-select\" required=\"\">` has no name attribute",
+      "fix": "Add `name=\"preferred_shipping_speed\"` to the select element",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<div id=\"row-shipspeed\">`",
+      "severity": 3,
+      "violation": "The select element will not submit any data because it lacks a name attribute"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`type=\"text\" inputmode=\"numeric\" placeholder=\"Must be 8 digits\"`",
+      "fix": "Change to `type=\"number\"` with `min=\"10000000\" max=\"99999999\"` or use `type=\"text\" pattern=\"[0-9]{8}\"`",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`<div id=\"row-member\">`",
+      "severity": 3,
+      "violation": "Using type=\"text\" with inputmode won't enforce the 8-digit constraint; the browser won't validate the format"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Duplicate label \"Your name\" appearing after the earlier \"Full name\" field",
+      "fix": "Remove the row-legalname field entirely, or if legal name truly differs from full name, clarify the distinction with different labels (e.g., \"Full name\" and \"Legal name as it appears on documents\")",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`<div id=\"row-legalname\">`",
+      "severity": 3,
+      "violation": "Two separate required name input fields create confusion and redundancy"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Change to `type=\"time\"` for proper time selection",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`<div id=\"row-contacttime\">`",
+      "severity": 3,
+      "violation": "\"Preferred contact time\" uses type=\"text\" instead of a time picker"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"padding:1px 2px;font-size:11px\"`",
+      "fix": "Remove the inline styles or use standard sizing like `style=\"padding:8px 12px;font-size:14px\"`",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`<button id=\"viewdetails-btn\">`",
+      "severity": 3,
+      "violation": "The button is styled with extremely small padding and font size, making it difficult to click and read"
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-003.html",
+    "artifact_sha256": "e7de1402e93625969dc940a602a9f7b2a96d696ccdad083aa879892d05d96f46",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:07:23Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 6,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

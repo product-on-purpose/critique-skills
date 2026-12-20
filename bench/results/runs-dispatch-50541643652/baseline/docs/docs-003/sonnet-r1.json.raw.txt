@@ -1,0 +1,24 @@
+Location: ## timeout section
+Evidence: "Leaving this field at its default is the right choice for most teams"
+Problem: The section recommends keeping the default but never states what that default value actually is, unlike the retries and logging sections which both specify explicit defaults.
+Fix: Add the actual default value for timeout, e.g. "timeout defaults to 5000ms."
+
+Location: ## timeout section
+Evidence: "the validator rejects any value below 1000"
+Problem: Only a lower bound is given; no upper bound or "no maximum" statement is provided, which is inconsistent with the retries field that specifies both a lower and upper bound (0 to 10).
+Fix: State the maximum allowed timeout value, or explicitly note that there is no upper limit.
+
+Location: ## timeout section
+Evidence: "raising it is worth doing only when a specific integration needs the extra room"
+Problem: This guidance is vague and unverifiable — it gives no examples of which integrations need more time or how much to raise the value, making it unactionable for readers.
+Fix: Either give concrete examples (e.g. specific webhook integrations with slow response times) or remove the unsubstantiated claim.
+
+Location: ## Related pages
+Evidence: "- Metric catalog reference\n- Notification channel reference\n..."
+Problem: All nine related-page entries are plain text with no hyperlinks or paths, so readers cannot navigate to them despite this being the purpose of the section.
+Fix: Convert each list item into a markdown link pointing to the actual page path/URL.
+
+Location: Document overall (title vs. body)
+Evidence: "# Alert rule fields reference" followed by only three subsections (timeout, retries, logging)
+Problem: The title implies a complete reference for alert rule fields, but only three fields are documented; other presumably-existing fields (e.g. name, severity, enabled/condition) are absent with no note that this is a partial list.
+Fix: Either document the remaining alert rule fields or add a note clarifying the scope/limits of this reference.

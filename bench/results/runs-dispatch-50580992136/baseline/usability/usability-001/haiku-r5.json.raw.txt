@@ -1,0 +1,24 @@
+Location: `workspace-overview` section, paragraph text
+Evidence: "This workspace holds 3 projects, synced last week."
+Problem: The text claims 3 projects, but the list below shows only 2 (Data Warehouse Cutover and Mobile App Revamp).
+Fix: Either add a third project to the list or change the text to "This workspace holds 2 projects."
+
+Location: `project-settings-duplicate-btn` button element
+Evidence: `<button id="project-settings-duplicate-btn" type="button"></button>`
+Problem: The button contains no visible text, `aria-label`, or `title` attribute, making it impossible for users to know what it does.
+Fix: Add visible button text, an `aria-label` attribute, or a `title` attribute (e.g., `<button id="project-settings-duplicate-btn" type="button">Duplicate</button>`).
+
+Location: `workspace-overview-recent` section, list items
+Evidence: `<li>Data Warehouse Cutover</li>` and `<li>Mobile App Revamp</li>`
+Problem: The project names are plain text in list items, not clickable links, so users cannot navigate to these projects from the overview.
+Fix: Convert each project name to a link (e.g., `<li><a href="#project-details">Data Warehouse Cutover</a></li>`).
+
+Location: `invite-member` section, form and link
+Evidence: A form with a "Save" button followed by a separate `<a>Continue</a>` link pointing to `#invite-sent`
+Problem: The relationship between the Save button and the Continue link is unclear—it's ambiguous whether Continue should appear after Save, or if they represent alternative flows.
+Fix: Either incorporate the Continue action into the form submission or clarify the intended workflow with comments or restructuring.
+
+Location: `archive-confirm-copy` paragraph
+Evidence: `Archiving "Design System Refresh" will remove it from the active projects list for everyone on the team.`
+Problem: The project name is hardcoded in the confirmation message; if the user changes the project name in settings without saving, the confirmation will display incorrect information.
+Fix: Use a placeholder or dynamic variable (e.g., `Archiving "[project name]" will remove it...`) or ensure the confirmation retrieves the current project name from the form input.

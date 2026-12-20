@@ -1,0 +1,34 @@
+Location: Section 1 (Accessibility improvements), paragraph 1 and Section 2 (Weekend service), paragraph 1
+Evidence: "Riders may request a fare adjustment through the mobile app. Station staff can also help with the same request in person." vs. "Passengers may request a fare adjustment through the mobile app. Station staff can also help with the same request in person."
+Problem: These sentences are nearly identical in adjacent sections with different topics, appearing to be a copy-paste error.
+Fix: Replace the Weekend service paragraph with content specific to that section.
+
+Location: Section 3, div with id="s3-customcontrol"
+Evidence: `<div class="icon-delete" id="s3-customcontrol"><img src="/img/trash-icon.svg" alt=""></div>`
+Problem: A functional-looking icon (trash/delete) lacks interactive semantics and has empty alt text, making it inaccessible and unclear.
+Fix: Convert to a button: `<button type="button" aria-label="Delete"><img src="/img/trash-icon.svg" alt=""></button>`
+
+Location: Section 3, div id="s3-wizard" (wizard steps)
+Evidence: Steps have inline `style="order:3"`, `style="order:2"`, `style="order:1"` with HTML sequence: Confirm (order 3), Payment (order 2), Choose (order 1)
+Problem: CSS flexbox order only affects visual display, not DOM order; screen readers announce steps in reverse (Confirm, Payment, Choose) instead of visual order (Choose, Payment, Confirm).
+Fix: Remove inline order styles and reorder step divs in HTML to: Choose (step 1), Payment (step 2), Confirm (step 3).
+
+Location: Section 3, link in paragraph with id="s3-linkpara"
+Evidence: Link text is "read the accessibility improvements list" but href="/fares/history"
+Problem: Link text does not match destination; users seeking accessibility information will receive fare history instead.
+Fix: Either change link text to match destination or change href to point to the actual accessibility improvements list.
+
+Location: Section 3, form label with id="s3-form-phone-label"
+Evidence: `<label for="phone" id="s3-form-phone-label" style="color:#cc0000">Phone number</label>` with input having no required attribute
+Problem: Red color indicates a required field, but no required attribute or aria-required exists; screen readers cannot detect the requirement.
+Fix: Add `required` attribute to the input and remove the inline style.
+
+Location: Section 3, promo input field
+Evidence: `<input id="promo" type="text" aria-invalid="true">` followed by `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Error.</span>`
+Problem: Input shows an error state but is not connected to the error message via aria-describedby, leaving assistive technology users unable to associate the message with the field.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the input element.
+
+Location: Section 3, promo input field
+Evidence: `aria-invalid="true"` displayed on initial page load with error message "Error."
+Problem: Error state appears on a fresh form before user interaction, with a generic message that provides no explanation of what is invalid.
+Fix: Remove `aria-invalid="true"` for initial state, or if validation should be shown, replace "Error." with a specific message such as "Enter a valid promo code" and explain the validation rule.

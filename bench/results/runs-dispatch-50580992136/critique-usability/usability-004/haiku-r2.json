@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H5-CONFIRM",
+      "evidence": "Button element: <button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>. No next screen shown for this action anywhere in the artifact.",
+      "fix": "Add a confirmation screen shown after the duplicate button is clicked, naming the project being duplicated and offering options to confirm or cancel.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "project-settings section, Duplicate project button",
+      "severity": 3,
+      "violation": "A costly action (project duplication) is shown with no confirmation screen specified, allowing a user to trigger it with a single click and no chance to cancel."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "Three form submit buttons with no specified targets or feedback: project-settings-save-btn, invite-member-save-btn, notification-settings-save-btn. No next screens shown after Save is clicked; no feedback mechanism specified.",
+      "fix": "For each form, specify what feedback or screen appears after Save is clicked (e.g., success message, navigation to confirmation screen, or inline confirmation on the same screen).",
+      "id": "F-002",
+      "instances": [
+        {
+          "location": "project-settings form Save button (line 27)"
+        },
+        {
+          "location": "invite-member form Save button (line 40)"
+        },
+        {
+          "location": "notification-settings form Save button (line 75)"
+        }
+      ],
+      "lane": "judged",
+      "location": "Three forms: project-settings (line 24-28), invite-member (line 37-41), notification-settings (line 68-76)",
+      "severity": 2,
+      "violation": "Three state-changing form submission actions have triggers (Save buttons) but no specified in-progress or result feedback, leaving users uncertain whether the action succeeded or what happens next."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-004.html",
+    "artifact_sha256": "1f9a3a218edd2e0b388c6cf21a4d8405b6481a00abff29e574797380a9734380",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T05:19:30Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

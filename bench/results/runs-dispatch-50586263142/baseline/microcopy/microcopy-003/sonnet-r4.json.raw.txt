@@ -1,0 +1,39 @@
+Location: "Search results, no matches" section, first entry (timeout message)
+Evidence: "Message: This request timed out before it could finish." listed under heading "## Search results, no matches"
+Problem: The section heading documents a "no matches" result, but this entry describes a request timeout — a different failure mode (technical/network failure, not an empty result set) — so the entry is miscategorized.
+Fix: Move the timeout message to its own section (e.g., "Search results, request failed") or rename the section so it doesn't conflate "no matches" with "request timed out."
+
+Location: Same entry, "Input on resubmission" field
+Evidence: "Input on resubmission: not-applicable"
+Problem: A timeout is precisely the case where the user is expected to retry the same search, so whether the prior query/filters persist on resubmission is directly applicable; marking it "not-applicable" contradicts the nature of this error.
+Fix: Specify whether the search input/filters are retained when the user retries after a timeout (e.g., "retained").
+
+Location: Same entry, "Suggested fix" field
+Evidence: "Suggested fix: none"
+Problem: Unlike the sibling "no matches" entry, this dead-end failure offers no recovery action (e.g., a retry control), leaving the user with no way forward.
+Fix: Add a suggested fix, e.g., "selectable, offers a try again button."
+
+Location: "Search results, no matches" section, second entry (no orders in date range), "Signal" field
+Evidence: "styled identically to informational banners elsewhere on the page, with no visual cue that this one demands action"
+Problem: The message itself asks the user to make a decision ("Change the date range, or clear the filters"), but the signal is explicitly described as indistinguishable from purely passive banners, undermining the message's call to action.
+Fix: Give this message a distinct visual treatment (e.g., warning styling or an inline action affordance) so it reads as actionable rather than purely informational.
+
+Location: Same entry, "Predictable mistake" field
+Evidence: "Predictable mistake: no"
+Problem: A date-range filter that excludes all orders is a common, foreseeable scenario (e.g., a stale or default date range), which contradicts labeling it as not a predictable mistake.
+Fix: Mark this "yes," or justify why it's treated as unpredictable, and ensure the design proactively surfaces available date ranges to prevent it.
+
+Location: "Notification center, sync status" section, entry, "Placement" field
+Evidence: "Placement: in the notification list, directly under the sync status row"
+Problem: The message itself is the announcement of sync status ("Sync is paused while this device is on a metered connection..."), so describing its placement as "under the sync status row" implies a separate status row this duplicates, which is never explained.
+Fix: Clarify what the separate "sync status row" contains versus this notification, or remove the redundant reference if this message is itself the status row.
+
+Location: Same entry, "Signal" field
+Evidence: "Signal: bold text at the top of the notification list, icon"
+Problem: The description characterizes the signal as bold text, but it is also tagged "icon," producing a mismatched classification (text-label vs. icon).
+Fix: Correct the classification tag (e.g., "text-label") or describe the icon if one is actually present.
+
+Location: Same entry, "Fires" field
+Evidence: "Fires: mid-keystroke"
+Problem: This notification is triggered by a connectivity/sync-state change, not by text entry, so "mid-keystroke" — a trigger timing used for live form validation — does not apply here.
+Fix: Change to the correct trigger, e.g., "on connectivity change" or "on sync state change."

@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "project-archived reads \"'Vendor Onboarding' has been moved to archived projects. It no longer appears in the active projects list for anyone on the team,\" with only a single exit link, \"Back to your projects\" (project-archived-exit-link), and no restore, unarchive, or archived-projects-list control anywhere in the artifact",
+      "fix": "Add a restore or unarchive path reachable from project-archived or from an archived-projects list, so an intentionally archived project can be brought back.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "archive-confirm state, Archive link (archive-confirm-archive-link), and project-archived state",
+      "severity": 3,
+      "violation": "Archiving is the kind of action a product normally lets a user reverse, but no state or control in this artifact names any way to bring an archived project back once the Archive control has been used."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H4-INTERNAL",
+      "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button> inside the form, and separately <a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>, with invite-sent then reading \"An invite was sent to the address entered above.\"",
+      "fix": "Use one commit control for the invite-member state. Either make Save the form's real submit action that goes to invite-sent, and remove Continue, or state in place what Save does if it is a distinct step (such as validating the address) before Continue sends the invite.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "invite-member state, Save button (invite-member-save-btn) and Continue link (invite-member-continue-link)",
+      "severity": 3,
+      "violation": "Two differently labeled controls on the same state plausibly both mean \"finish inviting this person\": Save is the form's own submit control with no stated effect, and Continue is the control that actually reaches the invite-sent confirmation. The artifact gives no cue whether Save and Continue do the same thing, or whether Save does something else entirely, so a user cannot tell which control actually sends the invite."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-IDENTIFY",
+      "evidence": "\"Import failed. Error code IMP-500. Contact support if this continues.\"",
+      "fix": "State in plain language what about the import failed (for example, which file or data could not be processed), and drop or supplement the raw code with a user-facing cause.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "import-status state, import-status-message",
+      "severity": 3,
+      "violation": "The message reports only that the import failed and surfaces a raw error code, naming no field, file, or step of the import that caused it, so the user cannot tell which of their own actions or inputs the failure traces back to."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "\"Import failed. Error code IMP-500. Contact support if this continues.\" followed by only one control, <a id=\"import-status-exit-link\" href=\"#workspace-overview\">Back to your projects</a>; no control anywhere in the artifact initiates or retries an import",
+      "fix": "Add a retry control on the import-status state, or a link to wherever an import is started, and make \"contact support\" an actual link or address.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "import-status state, import-status-message",
+      "severity": 3,
+      "violation": "The error names no actionable next step reachable from the error state itself: \"contact support\" is not a link or address, there is no retry control on this screen, and no other state in the artifact offers a way to start an import at all, so the user's only option is to leave."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>, with no target state, message, or list change named anywhere in the artifact",
+      "fix": "Define what the user sees after duplicating: a confirmation message naming the new project, or a transition to a state that shows it.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "project-settings state, Duplicate project button (project-settings-duplicate-btn)",
+      "severity": 2,
+      "violation": "The Duplicate project control triggers a state-changing action with no in-progress or result feedback specified at all: no new state, no confirmation text, no change to any list the user can see."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"project-settings-save-btn\" type=\"submit\">Save</button> with no confirmation message, status region, or changed control state defined anywhere in the project-settings state",
+      "fix": "Add a save-confirmation message or indicator to the project-settings state, shown in place after Save is used.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "project-settings state, Save button (project-settings-save-btn)",
+      "severity": 2,
+      "violation": "The Save control triggers a state-changing action (persisting the edited project name) but the artifact specifies no visible indication, on this screen, of what happened once it is clicked."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "\"An invite was sent to the address entered above. It expires in 5 days if not accepted.\" with no email address shown on this state and no value attribute on invite-member-email-input to recover it by going back",
+      "fix": "Display the actual email address that was entered on the invite-sent state instead of referring to it as \"above\".",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "invite-sent state",
+      "severity": 2,
+      "violation": "The confirmation needs the user to recall which address they entered rather than restating it; the phrase \"above\" does not even refer to anything on this state, and going back to invite-member would show an empty field rather than the value that was submitted."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-003.html",
+    "artifact_sha256": "1059f20a086f45858944a5a7c7ff90352e2597fe939718b96a02737951845aee",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:42:53Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "The page is titled \"Create your Meridian Outfitters account\", the heading reads \"Set up your account\", and the submit button reads \"Create account\", yet the form requires #website-input (Company website), #member-input (Membership number), #acctnum-input (Account number), #shipspeed-select (Preferred shipping speed) and #org-input (Organization name) before that account can be created",
+      "fix": "Remove #website-input, #member-input, #acctnum-input, #shipspeed-select and #org-input from account creation, and ask shipping speed during checkout, when an order exists for it to apply to.",
+      "id": "F-001",
+      "instances": [
+        {
+          "location": "#member-input, <input> field, label \"Membership number (8 digits)\", line 41"
+        },
+        {
+          "location": "#acctnum-input, <input> field, label \"Account number\", line 45"
+        },
+        {
+          "location": "#shipspeed-select, <select> field, label \"Preferred shipping speed\", line 53"
+        },
+        {
+          "location": "#org-input, <input> field, label \"Organization name\", line 67"
+        },
+        {
+          "location": "#contacttime-input, <input> field, label \"Preferred contact time\", line 71"
+        }
+      ],
+      "lane": "judged",
+      "location": "#website-input, <input> field, label \"Company website\", line 37",
+      "severity": 3,
+      "violation": "None of these required answers is used by the stated task of creating an account. An account number cannot exist before the account that would hold it is created, a company website and an organization name are not needed to open a personal account, and a preferred shipping speed is a decision that belongs to a later order, not to account creation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "#viewdetails-btn declares style=\"padding:12px 20px;font-size:16px\"; #submit-btn, the form's primary submit labeled \"Create account\", declares no style at all",
+      "fix": "Remove the custom padding and font-size from #viewdetails-btn, or give #submit-btn equal or greater emphasis such as a filled background and comparable padding, so the primary action is clearly the most prominent control.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> \"View details\", immediately before #submit-btn, the primary submit",
+      "severity": 2,
+      "violation": "The secondary action carries explicit padding and font sizing that gives it a well defined button shape, while the primary submit relies on unstyled browser default rendering beside it, so the secondary action is at least as prominent as the primary rather than visibly lesser, as FORMS-ACTION-HIERARCHY requires."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "#name-input already collects the person's name under label \"Full name\" (line 11, required); #legalname-input, lower in the same form, asks again under label \"Your name\" (line 62, required)",
+      "fix": "Remove #legalname-input and reuse #name-input's value wherever a legal name is needed, or combine the two into one clearly labeled field.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#legalname-input, <input> field, label \"Your name\", line 62",
+      "severity": 2,
+      "violation": "The form asks again for something it already asked: a second required name field duplicates #name-input's full name question."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:11:23Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

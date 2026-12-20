@@ -1,0 +1,44 @@
+Location: `workspace-overview` section, intro paragraph and list
+Evidence: "This workspace holds 4 projects, synced this morning." followed by only three `<li>` items (Beta Launch Plan, Holiday Campaign Assets, Partner Integration Pilot)
+Problem: The stated count of 4 projects doesn't match the 3 items shown, and nothing in the visible text labels the list as a partial/"recent" subset to explain the discrepancy.
+Fix: Either list all 4 projects or add a visible label such as "Recent projects (3 of 4)" to explain the subset.
+
+Location: `workspace-overview-recent` list
+Evidence: `<li>Beta Launch Plan</li>`, `<li>Holiday Campaign Assets</li>`, `<li>Partner Integration Pilot</li>`
+Problem: The project names are plain text, not links, so there is no way to open any specific project from the overview; the only outgoing link ("Open project settings") is a single generic link unconnected to any specific listed project.
+Fix: Wrap each list item in a link to that project's own settings/detail view, or clarify how the generic settings link relates to the listed projects.
+
+Location: `project-settings` section, duplicate button
+Evidence: `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project"></button>`
+Problem: The button has no visible text or icon content, so sighted users have no way to see or identify it even though it has an accessible name via `aria-label`.
+Fix: Add visible text (e.g. "Duplicate") or an icon to the button's content.
+
+Location: `project-settings` section, name input
+Evidence: `<input id="project-settings-name-input" type="text" value="Vendor Onboarding">` vs. the project names listed in `workspace-overview-recent`
+Problem: "Vendor Onboarding" is the project being edited/archived throughout this flow, but it never appears in the workspace overview's project list, making it unclear which project the settings/archive flow actually belongs to.
+Fix: Add "Vendor Onboarding" to the workspace-overview list, or rename the mock project in the settings flow to match one of the listed projects.
+
+Location: `invite-member` section
+Evidence: `<button id="invite-member-save-btn" type="submit">Save</button>` and `<a id="invite-member-continue-link" href="#invite-sent">Continue</a>` both present
+Problem: Two separate controls appear to perform the invite action — Save (a no-op form submit) and Continue (which actually navigates to the confirmation) — making it ambiguous which one actually sends the invite, unlike other forms in the document that pair Save with only a Cancel/Back link.
+Fix: Remove the redundant Save button, or have it perform the navigation to `invite-sent` instead of the separate Continue link.
+
+Location: `invite-sent` section
+Evidence: "An invite was sent to the address entered above." while `invite-member-email-input` has no `value` attribute set
+Problem: The confirmation message refers to an address "entered above" but no address was ever entered or pre-filled, so the mockup cannot actually substantiate what was sent.
+Fix: Give the email input a sample value, or state the invited address explicitly in the invite-sent copy.
+
+Location: `project-archived` section and overall document navigation
+Evidence: "has been moved to archived projects... It no longer appears in the active projects list for anyone on the team." with only an exit link back to `workspace-overview`
+Problem: There is no link anywhere in the document to view, manage, or restore archived projects, so archiving is a one-way dead end.
+Fix: Add a link (e.g. from `workspace-overview`) to an archived-projects view that allows restoring a project.
+
+Location: `import-status` section
+Evidence: "Import failed. Error code IMP-500." compared with the workspace-overview text "synced this morning"
+Problem: The overview implies a successful sync happened this morning, while the import status reachable from the same page reports a failed import, contradicting each other.
+Fix: Make the overview's sync status consistent with the actual import result, or explicitly distinguish "sync" from "import" if they are different operations.
+
+Location: `notification-settings` section, digest frequency select
+Evidence: `<select id="notification-settings-digest-input"><option>Daily</option><option>Weekly</option></select>` with no `selected` option
+Problem: Unlike the project name field, which is pre-filled with its current value ("Vendor Onboarding"), this field doesn't reflect any existing saved setting, breaking the document's own convention of showing current state in settings forms.
+Fix: Mark the project's current digest frequency with the `selected` attribute on the appropriate option.

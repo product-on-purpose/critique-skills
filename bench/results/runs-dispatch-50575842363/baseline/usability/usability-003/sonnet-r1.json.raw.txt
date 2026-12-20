@@ -1,0 +1,29 @@
+Location: workspace-overview section, intro paragraph and project list
+Evidence: "This workspace holds 4 projects, synced this morning." followed by a `<ul>` containing only three `<li>` entries (Beta Launch Plan, Holiday Campaign Assets, Partner Integration Pilot)
+Problem: The stated project count (4) doesn't match the number of projects actually listed (3), with no label indicating the list is partial (e.g. "recent" vs "all").
+Fix: Either add the fourth project to the list, correct the count to 3, or add a visible label (e.g. "Recent projects") clarifying that the list is a subset of the total.
+
+Location: workspace-overview section, "Open project settings" link and its target in project-settings
+Evidence: `<a id="workspace-overview-projects-link" href="#project-settings">Open project settings</a>` leads to a settings form with `value="Vendor Onboarding"`, a name absent from the three listed projects
+Problem: The project list items are plain text (not links), so there is no way to open settings for Beta Launch Plan, Holiday Campaign Assets, or Partner Integration Pilot; the one reachable settings screen is for an unlisted fourth project, making the link's target inconsistent with what the user sees on the overview.
+Fix: Link each project list item to its own settings instance, or change the mock project name in project-settings to match one of the three listed projects.
+
+Location: project-settings section, duplicate button
+Evidence: `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project"></button>`
+Problem: The button has no visible text content (only an aria-label), so sighted users see an empty, unlabeled control with no indication of its purpose, inconsistent with the other labeled buttons/links in the same section.
+Fix: Add visible text (e.g. "Duplicate project") inside the button, or supply an icon plus the aria-label if icon-only styling is intended.
+
+Location: invite-member section, form and links
+Evidence: form contains `<button id="invite-member-save-btn" type="submit">Save</button>` and, outside the form, `<a id="invite-member-continue-link" href="#invite-sent">Continue</a>`
+Problem: There are two competing calls to action for the same task — a form "Save" button and a separate "Continue" link — with no indication of how they relate; it's unclear whether Save actually sends the invite or whether Continue is the real trigger, and a user could reach "Invite sent" via Continue without ever using Save.
+Fix: Collapse this into a single action (make the submit button itself navigate to #invite-sent, and remove or repurpose the redundant Continue link).
+
+Location: invite-sent section
+Evidence: "An invite was sent to the address entered above. It expires in 5 days if not accepted."
+Problem: This screen asserts the invite was sent, but it's reached via the "Continue" link rather than via submitting the invite form, so the claim of an action having occurred isn't tied to any actual submission in the flow.
+Fix: Route to this screen only from the form's submit action, or reword the copy to not assert a send occurred if reached independently of the Save button.
+
+Location: archive-confirm section vs. project-archived section
+Evidence: archive-confirm-copy reads "...for everyone on the team" while project-archived reads "...for anyone on the team"
+Problem: The two related messages describing the same effect use inconsistent wording ("everyone" vs. "anyone"), which reads as unpolished/inconsistent copy for what should be the same statement before and after confirmation.
+Fix: Use identical phrasing in both messages (pick one of "everyone"/"anyone" and apply it consistently).

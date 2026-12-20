@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`lang=\"translanguage\"`",
+      "fix": "Replace with a valid language code, such as `lang=\"en\"` for English.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<html>` tag, `lang` attribute",
+      "severity": 3,
+      "violation": "\"translanguage\" is not a valid language code and will not be recognized by browsers or assistive technologies."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<title id=\"head-title\"></title>`",
+      "fix": "Add descriptive text between the tags, such as `<title>Rider Service Updates</title>`.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<title>` element in head",
+      "severity": 3,
+      "violation": "The page title is empty, which provides no context for users or search engines."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<h4 id=\"s2-h\">Accessibility improvements</h4>` appears after `<h2 id=\"s1-h\">` in s1",
+      "fix": "Change `<h4>` to `<h2>` to maintain a valid heading hierarchy.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Section s2, heading element",
+      "severity": 3,
+      "violation": "The heading hierarchy breaks by jumping from h2 directly to h4, skipping h3. This violates proper outline structure and can confuse assistive technology."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<img src=\"/img/platform-update.jpg\" id=\"s1-img1\">`",
+      "fix": "Add an `alt` attribute with descriptive text, such as `alt=\"Platform update showing new station layout\"`.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Section s1, image element",
+      "severity": 3,
+      "violation": "The image has no `alt` attribute, which is required for accessibility and fails to describe the image content to screen reader users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label for=\"phone\" id=\"s3-form-phone-label\">Phone number (required)</label>` followed by `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">`",
+      "fix": "Add the `required` attribute to the input: `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\" required>`.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Section s3, form phone input",
+      "severity": 3,
+      "violation": "The label text indicates the field is required, but the input element lacks the `required` attribute, so the browser will not enforce this requirement."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">` with error message in `<span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">`",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to the input element.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Section s3, form promo input",
+      "severity": 3,
+      "violation": "The input has `aria-invalid=\"true\"` but is not linked to its error message, so screen reader users may not know which error corresponds to which field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"s3-form\">` with no `action` or `method` attributes",
+      "fix": "Add an appropriate `action` attribute, such as `<form id=\"s3-form\" action=\"/submit-rider-request\" method=\"post\">`.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Section s3, form element",
+      "severity": 3,
+      "violation": "The form lacks an `action` attribute, so it has no defined submission destination and will not function without JavaScript."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-001.html",
+    "artifact_sha256": "b77434495ba317f02a2893c44d8492c53a53179dc8963e2b24e68c0f2ada10b5",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T01:45:01Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

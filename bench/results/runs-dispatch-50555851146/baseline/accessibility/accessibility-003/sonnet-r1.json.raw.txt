@@ -1,0 +1,64 @@
+Location: Section "Accessibility improvements" (#s1), paragraph #s1-p1
+Evidence: "Riders may request a fare adjustment through the mobile app. Station staff can also help with the same request in person."
+Problem: The content is about fare adjustments, which has nothing to do with the "Accessibility improvements" heading it's filed under.
+Fix: Replace this paragraph with content that actually describes an accessibility improvement, or move it to a fares-related section.
+
+Location: Section "Accessibility improvements" (#s1), paragraph #s1-p2
+Evidence: "Passengers can check real time arrivals by calling rider services. Updates post to the schedule page within one business day."
+Problem: This is about real-time arrival info, not accessibility, so it doesn't belong under this heading, and the section ends up with no accessibility content at all.
+Fix: Move this paragraph to a relevant section (e.g., real-time arrivals/schedule) and add genuine accessibility-related copy here.
+
+Location: Section "Weekend service" (#s2), paragraph #s2-p1
+Evidence: "Passengers may request a fare adjustment through the mobile app. Station staff can also help with the same request in person."
+Problem: This text is a near-verbatim duplicate of #s1-p1 and is unrelated to "Weekend service"; the section's only other content is a status table.
+Fix: Remove the duplicated boilerplate and write original content describing weekend service specifics.
+
+Location: Section "Schedule changes" (#s3), paragraph #s3-p1
+Evidence: "Local residents should review the updated schedule through the mobile app. Station staff can also help with the same request in person."
+Problem: The second sentence calls reviewing a schedule "the same request," which doesn't logically follow from the first sentence; this is leftover boilerplate copied from the fare-adjustment paragraphs elsewhere.
+Fix: Rewrite the sentence to actually describe how station staff can help with schedule reviews, without reusing the mismatched boilerplate phrase.
+
+Location: Section "Schedule changes" (#s3), paragraph #s3-p2
+Evidence: "Passengers should review the updated schedule through the mobile app. The change takes effect on the following service day."
+Problem: This duplicates the subject matter of #s3-p1 (reviewing the updated schedule) within the same section, making the content redundant.
+Fix: Merge the two paragraphs or differentiate their content so each conveys distinct information.
+
+Location: Section "Schedule changes" (#s3), status card #s3-statuscard
+Evidence: "Local residents can check real time arrivals by calling rider services. Updates post to the schedule page within one business day."
+Problem: This is a near-verbatim duplicate of #s1-p2, reused in an unrelated "Schedule changes" section.
+Fix: Replace with content specific to schedule changes, or remove the duplicate and link to the real-time arrivals section instead.
+
+Location: Section "Schedule changes" (#s3), custom control #s3-customcontrol
+Evidence: `<div class="icon-delete" id="s3-customcontrol"><img src="/img/trash-icon.svg" alt=""></div>`
+Problem: This appears to be an interactive delete control built from a `div`/`img` with no `role="button"`, `tabindex`, keyboard handler, or accessible name (empty `alt`), making it unusable via keyboard or screen reader.
+Fix: Replace with a native `<button>` element with a descriptive accessible name (e.g., `aria-label="Delete"`), or if truly decorative/non-interactive, remove the misleading "icon-delete" class.
+
+Location: Section "Schedule changes" (#s3), wizard steps #s3-wizard
+Evidence: `<div class="step" id="s3-step3" style="order:3">Confirm your order</div>` listed first in the DOM, followed by step2 then step1
+Problem: The DOM order (step3, step2, step1) is reversed from the visual order produced by CSS `order` (step1, step2, step3), so screen reader and keyboard tab order won't match what sighted users see.
+Fix: Reorder the elements in the DOM to match the intended reading/visual sequence (step1, step2, step3) instead of relying on CSS `order` to fix visual order only.
+
+Location: Section "Schedule changes" (#s3), link paragraph #s3-linkpara
+Evidence: `<a href="/fares/history" id="s3-link1">read the accessibility improvements list</a>` inside "For the full list of upcoming adjustments..."
+Problem: The link text ("accessibility improvements list") doesn't match the surrounding context ("upcoming adjustments"/schedule changes) or the destination URL (`/fares/history`), which is confusing and misleading, especially out of context for screen reader users who navigate by link list.
+Fix: Rewrite the link text and/or href so all three (surrounding text, link text, destination) refer to the same content, e.g. "read the schedule changes list" linking to a schedule-changes URL.
+
+Location: Section "Schedule changes" (#s3), form label #s3-form-phone-label
+Evidence: `<label for="phone" id="s3-form-phone-label" style="color:#cc0000">Phone number</label>`
+Problem: The label is visually distinguished with red color only (likely to indicate a required field), with no text symbol, `required` attribute, or `aria-required`, so the distinction is conveyed by color alone and is invisible to screen reader users and colorblind users.
+Fix: Add a visible text indicator (e.g., "Phone number (required)" or an asterisk with accompanying text) and set `required`/`aria-required="true"` on the input, not color alone.
+
+Location: Section "Schedule changes" (#s3), form input #promo
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: The promo code field is hardcoded as `aria-invalid="true"` on initial page load, before any user interaction, incorrectly signaling an error state to assistive technology from the start.
+Fix: Set `aria-invalid="false"` (or omit it) by default and only toggle it to `"true"` dynamically after validation fails.
+
+Location: Section "Schedule changes" (#s3), error text #s3-form-promo-error
+Evidence: `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Error.</span>`
+Problem: The error message "Error." is not descriptive of what is wrong, and the input (#promo) has no `aria-describedby` pointing to this span, so screen reader users may not even hear it when focused on the field.
+Fix: Write a specific error message (e.g., "Promo code is invalid or expired") and add `aria-describedby="s3-form-promo-error"` to the `#promo` input.
+
+Location: Section "Schedule changes" (#s3), submit button #s3-form-submit
+Evidence: `<button type="submit" class="btn-primary" id="s3-form-submit" aria-label="Send form now">Submit</button>`
+Problem: The accessible name ("Send form now") does not contain the visible label text ("Submit"), which breaks speech-input users' ability to activate the control by its visible label and violates WCAG 2.5.3 Label in Name.
+Fix: Change the `aria-label` to include the visible text (e.g., "Submit form") or remove the `aria-label` entirely since "Submit" is already sufficiently descriptive.

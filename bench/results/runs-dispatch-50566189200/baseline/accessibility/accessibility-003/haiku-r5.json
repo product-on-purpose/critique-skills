@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Both contain \"Passengers may request a fare adjustment through the mobile app. Station staff can also help with the same request in person.\"",
+      "fix": "Replace s2-p1 with content specifically relevant to weekend service updates.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Sections s1-p1 and s2-p1",
+      "severity": 3,
+      "violation": "Identical text appears under two different section headings (Accessibility improvements and Weekend service), indicating a copy-paste error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a href=\"/fares/history\">read the accessibility improvements list</a>`",
+      "fix": "Either change the link text to match the destination (e.g., \"read the fares history\") or change href to \"/accessibility\" to match the link text.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Link in s3-linkpara",
+      "severity": 3,
+      "violation": "Link text describes \"accessibility improvements list\" but href points to \"/fares/history\", creating a mismatch between link label and destination."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<img src=\"/img/trash-icon.svg\" alt=\"\">`",
+      "fix": "Add descriptive alt text (e.g., alt=\"Delete\") or convert the div to a proper button element with appropriate ARIA attributes.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Image in s3-customcontrol",
+      "severity": 3,
+      "violation": "The icon appears functional (in a div with class=\"icon-delete\") but has empty alt text and no button element or ARIA attributes to convey its purpose to assistive technology."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"status-card\" role=\"status\"><p>Local residents can check real time arrivals by calling rider services...</p></div>`",
+      "fix": "Remove role=\"status\" unless the element is meant to contain dynamic status information that updates in response to user actions or external changes.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Element s3-statuscard",
+      "severity": 3,
+      "violation": "The role=\"status\" implies content that updates dynamically to report status changes, but this element contains only static text."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "HTML source order is step3→step2→step1 with CSS order styles of 3→2→1 respectively, visually appearing as 1→2→3",
+      "fix": "Reorder HTML elements so step1 appears first in source, followed by step2, then step3.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Wizard steps container s3-wizard",
+      "severity": 3,
+      "violation": "The document order (3,2,1) is reversed from visual order (1,2,3), causing screen reader users to encounter steps in the wrong sequence."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">` with no aria-describedby attribute",
+      "fix": "Add aria-describedby=\"s3-form-promo-error\" to the input element.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Input element id=\"promo\"",
+      "severity": 3,
+      "violation": "The input has aria-invalid=\"true\" but lacks aria-describedby pointing to the associated error message, breaking the accessible relationship between error state and explanation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<span class=\"error-text\" aria-live=\"polite\">Error.</span>`",
+      "fix": "Replace with specific error text like \"Promo code is invalid\" or \"Enter a valid promo code\".",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Error message span s3-form-promo-error",
+      "severity": 3,
+      "violation": "Error message is non-descriptive; \"Error.\" alone doesn't explain what validation failed or how to correct it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label for=\"phone\" style=\"color:#cc0000\">Phone number</label>` with input lacking required attribute",
+      "fix": "Add aria-required=\"true\" to the input element, or add a visible asterisk (*) to the label, to make the required status clear to all users.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Phone label s3-form-phone-label",
+      "severity": 3,
+      "violation": "The phone label is styled red, suggesting it may be required, but the input element has no aria-required attribute or other accessible required indicator."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-003.html",
+    "artifact_sha256": "7ad3072277b31cd7db1dfee70f10f145cbd05c22e1b19371b3c74e700fa2323c",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:15:00Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

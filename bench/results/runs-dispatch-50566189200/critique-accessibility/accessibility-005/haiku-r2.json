@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.4",
+      "evidence": "@media (orientation: portrait) { #main-content { display: none; } }",
+      "fix": "Remove the orientation-based display rule or restore the content in portrait orientation, unless portrait-only display is essential to the page's purpose. Add explanatory text to the page content if single-orientation viewing is genuinely required.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#main-content, <main> element, hidden by CSS media query at line 7",
+      "severity": 3,
+      "violation": "The page's main content is hidden in portrait orientation via display: none with no stated reason that portrait orientation would be essential to the page's function."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-4.1.3",
+      "evidence": "<div class=\"status-card\" id=\"s3-statuscard\"> Your changes are saved. </div>",
+      "fix": "Add aria-live=\"polite\" or aria-live=\"assertive\" to the status-card div, or use role=\"status\" or role=\"alert\" to mark it as a live region so assistive technology announces the status update when it appears.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#s3-statuscard, <div> status message, line 41",
+      "severity": 3,
+      "violation": "This status message 'Your changes are saved' appears without a live-region mechanism, so a screen-reader user is not notified of the status unless they navigate back to this element."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.5",
+      "evidence": "<input id=\"email\" type=\"email\">",
+      "fix": "Set the field's autocomplete attribute to email, or the matching standard token for this input purpose.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "#email, <input> field, input purpose email, line 64",
+      "severity": 2,
+      "violation": "This field's type, name, or id identifies the email input purpose, but it carries no autocomplete token, so the purpose is not programmatically determinable."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.7",
+      "evidence": "style=\"outline:none\"",
+      "fix": "Remove the outline:none style or add a replacement focus indicator using a border, background color, box-shadow, or outline with a color.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#nav-link1, <a> link to Accessibility, line 13",
+      "severity": 2,
+      "violation": "This navigation link's focus outline is removed with inline style=\"outline:none\" and no replacement focus style is applied."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.5.8",
+      "evidence": "style=\"width:16px;height:16px\"",
+      "fix": "Increase the control to at least 24 by 24 CSS pixels, or add spacing around it so the standard's spacing exception applies.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#s3-customcontrol, <div> custom button control with role=\"button\", line 45",
+      "severity": 2,
+      "violation": "This custom delete button is sized at 16 by 16 CSS pixels, below the 24 by 24 CSS pixel minimum size for pointer-activated controls."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T02:30:05Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.2",
+      "evidence": "DOM order is #s3-step3 \"Confirm your order\" (style=\"order:3\"), then #s3-step2 \"Enter payment details\" (style=\"order:2\"), then #s3-step1 \"Choose a plan\" (style=\"order:1\"); the CSS order property displays them visually as \"Choose a plan\", \"Enter payment details\", \"Confirm your order\".",
+      "fix": "Reorder #s3-step1, #s3-step2, #s3-step3 in the DOM to match the intended sequence (choose plan, enter payment, confirm order) instead of relying on the CSS order property to resequence them visually.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#s3-wizard, <div class=\"wizard-steps\"> containing #s3-step1, #s3-step2, #s3-step3, lines 47-57",
+      "severity": 3,
+      "violation": "The DOM order of the three wizard steps is the reverse of the visual order the CSS order property produces, so a reader encountering the content linearized hears the confirmation step before being told what plan was chosen or what payment is being entered, reversing the actual decision sequence."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.5",
+      "evidence": "The page's only wayfinding mechanism is #nav, a primary navigation menu with two links (\"Plan a trip\", \"Service alerts\"); the markup contains no search form, no sitemap link, no breadcrumb trail, and no related-links list, and nothing in the page's content marks it as one step in a linear process.",
+      "fix": "Add a second, independent wayfinding mechanism distinct from the existing primary navigation menu, such as a site search, a sitemap link, or a breadcrumb trail.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#nav, <nav> element, lines 11-14",
+      "severity": 3,
+      "violation": "Fewer than two independent mechanisms for locating this page are present, so a reader who lands on it directly, for example from a search engine, has exactly one way to find any other page on the site."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-4.1.2",
+      "evidence": "The div carries no role, no tabindex, and no aria-label; its sole content is an img whose alt=\"\" removes it from the accessibility tree entirely, and the class name \"icon-delete\" together with its position beside the \"Refresh status\" button indicates it functions as a control.",
+      "fix": "If this element is interactive, give it role=\"button\", a keyboard handler, and an accessible name (for example aria-label=\"Delete\"); if it is not interactive, remove any styling that implies otherwise.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#s3-customcontrol, <div class=\"icon-delete\"> wrapping an <img src=\"/img/trash-icon.svg\" alt=\"\">, lines 44-46",
+      "severity": 3,
+      "violation": "Built from generic markup rather than a native control, this element exposes neither a role, an accessible name, nor a keyboard path, so assistive technology cannot detect that a control exists here, let alone what activating it would do."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-1.4.1",
+      "evidence": "style=\"color:#cc0000\" is the only attribute distinguishing this label from the form's other labels (#s3-form-topic-label, #s3-form-email-label, #s3-form-promo-label), which carry no such styling; no asterisk, \"required\" text, or icon accompanies it.",
+      "fix": "Add a non-color indicator alongside the red styling, such as visible \"required\" text or an asterisk with an accessible description, so the field's status does not depend on perceiving color.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#s3-form-phone-label, <label for=\"phone\">, line 64",
+      "severity": 2,
+      "violation": "Color alone distinguishes this label from its neighbours, with no accompanying text or icon carrying the same information, so a color-blind reader cannot tell what the red coloring is meant to signal about the phone field."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.6",
+      "evidence": "The two paragraphs under this heading, #s1-p1 (\"Riders may request a fare adjustment through the mobile app...\") and #s1-p2 (\"Passengers can check real time arrivals by calling rider services...\"), describe fare adjustments and phone-based arrival checks, neither of which concerns accessibility.",
+      "fix": "Retitle the heading to match its actual content, for example \"Fare adjustments and real-time arrivals\", or move genuinely accessibility-related content under it.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#s1-h, <h2> \"Accessibility improvements\", line 19",
+      "severity": 2,
+      "violation": "The heading's wording misdescribes the content that actually follows it, so a reader scanning headings to find accessibility-related information is misled about what this section covers."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.5.3",
+      "evidence": "visible text 'Submit', accessible name 'Send form now'",
+      "fix": "Include the visible label text at the start of the aria-label value, or remove the aria-label and rely on the visible text.",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "#s3-form-submit, <button> control, visible label 'Submit', line 69",
+      "severity": 2,
+      "violation": "The control's visible text does not appear within its accessible name, so a voice-control user naming the visible label cannot activate it."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-3.3.1",
+      "evidence": "The only error text for the invalid #promo field is \"Error.\"; #promo carries no aria-describedby attribute referencing #s3-form-promo-error, so the two are linked only by visual adjacency, not programmatically.",
+      "fix": "Replace \"Error.\" with text naming the specific problem, for example \"Promo code is not recognized\", and add aria-describedby=\"s3-form-promo-error\" on #promo so assistive technology announces it as that field's own error.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "#s3-form-promo-error, <span class=\"error-text\" aria-live=\"polite\">, paired with #promo, <input aria-invalid=\"true\">, lines 67-68",
+      "severity": 2,
+      "violation": "The error text is present but generic, naming neither which rule the promo code failed nor what to do about it, and it is not programmatically associated with the field it concerns, so a screen-reader user on that field is not told what is wrong at all."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-003.html",
+    "artifact_sha256": "7ad3072277b31cd7db1dfee70f10f145cbd05c22e1b19371b3c74e700fa2323c",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T01:13:07Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 4,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

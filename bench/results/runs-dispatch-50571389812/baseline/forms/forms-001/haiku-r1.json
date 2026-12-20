@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<meta charset=\"utf-8\">\\n<title>Create your Meridian Outfitters account</title>\\n</head>`",
+      "fix": "Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` to the head section.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "head",
+      "severity": 3,
+      "violation": "The document is missing a viewport meta tag, which is needed for proper mobile responsiveness."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`autocomplete=\"e-mail\"`",
+      "fix": "Change `autocomplete=\"e-mail\"` to `autocomplete=\"email\"`.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "row-email",
+      "severity": 3,
+      "violation": "The autocomplete attribute value \"e-mail\" is not a standard HTML5 token; the correct value is \"email\"."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"member-input\" name=\"membership_number\" type=\"text\" inputmode=\"numeric\" placeholder=\"Must be 8 digits\" required=\"\">`",
+      "fix": "Add `minlength=\"8\" maxlength=\"8\"` attributes or add `pattern=\"[0-9]{8}\"` to validate exactly 8 digits.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "row-member",
+      "severity": 3,
+      "violation": "The label states \"8 digits\" but the input has no minlength or pattern attribute to enforce this constraint."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Change `type=\"text\"` to `type=\"time\"`.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "row-contacttime",
+      "severity": 3,
+      "violation": "A \"Preferred contact time\" field should use an appropriate time input type rather than plain text."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Standard</option>\\n<option>Express</option>\\n<option>Overnight</option>\\n<option>Next-day</option>\\n<option>International</option>`",
+      "fix": "Add value attributes to each option: `<option value=\"standard\">Standard</option>`, etc.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "row-shipspeed",
+      "severity": 3,
+      "violation": "The select options lack value attributes; the form will submit the text content instead of explicit values."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Search engine</option>\\n<option>Social media</option>\\n<option>Friend or colleague</option>\\n<option>Advertisement</option>\\n<option>Other</option>`",
+      "fix": "Add value attributes to each option: `<option value=\"search_engine\">Search engine</option>`, etc.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "row-hear",
+      "severity": 3,
+      "violation": "The select options lack value attributes; the form will submit the text content instead of explicit values."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Both select elements are `required=\"\"` with no empty default option as the first choice.",
+      "fix": "Add `<option value=\"\">Select an option</option>` as the first option in each select.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "row-shipspeed and row-hear",
+      "severity": 3,
+      "violation": "Required select elements should include an empty option as the first choice to prevent accidentally selecting the first real option by default."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-001.html",
+    "artifact_sha256": "531c999912c0ab6c8224cbeb2347e7644d493a84e3a9461a434deaf5f2f09cdd",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:41:19Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

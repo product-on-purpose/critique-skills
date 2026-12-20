@@ -1,0 +1,149 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 5 projects, synced last week.\" followed by a list of only 4 `<li>` items (Support Backlog Triage, Beta Launch Plan, Partner Integration Pilot, Mobile App Revamp)",
+      "fix": "Either change the copy to \"4 projects\" or add the missing fifth project to the list.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`#workspace-overview`, `<p>` and `<ul>` under \"Your projects\"",
+      "severity": 3,
+      "violation": "The stated project count (5) doesn't match the number of projects actually listed (4)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"synced last week\"",
+      "fix": "Replace with an absolute date/timestamp, e.g. \"synced on Dec 13, 2026.\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`#workspace-overview`, `<p>` under \"Your projects\"",
+      "severity": 3,
+      "violation": "\"Last week\" is a vague, relative time reference that becomes meaningless/ambiguous once the page is viewed later; it isn't tied to any actual date."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>`",
+      "fix": "Give the button visible text (e.g. \"Duplicate\") and link it to a real duplicate-project flow/section, or remove it if duplication isn't part of this mockup.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`#project-settings`, `project-settings-duplicate-btn`",
+      "severity": 3,
+      "violation": "The button has no visible text label (relies solely on `aria-label`) and has no destination or wired behavior, so sighted users see an empty control that appears to do nothing."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a id=\"project-settings-archive-link\" href=\"#project-archived\">Archive project</a>`",
+      "fix": "Point `project-settings-archive-link` at `#archive-confirm` instead of `#project-archived`, so the confirmation step is actually reachable.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`#project-settings`, `project-settings-archive-link`",
+      "severity": 3,
+      "violation": "Clicking \"Archive project\" jumps straight to the final \"Project archived\" result, bypassing the \"Archive this project?\" confirmation screen (`#archive-confirm`) that was clearly built for this flow."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<section id=\"archive-confirm\">` with `<h2>Archive this project?</h2>`",
+      "fix": "Wire the archive action in `#project-settings` to navigate to `#archive-confirm` first (see previous finding) so the screen is actually part of the flow.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`#archive-confirm` section",
+      "severity": 3,
+      "violation": "No link anywhere in the document has `href=\"#archive-confirm\"`, so this entire confirmation screen is unreachable/orphaned."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"You can restore it at any time from the archived projects list.\"",
+      "fix": "Either add an archived-projects-list section and link to it, or remove the restore claim from the copy.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`#archive-confirm`, `archive-confirm-copy`",
+      "severity": 3,
+      "violation": "The copy promises an \"archived projects list\" page/feature, but no such section or link exists anywhere in the document."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>` followed immediately by `<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>`",
+      "fix": "Collapse this into a single action, e.g. make the \"Save\" button itself navigate to `#invite-sent` and drop the redundant \"Continue\" link.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`#invite-member` section",
+      "severity": 3,
+      "violation": "There are two competing controls for sending the invite - a \"Save\" submit button that has no action/destination and a separate \"Continue\" link that performs the actual navigation - making the Save button appear non-functional."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"An invite was sent to the address entered above.\"",
+      "fix": "Rephrase to avoid a positional reference, e.g. \"An invite was sent to the address you entered,\" or actually display the submitted email on this confirmation screen.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`#invite-sent` section",
+      "severity": 3,
+      "violation": "\"Above\" refers to the email field on the previous (`#invite-member`) screen, but that input isn't present on this page, so the reference is dangling/confusing once the user has navigated away."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"notification-settings-save-btn\" type=\"submit\">Submit</button>` vs. \"Save\" used on `project-settings-save-btn` and `invite-member-save-btn`",
+      "fix": "Standardize on one label (e.g. \"Save\") across all three forms.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`#notification-settings`, `notification-settings-save-btn`",
+      "severity": 3,
+      "violation": "The save action uses inconsistent labeling (\"Submit\" here vs. \"Save\" elsewhere) for the same type of action across the mockup."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-save-btn\" type=\"submit\">Save</button>` with no subsequent confirmation link or section",
+      "fix": "Add a save-confirmation state (banner or dedicated section) analogous to the other two flows, or link the Save button to one.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "`#project-settings` form (name input/save)",
+      "severity": 3,
+      "violation": "Unlike the invite flow (`#invite-sent`) and archive flow (`#project-archived`), saving a renamed project has no confirmation screen, so there's no way to tell the save succeeded."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "list contains \"Support Backlog Triage,\" \"Beta Launch Plan,\" \"Partner Integration Pilot,\" \"Mobile App Revamp\"; `project-settings-name-input` has `value=\"Customer Migration\"`",
+      "fix": "Add \"Customer Migration\" to the `#workspace-overview-recent` list so the navigation story is coherent.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "`#workspace-overview-recent` list vs. `#project-settings`",
+      "severity": 3,
+      "violation": "\"Customer Migration\" is the project being edited/archived throughout the rest of the document, yet it never appears in the workspace's project list, making it unclear how the user got to its settings page."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-002.html",
+    "artifact_sha256": "2fce17d6fd41a6114edd843e45c8025be3cd45b75306d739e7fa283c922ebbf6",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T04:17:49Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 11,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

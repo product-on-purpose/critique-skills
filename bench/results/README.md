@@ -73,7 +73,7 @@ came from.
 - Measurement basis: [`measurement-manifest.json`](measurement-manifest.json) and
   [ADR 0023 (v0.1.0 measurement basis)](../../docs/internal/decisions/0023-v0.1.0-measurement-basis-two-pinned-tiers-k5.md)
 - Consistency floor: [ADR 0022 (consistency floor: 0.309, overall lane)](../../docs/internal/decisions/0022-consistency-floor-overall-lane-min-core.md),
-  amended by [ADR 0038 (consistency threshold v2: per-tier floors, 0.404 sonnet and 0.357 haiku since 2026-10-30)](../../docs/internal/decisions/0038-consistency-threshold-v2-per-tier-floors.md)
+  amended by [ADR 0038 (consistency threshold v2: per-tier floors, 0.409 sonnet and 0.323 haiku since 2026-12-20)](../../docs/internal/decisions/0038-consistency-threshold-v2-per-tier-floors.md)
 - Full generated tables, every skill and baseline row: [`../README.md`](../README.md)
 
 ---
@@ -306,8 +306,20 @@ true of 0.1.0 and does not hold at the shipped version.
 
 ### 3. Lowest consistency
 
-**The single lowest overall-lane consistency cell among the library's six launch skills, at the shipped
-versions, is `critique-argument` on haiku, 0.343.** Roughly one in three `(criterion, location)` pairs
+**Updated 2026-12-20, run set `bench-2026-12-19`: the lowest overall-lane consistency cell at the
+shipped versions is `critique-argument` 0.1.3 on haiku, 0.201, the lowest this library has measured.**
+ADR 0038's amendment of 2026-12-20 re-derived both floors from the core skills: **0.409** on sonnet
+and **0.323** on haiku, both `critique-clarity` 0.1.3. Argument sits 0.122 below the haiku floor and,
+as a stretch skill, blocks no release. The output bound removed no argument finding in either run
+set, so E80 cannot explain the drop, and its cause is not established
+([E109](../../docs/internal/backlog/enhancements.md)). The judged-only readings at the new versions
+are `critique-clarity` 0.071 on haiku and 0.228 on sonnet, `critique-argument` 0.123 on haiku,
+`critique-usability` 0.253 on haiku and 0.548 on sonnet, and `critique-accessibility` 0.378 on haiku
+and 0.687 on sonnet. No core-skill cell reaches 0.7 on the judged lane. The rest of this section is
+the reading at `bench-2026-10-28`, kept as it was written.
+
+**At `bench-2026-10-28`, the single lowest overall-lane consistency cell among the library's six
+launch skills, at the then-shipped versions, was `critique-argument` on haiku, 0.343.** Roughly one in three `(criterion, location)` pairs
 survive between two runs of the same skill on the same artifact - worse than `critique-clarity`'s
 historical 0.1.0 reading of 0.309 in `p3-2026-07-31`, but still above that figure. `critique-argument` is
 a stretch skill and does not itself set any gate; it is only compared against one.
@@ -950,6 +962,29 @@ beside the pinned one, along with the harness commit, the skills, the tiers and 
 writes that file before its first model call, so a run that fails part way still records what it
 ran under.
 
+**Fourteen dispatches measured E80 on 2026-12-19 and 2026-12-20, as run set `bench-2026-12-19`.**
+The maintainer approved them as E80's paid re-measure. Each ran from commit `fd64fc4`, which moved
+every skill's version, under the pinned CLI 2.1.300, at k=5, one directory per skill per tier:
+`runs-dispatch-50541635004` and `50541643652` (`critique-docs`), `50547155994` and `50547166143`
+(`critique-clarity`), `50555851146` and `50566189200` (`critique-accessibility`), `50569329639`
+and `50571389812` (`critique-forms`), `50575842363` and `50580992136` (`critique-usability`),
+`50586263142` and `50588022099` (`critique-microcopy`), and `50592151311` and `50595255958`
+(`critique-argument`). The run set is labelled by the day it started, in UTC; its last dispatch
+finished on 2026-12-20. Every directory holds its own `results.json` and `harness-provenance.txt`.
+Thirteen completed every cell. `critique-docs` on haiku completed 37 of 40: three skill cells were
+refused, and their responses are kept as `.refused.txt` (see Known issues).
+
+**Four things changed between this run set and `bench-2026-10-28`, so no old-to-new difference is
+E80's alone.** E80's lane slots changed what the bound keeps. `metadata.chain` was added to every
+`SKILL.md`, which the model reads. The corpus re-plan of 2026-12-14 changed two artifacts each in
+accessibility, clarity, forms and microcopy, and added two clarity artifacts. And Sonnet is recorded
+as the alias `claude-sonnet-5`, which names no dated snapshot. Two checks separate some of this,
+calling no model. On `clarity-003` and `clarity-004`, which the re-plan left unchanged, clarity's
+location-level precision held: 0.383 to 0.379 on haiku and 0.364 to 0.382 on sonnet. So the fall
+in clarity's pooled precision comes from the new and changed artifacts. And the bound removed no
+finding from any `critique-argument` envelope in either run set, so argument's lower figures did not
+come from E80.
+
 ## Limitations
 
 Stated so no reader has to infer them from an absence.
@@ -1126,11 +1161,19 @@ for id in 38673834829 38673837025 38678419907 38683363024; do
       --out /tmp/results-$id.json --run-set bench-2026-10-15
 done
 
-# 5. The committed results.json is the seven run sets' entry arrays concatenated, not merge-sorted
+# 4d. Score E80's re-measure, run set bench-2026-12-19, the same way: one call per directory.
+for id in 50541635004 50541643652 50547155994 50547166143 50555851146 50566189200 50569329639 \
+          50571389812 50575842363 50580992136 50586263142 50588022099 50592151311 50595255958; do
+  python -m bench.metrics score --corpus bench/corpus --runs bench/results/runs-dispatch-$id \
+      --out /tmp/results-$id.json --run-set bench-2026-12-19
+done
+
+# 5. The committed results.json is the eight run sets' entry arrays concatenated, not merge-sorted
 #    across run sets. The first 174 entries, p3 through bench-2026-10-28, are sorted by
 #    (skill, skill_version, model, domain, run_set), which is the order build_results itself
 #    emits within one run set, with run_set
-#    "pooled-2026-07-31-to-2026-10-28" (previously the un-abbreviated "-plus-" chain of the four,
+#    "pooled-2026-07-31-to-2026-12-19" since 2026-12-20, when E80's 84 entries were appended last
+#    in the order step 4d scores them ("pooled-2026-07-31-to-2026-10-28" before that, and previously the un-abbreviated "-plus-" chain of the four,
 #    then seven, labels, which no longer fits the schema's 128-character limit with seven). The 42
 #    entries E63 added on 2026-10-29 follow, in the order each directory was scored, not merged
 #    into that sort.
@@ -1189,6 +1232,20 @@ is. No published figure moved when this landed: all 26 overall-lane entries are 
 the pre-1.2.0 file.
 
 ## Known issues in the measurement tooling
+
+- **OPEN: one `bench-2026-12-19` envelope cannot have come from the committed output bound.**
+  `runs-dispatch-50547166143/critique-clarity/clarity-003/haiku-r3.json` shows two judged findings
+  below severity 3 and no scripted one, and its summary reports three suppressed. Its four sibling
+  repetitions each show three scripted findings below severity 3. When `rank_and_bound` suppresses
+  scripted findings, it keeps three, so this output is impossible under it. The other 296
+  envelopes in the run set pass the same check. Skill cells keep no transcript, so the cause cannot
+  be read back. The envelope is scored as written, because a run directory is immutable evidence, and
+  it is why `critique-clarity`'s scripted lane reads 0.950 on haiku instead of 1.000.
+- **OPEN: three `critique-docs` haiku cells in `bench-2026-12-19` were refused.** In
+  `runs-dispatch-50541635004`, `docs-001` r2 and r4 and `docs-002` r3 returned only scripted
+  findings, the same pattern the entry below describes for `bench-2026-10-28`. This time each
+  refused response is kept beside its envelope path as `.refused.txt`. The cell's consistency covers
+  29 pairs instead of 40.
 
 - **RESOLVED 2026-10-28: `merge.py` stringified a judged location written as an object.** It turned each prose field into text with `str()`, so `{"span": [28, 28]}` reached the envelope as its Python repr, contract-valid and unresolvable. In `bench-2026-10-28` it hit 13 of 47 `critique-argument` Haiku judged findings and 4 of 77 `critique-clarity` Haiku ones, and no other cell in any run set. The merge now fails such a finding with a message naming the prose form. The two affected runs, `runs-dispatch-40637244922` and `runs-dispatch-40645721512`, stay committed and unscored; `runs-dispatch-40735091318` and `runs-dispatch-40735130172` replaced them. **Re-verified 2026-10-29 with no model call.** Twelve `bench-2026-10-28` directories were measured under the old `merge.py`. A check of their judged findings flagged any `location`, `evidence`, `violation` or `fix` that is not a string, or that reads as a repr (it opens with `{` or `[`, or carries a `'key':` pair). It flagged 0 of their 768 judged findings. The same check flagged 13 and 4 findings in the two superseded directories, which is the positive control: a check that only asked "is it a string" would have passed them, because the old merge had already made them strings. Across every committed `runs*` directory, repr-shaped locations number 17 of 2,416 judged findings, all of them in those two directories.
 

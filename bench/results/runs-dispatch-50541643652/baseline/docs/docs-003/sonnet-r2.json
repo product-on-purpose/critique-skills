@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Leaving this field at its default is the right choice for most teams\"",
+      "fix": "Add the actual default value for timeout (e.g., \"defaults to 5000ms\") so the guidance is actionable.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "## timeout section",
+      "severity": 3,
+      "violation": "The section tells readers to keep the default but never states what that default value actually is, unlike the retries and logging sections which both specify their defaults explicitly."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"the validator rejects any value below 1000\"",
+      "fix": "State the maximum accepted timeout value, or explicitly note that there is no upper bound.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "## timeout section",
+      "severity": 3,
+      "violation": "Only a minimum bound is given; no maximum value or upper limit is documented, leaving the valid range incomplete (inconsistent with retries, which documents a full 0 - 10 range)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"raising it is worth doing only when a specific integration needs the extra room\"",
+      "fix": "Either give a concrete example of an integration/scenario that requires a higher timeout, or remove the unsubstantiated claim.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "## timeout section",
+      "severity": 3,
+      "violation": "This recommendation is vague and unverifiable - it references \"a specific integration\" without naming any, giving the reader no way to judge when raising the timeout is actually warranted."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"- Metric catalog reference\" (and the other eight bullet items)",
+      "fix": "Convert each bullet to a markdown link pointing to its respective page.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "## Related pages",
+      "severity": 3,
+      "violation": "These are listed as plain text rather than as hyperlinks, so in a reference document they are not navigable despite clearly referring to other pages."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Related pages lists \"Metric catalog reference,\" \"Notification channel reference,\" \"Escalation policy reference,\" and \"Rate limit reference,\" but the body only documents timeout, retries, and logging.",
+      "fix": "Either add sections for the missing alert rule fields or clarify in the introduction that this page covers only a subset of fields and point to where the rest are defined.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Whole document, relative to ## Related pages",
+      "severity": 3,
+      "violation": "The page is titled \"Alert rule fields reference\" yet omits fields (metric, notification channel, escalation policy, rate limit) that the related-pages list implies are also part of an alert rule's configuration, making the field coverage incomplete."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-003.md",
+    "artifact_sha256": "a331150eb6d723c8f7afd494e7581b28386032e9dc5e26df16244c449eef54e1",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T21:59:36Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

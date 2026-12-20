@@ -22,6 +22,18 @@ SEVERITY_KEYS: tuple[str, ...] = ("0", "1", "2", "3", "4")
 # private to that module's warning rule, not part of its public API.
 OUTPUT_BOUND_BELOW_SEVERITY_3 = 5
 
+# E80 (ruled 2026-11-26): below severity 3, each lane gets its own slots. Scripted findings fill
+# at most this many of the OUTPUT_BOUND_BELOW_SEVERITY_3 slots; judged findings fill the rest,
+# so they always get at least two, and they may also take scripted slots the scripted lane
+# leaves empty. Spare judged slots never pass back to the scripted lane: if they did, which
+# scripted findings appear would depend on how many judged findings a repetition produced,
+# which is the nondeterminism the ruling removes. The 3-and-2 split is unmeasured; the paid
+# re-measure that ships it is its test. See docs/internal/decisions/0043-output-bound-lane-slots.md.
+SCRIPTED_SLOTS_BELOW_SEVERITY_3 = 3
+
+# The contract's lane enum (contract/critique-contract.schema.json, $defs/lane).
+LANES = frozenset({"scripted", "judged"})
+
 # contract/critique-contract.schema.json's own header: "This file is
 # contract version 1.1.0". Not machine-readable from the schema file
 # itself (the version lives in prose, not a queryable field), so it is
@@ -54,14 +66,33 @@ def by_severity_histogram(raw_findings: Sequence[RawFinding]) -> dict[str, int]:
 
 def rank_and_bound(raw_findings: Sequence[RawFinding]) -> tuple[list[RawFinding], int]:
     """Pass 4: order by severity (then criterion, then location) and
-    bound. Every severity 3 and 4 finding is kept; severities 0-2 are
-    kept up to OUTPUT_BOUND_BELOW_SEVERITY_3, in ranked order. Returns
-    (emitted, suppressed_count).
+    bound. Every severity 3 and 4 finding is kept. Below severity 3, the
+    lanes are bounded separately (E80): the scripted lane keeps its first
+    SCRIPTED_SLOTS_BELOW_SEVERITY_3 findings in ranked order, and the
+    judged lane keeps its first findings up to whatever remains of
+    OUTPUT_BOUND_BELOW_SEVERITY_3. The kept findings are emitted in one
+    ranked order. Returns (emitted, suppressed_count).
+
+    A finding's lane is its own `lane` field. In a standalone scripted
+    run every finding is scripted, so at most three below severity 3 are
+    emitted; the other slots stay empty, because the scripted findings an
+    envelope shows must not depend on whether, or how much, a judged lane
+    ran.
     """
+    unknown = sorted({r.lane for r in raw_findings} - LANES)
+    if unknown:
+        # The lane decides which slots a finding competes for, so an unknown value would silently
+        # take a judged slot, or vanish into the suppressed count, before the contract validator
+        # ever saw it. Refuse it here instead.
+        raise ValueError(f"unknown finding lane(s) {unknown}; expected one of {sorted(LANES)}")
     ordered = sorted(raw_findings, key=_rank_key)
     at_or_above_3 = [r for r in ordered if r.severity >= 3]
     below_3 = [r for r in ordered if r.severity < 3]
-    kept_below = below_3[:OUTPUT_BOUND_BELOW_SEVERITY_3]
+    scripted_below = [r for r in below_3 if r.lane == "scripted"]
+    judged_below = [r for r in below_3 if r.lane != "scripted"]
+    kept_scripted = scripted_below[:SCRIPTED_SLOTS_BELOW_SEVERITY_3]
+    kept_judged = judged_below[: OUTPUT_BOUND_BELOW_SEVERITY_3 - len(kept_scripted)]
+    kept_below = sorted(kept_scripted + kept_judged, key=_rank_key)
     suppressed_count = len(below_3) - len(kept_below)
     return at_or_above_3 + kept_below, suppressed_count
 

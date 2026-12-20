@@ -1,0 +1,29 @@
+Location: `#workspace-overview`, intro paragraph and the `<ul>` inside `#workspace-overview-recent`
+Evidence: "This workspace holds 4 projects, synced last week." followed by a list with only 3 `<li>` items (Holiday Campaign Assets, Support Backlog Triage, Mobile App Revamp)
+Problem: The stated project count (4) doesn't match the number of projects actually listed (3), with no label (e.g. "recent") visible to the user explaining the discrepancy.
+Fix: Either change the count to "3 projects" or add a fourth `<li>`, and if the list is meant to be a partial/recent subset, say so explicitly in the visible copy.
+
+Location: `#project-settings`, `<input id="project-settings-name-input">`
+Evidence: `value="Q3 Roadmap"` shown as the project being edited (and later archived in `#archive-confirm`/`#project-archived`)
+Problem: "Q3 Roadmap" never appears in the "Your projects" list in `#workspace-overview`, so there's no way to tell which listed project this settings/archive flow belongs to.
+Fix: Make the project name consistent — use one of the names already listed in the overview (e.g. "Mobile App Revamp") throughout project-settings, invite-member, archive-confirm, and project-archived.
+
+Location: `#project-settings`, `<button id="project-settings-duplicate-btn" ...>`
+Evidence: `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project"></button>`
+Problem: The button has no visible text and no icon/content, only an `aria-label`, so sighted users see a blank, purposeless control.
+Fix: Add visible text or an icon (with the `aria-label` retained for accessibility) so the button's purpose is visually apparent.
+
+Location: All three `<form>` elements (`#project-settings`, `#invite-member`, `#notification-settings`)
+Evidence: `<form>` ... `<button id="project-settings-save-btn" type="submit">Save</button>` with no `action` or `method` attribute on the `<form>`
+Problem: Clicking a submit button with no form action triggers a default GET submission that reloads the page and drops the `#section` hash, breaking the anchor-based navigation the rest of the mockup relies on.
+Fix: Add `action="#<same-section>"` (or remove the `type="submit"`/use `type="button"`) so saving doesn't navigate away from the current section.
+
+Location: `#invite-member`
+Evidence: `<button id="invite-member-save-btn" type="submit">Save</button>` alongside `<a id="invite-member-continue-link" href="#invite-sent">Continue</a>`
+Problem: "Continue" navigates straight to the "Invite sent" confirmation regardless of whether "Save" was ever clicked, so the invite can appear to be sent without the form actually being submitted.
+Fix: Remove the redundant "Continue" link and have the Save button itself lead to `#invite-sent`, or clarify what distinct role each control plays.
+
+Location: `#invite-sent`
+Evidence: "An invite was sent to the address entered above."
+Problem: "Above" only makes sense if the user is scrolling a continuous page; in the anchor-navigation model used elsewhere (one section shown at a time), the referenced email input isn't visible from this section.
+Fix: Reword to avoid positional reference, e.g. "An invite was sent to the address you entered," or echo the submitted email address directly in this section.

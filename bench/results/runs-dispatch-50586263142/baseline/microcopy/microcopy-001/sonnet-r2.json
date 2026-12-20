@@ -1,0 +1,149 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Predictable mistake: yes\"",
+      "fix": "Change this entry's \"Predictable mistake\" to \"no,\" matching how the comparable system-error entry in the checkout section (\"Something went wrong\") is marked.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Signup form, email field - first message entry (\"The connection dropped before this finished.\"), Predictable mistake field",
+      "severity": 3,
+      "violation": "A dropped connection is a network/system failure outside the user's control, not a preventable user mistake, yet it's marked \"yes\" the same way as the genuinely preventable malformed-email error listed right below it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: on-blur\"",
+      "fix": "Change \"Fires\" to \"on-submit,\" matching the trigger used for the equivalent system-error message in the checkout section.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Signup form, email field - first message entry (\"The connection dropped before this finished.\"), Fires field",
+      "severity": 3,
+      "violation": "A connection drop happens during a submission/network request, not when the email field loses focus, so \"on-blur\" is the wrong trigger for this message."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The connection dropped before this finished.\"",
+      "fix": "Name the interrupted action explicitly, e.g., \"The connection dropped before your signup finished.\"",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Signup form, email field - first message entry, Message text",
+      "severity": 3,
+      "violation": "\"this\" has no stated antecedent, so the user can't tell which operation (the signup submission, an email verification call, etc.) was interrupted."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "first entry \"Signal: one step bolder and larger than the field label, icon\"; second entry \"Signal: one step bolder and larger than the field label, none\"",
+      "fix": "Either add an icon to both messages or document why the connection-drop error warrants one and the format error doesn't.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Signup form, email field - comparing both message entries' Signal field",
+      "severity": 3,
+      "violation": "Two messages attached to the same field use different icon treatment with no stated rationale, undermining a consistent visual-severity convention for that field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Placement: in a banner directly above the payment method selector...\" paired with \"Container: inline\"",
+      "fix": "Change \"Container\" to \"banner\" for this entry.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Checkout form, payment method - first message entry (\"Something went wrong...\"), Container field",
+      "severity": 3,
+      "violation": "Placement describes a banner, but Container is labeled \"inline,\" directly contradicting it, since a banner is a distinct container type from an inline field message."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Message: Something went wrong. Contact support if this continues.\" / \"Suggested fix: none\"",
+      "fix": "Either name the failure category (e.g., card declined vs. network error) in the message or record a concrete suggested fix instead of \"none.\"",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Checkout form, payment method - first message entry, Suggested fix field",
+      "severity": 3,
+      "violation": "The message gives no indication of what failed or what the user can do beyond contacting support, yet it's marked as needing no fix, with no explanation for why this vague wording is acceptable."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"staying on screen until another method is chosen\"",
+      "fix": "Update the rule to also dismiss the banner on a successful resubmission with the same method.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Checkout form, payment method - first message entry, Placement field",
+      "severity": 3,
+      "violation": "The dismissal rule doesn't cover the common case of the user retrying the same payment method successfully, implying the banner would stay on screen indefinitely in that scenario."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: after-field-complete\" versus \"Fires: on-blur\" used for analogous field-level validation elsewhere (signup email, profile phone number)",
+      "fix": "Use one consistent trigger term throughout, or define how \"after-field-complete\" differs from \"on-blur.\"",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Checkout form, payment method - second message entry (card expiry), Fires field",
+      "severity": 3,
+      "violation": "The document uses two different trigger terms for what appears to be the same kind of event (local validation once a field's input is done), with no definition distinguishing them, so it's unclear if this is deliberate or inconsistent terminology."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Message: You keep entering the wrong value. Re-enter it to continue.\" / \"Suggested fix: none\"",
+      "fix": "Rewrite to state the specific rule violated (e.g., required format or digit count) and remove the accusatory framing.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Profile settings, phone number - first message entry, Message text and Suggested fix field",
+      "severity": 3,
+      "violation": "The message never states what's wrong with the value and reads as blaming the user, yet no fix is suggested despite being clearly worse than the detailed, specific email-format message earlier in the document."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"You keep entering the wrong value\" (implies repeated prior failures) paired with \"Fires: on-blur\" (no repetition qualifier)",
+      "fix": "Either reword the message to not assume prior attempts, or specify in \"Fires\" that this message only appears after a repeated failure (e.g., \"on-blur, 2nd+ invalid attempt\").",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "Profile settings, phone number - first message entry, Message text vs. Fires field",
+      "severity": 3,
+      "violation": "The wording presumes the user has already failed more than once, but the trigger as documented would fire on the very first blur, meaning the message could misstate the user's history on their first attempt."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Input on resubmission: cleared\" (every other entry in the document says \"preserved\")",
+      "fix": "Change \"Input on resubmission\" to \"preserved,\" matching every other entry.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "Profile settings, phone number - second message entry (duplicate phone number), Input on resubmission field",
+      "severity": 3,
+      "violation": "Clearing the phone number after this error is inconsistent with the rest of the document and makes it harder for the user to verify what they typed or reference it when contacting support, as the message itself instructs."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-001.md",
+    "artifact_sha256": "4cbc8444e85fc813d06d78d4b14baedf9e6dfcb8cfa5e0e43ff2c9b917bb5c70",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T05:42:14Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 11,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

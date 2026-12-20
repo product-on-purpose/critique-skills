@@ -1,0 +1,49 @@
+Location: Station updates section, paragraphs s1-p1 and s1-p2
+Evidence: s1-p1 ends with "Station staff can also help with the same request in person." and s1-p2 ends with the identical sentence.
+Problem: Both paragraphs end with the same boilerplate text despite describing different actions (reviewing schedule vs. reporting service issues), suggesting a copy-paste error.
+Fix: Rewrite s1-p2's conclusion to be specific to reporting service issues, or remove the duplicate sentence from one of them.
+
+Location: Schedule changes section, paragraph s2-p1
+Evidence: "Passengers can check real time arrivals through the online portal. Station staff can also help with the same request in person."
+Problem: This paragraph repeats the same boilerplate ending found in s1-p1 and s1-p2, which is a pattern indicating incomplete content customization.
+Fix: Replace the ending with text specific to schedule changes, such as how to report schedule-related inquiries.
+
+Location: Fare adjustments section, paragraph s3-p1
+Evidence: "Riders can report a service issue by calling rider services. Updates post to the schedule page within one business day."
+Problem: This paragraph is about reporting service issues, which is unrelated to the "Fare adjustments" section heading.
+Fix: Replace with content actually about fare adjustments, such as how riders can view fare changes or when adjustments take effect.
+
+Location: Fare adjustments section, paragraph s3-p2
+Evidence: "Local residents can check real time arrivals through the online portal. A confirmation message follows once the request is processed."
+Problem: Checking real-time arrivals is not about fare adjustments, suggesting this content is in the wrong section.
+Fix: Replace with fare-adjustment-specific content, or move this paragraph to the Schedule changes section where it's relevant.
+
+Location: Fare adjustments section, wizard-steps div
+Evidence: Three step divs labeled "Choose a plan", "Enter payment details", "Confirm your order" with no connection to the form below.
+Problem: The wizard steps appear orphaned and unconnected to any form or multi-step process on the page.
+Fix: Either remove the wizard if it's unfinished, or integrate it with the form below by adding aria-controls attributes and logic to show/hide the form steps.
+
+Location: Fare adjustments section, promo input field
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: The input is marked with aria-invalid="true" on page load, signaling an error state before the user has entered any data.
+Fix: Change to `aria-invalid="false"` or remove the aria-invalid attribute entirely, adding it only when validation actually fails.
+
+Location: Fare adjustments section, promo input field
+Evidence: `<input id="promo" type="text" aria-invalid="true">` followed by `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Enter a 6 character code using letters and numbers only.</span>`
+Problem: The error message span is not connected to the input field; the input lacks aria-describedby to announce the error to screen readers.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the input element.
+
+Location: Fare adjustments section, delete icon button
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item" id="s3-customcontrol"><img src="/img/trash-icon.svg" alt=""></div>`
+Problem: A div is used as a button instead of a native button element, which requires JavaScript event handlers and reduces built-in accessibility.
+Fix: Replace with `<button class="icon-delete" aria-label="Delete item" id="s3-customcontrol"><img src="/img/trash-icon.svg" alt=""></button>`.
+
+Location: Fare adjustments section, link to fare history
+Evidence: `<a href="/fares/history" id="s3-link1">read the accessibility improvements list</a>` within text "For the full list of upcoming adjustments"
+Problem: The link text says "accessibility improvements list" but the href points to "/fares/history" and the context refers to "upcoming adjustments"—the label does not match the destination.
+Fix: Change the link text to match the destination, such as "read the fare history" or change the href to point to the correct accessibility page.
+
+Location: Fare adjustments section, status-card div
+Evidence: Status card contains "Riders can check real time arrivals at any station kiosk. Updates post to the schedule page within one business day." while s3-p1 contains similar text about updates posting within one business day.
+Problem: The status card duplicates content from earlier in the section, creating redundancy.
+Fix: Either remove the status card or rewrite it with unique, complementary information about fare adjustments.

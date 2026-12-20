@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SEVERITY-CONTAINER",
+      "evidence": "Container: inline for a fully blocking, unrecoverable failure. The severity of data loss warrants a more prominent container (modal or alert) to interrupt the reader and convey urgency.",
+      "fix": "Display data loss messages in a modal dialog or more prominent alert to match the severity of unrecoverable work loss.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Account settings, username, message 1",
+      "severity": 3,
+      "violation": "An unrecoverable data loss ('changes were not saved and cannot be recovered') is shown in an inline container with no modal or alert."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SEVERITY-CONTAINER",
+      "evidence": "Container: toast, blocks the reader from proceeding. The annotation describes placement 'in a dialog' and Signal as 'bold heading text at the top of the dialog', but Container is toast. Toasts typically clear themselves, risking the reader missing the message and the selectable fix button.",
+      "fix": "Change container to modal or ensure the toast remains visible long enough for the reader to notice and act on the selectable fix button.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Password reset, new password, message 2",
+      "severity": 3,
+      "violation": "A fully blocking failure (reset link expired, cannot proceed) is shown as a self-clearing toast."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-PLAIN-LANGUAGE",
+      "evidence": "Please correct the highlighted field. Error code: 502.",
+      "fix": "Replace the code or jargon term with a plain-language sentence a non-technical reader can act on.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "Checkout form, shipping address, message 2",
+      "severity": 2,
+      "violation": "The message text carries an internal error code, a code-style token, or an engineering-jargon term standing in for a plain-language explanation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-PREVENT",
+      "evidence": "Predictable mistake: yes, Fires: on-submit. File type validation could be performed during file selection with an accept attribute or onchange handler.",
+      "fix": "Add file type validation during file selection, before the reader submits the form.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "File upload, receipts, message 2",
+      "severity": 2,
+      "violation": "File type error is predictable and foreseeable but only caught on submit, not during file selection."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SELECTABLE-FIX",
+      "evidence": "Suggested fix: 'described, names the one available alternative but requires the reader to enter it by hand'. The system could offer a compress, optimize, or convert-and-retry action instead.",
+      "fix": "Offer a selectable compress-and-retry or similar action instead of only describing the fix in text.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "File upload, receipts, message 1",
+      "severity": 2,
+      "violation": "The described fix 'reduce the file size' is a single, unambiguous action but is not offered as a selectable affordance."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-002.md",
+    "artifact_sha256": "7cb1b1d826480c691801e8371cfc3581fb30860d7865c406f1b3cae8e8d69b26",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-microcopy",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T06:08:20Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}
