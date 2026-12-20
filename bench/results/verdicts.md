@@ -51,16 +51,17 @@ better on one).
 v2)](../../docs/internal/decisions/0038-consistency-threshold-v2-per-tier-floors.md) replaced the
 single floor [ADR 0022 (consistency floor: 0.309, overall lane)](../../docs/internal/decisions/0022-consistency-floor-overall-lane-min-core.md)
 set. Each floor is the lowest current-harness overall-lane consistency among the three core skills.
-ADR 0038's amendment of 2026-10-30 re-derived both from run set `bench-2026-10-28`: **0.404 on the
-sonnet tier** (`critique-clarity` 0.1.1) and **0.357 on the haiku tier** (`critique-usability`
-0.1.1). The scripted lane is reported and not gated. Its checks are deterministic, but the envelope
+ADR 0038's amendment of 2026-12-20 re-derived both from run set `bench-2026-12-19`: **0.409 on the
+sonnet tier** and **0.323 on the haiku tier**, both `critique-clarity` 0.1.3. They were 0.404 and
+0.357 from 2026-10-30. The scripted lane is reported and not gated. Its checks are deterministic, but the envelope
 keeps at most five findings below severity 3, so a reading below 1.000 can come from that output
 bound rather than from any defect. The judged lane publishes per cell as a diagnostic, with no
 threshold.
 
 Every verdict recorded below applied the single 0.309 floor, because that was the rule in force
 when each skill shipped. At the shipped versions, every skill clears both re-derived floors except
-`critique-argument` on haiku, at 0.343 against 0.357. Its verdict stands, because a floor gates a new
+`critique-argument` on haiku, at 0.201 against 0.323 (it was 0.343 against 0.357 before E80's
+re-measure). Its verdict stands, because a floor gates a new
 skill at its ship verdict and a re-measure never reopens a shipped one. ADR 0038's amendment carries
 the per-skill margin table at the shipped versions.
 ADR 0038 named its three sonnet source figures - 0.450 for `critique-clarity`, 0.573 for
@@ -95,10 +96,13 @@ precision) and on sonnet (0.890 against 0.880 recall, 0.434 against 0.335 precis
 
 **Weakest point.** The sonnet recall margin is +0.010, one defect instance out of a hundred. The
 haiku cell, with a +0.240 recall margin and a +0.090 precision margin, is what carries the verdict;
-the sonnet pass is real but thin. `critique-clarity` also sets the sonnet consistency floor, 0.404
-at the shipped 0.1.1, per
+the sonnet pass is real but thin. `critique-clarity` also sets both consistency floors at the shipped 0.1.3, 0.409 on sonnet and
+0.323 on haiku, per
 [ADR 0038](../../docs/internal/decisions/0038-consistency-threshold-v2-per-tier-floors.md) as amended
-on 2026-10-30. On haiku it sits 0.002 above the 0.357 floor `critique-usability` sets. A skill
+on 2026-12-20. At 0.1.3 its sonnet cell no longer passes against the baseline: recall 0.980
+against 0.990, precision 0.412 against 0.196. The baseline's recall rose from 0.900 to 0.990
+on a corpus the re-plan changed, and on the two artifacts it left unchanged clarity's precision
+did not fall. A skill
 exactly as consistent as clarity on sonnet passes that floor with no margin at all.
 
 **What would flip it.** A haiku dominance margin this wide is far from reversing. The sonnet cell

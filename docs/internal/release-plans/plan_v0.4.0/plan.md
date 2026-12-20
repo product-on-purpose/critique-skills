@@ -2,7 +2,7 @@
 title: "v0.4.0 execution plan: ship the Windows fixes, correct the skills, re-measure once, then adoption tools"
 type: release-plan
 created: 2026-11-29
-status: in progress (P1 done and v0.3.1 cut 2026-11-30; E82, E85 and E86 shipped to main 2026-12-18 under ADR 0044; E80 held for the paid re-measure; no release cut yet)
+status: in progress (P1 done and v0.3.1 cut 2026-11-30; E82, E85 and E86 shipped to main 2026-12-18 under ADR 0044; E80 re-measured and merged 2026-12-20; no release cut yet)
 base: main at 470409f
 owner: the maintainer (rulings, paid runs, releases); an agent session (everything else)
 ---
@@ -40,10 +40,11 @@ merge of PR 195.
   ([PR 199](https://github.com/product-on-purpose/critique-skills/pull/199)), and E86 as
   `critique-microcopy` 0.1.2 by a recorded exception, because its new `SKILL.md` paragraph is read by
   the model ([PR 195](https://github.com/product-on-purpose/critique-skills/pull/195)).
-- **E80 is the only fix still held.** It changes what every skill shows on the benchmark, so it
-  needs the paid re-measure, and that needs the maintainer's go.
-  [PR 194](https://github.com/product-on-purpose/critique-skills/pull/194) needs its branch updated
-  from `main` first.
+- **Done 2026-12-20: E80 is measured and merged.** The paid re-measure ran as run set
+  `bench-2026-12-19`, 14 dispatches from 2026-12-19 to 2026-12-20, and every skill's version moved
+  with it. The maintainer ruled to merge it as measured and to apply ADR 0038's floor rule:
+  0.409 on Sonnet and 0.323 on Haiku. `critique-argument` reads 0.201 on Haiku, and E109
+  investigates it. [PR 194](https://github.com/product-on-purpose/critique-skills/pull/194).
 - **E91 is no longer blocked by held branches.** E82, E85 and E86 are merged, so E91 (shared lane
   code) can start. Its order against E80 is still to decide, because E80 also edits shared code.
 - **Done 2026-12-19:** the cross-library PRD recipe was re-run after E82, on the maintainer's go.

@@ -3,7 +3,7 @@
 Local-first, version-controlled backlogs (Standard sec 7.1). Two files, plus this index:
 
 - **[enhancements.md](enhancements.md)** - features, fixes and refinements to components that already
-  exist. 108 items, `E1` through `E108`.
+  exist. 109 items, `E1` through `E109`.
 - **[new-components.md](new-components.md)** - proposals to ADD a skill, command, subagent, hook or
   chain. 10 items, `N1` through `N10`, each with a recorded why-gate verdict or, for N6 to N10, a
   verdict waiting on the maintainer.
@@ -104,9 +104,8 @@ One consequence worth naming: because Option C's skill must be measured on both 
 ## Ready now
 
 **13 items depend on nothing and can start today.** Derived from each item's own
-`Depends on` field rather than asserted, and regenerated whenever an item closes. E80 changes what
-every shipped skill reports on the benchmark, so it needs a version move and a paid re-measure
-before it ships. A fix whose benchmark output is unchanged ships with a version move that carries
+`Depends on` field rather than asserted, and regenerated whenever an item closes. E80 closed on
+2026-12-20 after its paid re-measure, and E109 joined the same day. A fix whose benchmark output is unchanged ships with a version move that carries
 its predecessor's figures instead
 ([ADR 0044](../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)). E94's
 measurement needs a paid run.
@@ -119,13 +118,13 @@ measurement needs a paid run.
 | E51 | Give the precision and corpus-provenance limitations a retirement path or an explicit 'accepted' | S | unscheduled |
 | E59 | Verify what the marketplace consumes the homepage field for | S | unscheduled |
 | E79 | Decide whether SKILL.md's top-level checks and rubric_sources keys should move for portability | M | unscheduled |
-| E80 | Decide whether the output bound should rank scripted findings ahead of judged ones (ruled 2026-11-26; build next) | M | unscheduled |
 | E91 | Move the code the seven scripted lanes copy into skills/_shared | M | unscheduled |
 | E94 | Band the false-positive rate on clean artifacts | M | unscheduled |
 | E97 | A readable gate report for CI | M | unscheduled |
 | E99 | A helper for writing disposition logs | S | unscheduled |
 | E102 | Measure whether a no-model "template tell" detector scores on the corpus | M | unscheduled |
 | E105 | A baseline (ratchet) gate that fails only on new scripted findings | M | unscheduled |
+| E109 | Find out why critique-argument's Haiku consistency fell from 0.343 to 0.201 | S | unscheduled |
 
 Not ready, and why: E103 (held-out corpus) waits on E102, and E104 (a GitHub Action) waits on
 E97 (readable gate report). E89 (a lane passes the gate on input it never assessed) needs a contract ruling,

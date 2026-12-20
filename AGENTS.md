@@ -285,9 +285,10 @@ The gate specification, the measured bands, and what they do not cover are in
 [ADR 0031](docs/internal/decisions/0031-fidelity-gate-acceptance-band.md). Two results worth knowing
 before planning any re-run: **haiku's bands are 2.3x wider than sonnet's**, so the cheap tier is the
 weak test, and **consistency cannot be banded by this method**, so neither consistency floor has
-an uncertainty estimate (0.404 on sonnet and 0.357 on haiku, per
+an uncertainty estimate (0.409 on sonnet and 0.323 on haiku, per
 [ADR 0038](docs/internal/decisions/0038-consistency-threshold-v2-per-tier-floors.md), amended
-2026-10-30).
+2026-12-20). `critique-argument` on haiku reads 0.201, 0.122 below its floor, which blocks no
+release because argument is a stretch skill.
 
 ### Release (`.github/workflows/release.yml`)
 

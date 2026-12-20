@@ -8,12 +8,15 @@
   still holds, so contract rule 8 does not change.
 - **Ruled:** by the maintainer on 2026-11-26, as E80 option C. Built 2026-11-30 in
   `skills/_shared/envelope.py` (`rank_and_bound`, `SCRIPTED_SLOTS_BELOW_SEVERITY_3 = 3`).
-- **Status:** Accepted, not shipped. The build is held for the v0.4.0 plan's shared paid
-  re-measure (package P3, Gate G2). Every skill reports differently afterwards, so every skill's
-  version moves with that re-measure.
+- **Status:** Accepted and measured. The paid re-measure ran on 2026-12-19 and 2026-12-20 as run
+  set `bench-2026-12-19`, every skill's version moved with it, and the maintainer ruled on
+  2026-12-20 to merge it as measured. The scripted lane reads 1.000 consistency in 13 of 14
+  cells; the exception is one `critique-clarity` haiku envelope the committed bound cannot have
+  produced (see ADR 0038's 2026-12-20 amendment).
 
 - **Status:** Accepted
-- **Date:** ruled 2026-11-26, built and recorded 2026-11-30, open questions ruled 2026-12-14
+- **Date:** ruled 2026-11-26, built and recorded 2026-11-30, open questions ruled 2026-12-14,
+  measured 2026-12-20
 - **Deciders:** Jonathan Prisant (the ruling). Drafted by Claude from the E80 backlog entry, the
   walk record of 2026-11-26, and `skills/_shared/envelope.py` on `main` at `f46b532`.
 

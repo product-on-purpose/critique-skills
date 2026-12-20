@@ -7,6 +7,20 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Each lane now has its own slots below severity 3, and every skill is re-measured with it (E80).**
+  [ADR 0043](docs/internal/decisions/0043-output-bound-lane-slots.md): scripted findings fill at most
+  three of the five slots, and judged findings fill the rest. Every skill's version moves:
+  `critique-accessibility` 0.2.2, `critique-argument`, `critique-clarity` and `critique-microcopy`
+  0.1.3, and `critique-docs`, `critique-forms` and `critique-usability` 0.1.2. Each `SKILL.md` also
+  gains `metadata.chain: critique-critic`. The paid re-measure is run set `bench-2026-12-19`: 14
+  dispatches, 297 skill envelopes, and `results.json` grows from 216 to 300 entries. The scripted
+  lane now reads 1.000 consistency in 13 of 14 cells. On the scoreboard, `critique-clarity` on
+  Sonnet no longer beats the baseline (recall 0.980 against 0.990), and `critique-argument`'s recall
+  falls on both tiers. The corpus re-plan changed part of what is measured, so not every change is
+  E80's; `bench/results/README.md` separates what it can. ADR 0038's floors are re-derived to 0.409
+  on Sonnet and 0.323 on Haiku, and `critique-argument` reads 0.201 on Haiku, 0.122 below. As a
+  stretch skill it blocks no release, and E109 investigates it.
+
 - **The cross-library recipe is re-run after E82.** `examples/recipes/cross-library-composition.md`'s one
   live `critique-clarity` run was repeated on 2026-12-19 at 0.1.2, on the maintainer's go, with the
   benchmark harness's transport on `claude-sonnet-5`. It shows 15 findings instead of 29, and none of

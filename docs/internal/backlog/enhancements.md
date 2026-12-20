@@ -2091,9 +2091,11 @@ and the repository did not have.
   the ADR were both read.
 - **Blocks:** Nothing
 - **Depends on:** Nothing
-- **Rank at intake:** unranked (added 2026-11-04). **Status:** open; ruled 2026-11-26, built
-  2026-11-30 and held for P3 in PR 194, with ADR 0043. Measuring it found that three scripted
-  slots make 7 planted corpus defects unemittable, which needs a decision before the re-measure.
+- **Rank at intake:** unranked (added 2026-11-04). **Status:** closed 2026-12-20. Ruled
+  2026-11-26, built 2026-11-30, corpus re-planned 2026-12-14 (PR 210), measured as run set
+  `bench-2026-12-19`, and merged in PR 194 on the maintainer's ruling to merge as measured. The
+  scripted lane reads 1.000 consistency in 13 of 14 cells. ADR 0038's floors were re-derived the
+  same day, and `critique-argument`'s Haiku drop is filed as E109.
 - **Ruled 2026-11-26 by the maintainer: give each lane its own slots below severity 3.** The
   ruling rejected two alternatives. Keeping the lane-blind rule fixes neither failure. Ranking
   scripted ahead of judged makes the scripted lane deterministic but guarantees E54's failure,
@@ -2846,3 +2848,28 @@ here first, so they enter now. The same Confidence vocabulary applies: **verifie
   Dependabot cannot read, so it stays a manual bump. Turning on security updates is a repository
   setting left to the maintainer. SECURITY.md says all of this.
 - **Tracked as:** issue #181 (filed 2026-11-29).
+
+## E109 - Find out why critique-argument's Haiku consistency fell from 0.343 to 0.201
+
+- **Target:** `bench/results/runs-dispatch-50595255958/` and the earlier `critique-argument` haiku
+  directories; possibly `skills/critique-argument/`
+- **Change:** `critique-argument` on haiku read 0.343 overall-lane consistency in `bench-2026-10-28`
+  and 0.201 in `bench-2026-12-19`, the lowest figure this library has measured. Done: a per-artifact
+  and per-criterion breakdown of both run sets says where the agreement was lost, and a written
+  finding says whether the skill, the model, or chance explains it, with what it would take to fix.
+- **Why:** argument is a stretch skill, so the reading blocks no release under the 2026-11-03
+  ruling, but it now sits 0.122 below the Haiku floor, nine times the margin that ruling was made
+  at. A user on Haiku gets a materially different critique from one run to the next.
+- **Evidence:** the output bound suppressed no `critique-argument` finding in any envelope of either
+  run set, so E80 cannot have caused the drop. Argument's corpus did not change between them. Its
+  recall bands overlap between the two run sets, and consistency has no band (ADR 0031). Its version
+  moved twice in between: 0.1.2 (E82, carried under ADR 0044) and 0.1.3 (E80, which also added
+  `metadata.chain` to `SKILL.md`). Recorded in ADR 0038's amendment of 2026-12-20.
+- **Derives from:** ADR 0038 (per-tier consistency floors), amended 2026-12-20, on the maintainer's
+  ruling of that date.
+- **Size:** S for the free breakdown; M if it leads to a skill change, which needs a version move
+  and a paid re-measure. **Release:** unscheduled. **Category:** measurement. **Confidence:** medium;
+  the figures were read, the cause was not.
+- **Blocks:** Nothing
+- **Depends on:** Nothing. The breakdown is free; any re-measure needs the maintainer's go.
+- **Rank at intake:** unranked (added 2026-12-20). **Status:** open.
