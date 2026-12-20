@@ -251,6 +251,20 @@ python -m bench.variance --corpus bench/corpus \
   --runs bench/results/runs-dispatch-38673837025 --run-set bench-2026-10-15 \
   --runs bench/results/runs-dispatch-38678419907 --run-set bench-2026-10-15 \
   --runs bench/results/runs-dispatch-38683363024 --run-set bench-2026-10-15 \
+  --runs bench/results/runs-dispatch-50541635004 --run-set bench-2026-12-19 \
+  --runs bench/results/runs-dispatch-50541643652 --run-set bench-2026-12-19 \
+  --runs bench/results/runs-dispatch-50547155994 --run-set bench-2026-12-19 \
+  --runs bench/results/runs-dispatch-50547166143 --run-set bench-2026-12-19 \
+  --runs bench/results/runs-dispatch-50555851146 --run-set bench-2026-12-19 \
+  --runs bench/results/runs-dispatch-50566189200 --run-set bench-2026-12-19 \
+  --runs bench/results/runs-dispatch-50569329639 --run-set bench-2026-12-19 \
+  --runs bench/results/runs-dispatch-50571389812 --run-set bench-2026-12-19 \
+  --runs bench/results/runs-dispatch-50575842363 --run-set bench-2026-12-19 \
+  --runs bench/results/runs-dispatch-50580992136 --run-set bench-2026-12-19 \
+  --runs bench/results/runs-dispatch-50586263142 --run-set bench-2026-12-19 \
+  --runs bench/results/runs-dispatch-50588022099 --run-set bench-2026-12-19 \
+  --runs bench/results/runs-dispatch-50592151311 --run-set bench-2026-12-19 \
+  --runs bench/results/runs-dispatch-50595255958 --run-set bench-2026-12-19 \
   --committed bench/results/results.json --out bench/results/variance.json
 ```
 
@@ -259,8 +273,8 @@ pooling every repetition reproduces `results.json` exactly, and refuses equally 
 anything at all. Omitting it produces an unverified file and says so.
 
 Add a run set to this command when its entries join `results.json`. One run set can span several
-dispatch directories under one label, as `bench-2026-10-28` spans fourteen (one per skill per tier),
-because each directory holds distinct cells. Two directories from that re-measure are deliberately
+dispatch directories under one label, as `bench-2026-10-28` and `bench-2026-12-19` each span
+fourteen (one per skill per tier), because each directory holds distinct cells. Two directories from that re-measure are deliberately
 absent: `runs-dispatch-40637244922` and `runs-dispatch-40645721512`, the first `critique-argument`
 and `critique-clarity` Haiku runs, superseded after a `merge.py` defect (see
 `bench/results/README.md`). Since variance version 1.1.0,

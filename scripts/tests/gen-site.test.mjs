@@ -740,9 +740,10 @@ function scoredVersionMap() {
 
 test("loadResults reads the committed benchmark file and its provenance", () => {
   const results = loadResults();
-  // 72 since E63 pooled the seven older dispatch directories (14 overall-lane entries) on 2026-10-29.
-  assert.equal(results.entries.length, 72);
-  assert.equal(results.runSet, "pooled-2026-07-31-to-2026-10-28");
+  // 72 since E63 pooled the seven older dispatch directories (14 overall-lane entries) on 2026-10-29,
+  // and 100 since E80's re-measure added run set bench-2026-12-19 (28 overall-lane entries).
+  assert.equal(results.entries.length, 100);
+  assert.equal(results.runSet, "pooled-2026-07-31-to-2026-12-19");
   assert.ok(results.generatedAt, "generated_at");
   assert.ok(results.resultsVersion, "results_version");
 });
@@ -790,14 +791,15 @@ test("the published floors are what the committed evidence says they are", () =>
   // figures moved and every document quoting them needs re-reading.
   const active = activeCut(loadResults().entries, scoredVersionMap());
   const worst = (key) => Math.min(...active.map((e) => e[key].value));
-  // bench-2026-10-28 (the E73 and E67 re-measure): consistency is critique-argument on haiku;
-  // both precision floors are critique-usability on sonnet; recall is critique-usability on haiku.
-  assert.equal(worst("consistency"), 0.343, "consistency floor");
-  assert.equal(worst("precision"), 0.159, "criterion-level precision floor");
-  assert.equal(worst("precision_location"), 0.159, "location-level precision floor");
-  assert.equal(worst("recall"), 0.633, "criterion-level recall floor");
-  // 7.6 is critique-usability on sonnet. It was 9.8, critique-forms on sonnet, until forms 0.1.1
-  // read 6.6 under E73's merge step.
+  // bench-2026-12-19 (the E80 re-measure): consistency and criterion-level recall are
+  // critique-argument on haiku; both precision floors are critique-usability on sonnet. Under
+  // bench-2026-10-28 they were 0.343, 0.159 and 0.633 (recall then critique-usability on haiku).
+  assert.equal(worst("consistency"), 0.201, "consistency floor");
+  assert.equal(worst("precision"), 0.167, "criterion-level precision floor");
+  assert.equal(worst("precision_location"), 0.167, "location-level precision floor");
+  assert.equal(worst("recall"), 0.625, "criterion-level recall floor");
+  // 7.6 is critique-forms on sonnet since bench-2026-12-19, with critique-usability on sonnet at
+  // 7.2. It was 7.6 on usability under bench-2026-10-28, and 9.8 on forms before E73's merge step.
   assert.equal(Math.max(...active.map((e) => e.clean_fp_rate.value)), 7.6, "worst clean-FP rate");
 });
 
@@ -806,7 +808,8 @@ test("the baseline scores exactly zero at criterion level, which is structural",
   // match at the criterion level whatever it says. The page explains this in place; if a future
   // baseline ever scores non-zero here, that explanation is wrong and must be rewritten.
   const baseline = loadResults().entries.filter(isBaseline);
-  assert.equal(baseline.length, 35);
+  // 49 since bench-2026-12-19 added 14 baseline overall-lane entries, one per skill per tier.
+  assert.equal(baseline.length, 49);
   for (const entry of baseline) {
     assert.equal(entry.precision.value, 0, `${entry.domain}/${entry.model} precision`);
     assert.equal(entry.recall.value, 0, `${entry.domain}/${entry.model} recall`);

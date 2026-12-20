@@ -13,7 +13,7 @@ Every skill operationalizes a published external standard, cites a permanent cri
   <a href="https://product-on-purpose.github.io/critique-skills/contributing/"><img src="https://img.shields.io/badge/tier-convergent%20(Silver)-C0C0C0?style=flat-square" alt="Conformance tier: convergent (Silver)"></a>
   <a href="#-the-shelf"><img src="https://img.shields.io/badge/skills-6-brightgreen?style=flat-square" alt="Skills: 6"></a>
   <a href="https://product-on-purpose.github.io/critique-skills/reference/criteria/"><img src="https://img.shields.io/badge/criteria-120-brightgreen?style=flat-square" alt="Criteria: 120"></a>
-  <a href="#-the-scoreboard"><img src="https://img.shields.io/badge/run%20envelopes-1477-purple?style=flat-square" alt="Run envelopes: 1477"></a>
+  <a href="#-the-scoreboard"><img src="https://img.shields.io/badge/run%20envelopes-2074-purple?style=flat-square" alt="Run envelopes: 2074"></a>
   <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/spec-agentskills.io-orange?style=flat-square" alt="Agent Skills Spec"></a>
 </p>
 
@@ -24,7 +24,7 @@ Every skill operationalizes a published external standard, cites a permanent cri
 | You want to | Start at | Then |
 |---|---|---|
 | **Use it on something** | [Install](#-install), then [the shelf](#-the-shelf): seven skills, what each reviews, one prompt each | [`QUICKSTART.md`](QUICKSTART.md) for one run start to finish, [`examples/`](examples/) for a worked walkthrough per skill |
-| **Decide whether to believe it** | [The scoreboard](#-the-scoreboard): recall and precision per skill, both pinned model tiers | [The receipts explorer](https://product-on-purpose.github.io/critique-skills/receipts/) for all 58 measured cells, `bench/results/runs*/` for all 1477 run envelopes, [`bench/results/README.md`](bench/results/README.md) for the narrative, unflattering numbers first |
+| **Decide whether to believe it** | [The scoreboard](#-the-scoreboard): recall and precision per skill, both pinned model tiers | [The receipts explorer](https://product-on-purpose.github.io/critique-skills/receipts/) for all 100 measured cells, `bench/results/runs*/` for all 2074 run envelopes, [`bench/results/README.md`](bench/results/README.md) for the narrative, unflattering numbers first |
 | **Build on it or contribute** | [How a critique runs](#-how-a-critique-runs) and [where this stops](#-where-this-stops) | [The methodology](https://product-on-purpose.github.io/critique-skills/explanation/methodology/), the [Critique Contract](docs/reference/critique-contract.md), and [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 > [!NOTE]
@@ -182,20 +182,20 @@ Receipts come before the claim, because that is the order that earns trust.
 
 | Skill | Recall, haiku | Recall, sonnet | Precision, haiku | Precision, sonnet | Versus rubric-free baseline |
 |---|---:|---:|---:|---:|---|
-| `critique-accessibility` 0.2.1 (measured on 0.2.0) | 0.936 | 0.945 | 0.904 | 0.646 | beats on both tiers |
-| `critique-argument` 0.1.2 (measured on 0.1.1) | 0.800 | 0.850 | 0.582 | 0.493 | beats on both tiers |
-| `critique-clarity` 0.1.2 (measured on 0.1.1) | 0.800 | 0.940 | 0.580 | 0.514 | beats on both tiers |
-| `critique-docs` 0.1.1 | 0.885 | 1.000 | 0.821 | 0.938 | ties on both tiers |
-| `critique-forms` 0.1.1 | 0.905 | 0.943 | 0.430 | 0.352 | beats on both tiers |
-| `critique-microcopy` 0.1.2 (measured on 0.1.1, carried by exception) | 0.840 | 0.947 | 0.829 | 0.910 | beats on haiku, no pass on sonnet |
-| `critique-usability` 0.1.1 | 0.767 | 0.800 | 0.267 | 0.159 | beats on haiku, below baseline on sonnet |
+| `critique-accessibility` 0.2.2 | 0.945 | 0.936 | 0.860 | 0.628 | beats on both tiers |
+| `critique-argument` 0.1.3 | 0.675 | 0.775 | 0.540 | 0.492 | beats on both tiers |
+| `critique-clarity` 0.1.3 | 0.860 | 0.980 | 0.462 | 0.412 | beats on haiku, no pass on sonnet |
+| `critique-docs` 0.1.2 | 0.917 | 1.000 | 0.880 | 0.968 | ties on both tiers |
+| `critique-forms` 0.1.2 | 0.905 | 0.943 | 0.419 | 0.343 | beats on both tiers |
+| `critique-microcopy` 0.1.3 | 0.893 | 0.960 | 0.744 | 0.900 | ties on both tiers |
+| `critique-usability` 0.1.2 | 0.743 | 0.857 | 0.271 | 0.167 | beats on haiku, below baseline on sonnet |
 
-_Location-level, shipped versions only, run set `pooled-2026-07-31-to-2026-10-28`. Every figure is computed from `bench/results/results.json`._
+_Location-level, shipped versions only, run set `pooled-2026-07-31-to-2026-12-19`. Every figure is computed from `bench/results/results.json`._
 <!-- bench-scoreboard:end -->
 
-Recall is the flattering half. Among shipped skills the lowest run-to-run consistency is `critique-argument` on Haiku at **0.343**, and precision falls to **0.159**, on `critique-usability` at Sonnet. Counting every version this library has measured, consistency falls to **0.309**, on `critique-clarity` 0.1.0 at Haiku, with its judged lane alone at **0.150**, and precision falls to **0.155**, on the retired `critique-accessibility` 0.1.0, which is the version [the failure below](#the-most-instructive-number-is-a-failure) is about. Both cuts are named because they are different questions: what you can install today, and what this library has ever measured.
+Recall is the flattering half. Among shipped skills the lowest run-to-run consistency is `critique-argument` on Haiku at **0.201**, and precision falls to **0.167**, on `critique-usability` at Sonnet. Counting every version this library has measured, nothing measured lower on consistency: the next lowest is **0.309**, on `critique-clarity` 0.1.0 at Haiku, with its judged lane alone at **0.150**, and precision falls to **0.155**, on the retired `critique-accessibility` 0.1.0, which is the version [the failure below](#the-most-instructive-number-is-a-failure) is about. Both cuts are named because they are different questions: what you can install today, and what this library has ever measured.
 
-Every measured cell, with the counts behind every ratio: the [receipts explorer](https://product-on-purpose.github.io/critique-skills/receipts/). Every per-run figure ([`variance.json`](bench/results/variance.json)) and all 1477 run envelopes (`bench/results/runs*/`) live in the repo, read unflattering numbers first by [`bench/results/README.md`](bench/results/README.md). Nothing lives only on the site.
+Every measured cell, with the counts behind every ratio: the [receipts explorer](https://product-on-purpose.github.io/critique-skills/receipts/). Every per-run figure ([`variance.json`](bench/results/variance.json)) and all 2074 run envelopes (`bench/results/runs*/`) live in the repo, read unflattering numbers first by [`bench/results/README.md`](bench/results/README.md). Nothing lives only on the site.
 
 ### The most instructive number is a failure
 
@@ -314,7 +314,7 @@ Everything on the site is a rendering of something in this repo. Nothing lives o
 | **Subagents** | 1 (`critique-critic`, clean-context) |
 | **Workflows** | 1 (`critique-revision-loop`) |
 | **Conformance** | convergent (Silver), 0 errors / 0 warnings; reproduce with `node scripts/check.mjs` |
-| **Measurement** | 1477 committed run envelopes, k=5, two pinned model tiers, 28-artifact seeded corpus |
+| **Measurement** | 2074 committed run envelopes, k=5, two pinned model tiers, 30-artifact seeded corpus |
 | **Tests** | 2768 Python, 209 Node; reproduce with `python -m pytest -q` and `npm test` |
 | **License** | [Apache-2.0](LICENSE) (code) / CC-BY-4.0 (corpus) |
 
