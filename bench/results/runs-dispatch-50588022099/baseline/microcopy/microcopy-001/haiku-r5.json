@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Predictable mistake: yes\" paired with \"The connection dropped before this finished\"",
+      "fix": "Change \"Predictable mistake\" to \"no\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Signup form, email field, first message",
+      "severity": 3,
+      "violation": "A connection failure is a system error, not a user mistake, so this misclassifies the error type."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"selectable, offers the one available next step as a direct action\"",
+      "fix": "Replace with a concrete action, e.g., \"Offer a 'Retry' button that resubmits the form\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Signup form, email field, first message, Suggested fix",
+      "severity": 3,
+      "violation": "This is too vague - it does not specify what action should be offered or how the user triggers it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Signal: one step bolder and larger than the field label, none\"",
+      "fix": "Replace with explicit language: \"Signal: one step bolder and larger than the field label, no icon\"",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Signup form, email field, second message, Signal",
+      "severity": 3,
+      "violation": "The term \"none\" is ambiguous and could be confused with other uses; it's unclear if this means no icon, no additional styling, or something else."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Inconsistent phrasing: \"one step bolder and larger\" (email messages) vs. \"bold text set larger\" (checkout and phone messages), and reference to \"surrounding form labels\" in one checkout message vs. \"field label\" elsewhere",
+      "fix": "Standardize all Signal descriptions to use the same phrasing and reference the same visual baseline throughout",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Signal descriptions across all messages",
+      "severity": 3,
+      "violation": "These use different terminology and reference different baselines, making it unclear whether they specify different visual treatments or are simply inconsistently documented."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"You keep entering the wrong value. Re-enter it to continue.\"",
+      "fix": "Replace with a specific message that explains the requirement, e.g., \"Enter a valid phone number. Example: +1 (555) 123-4567\"",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Profile settings, phone number, first message",
+      "severity": 3,
+      "violation": "This message does not explain what specifically is wrong with the input or what the correct format should be, leaving the user unable to correct the error."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-001.md",
+    "artifact_sha256": "4cbc8444e85fc813d06d78d4b14baedf9e6dfcb8cfa5e0e43ff2c9b917bb5c70",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:03:15Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

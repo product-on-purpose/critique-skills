@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "The form's heading is 'Create your Meridian Outfitters account' and its submit button reads 'Create account', yet #member-input and #acctnum-input both require an existing 8-digit membership number and a separate account number before the account can be created.",
+      "fix": "Drop both required fields from account creation. If they are meant for an existing loyalty member linking an old record to a new account, make them optional and explain that in the label or hint, and reconcile why both a membership number and an account number are asked for separately.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#member-input, <input> field, label 'Membership number (8 digits)', and #acctnum-input, <input> field, label 'Account number', both required",
+      "severity": 3,
+      "violation": "The task cannot use these answers: a person creating a new account has, by definition, not yet been issued a membership number or an account number, so the task these required fields serve does not yet exist for anyone filling in this form for the first time."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "#viewdetails-btn carries style=\"padding:12px 20px;font-size:16px\" while #submit-btn, the form's primary submit, carries no style attribute and no matching CSS rule at all.",
+      "fix": "Remove the bespoke padding and font-size from #viewdetails-btn, or apply a visibly lesser style to it, and give #submit-btn its own declared style that is clearly the more prominent of the pair (for example a filled background versus an outline).",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> \"View details\", beside #submit-btn, <button> \"Create account\"",
+      "severity": 2,
+      "violation": "The secondary action (View details) is given an explicit, generous button treatment while the primary action (Create account) has no declared styling to make it the more prominent of the two, so the markup gives a reader no basis to tell which button is the one that completes the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "The form already collects the person's name at #name-input, labeled 'Full name' (name=full_name), then asks again at #legalname-input, labeled 'Your name' (name=legal_name), with nothing in either label distinguishing the two.",
+      "fix": "Remove #legalname-input, or if a legally distinct name is genuinely needed, relabel it to say so (for example 'Legal name, if different from above') and make it optional.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#legalname-input, <input> field, label 'Your name', row #row-legalname",
+      "severity": 2,
+      "violation": "Asks again for something the form already asked: a second, required name field with no stated reason the first answer cannot serve."
+    },
+    {
+      "confidence": "low",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "A personal-looking sign-up (full name, email, a single new password) also requires an organization name and a company website, with nothing on the page explaining why a personal account needs either.",
+      "fix": "Remove organization name and company website from a personal account form, or, if this is in fact a business account, say so in the heading and make the business purpose of these fields explicit.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#org-input, <input> field, label 'Organization name', and #website-input, <input> field, label 'Company website', both required",
+      "severity": 2,
+      "violation": "The task cannot use these answers as stated: nothing in the form's heading or fields marks this as a business account, so there is no stated use for an organization name or company website."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "Street address, phone number (with the hint 'We will text you about delivery updates'), a secondary phone, postal code, preferred shipping speed and preferred contact time are all collected, most of them required, on a form whose task is creating an account rather than placing or scheduling an order.",
+      "fix": "Move street address, phone, postal code, shipping speed and preferred contact time out of account creation and into the order or delivery flow that actually needs them, keeping account creation to name, email and password.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#street-input, #phone-input, #phone2-input, #postal-input, #shipspeed-select and #contacttime-input, all required except #phone2-input",
+      "severity": 2,
+      "violation": "These answers serve a later step, placing or delivering an order, and could be asked then rather than required up front to create an account."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T03:58:41Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 4,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-SENTENCE-LENGTH",
+      "evidence": "71-word sentence, 5 subordinate-clause markers: Similarly, the policy applies to one device per category per employee whenever the benefits team confirms that the role genuinely requires a second device because fieldwork regularly takes the employee away from the single fixed desk that the standard equipment list assumes every applicant has for the whole benefit year while the finance office tracks the second device against the same annual amount that the equipment catalog publishes for each category.",
+      "fix": "Split the sentence at a subordinate-clause boundary.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "Restrictions and Exceptions, paragraph 2",
+      "severity": 3,
+      "violation": "The sentence runs to 71 words with 5 subordinate-clause markers, longer than the reader can hold in mind on a single pass."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-COHERENCE",
+      "evidence": "Line 5-7 (Program Overview): 'The benefits team tracks the stipend budget at the start of the fiscal year...the people operations office updates the equipment catalog each quarter. Every entry carries a date stamp...'; Line 61 (Special Cases): 'The finance liaison reviews the stipend budget at the start of the fiscal year. Staff can request a printed copy...'; Line 73 (Questions and Updates): 'The people operations office tracks the stipend budget at the start of the fiscal year. Every entry carries a date stamp...'",
+      "fix": "Delete the duplicate content. Keep this information in 'Program Overview' only. Replace 'Special Cases' and 'Questions and Updates' with sections that actually address special cases and common questions.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Sections 'Program Overview' (lines 3-7), 'Special Cases' (lines 60-61), 'Questions and Updates' (lines 72-73)",
+      "severity": 3,
+      "violation": "Three separate sections repeat nearly identical content about budget tracking and date stamps, making it impossible for a reader to identify what 'Special Cases' and 'Questions and Updates' are actually about. The document lacks coherent organization."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-SHAPE",
+      "evidence": "71-word sentence: Similarly, the policy applies to one device per category per employee whenever the benefits team confirms that the role genuinely requires a second device because fieldwork regularly takes the employee away from the single fixed desk that the standard equipment list assumes every applicant has for the whole benefit year while the finance office tracks the second device against the same annual amount that the equipment catalog publishes for each category.",
+      "fix": "Move subordinate clauses and modifiers after the main clause, not between its subject and verb.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "Restrictions and Exceptions, paragraph 2",
+      "severity": 3,
+      "violation": "At 71 words, with 0 comma-set-off clause(s) and 5 subordinate-clause marker(s), the sentence stacks interruptions between its subject and its main verb instead of holding the main clause together."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-AUDIENCE",
+      "evidence": "Line 5: 'Staff can request a printed copy...'; Line 11: 'Full-time employees...are eligible'; Line 45: 'You must keep your equipment'; Line 51: 'You record the stipend item...Finance reconciles'.",
+      "fix": "Consistently address the reader as 'you' throughout. When describing what administrators will do, clearly separate that content or mark it as background.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Throughout document",
+      "severity": 2,
+      "violation": "The document addresses multiple audiences without clear separation: sometimes the reader is 'you' (line 45: 'You must keep'), sometimes 'the employee' (line 11: 'employees...are eligible'), sometimes 'Staff' (line 5: 'Staff can request'). It is unclear which instructions apply to the reader and which describe what others will do."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-CONSISTENT-TERMS",
+      "evidence": "Line 47: 'every applicant has for the whole benefit year'; Line 11: 'employees...are eligible'; Line 32: 'A photo of the receipt'; Line 32: 'Employees keep proof of purchase'.",
+      "fix": "Choose one term for each concept and use it consistently: either 'employee' or 'applicant' throughout; either 'receipt' or 'proof of purchase', not both.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Lines 32-34, 47",
+      "severity": 2,
+      "violation": "The document uses different terms for the same concepts interchangeably: 'applicant' (line 47) appears only once while 'employee' is used throughout; 'receipt' (line 32-34) and 'proof of purchase' (line 32) refer to the same thing without explanation."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-LISTS",
+      "evidence": "Employees must submit the receipt, the manager's approval form, and the original purchase order before the review begins.",
+      "fix": "Reformat the inline items as a numbered or bulleted list.",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "How to Apply, paragraph 1",
+      "severity": 2,
+      "violation": "The sentence embeds three or more comma- or semicolon-separated parallel items inline rather than presenting them as a formatted list."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-MUST",
+      "evidence": "Additionally, employees shall retain receipts for one year after the purchase date.",
+      "fix": "Restate the requirement using must.",
+      "id": "F-007",
+      "lane": "scripted",
+      "location": "Required Documentation, paragraph 2",
+      "severity": 2,
+      "violation": "The sentence states a binding requirement using shall or an indirect requirement phrasing instead of must."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-NOMINALIZATION",
+      "evidence": "The finance office conducts an evaluation of every submitted receipt before it approves the amount.",
+      "fix": "Restate the nominalized noun as the sentence's main verb.",
+      "id": "F-008",
+      "lane": "scripted",
+      "location": "Reimbursement Amounts, paragraph 1",
+      "severity": 2,
+      "violation": "The action is buried inside the noun 'evaluation', carried by a generic support verb, instead of stated as the sentence's own main verb."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/clarity/clarity-002.md",
+    "artifact_sha256": "26206524b22987b22c8d46fd586fa043a0674e27bcea3a7a30e9bd4ebb327bbe",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "PLAIN",
+      "WILLIAMS"
+    ],
+    "skill": "critique-clarity",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-19T22:41:56Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 9,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 4
+  }
+}

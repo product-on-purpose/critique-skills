@@ -1,0 +1,49 @@
+Location: Preferred shipping speed select element
+Evidence: `<select id="shipspeed-select" required="">`
+Problem: The select element is missing a `name` attribute, so this field's value will not be submitted with the form.
+Fix: Add `name="preferred_shipping_speed"` to the select element.
+
+Location: How did you hear about us select element
+Evidence: `<select id="hear-select" required="">`
+Problem: The select element is missing a `name` attribute, so this field's value will not be submitted with the form.
+Fix: Add `name="how_did_you_hear"` to the select element.
+
+Location: Head section
+Evidence: No `<meta name="viewport">` tag present
+Problem: The page lacks a viewport meta tag, which is essential for responsive design on mobile devices.
+Fix: Add `<meta name="viewport" content="width=device-width, initial-scale=1">` to the head section.
+
+Location: Email address input
+Evidence: `autocomplete="e-mail"`
+Problem: "e-mail" is not a standard autocomplete value according to HTML standards; it should be "email".
+Fix: Change `autocomplete="e-mail"` to `autocomplete="email"`.
+
+Location: Confirm password input
+Evidence: `<input id="confirm-password-input" name="password_again" type="password" autocomplete="new-password" required="">`
+Problem: The password field specifies `minlength="8"` but the confirm password field lacks this constraint, creating validation inconsistency.
+Fix: Add `minlength="8"` to the confirm-password-input element.
+
+Location: Preferred contact time input
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: Using `type="text"` for a time preference does not provide appropriate input controls or validation for time values.
+Fix: Change `type="text"` to `type="time"`.
+
+Location: Membership number input
+Evidence: `placeholder="Must be 8 digits"` with no `pattern`, `minlength`, or `maxlength`
+Problem: The label and placeholder indicate 8 digits are required, but no validation attributes enforce this constraint.
+Fix: Add `pattern="\d{8}"` and `maxlength="8"` attributes to enforce the 8-digit requirement.
+
+Location: Full name and Your name fields
+Evidence: `name="full_name"` and `name="legal_name"` both with `type="text"` and `autocomplete="name"`
+Problem: Two separate fields asking for essentially the same information (a person's name) is redundant and creates confusion about what should be entered in each.
+Fix: Remove one of the duplicate name fields, or if both are necessary, clarify their distinct purposes with different labels.
+
+Location: Shipping speed and How did you hear about us options
+Evidence: `<option>Standard</option>` and similar options without value attributes
+Problem: Select options lack explicit `value` attributes, so the form will submit the visible text rather than explicit data values.
+Fix: Add `value` attributes to all options, e.g. `<option value="standard">Standard</option>`.
+
+Location: View details button, organization input, and contact time label
+Evidence: Inline `style` attributes: `style="padding:12px 20px;font-size:16px"`, `style="font-size:16px"`, `style="display:block"`
+Problem: Inline styles are scattered across individual elements, making the form harder to maintain and style consistently.
+Fix: Move all inline styles to a `<style>` block in the head or external stylesheet.

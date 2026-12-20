@@ -1,0 +1,93 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button> is followed by nothing: no message, no new state, no link, nowhere else in the artifact.",
+      "fix": "Specify what happens after Duplicate is pressed: a confirmation message, or a transition to the new project's own settings state, so the action's outcome is visible.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Project settings state (#project-settings), Duplicate project button",
+      "severity": 3,
+      "violation": "Duplicating a project changes state (it creates a new project) but the artifact specifies no in-progress indication and no result at all, anywhere, so there is no way for a user following the spec to ever learn whether the duplicate happened."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "Archiving \"Q3 Roadmap\" will remove it from the active projects list for everyone on the team. You can restore it at any time from the archived projects list.",
+      "fix": "Add an archived projects state with a restore control, reachable from somewhere in the artifact (for example a link from the workspace overview), or remove the restore claim from the confirmation copy if no such path is planned.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Archive this project? state (#archive-confirm)",
+      "severity": 3,
+      "violation": "The confirmation copy commits to a reversal path, 'the archived projects list,' but no such state, link, or control exists anywhere else in the artifact; the only exit from the resulting Project archived state goes back to the workspace overview. The stated way back is not actually reachable in the design as specified."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H4-INTERNAL",
+      "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button> sits inside the form; <a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a> sits outside it and is the only control that reaches 'An invite was sent to the address entered above.'",
+      "fix": "Make the single commit control explicit: either remove Save and have Continue submit the form, carrying its value and the field's required validation, or have Save itself advance to Invite sent and remove Continue.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Invite a team member state (#invite-member)",
+      "severity": 3,
+      "violation": "Two controls on one screen can each read as this screen's commit action. Save submits the form (to nowhere the artifact defines); Continue, a plain link with no tie to the form's value or validity, is what actually reaches the sent confirmation. The artifact gives no cue whether the two coincide, whether Save must be used before Continue, or what the sent confirmation means if Continue is followed without ever entering or saving an address."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"project-settings-save-btn\" type=\"submit\">Save</button> has no adjacent or linked success, failure, or changed-state indication anywhere in the artifact; the same pattern repeats at <button id=\"invite-member-save-btn\" type=\"submit\">Save</button> and <button id=\"notification-settings-save-btn\" type=\"submit\">Save</button>.",
+      "fix": "Specify a confirmation (a saved message, a timestamp, or an explicit changed state) next to each Save button so the artifact states what the user sees after submitting.",
+      "id": "F-004",
+      "instances": [
+        {
+          "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button> with no result specified.",
+          "location": "Invite a team member state (#invite-member), Save button"
+        },
+        {
+          "evidence": "<button id=\"notification-settings-save-btn\" type=\"submit\">Save</button> with no result specified.",
+          "location": "Notifications state (#notification-settings), Save button"
+        }
+      ],
+      "lane": "judged",
+      "location": "Project settings state (#project-settings), Save button",
+      "severity": 2,
+      "violation": "NNG-H1 requires a visible indication of what the system did and the outcome for every state-changing action. These three Save buttons submit with no next state, message, or control-state change specified, so the artifact never commits to telling the user whether the save took effect."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "The last import finished with 4 rows skipped: each referenced a project that does not exist in this workspace. Rows 35, 71, 78, and 83 were skipped; every other row was imported.",
+      "fix": "Add a recovery control at this state, such as a link to re-run the import or to the projects that need to be created or matched, so the user has a next step rather than only an exit.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Import status state (#import-status)",
+      "severity": 2,
+      "violation": "The message correctly identifies which rows failed and why (NNG-H9-IDENTIFY is satisfied), but the artifact names no recovery action reachable from this state: no retry, no link to create or map the missing projects, no re-import control. The only control at this state is an exit back to the projects list."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-004.html",
+    "artifact_sha256": "1f9a3a218edd2e0b388c6cf21a4d8405b6481a00abff29e574797380a9734380",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T05:48:28Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

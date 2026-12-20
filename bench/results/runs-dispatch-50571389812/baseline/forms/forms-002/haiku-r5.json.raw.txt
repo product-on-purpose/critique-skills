@@ -1,0 +1,54 @@
+Location: Company website input field
+Evidence: `<input id="website-input" name="website" required="" type="text">`
+Problem: The field uses type="text" but should use type="url" for proper URL validation and mobile keyboard support.
+Fix: Change type="text" to type="url"
+
+Location: Membership number input field
+Evidence: `<input id="member-input" name="membership_number" type="text" inputmode="numeric" placeholder="Must be 8 digits" required="">`
+Problem: The placeholder promises "Must be 8 digits" but there is no pattern to enforce this constraint.
+Fix: Add pattern="[0-9]{8}" to enforce exactly 8 digits.
+
+Location: Postal code input field
+Evidence: `<input id="postal-input" name="postal_code" type="text" autocomplete="postal-code" required="" size="3">`
+Problem: The size="3" attribute makes the field too small for standard postal codes (US ZIP codes are 5–9 digits, Canadian postal codes are 6 characters).
+Fix: Remove the size="3" attribute.
+
+Location: Phone number fields
+Evidence: Primary phone has `<input type="tel">` with no pattern; secondary phone has `pattern="[0-9]+"`
+Problem: The fields have inconsistent validation; they should both enforce the same rules.
+Fix: Add pattern="[0-9]+" to the primary phone field to match the secondary.
+
+Location: Preferred shipping speed select element
+Evidence: `<select id="shipspeed-select" required="">` with no name attribute
+Problem: The select element lacks a name attribute, so the selected value will not be submitted with the form.
+Fix: Add name="shipspeed" to the select element.
+
+Location: Preferred shipping speed options
+Evidence: Options include both "Overnight" and "Next-day"
+Problem: These options represent the same shipping speed and are redundant.
+Fix: Remove one of the duplicate options.
+
+Location: Full name and First/Last name fields
+Evidence: `<input name="full_name">` appears early; later `<input name="given_name">` and `<input name="family_name">` appear
+Problem: Users are asked to provide their full name and then separately provide first and last name, requiring the same information twice.
+Fix: Remove either the full name field or the separate first/last name fields.
+
+Location: Organization name input field
+Evidence: `<input id="org-input" name="organization" type="text" required="" style="font-size:13px">`
+Problem: Inline style attribute should be defined in a CSS stylesheet instead.
+Fix: Move style="font-size:13px" to a CSS class or stylesheet.
+
+Location: Preferred contact time label and input field
+Evidence: Label has `style="display:inline-block;float:left;width:140px"` and input is `<input type="text">`
+Problem: Inline styles violate separation of concerns, and type="text" is not appropriate for time input; type="time" should be used.
+Fix: Move inline styles to CSS and change input type from "text" to "time".
+
+Location: View details button
+Evidence: `<button style="padding:12px 20px;font-size:16px">`
+Problem: Inline style attributes should be defined in a CSS stylesheet instead.
+Fix: Move the style attribute to a CSS class or stylesheet.
+
+Location: Date of birth year select element
+Evidence: Year options range from 1950 to 2009
+Problem: The latest year (2009) would restrict users to only 16–17 years old in 2026, which is overly restrictive.
+Fix: Extend the year range to current year or use JavaScript to dynamically generate years based on the current date.

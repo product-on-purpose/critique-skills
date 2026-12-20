@@ -1,0 +1,24 @@
+Location: endpoint_url section
+Evidence: "The endpoint_url field accepts an HTTPS URL that receives the webhook payload for each triggered alert."
+Problem: The HTTP method is not specified, leaving it ambiguous whether POST, PUT, or another method is used.
+Fix: Clarify the HTTP method, for example: "The endpoint_url field accepts an HTTPS URL that receives a POST request with the webhook payload for each triggered alert."
+
+Location: retry_policy section
+Evidence: "The retry_policy field accepts one of none, linear, or exponential, and the default value is exponential."
+Problem: The retry strategies are listed but not defined; readers cannot understand the practical difference between linear and exponential retries.
+Fix: Add definitions for each strategy, such as "linear increases retry delays by a fixed interval, while exponential doubles the delay between successive attempts."
+
+Location: signing_secret section
+Evidence: "The signing_secret field accepts a string used to verify the payload signature on receipt."
+Problem: The documentation does not explain how to use the signing_secret to verify the signature (e.g., which algorithm, where the signature appears in the request, or how to compare it).
+Fix: Add a concrete example, such as "Compare the HMAC-SHA256 hash of the payload with the signature provided in the X-Webhook-Signature header."
+
+Location: Document structure
+Evidence: Only three fields are documented with one-sentence descriptions each.
+Problem: There is no indication of which fields are required and which are optional, nor are there examples of what the webhook payload contains.
+Fix: Add a requirements table (e.g., required/optional/conditional) and include a sample JSON payload structure.
+
+Location: retry_policy section
+Evidence: "The retry_policy field accepts one of none, linear, or exponential, and the default value is exponential."
+Problem: The maximum number of retries and timeout intervals are not documented, so users cannot predict retry behavior.
+Fix: Specify retry limits and intervals, such as "exponential backoff: 5 max retries with 1s, 2s, 4s, 8s, 16s intervals."

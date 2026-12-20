@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`#### Check the sidebar updated` nested directly under `## Open the test console` with no intervening H3",
+      "fix": "Change the heading to `###` (or restructure so it's a sub-step under a consistent H3 level) to match proper heading nesting.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Heading \"#### Check the sidebar updated\"",
+      "severity": 3,
+      "violation": "The heading level jumps from H2 to H4, skipping H3, which breaks the document's heading hierarchy."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Check the sidebar updated\"",
+      "fix": "Reword to \"Check that the sidebar updated\" or \"Confirm the sidebar update.\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Heading \"Check the sidebar updated\"",
+      "severity": 3,
+      "violation": "The phrase is grammatically incomplete/awkward - it reads as a noun phrase missing a connector, unlike the other imperative headings (\"Open the test console,\" \"Trigger the sample alert\")."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Title says \"test alert,\" but steps repeatedly say \"sample alert rule,\" \"Trigger sample alert,\" and \"sample rule\"",
+      "fix": "Pick one term (e.g., \"sample alert\") and use it consistently throughout, including the title, or explicitly note that \"test alert\" and \"sample alert\" refer to the same object.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Title vs. body terminology (\"Send your first test alert\" vs. \"sample alert rule\" / \"Trigger sample alert\" / \"sample rule\")",
+      "severity": 3,
+      "violation": "The document inconsistently switches between \"test alert\" and \"sample alert\" without clarifying whether these refer to the same thing, which can confuse readers trying to match UI labels to the tutorial's language."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"confirm the rule count now includes the sample rule\"",
+      "fix": "State the expected outcome concretely, e.g., \"confirm the rule count increased by one\" or \"confirm the sample rule now appears in the sidebar list.\"",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "\"Check the sidebar updated\" step",
+      "severity": 3,
+      "violation": "This phrasing is ambiguous about what success looks like - it's unclear whether the rule count should increment by one, or simply list the sample rule by name, leaving the reader unsure what to actually verify."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "The document begins immediately with \"## Open the test console\" with no introductory text",
+      "fix": "Add a short intro paragraph before the first heading describing what the tutorial accomplishes and any prerequisites (such as account type or developer menu access).",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Opening of the document (before \"## Open the test console\")",
+      "severity": 3,
+      "violation": "The tutorial has no introduction stating its goal, expected duration, or prerequisites (e.g., needing a new account with the sample rule still present), leaving readers without context before they start."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Click Trigger sample alert and wait for the status indicator to change to Sent.\"",
+      "fix": "Add a brief troubleshooting note, e.g., \"If the status doesn't update after a minute, check your network connection or retry.\"",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "\"Trigger the sample alert\" section",
+      "severity": 3,
+      "violation": "There is no guidance for what to do if the status indicator does not change to \"Sent\" (e.g., error states, timeout, retry), which is a gap for a tutorial walking through a delivery-confirmation workflow."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Document ends abruptly with \"Open the delivery log and check that the test alert shows a Sent status with a timestamp.\"",
+      "fix": "Add a short closing section summarizing what was accomplished and linking to a logical next tutorial or feature (e.g., creating a custom alert rule).",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "End of document, after \"## Check the delivery log\"",
+      "severity": 3,
+      "violation": "The tutorial has no closing summary or next-steps section, so readers aren't told what to do after completing the final verification."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-002.md",
+    "artifact_sha256": "25c4dd0ebb76ed338a3330329de0387044967be4fa65c3db44b1e3042d579c91",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T21:44:36Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

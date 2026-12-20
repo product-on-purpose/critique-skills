@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button> at line 81, and <button id=\"submit-btn\" type=\"submit\">Submit</button> at line 92. The View details button is styled with declared padding and font-size, while the Submit button has no styling. The View details button sits before the form's last fields, not at the bottom.",
+      "fix": "Make the submit button the most visibly prominent control using consistent styling throughout. Place it at the end of the form, after all fields. Make secondary actions visibly secondary.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> button, text 'View details', line 81",
+      "severity": 3,
+      "violation": "A secondary action (View details) is styled as prominently as the primary action (Submit), with explicit padding and font-size, while the primary submit button has no declared styling. The secondary action also sits in the middle of the form rather than at the bottom where the primary action should be."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-ADDRESS-FORMAT",
+      "evidence": "<input id=\"housenumber-input\" name=\"house_number\" type=\"text\" required=\"\">",
+      "fix": "Collect the house number and street together in one address-line field.",
+      "id": "F-002",
+      "lane": "scripted",
+      "location": "#housenumber-input, <input> field, label 'House number', line 28",
+      "severity": 3,
+      "violation": "The house number has its own field separate from the street, and it is required, so an address with no number cannot be entered."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-AUTOCOMPLETE",
+      "evidence": "<input id=\"email-input\" name=\"email\" type=\"email\" required=\"\" autocomplete=\"e-mail\">",
+      "fix": "Replace it with the standard token for this field, for example email.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "#email-input, <input> field, label 'Email address', line 16",
+      "severity": 3,
+      "violation": "The autocomplete value e-mail is not a valid autofill detail in the HTML standard, so autofill is broken for this field."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "The form asks for Full name, Email, Password (necessary for account creation), then House number, Street address, Phone, Secondary phone, Company website, Membership number, Account number, Postal code, Shipping speed, Your name (duplicate), Organization name, Preferred contact time, and How did you hear about us. For an account-creation form, most fields beyond Full name, Email, and Password are unnecessary.",
+      "fix": "Remove fields not needed to create an account: address fields, phone, shipping speed, secondary contact fields, and the duplicate name field. These belong in later steps (shipping/profile) or optional sections.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#legalname-input, <input> field, label 'Your name', line 71",
+      "severity": 3,
+      "violation": "The form asks for a name field twice: 'Full name' (line 12) and 'Your name' (line 71). Additionally, it requires address, shipping, and contact fields that account creation does not need: house number, street address, postal code, phone number, shipping speed, organization name, preferred contact time, and marketing source. These fields belong in later steps or optional sections, not required during account creation."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-ACTION-LABEL",
+      "evidence": "<button id=\"submit-btn\" type=\"submit\">",
+      "fix": "Label the button with the action it performs, such as Create account or Send message.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "#submit-btn, <button> button, text 'Submit', line 92",
+      "severity": 2,
+      "violation": "The form's primary button is labelled Submit, a generic word that says nothing about what pressing it does."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-AUTOCORRECT",
+      "evidence": "<input id=\"name-input\" name=\"full_name\" type=\"text\" autocomplete=\"name\" required=\"\">",
+      "fix": "Add autocorrect=off and spellcheck=false.",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "#name-input, <input> field, label 'Full name', line 12",
+      "severity": 2,
+      "violation": "On this name field, autocorrection and spellchecking stay on, so a phone keyboard can change a value it does not know."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-CONFIRM-PASSWORD",
+      "evidence": "<input id=\"confirm-password-input\" name=\"password_again\" type=\"password\" autocomplete=\"new-password\" required=\"\">",
+      "fix": "Remove the confirmation field and offer a control that shows the password as typed.",
+      "id": "F-007",
+      "lane": "scripted",
+      "location": "#confirm-password-input, <input> field, label 'Confirm password', line 24",
+      "severity": 2,
+      "violation": "The form asks for the new password a second time to confirm it, doubling the typing for every person."
+    },
+    {
+      "confidence": "low",
+      "criterion": "FORMS-TOUCH-TARGET",
+      "evidence": "#viewdetails-btn has style=\"padding:12px 20px;font-size:16px\", rendering at approximately 16px font + 24px padding = 40px height. Mobile-usability guidance recommends 44 to 48 CSS pixels.",
+      "fix": "Increase padding or use a larger font size to reach at least 44 pixels in height: for example, padding:14px 20px with the same 16px font reaches 44px.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> button, text 'View details', line 81",
+      "severity": 2,
+      "violation": "The View details button renders at approximately 40 CSS pixels in height (16px font + 12px top + 12px bottom padding), which is below the 44-48 pixel recommendation for mobile touch targets."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-001.html",
+    "artifact_sha256": "531c999912c0ab6c8224cbeb2347e7644d493a84e3a9461a434deaf5f2f09cdd",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T02:49:54Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 4,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

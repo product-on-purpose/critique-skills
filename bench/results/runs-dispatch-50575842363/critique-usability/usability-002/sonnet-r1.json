@@ -1,0 +1,133 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "\"Archiving \\\"Customer Migration\\\" will remove it from the active projects list for everyone on the team. You can restore it at any time from the archived projects list.\" No section, screen, or control named an \"archived projects list\" appears anywhere else in the artifact.",
+      "fix": "Define the archived-projects-list screen and a restore control reachable from it (or from \"project-archived\"), so the restore path the copy promises actually exists in the spec.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "the \"archive-confirm\" section, the \"archive-confirm-copy\" paragraph",
+      "severity": 3,
+      "violation": "The artifact states that archiving is reversible via an \"archived projects list\", but defines no such screen, state, or control anywhere, so the promised restore path has no route in the design as specified. Archiving is reasonably reversible in this product per the artifact's own description, yet that reversal appears nowhere as an actual state or control."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H5-CONFIRM",
+      "evidence": "<a id=\"project-settings-archive-link\" href=\"#project-archived\">Archive project</a> targets \"#project-archived\" directly. The artifact separately defines <section id=\"archive-confirm\"> with confirmation copy and its own <a id=\"archive-confirm-archive-link\" href=\"#project-archived\">Archive</a>, but nothing in the artifact links to \"#archive-confirm\".",
+      "fix": "Point \"project-settings-archive-link\" at \"#archive-confirm\" instead of \"#project-archived\", so the user reaches the confirmation before the archive commits.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-archive-link\" link",
+      "severity": 3,
+      "violation": "The control a user actually takes from project settings to archive the project bypasses the confirmation screen the artifact defines elsewhere; per this criterion's own test, a confirmation state a control's path bypasses does not count, because a user taking that control never sees it. Archiving removes the project from the active list for everyone on the team, and it commits on a single click with no confirmation reaching the user who takes the real path."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"project-settings-save-btn\" type=\"submit\">Save</button> sits in a <form> with no action attribute, and the \"project-settings\" section names no success message, changed control state, or any other outcome of clicking it.",
+      "fix": "Specify what the user sees immediately after Save succeeds, for example an inline \"Saved\" confirmation or a disabled-until-changed state on the button.",
+      "id": "F-003",
+      "instances": [
+        {
+          "evidence": "<button id=\"project-settings-save-btn\" type=\"submit\">Save</button>, no outcome named",
+          "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button"
+        },
+        {
+          "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>, no outcome named",
+          "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button"
+        },
+        {
+          "evidence": "<button id=\"notification-settings-save-btn\" type=\"submit\">Submit</button>, no outcome named",
+          "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button"
+        },
+        {
+          "evidence": "<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>, a state-changing duplicate action with no next state or confirmation named anywhere in the artifact",
+          "location": "the \"project-settings\" section, the \"project-settings-duplicate-btn\" button"
+        }
+      ],
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "Saving project settings is a state-changing action, but the artifact names no visible indication of what the system is doing or what the outcome was after Save is clicked: no confirmation message, no changed control state, nothing at all."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H2-CONVENTIONS",
+      "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button> and, separately, <a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>, with \"invite-sent\" stating \"An invite was sent to the address entered above.\"",
+      "fix": "Collapse this into one control labeled for the real action the user is taking, for example a single \"Send invite\" button that submits the form and transitions straight to the sent confirmation; if Save and Continue are genuinely two different steps, state in place what each one does.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button and the \"invite-member-continue-link\" link",
+      "severity": 2,
+      "violation": "The real-world task here is \"invite a team member\": one action in the user's mental model. The artifact splits it into a persist step (Save, which names no destination or outcome) and a separate navigate step (Continue, which is what actually appears to trigger the send per the invite-sent copy), exposing the system's internal save-then-advance order rather than the single action the user came to perform. The user cannot tell from the screen whether Save alone sends the invite or whether Continue is also required."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H4-CONTROL-NAMING",
+      "evidence": "control labeled \"Save\"",
+      "fix": "Pick one label for this commit action, for example \"Save\", and use it everywhere the action appears.",
+      "id": "F-005",
+      "instances": [
+        {
+          "evidence": "control labeled \"Save\"",
+          "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button"
+        },
+        {
+          "evidence": "control labeled \"Submit\"",
+          "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button"
+        }
+      ],
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "This artifact uses 2 different labels for what reads as the same commit action: \"Save\", \"Submit\". A user cannot tell from the label alone whether these controls perform the same action or different ones."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "\"The last import finished with 3 rows skipped: each referenced a project that does not exist in this workspace. Rows 63, 71, and 82 were skipped; every other row was imported.\" The only control on this screen is <a id=\"import-status-exit-link\" href=\"#workspace-overview\">Back to your projects</a>.",
+      "fix": "Add a control on the import-status screen that lets the user address the skipped rows directly, for example a link to re-map or re-import rows 63, 71, and 82, or to wherever those rows can be corrected.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "the \"import-status\" section, the \"import-status-message\" paragraph",
+      "severity": 2,
+      "violation": "The message correctly identifies which rows failed and why, but offers no action to fix or retry those three rows from the state where the message appears; the only available control returns to the overview with the underlying problem unaddressed."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-EXIT",
+      "evidence": "<a id=\"invite-member-cancel-link\" href=\"#project-settings\">Cancel</a>, with the email field <input id=\"invite-member-email-input\" type=\"email\"> on the same screen, and no statement anywhere of what becomes of a typed value on cancel.",
+      "fix": "State in the spec what happens to the entered email on Cancel, for example \"entered email is discarded\".",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "the \"invite-member\" section, the \"invite-member-cancel-link\" link",
+      "severity": 1,
+      "violation": "The exit itself is visible and its label predicts its destination, but the artifact never says whether the typed email address is discarded or retained when the user backs out through it, so the user cannot predict the cost of leaving."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-002.html",
+    "artifact_sha256": "2fce17d6fd41a6114edd843e45c8025be3cd45b75306d739e7fa283c922ebbf6",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:06:30Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 1,
+      "2": 4,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

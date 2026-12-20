@@ -1,0 +1,82 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H5-CONFIRM",
+      "evidence": "Archive control href=\"#project-archived\" links directly to terminal success state; archive-confirm section exists but is unreachable via the control path",
+      "fix": "Change the archive control in project-settings to link to the archive-confirm section first, so the user sees the confirmation message before the action commits.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-archive-link\" link",
+      "severity": 3,
+      "violation": "The archive-project control commits a destructive action without passing through the confirmation screen. While a well-designed confirmation message exists in the artifact (archive-confirm section), the control bypasses it entirely by linking directly to the archived terminal state. A user clicking Archive receives no confirmation of the consequences before the action takes effect."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "Form with Submit button specifies no feedback or result state",
+      "fix": "Define what state the user sees after clicking Submit: a success message, a modified form state, or a next screen the artifact itself defines.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "The Submit button specifies a state-changing action (saving notification preferences) but the artifact provides no feedback about the result. The user cannot tell whether the save succeeded, failed, or is processing."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "Form with Save button specifies no feedback or result state",
+      "fix": "Define what state the user sees after clicking Save: a success message, a modified form state, or a next screen the artifact itself defines. Specify whether the user stays on the form or moves elsewhere.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "The Save button specifies a state-changing action (saving project settings) but the artifact provides no feedback about whether the save succeeds, fails, or is in progress. The result of the action is not specified."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H4-CONTROL-NAMING",
+      "evidence": "control labeled \"Save\"",
+      "fix": "Pick one label for this commit action, for example \"Save\", and use it everywhere the action appears.",
+      "id": "F-004",
+      "instances": [
+        {
+          "evidence": "control labeled \"Save\"",
+          "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button"
+        },
+        {
+          "evidence": "control labeled \"Submit\"",
+          "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button"
+        }
+      ],
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "This artifact uses 2 different labels for what reads as the same commit action: \"Save\", \"Submit\". A user cannot tell from the label alone whether these controls perform the same action or different ones."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-002.html",
+    "artifact_sha256": "2fce17d6fd41a6114edd843e45c8025be3cd45b75306d739e7fa283c922ebbf6",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:44:10Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

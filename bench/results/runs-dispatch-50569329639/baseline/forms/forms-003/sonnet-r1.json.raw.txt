@@ -1,0 +1,74 @@
+Location: row-password, password-input
+Evidence: `minlength="6"`
+Problem: A 6-character minimum is a weak password policy for an account that also stores payment/account numbers, inviting easily-brute-forced passwords.
+Fix: Raise minlength to at least 8–10 and pair it with a strength check, rather than relying on length alone.
+
+Location: row-phone, inside the phone number field's div
+Evidence: `<p>Thanks for signing up.</p>`
+Problem: A "thanks for signing up" confirmation is shown midway through the form, before the user has submitted it, which is misleading and premature.
+Fix: Remove this message from the form body and show it only after successful submission (e.g., on a confirmation page or via a post-submit state).
+
+Location: row-phone2, phone2-input
+Evidence: `autocomplete="tel"` (same token used on `phone-input`)
+Problem: Using the identical `autocomplete="tel"` value on both the primary and secondary phone fields gives browsers no way to distinguish which field is which, causing unreliable autofill.
+Fix: Differentiate the tokens, e.g. keep `tel` on the primary number and omit autocomplete (or use a non-standard distinguishing name) on the secondary field.
+
+Location: row-website, website-input
+Evidence: `<input id="website-input" name="website" type="url" required="">`
+Problem: Requiring every signing-up customer to supply a "Company website" is inappropriate for what appears to be a consumer outfitter signup, and will block individual customers who have no company site.
+Fix: Make this field optional, or remove it if it was copied in by mistake from a business-account form.
+
+Location: row-member, member-input
+Evidence: `placeholder="Must be 8 digits"` with no `pattern` or `maxlength` attribute
+Problem: The 8-digit requirement is only communicated via placeholder text (which disappears on focus and isn't announced reliably by all assistive tech) and isn't enforced by any validation attribute, so malformed values can be submitted.
+Fix: Add `pattern="\d{8}"` and `maxlength="8"`, and move the instruction into visible helper text rather than relying solely on the placeholder.
+
+Location: row-acctnum, acctnum-input
+Evidence: `<input id="acctnum-input" name="account_number" type="text" required="">`
+Problem: A sensitive account-number field has no `autocomplete` attribute specified, so browsers default to generic behavior that may incorrectly offer to autofill it with unrelated saved data.
+Fix: Add an appropriate `autocomplete="off"` (or a correct token if one exists for this field) to control autofill behavior explicitly.
+
+Location: row-shipspeed, shipspeed-select
+Evidence: `<select id="shipspeed-select" required="">` — no `name` attribute
+Problem: The select element is missing a `name` attribute, so the chosen shipping speed will not be included when the form is submitted.
+Fix: Add `name="shipping_speed"` (or similar) to the `<select>` element.
+
+Location: row-legalname, legalname-input
+Evidence: `<label id="legalname-label" for="legalname-input">Your name</label>` with `autocomplete="name"`, duplicating `row-name`'s "Full name" field
+Problem: This field duplicates the earlier "Full name" field and shares the same `autocomplete="name"` token, creating redundant data entry and ambiguous autofill targeting between the two fields.
+Fix: Remove the duplicate field, or rename/relabel it clearly (e.g. "Legal name, if different") and give it a distinct purpose and autocomplete token.
+
+Location: row-org, org-input
+Evidence: `style="font-size:16px"` applied only to this input
+Problem: This inline style (likely intended to prevent mobile Safari from zooming on focus) is applied inconsistently to only one input, so other text inputs will still trigger unwanted zoom on mobile while this one won't.
+Fix: Move the font-size rule into a shared stylesheet rule applied to all text inputs, rather than inlining it on a single field.
+
+Location: row-contacttime, contacttime-label
+Evidence: `style="display:block"` applied only to this label
+Problem: This inline display override is applied to only one label in the form, creating inconsistent layout behavior compared to every other label.
+Fix: Apply consistent layout styling to all labels via CSS rather than an inline style on a single element.
+
+Location: row-contacttime, contacttime-input
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: A free-text input is used for a time-based value with no format hint or constraint, which will produce inconsistent, hard-to-parse data.
+Fix: Use `type="time"` (or a constrained select of time ranges) instead of plain text.
+
+Location: viewdetails-btn
+Evidence: `style="padding:1px 2px;font-size:11px"`
+Problem: This button's tap target is far too small to meet accessibility touch-target guidelines, and it has no visible click handler or purpose in the document.
+Fix: Increase the button's size to a reasonable minimum (e.g. ~44x44px target) and either implement its behavior or remove it if unused.
+
+Location: `<form id="form">` opening tag
+Evidence: `<form id="form">` — no `action` or `method` attribute
+Problem: The form has no `action`/`method`, so without JavaScript present in the document, submitting it has no defined destination or effect.
+Fix: Add `action` and `method` attributes pointing to the account-creation endpoint, or confirm submission is handled entirely via JS not shown here.
+
+Location: reset-btn
+Evidence: `<button id="reset-btn" type="reset">Clear form</button>` placed immediately after `submit-btn`
+Problem: A destructive "clear form" control sits directly adjacent to the primary submit button with no confirmation step, risking accidental loss of all entered data from a misclick.
+Fix: Add a confirmation prompt before clearing, or move/de-emphasize the reset button so it's not easily mistaken for the submit action.
+
+Location: `<head>` section
+Evidence: No `<meta name="viewport">` tag present
+Problem: Without a viewport meta tag, the form will not render at a usable scale on mobile devices.
+Fix: Add `<meta name="viewport" content="width=device-width, initial-scale=1">` to the `<head>`.

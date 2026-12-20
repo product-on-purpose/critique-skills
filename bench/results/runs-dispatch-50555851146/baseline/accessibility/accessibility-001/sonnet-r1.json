@@ -1,0 +1,226 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`lang=\"translanguage\"`",
+      "fix": "Set `lang` to the real content language, e.g. `lang=\"en\"`.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<html lang=\"translanguage\" id=\"html\">`",
+      "severity": 3,
+      "violation": "\"translanguage\" is not a valid BCP 47 language subtag, so assistive tech and browsers cannot determine the page's actual language."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<title id=\"head-title\"></title>`",
+      "fix": "Add descriptive text, e.g. `<title>Rider Service Updates</title>`.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<title id=\"head-title\"></title>` in `<head>`",
+      "severity": 3,
+      "violation": "The title element is empty, so the browser tab, bookmarks, and screen readers have no page name to announce."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<img src=\"/img/platform-update.jpg\" id=\"s1-img1\">`",
+      "fix": "Add an `alt` attribute describing the image content, or `alt=\"\"` if it is purely decorative.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`s1-img1` image in section s1",
+      "severity": 3,
+      "violation": "The image has no `alt` attribute at all, which fails accessibility requirements and leaves screen reader users with no description (or a fallback of the raw filename in some tools)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Both paragraphs end with the identical sentence \"Station staff can also help with the same request in person.\"",
+      "fix": "Write a distinct, accurate closing sentence for each paragraph or remove the sentence where it doesn't apply.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "s1-p1 and s1-p2",
+      "severity": 3,
+      "violation": "The same boilerplate closing sentence is reused for two unrelated requests (fare adjustment vs. checking arrivals), making it unclear whether station staff can actually help with both or if this is a copy-paste error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<h4 id=\"s2-h\">Accessibility improvements</h4>` following an `<h2>` in s1 with no `<h3>` used anywhere",
+      "fix": "Change `s2-h` to `<h3>` (or restructure headings so levels increase by one).",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "s2-h heading in section s2",
+      "severity": 3,
+      "violation": "The heading hierarchy skips from h2 directly to h4, breaking the document outline that screen reader users rely on for navigation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Updates post to the schedule page within one business day.\" appears verbatim in both s2-p1 (about reporting a service issue) and s3-p2 (about reviewing the schedule)",
+      "fix": "Replace the reused sentence in s2-p1 with a statement specific to how/when issue reports are addressed.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "s2-p1 (compare with s3-p2)",
+      "severity": 3,
+      "violation": "The same timing claim is copy-pasted onto two different actions, one of which (reporting an issue) has no clear relationship to \"the schedule page.\""
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<table id=\"s2-table1\"><tr><th scope=\"col\">Zone</th>...`",
+      "fix": "Add a `<caption>` (e.g. \"Zone status\") and wrap the header row in `<thead>` and data rows in `<tbody>`.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`s2-table1`",
+      "severity": 3,
+      "violation": "The table has no `<caption>` explaining its purpose and no `<thead>`/`<tbody>` structure, reducing clarity for screen reader users navigating by table semantics."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Passengers can report a service issue at any station kiosk.\" vs. s2-p1's \"Passengers can report a service issue by calling rider services.\"",
+      "fix": "Combine or cross-reference the two channels explicitly (e.g. \"by calling rider services or at any station kiosk\") instead of stating them as separate, unrelated facts.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "s3-p1",
+      "severity": 3,
+      "violation": "Two sections give conflicting instructions for the same action (reporting a service issue) without clarifying that both channels are valid, which reads as inconsistent content."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Local residents can check real time arrivals through the online portal. A confirmation message follows once the request is processed.\"",
+      "fix": "Reconcile the channel description with s1-p2, and remove or correct the confirmation-message sentence so it matches an actual request/processing flow.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`s3-statuscard`",
+      "severity": 3,
+      "violation": "This conflicts with s1-p2's claim that arrivals are checked \"at any station kiosk,\" and the \"confirmation message... once the request is processed\" sentence makes no sense for a read-only arrivals lookup."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"status-card\" role=\"status\" ...>`",
+      "fix": "Remove `role=\"status\"` (or apply it only to content that is dynamically updated, e.g. via JS).",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "`s3-statuscard` div",
+      "severity": 3,
+      "violation": "`role=\"status\"` is meant for live regions announcing dynamic status changes, but this div contains static descriptive text that never changes, which is a misuse of the ARIA role."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" ...>`",
+      "fix": "Replace the div with a native `<button>` element styled as the icon-delete control.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "`s3-customcontrol`",
+      "severity": 3,
+      "violation": "A generic `<div>` is used to simulate a button instead of a native `<button>` element, which typically requires manual keydown handling (Enter/Space) to behave correctly for keyboard and assistive-tech users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"step\" id=\"s3-step1\">Choose a plan</div>` ... `s3-step3`",
+      "fix": "Remove this unrelated payment-wizard block from the page, or if intentional, mark it up as an ordered list with `aria-current=\"step\"` on the active step.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "`s3-wizard` step indicator",
+      "severity": 3,
+      "violation": "The wizard steps are unrelated to the \"Station updates\" rider-service content, use generic `<div>`s instead of a list, and give no indication of which step is current (no `aria-current`)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`click here</a>`",
+      "fix": "Replace with descriptive text, e.g. \"View the full list of upcoming fare adjustments.\"",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "s3-linkpara",
+      "severity": 3,
+      "violation": "\"click here\" is non-descriptive link text that gives screen reader users (navigating by link list) and SEO crawlers no indication of the link's destination."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Label text \"Phone number (required)\" but `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">` has no `required` or `aria-required` attribute",
+      "fix": "Add `required` (and/or `aria-required=\"true\"`) to the `#phone` input.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "`s3-form-phone-label` / `phone` input",
+      "severity": 3,
+      "violation": "The label visually/verbally states the field is required, but the input itself carries no required semantics, so assistive tech and form validation won't enforce or announce it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">`",
+      "fix": "Remove `aria-invalid=\"true\"` from the initial markup and set it dynamically only after validation fails.",
+      "id": "F-015",
+      "lane": "judged",
+      "location": "`promo` input",
+      "severity": 3,
+      "violation": "The field is marked invalid by default before any user interaction, which will cause screen readers to announce an error on page load for a field the user hasn't touched yet."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">Enter a 6 character code...</span>` with no corresponding attribute on `#promo`",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to the `#promo` input.",
+      "id": "F-016",
+      "lane": "judged",
+      "location": "`s3-form-promo-error` / `promo` input",
+      "severity": 3,
+      "violation": "The error message is not programmatically associated with the promo input (no `aria-describedby`), so screen reader users focused on the field won't hear the error text."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div id=\"main-content\">`",
+      "fix": "Replace `<div id=\"main-content\">` with `<main id=\"main-content\">` (and close with `</main>`).",
+      "id": "F-017",
+      "lane": "judged",
+      "location": "`<div id=\"main-content\">`",
+      "severity": 3,
+      "violation": "The primary content region uses a generic `<div>` instead of the `<main>` landmark element, making it harder for assistive technology users to skip directly to main content."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Only two links (`/plan`, `/accessibility`) directly after `<body>`, no skip link before `<nav>`",
+      "fix": "Add a visually-hidden skip link (e.g. `<a href=\"#main-content\" class=\"skip-link\">Skip to main content</a>`) as the first focusable element in `<body>`.",
+      "id": "F-018",
+      "lane": "judged",
+      "location": "`<nav id=\"nav\">`",
+      "severity": 3,
+      "violation": "There is no \"skip to main content\" link, forcing keyboard users to tab through navigation on every page load before reaching the content."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-001.html",
+    "artifact_sha256": "b77434495ba317f02a2893c44d8492c53a53179dc8963e2b24e68c0f2ada10b5",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T23:56:40Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 18,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

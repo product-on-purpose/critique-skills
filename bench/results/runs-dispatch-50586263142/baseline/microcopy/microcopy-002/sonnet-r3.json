@@ -1,0 +1,138 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Placement: directly below the postal code field\"",
+      "fix": "Either lower the limit to a realistic postal-code length or clarify that this message belongs to a different, longer field (e.g., address line) rather than postal code.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Checkout form, shipping address - first message block (\"This field takes a maximum of 30 characters...\")",
+      "severity": 3,
+      "violation": "A 30-character maximum is implausible for a postal/ZIP code field, which is normally well under 10 characters, so the stated limit doesn't match the field it's attached to."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Placement: directly below the shipping address block\" vs. \"Signal: bold text set above the address block at a larger size than its labels, icon\"",
+      "fix": "Align Placement and Signal on one consistent position relative to the address block.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Checkout form, shipping address - second message block (\"Please correct the highlighted field. Error code: 502.\")",
+      "severity": 3,
+      "violation": "Placement says the message appears below the address block while Signal says it appears above the block, so the two fields contradict each other about where the message actually sits."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Please correct the highlighted field. Error code: 502.\" paired with \"Predictable mistake: yes\"",
+      "fix": "Rewrite the message to describe a system error (e.g., \"Something went wrong, please try again\") and change \"Predictable mistake\" to \"no\".",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Checkout form, shipping address - second message block",
+      "severity": 3,
+      "violation": "502 is a server/gateway failure, not a user-caused input error, so telling the user to \"correct the highlighted field\" is misleading and labeling it a \"predictable mistake\" mischaracterizes a backend outage as user error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: described, names the one available alternative but requires the reader to enter it by hand\" vs. message text \"Reduce the file size and upload it again.\"",
+      "fix": "Either add a named alternative to the message text or correct the Suggested fix value to match the actual (generic) message content.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "File upload, receipts - first message block (10 MB limit)",
+      "severity": 3,
+      "violation": "The metadata claims the message names a specific alternative the user must enter, but the message text contains no concrete alternative (e.g., a compression method or target size) - just a generic instruction."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Placement: at the top of a long form, requiring the reader to scroll up to see it, though the field itself stays visible on the page\" combined with \"Fires: after-field-complete\"",
+      "fix": "Reposition the message directly beside or below the password field instead of at the top of the form.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Password reset, new password - first message block (password length requirement)",
+      "severity": 3,
+      "violation": "An error intended to fire immediately after the user finishes the field is displayed far away at the top of a long form, forcing a scroll away from the field just completed, defeating the purpose of prompt, proximate feedback."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Container: toast\" vs. \"Placement: in a dialog centered on the password reset step, over the new password field it blocks\" and \"Signal: bold heading text at the top of the dialog, icon\"",
+      "fix": "Change Container to \"dialog\" (or \"modal\") to match the described placement and signal.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Password reset, new password - second message block (expired link)",
+      "severity": 3,
+      "violation": "The container type is labeled \"toast\" but the placement and signal both describe a centered, blocking modal dialog - these are different, mutually exclusive UI patterns."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: on-focus\"",
+      "fix": "Change the trigger to on-load so expiration is reported immediately rather than waiting for the user to focus the field.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Password reset, new password - second message block",
+      "severity": 3,
+      "violation": "Link expiration is a fact already known at page load (based on the link's timestamp), not something dependent on the user's interaction, so waiting for a focus event to report it needlessly delays information the system already has."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The last changes were not saved and cannot be recovered.\" paired with \"Input on resubmission: preserved\"",
+      "fix": "Reconcile the two: if input is truly preserved, drop \"cannot be recovered\" from the message; if it's truly unrecoverable, mark Input on resubmission as \"not-applicable\" or \"lost\".",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Account settings, username",
+      "severity": 3,
+      "violation": "The message states the lost changes \"cannot be recovered,\" while the metadata says input is \"preserved\" on resubmission - these directly contradict each other about whether the data still exists."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Predictable mistake: yes\" on a message describing unsaved, unrecoverable changes",
+      "fix": "Change \"Predictable mistake\" to \"no\" for this entry.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Account settings, username",
+      "severity": 3,
+      "violation": "Unlike the other entries marked \"yes\" (character limits, file size/format, password length) which describe foreseeable user input errors, an unrecoverable save failure is a system/data-loss event the user neither caused nor could anticipate."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: none\" alongside message text \"Contact support for assistance.\"",
+      "fix": "Change \"Suggested fix\" to \"described\" (or provide a selectable \"Contact support\" action) to match the message's instruction.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "Account settings, username",
+      "severity": 3,
+      "violation": "The message itself directs the user to a specific action (contact support), so labeling the suggested fix as \"none\" is inconsistent with the message's own content."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-002.md",
+    "artifact_sha256": "7cb1b1d826480c691801e8371cfc3581fb30860d7865c406f1b3cae8e8d69b26",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:19:40Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 10,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

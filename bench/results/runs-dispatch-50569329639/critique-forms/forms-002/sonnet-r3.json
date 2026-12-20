@@ -1,0 +1,149 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "FORMS-DATE-SELECTS",
+      "evidence": "<select id=\"dob-day-select\" autocomplete=\"bday-day\" required=\"\"> <select id=\"dob-month-select\" autocomplete=\"bday-month\" required=\"\"> <select id=\"dob-year-select\" autocomplete=\"bday-year\" required=\"\">",
+      "fix": "Use three short text fields for day, month and year, with the numeric input mode.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "#dob-day-select, <select> field, label 'Day', line 79",
+      "severity": 3,
+      "violation": "A date the person knows by heart is picked from three drop-downs, the year from 60 options."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"acctnum-input\" name=\"account_number\" type=\"text\" inputmode=\"numeric\" required> labelled only \"Account number\", with no hint text, on a form whose task is to create the very account that number would belong to.",
+      "fix": "Remove the field, or, if it identifies a pre-existing customer record, label it as such, explain where to find it, and make it optional so a brand-new customer is not blocked.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#acctnum-input, <input> field, label \"Account number\", line 45",
+      "severity": 3,
+      "violation": "The task cannot use this answer: a person creating an account for the first time has no account number yet, since the account does not exist until this form is submitted, and nothing on the page says this number instead identifies a pre-existing membership or billing record."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"org-input\" name=\"organization\" type=\"text\" required style=\"font-size:13px\"> labelled \"Organization name\", required alongside #website-input (\"Company website\").",
+      "fix": "Remove the company-website and organization-name fields from this sign-up, or make them optional and reached only through an explicit 'business account' path.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#org-input, <input> field, label \"Organization name\", line 69",
+      "severity": 3,
+      "violation": "The form's task, named by its heading 'Create your account' and its submit label 'Create account', is a personal sign-up to shop with Meridian Outfitters; nothing on the page frames this as a business or wholesale account, so creating that account has no stated use for a company's website or its organization name, yet both fields are required."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"website-input\" name=\"website\" required type=\"text\"> labelled \"Company website\", and <input id=\"org-input\" name=\"organization\" type=\"text\" required style=\"font-size:13px\"> labelled \"Organization name\".",
+      "fix": "Remove the company-website and organization-name fields from this sign-up, or make them optional and reached only through an explicit 'business account' path.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#website-input, <input> field, label \"Company website\", line 37",
+      "severity": 3,
+      "violation": "The form's task, named by its heading 'Create your account' and its submit label 'Create account', is a personal sign-up to shop with Meridian Outfitters; nothing on the page frames this as a business or wholesale account, so creating that account has no stated use for a company's website or its organization name, yet both fields are required."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-WIDTH",
+      "evidence": "<input id=\"postal-input\" name=\"postal_code\" type=\"text\" autocomplete=\"postal-code\" required=\"\" size=\"3\"> (size=3)",
+      "fix": "Size the field to show at least 5 characters.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "#postal-input, <input> field, label 'Postal code', line 49",
+      "severity": 3,
+      "violation": "This postal code field shows 3 characters, too few to show a typical value whole while it is typed and checked."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FORMAT-TOLERANCE",
+      "evidence": "pattern=[0-9]+",
+      "fix": "Loosen the pattern to accept every valid way of writing the value, and normalise it after submission.",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "#phone2-input, <input> field, label 'Secondary phone (optional)', line 33",
+      "severity": 3,
+      "violation": "The pattern on this phone field rejects valid values such as +44 20 7946 0958; 020 7946 0958."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button> sits between row-contacttime and the row-dob fieldset, which is followed by the unstyled <button id=\"submit-btn\" type=\"submit\">Create account</button>.",
+      "fix": "Move 'View details' out of the field column entirely (e.g. beside the field it explains, or into a disclosure next to the relevant row) or to the end beside Create account styled as a clearly secondary action, and give the primary submit button its own visible styling so it reads as the form's main action.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> control, text \"View details\", line 75",
+      "severity": 2,
+      "violation": "An action that is neither the form's primary submit nor a label-matched secondary action (Cancel, Back) is placed above fields that still follow it (the date-of-birth fieldset) and above the real primary submit, and it is given deliberate padding and a 16px font while the actual primary submit carries no styling at all, so the unstyled 'Create account' button reads as less prominent than the button that precedes it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required>, a required free-text field with no stated purpose, on the account-creation form.",
+      "fix": "Remove this field from sign-up, or move it to the point where someone requests contact, and make it optional there.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "#contacttime-input, <input> field, label \"Preferred contact time\", line 73",
+      "severity": 2,
+      "violation": "A preferred-contact-time answer serves a later step, an actual support or sales contact, not the task of creating an account now, and could be asked when that contact is arranged instead."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-INPUT-FONT-SIZE",
+      "evidence": "font-size: 13px declared by its inline style",
+      "fix": "Set the field's font size to at least 16 pixels.",
+      "id": "F-009",
+      "lane": "scripted",
+      "location": "#org-input, <input> field, label 'Organization name', line 69",
+      "severity": 2,
+      "violation": "The text in this field is 13 pixels, below the 16 pixels at which a phone stops zooming the page on focus."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-INPUT-TYPE",
+      "evidence": "<input id=\"website-input\" name=\"website\" required=\"\" type=\"text\">",
+      "fix": "Set type=url on the field.",
+      "id": "F-010",
+      "lane": "scripted",
+      "location": "#website-input, <input> field, label 'Company website', line 37",
+      "severity": 2,
+      "violation": "This web address field is type text, so a phone does not show the keyboard built for it."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-SPLIT-ENTITY",
+      "evidence": "<input id=\"given-input\" name=\"given_name\" type=\"text\" autocomplete=\"given-name\" autocorrect=\"off\" spellcheck=\"false\" required=\"\"> <input id=\"family-input\" name=\"family_name\" type=\"text\" autocomplete=\"family-name\" autocorrect=\"off\" spellcheck=\"false\" required=\"\">",
+      "fix": "Collect the name in one field.",
+      "id": "F-011",
+      "lane": "scripted",
+      "location": "#given-input, <input> field, label 'First name', line 63",
+      "severity": 2,
+      "violation": "One name is split across 2 fields, so the person moves between boxes for a single value."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-002.html",
+    "artifact_sha256": "c402bf683a5a9a9e9d9f498b6042debdaa0f274e09a1ca357c8408f8ce81bcb0",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T03:10:26Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 7,
+      "3": 6,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 2
+  }
+}

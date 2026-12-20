@@ -1,0 +1,79 @@
+Location: section s1, paragraph s1-p1 and s1-p2
+Evidence: "Station staff can also help with the same request in person." appears verbatim after both "review the updated schedule" and "report a service issue"
+Problem: The sentence "the same request" is reused unchanged across two different actions (reviewing a schedule vs. reporting an issue), so the referent of "the same request" is ambiguous/generic boilerplate rather than tailored guidance.
+Fix: Write a distinct sentence for each paragraph that names the specific action staff can help with (e.g., "Station staff can also help you review the schedule in person.").
+
+Location: section s1, image s1-img1
+Evidence: alt="Crews repainting the accessible parking spaces near the station entrance." under heading "Station updates" discussing schedule kiosks
+Problem: The image's alt text describes parking-lot repainting work, which is unrelated to the surrounding text about checking schedules at kiosks, suggesting a mismatched or misplaced image.
+Fix: Replace the image with one relevant to station schedule updates, or move this image to a section that actually discusses accessible parking repainting.
+
+Location: section s2, paragraph s2-p1
+Evidence: "Passengers can check real time arrivals through the online portal. Station staff can also help with the same request in person."
+Problem: This duplicates the same generic closing sentence used in s1-p1/s1-p2, and the "check real time arrivals" content is repeated again later almost verbatim in s3-p2 and s3-statuscard, indicating redundant, unconsolidated content.
+Fix: Consolidate real-time-arrival information into one place and remove the duplicated boilerplate sentence.
+
+Location: section s3, banner s3-banner
+Evidence: "Route adjustments take effect on the posted effective date."
+Problem: This statement is tautological ("the effective date" is "effective" by definition) and conveys no actual information to the rider.
+Fix: State the real effective date or policy (e.g., "Route adjustments take effect 14 days after they are posted.").
+
+Location: section s3, status card s3-statuscard
+Evidence: `<div class="status-card" role="status" id="s3-statuscard">` wrapping static text
+Problem: role="status" is an ARIA live-region role meant for dynamically updating content; applying it to static markup is a misuse of ARIA that will not behave as intended and may confuse assistive technology.
+Fix: Remove role="status" unless this content is actually updated dynamically via script, in which case keep it only on the dynamically-updated element.
+
+Location: section s3, custom control s3-customcontrol
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item" id="s3-customcontrol">`
+Problem: A `<div>` with role="button" is used instead of a native `<button>` element, and no item/list exists anywhere on the page for "Delete item" to logically refer to, making the control both non-semantic and contextually orphaned.
+Fix: Replace with a native `<button>` element, and give it an aria-label/context tied to an actual item on the page (or remove it if it has no real target).
+
+Location: section s3, wizard s3-wizard
+Evidence: `<div class="step">Choose a plan</div>`, "Enter payment details", "Confirm your order"
+Problem: This checkout-style wizard (plan selection/payment/order confirmation) is unrelated to the "Fare adjustments" heading and the rest of the transit-update content, and the steps use plain `<div>`s with no list semantics or current-step indicator (e.g. `aria-current="step"`).
+Fix: Remove this out-of-place wizard or, if needed, mark it up as an ordered list with `aria-current="step"` on the active step and align its content with fare-adjustment information.
+
+Location: section s3, paragraph s3-linkpara
+Evidence: `<a href="/fares/history" id="s3-link1">read the accessibility improvements list</a>` inside "For the full list of upcoming adjustments, ..."
+Problem: The link text "read the accessibility improvements list" does not match its destination (/fares/history) or surrounding context (fare adjustments), which is confusing for all users and especially for screen-reader users navigating by link text.
+Fix: Change the link text to something like "view the fare adjustment history" to match the href and surrounding sentence.
+
+Location: section s3, form s3-form
+Evidence: `<form id="s3-form">` contains Route/Email/Phone/Promo fields with no heading, legend, or introductory text
+Problem: The form has no accessible name or description explaining its purpose, so users (especially screen reader users) have no way to know what submitting it will do.
+Fix: Add a heading or `<legend>` describing the form's purpose (e.g., "Sign up for route alerts").
+
+Location: section s3, form field s3-form-phone-label / phone input
+Evidence: Label text "Phone number (required)" on `<input id="phone" type="tel" autocomplete="tel">` with no `required` or `aria-required` attribute
+Problem: The label visually/textually states the field is required, but this is not programmatically exposed, so assistive technology users won't be informed the field is mandatory and native browser validation won't enforce it.
+Fix: Add the `required` attribute (and/or `aria-required="true"`) to the phone input.
+
+Location: section s3, promo input s3-form-promo-label / #promo
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: aria-invalid is hardcoded to "true" in the static markup, so the field is announced as invalid/erroneous to assistive technology on initial page load, before the user has entered anything.
+Fix: Remove the static aria-invalid="true" (or set it to "false") and only set it to "true" dynamically after a real validation failure.
+
+Location: section s3, promo error text s3-form-promo-error
+Evidence: `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Enter a 6 character code...</span>` with no reference from the `#promo` input
+Problem: The error message is not associated with the promo input via `aria-describedby`, so screen reader users focused on the input will not hear the validation requirement.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the `#promo` input.
+
+Location: document head, title s1-title (id head-title)
+Evidence: `<title id="head-title">Cascadia Regional Transit: Route Updates</title>` vs. `<h1 id="main-h1">Rider service updates</h1>`
+Problem: The page title says "Route Updates" but the page's actual h1 and content cover station updates, schedule changes, and fare adjustments broadly, not specifically route updates, creating a mismatch for users scanning browser tabs/bookmarks or search results.
+Fix: Change the title to match the page's actual scope, e.g. "Cascadia Regional Transit: Rider Service Updates."
+
+Location: section s2, table s2-table1
+Evidence: `<table id="s2-table1">` with header row but no `<caption>` or accessible name
+Problem: The table has no caption or accessible name, so screen reader users are not told what the table represents before hearing its data.
+Fix: Add a `<caption>` such as "Zone status" to the table.
+
+Location: section s3, paragraph s3-p1
+Evidence: "Riders can report a service issue by calling rider services." under heading "Fare adjustments"
+Problem: This duplicates the service-issue-reporting content already given in s1-p2 and is thematically unrelated to "Fare adjustments," indicating misplaced/duplicated content.
+Fix: Remove this duplicate sentence from the Fare adjustments section or replace it with fare-specific content.
+
+Location: section s3, paragraph s3-p2
+Evidence: "Local residents can check real time arrivals through the online portal. A confirmation message follows once the request is processed."
+Problem: Checking real-time arrivals is not a submitted "request" that gets "processed" with a confirmation message, so the second sentence is a logical mismatch carried over from unrelated boilerplate (e.g., a form-submission confirmation pattern).
+Fix: Remove or rewrite the second sentence so it accurately describes what happens after checking arrivals (nothing needs "processing").

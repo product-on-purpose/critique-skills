@@ -1,0 +1,24 @@
+Location: ## retry_policy
+Evidence: "accepts one of none, linear, or exponential, and the default value is exponential"
+Problem: No rationale is given for why exponential (the most aggressive/costly retry behavior) is the default rather than a safer default like linear or none; this is a surprising choice left unexplained.
+Fix: Add a sentence explaining why exponential is the default, or reconsider the default if it wasn't a deliberate choice.
+
+Location: ## signing_secret
+Evidence: "The signing_secret field accepts a string used to verify the payload signature on receipt."
+Problem: The document doesn't describe the signature scheme (e.g., HMAC-SHA256), which header carries the signature, or how to verify it, leaving the field underspecified for implementers.
+Fix: Document the signature algorithm, the header name the signature is sent in, and a brief verification example.
+
+Location: ## endpoint_url
+Evidence: "The endpoint_url field accepts an HTTPS URL that receives the webhook payload for each triggered alert."
+Problem: No information is given about timeout, expected response codes, or payload format/schema, which are essential for an implementer to actually receive and acknowledge webhooks correctly.
+Fix: Add details on expected response status codes for success/failure, timeout duration, and a link or reference to the payload schema.
+
+Location: ## retry_policy
+Evidence: "The retry_policy field accepts one of none, linear, or exponential"
+Problem: The linear and exponential options are not defined (no mention of retry intervals, max attempts, or backoff caps), so a reader cannot predict actual retry behavior.
+Fix: Specify the retry schedule/parameters for each policy (e.g., number of attempts, interval or backoff formula, max duration).
+
+Location: Document title/top
+Evidence: "# Webhook delivery reference"
+Problem: The document covers only three configuration fields with no mention of other webhook delivery concerns typical of such a reference (e.g., event types, payload structure, authentication beyond signing, failure/dead-letter behavior), yet is titled as a general "delivery reference," which overstates its scope.
+Fix: Either expand the document to cover the full delivery lifecycle or narrow the title to reflect that it only documents configuration fields (e.g., "Webhook configuration fields").

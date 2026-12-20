@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This promo code ended on 30 June\"",
+      "fix": "Specify the year: \"This promo code ended on 30 June 2026\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Billing, promo code section, first message",
+      "severity": 3,
+      "violation": "The year is not specified. As of today (December 2026), \"30 June\" is ambiguous - it could refer to June 2026, which is in the past, but the user won't know without the year."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "First message \"Fires: on-blur\"; second message \"Fires: on-submit\"",
+      "fix": "Standardize validation timing, or explain why the expiry check specifically requires on-submit (e.g., if it requires server verification that cannot happen on blur).",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Two-factor setup, verification code section",
+      "severity": 3,
+      "violation": "The same field's validation errors are detected at different times - 5-digit errors on blur, expiry errors on submit. This inconsistency means users get feedback at unpredictable moments depending on which error they encounter."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Input on resubmission: preserved\" for a code that \"expired 10 minutes after it was sent\"",
+      "fix": "Clear the input field or mark the content as invalid when the code expires, so the user can enter the new code without confusion.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Two-factor setup, verification code section, second message",
+      "severity": 3,
+      "violation": "Preserving an expired code in the input field is misleading, since the code is no longer valid. The user will not be able to resubmit the same code."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-004.md",
+    "artifact_sha256": "c8f58456a4deb36595b0ac00fe364b68e80445e939d7293d2db8d8f1a42ac91b",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:32:41Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This request timed out before it could finish.\" grouped under \"Search results, no matches\"",
+      "fix": "Split the timeout message into its own heading (e.g. \"Search results, request failed\") or rename the section heading to cover both outcomes.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Heading \"## Search results, no matches\", first entry (timeout message)",
+      "severity": 3,
+      "violation": "A timed-out request never determined whether matches exist, so it isn't a \"no matches\" case; grouping it under this heading mislabels the scenario."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: on-submit\"",
+      "fix": "Change the trigger to something like \"on-timeout\" to distinguish it from the synchronous \"on-submit\" result in the next entry.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "\"Search results, no matches\" → first entry → Fires",
+      "severity": 3,
+      "violation": "A timeout by definition occurs after a delay once the request fails to complete, not at the moment of submission, so labeling it \"on-submit\" misrepresents the trigger."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: none\"",
+      "fix": "Specify a retry action (e.g. a \"Try again\" button) as the suggested fix.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "\"Search results, no matches\" → first entry → Suggested fix",
+      "severity": 3,
+      "violation": "A timeout is a recoverable failure, yet no retry affordance is proposed, unlike the sibling \"no matches\" entry which gets an actionable fix (clear filters button) for a less severe state."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Input on resubmission: not-applicable\"",
+      "fix": "Specify whether the search input is preserved when the user retries after a timeout.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "\"Search results, no matches\" → first entry → Input on resubmission",
+      "severity": 3,
+      "violation": "Retrying the same search is the natural recovery path after a timeout, so whether the query input persists on retry is directly applicable, not \"not-applicable.\""
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"styled identically to informational banners elsewhere on the page, with no visual cue that this one demands action, text-label\"",
+      "fix": "Rewrite the Signal field to state only the visual treatment (e.g. \"styled identically to informational banners elsewhere on the page\") and move the evaluative note elsewhere or omit it.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "\"Search results, no matches\" → second entry → Signal",
+      "severity": 3,
+      "violation": "Unlike the Signal field in the other two entries, which purely describes the visual treatment, this one embeds an evaluative critique (\"with no visual cue that this one demands action\"), breaking the field's descriptive format."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: selectable, offers a clear filters button beside the message\" alongside \"Input on resubmission: not-applicable\"",
+      "fix": "Update \"Input on resubmission\" to describe what happens to the filter inputs when \"clear filters\" is selected (e.g. \"filters reset to default\").",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "\"Search results, no matches\" → second entry → Input on resubmission",
+      "severity": 3,
+      "violation": "The suggested fix introduces a \"clear filters\" action that changes the filter input and presumably resubmits the search, so the resubmission input state is directly relevant, contradicting the \"not-applicable\" value."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Placement: \"directly under the sync status row\"; Signal: \"bold text at the top of the notification list, icon\"",
+      "fix": "Reconcile the two fields so Placement and Signal describe the same location.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "\"Notification center, sync status\" entry → Signal vs Placement",
+      "severity": 3,
+      "violation": "The two fields give conflicting locations for the same message - one places it under the sync status row, the other at the top of the notification list - which are not necessarily the same position."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: mid-keystroke\"",
+      "fix": "Replace with the correct trigger, e.g. \"on-load\" or \"on-sync-paused.\"",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "\"Notification center, sync status\" entry → Fires",
+      "severity": 3,
+      "violation": "There is no text entry in this scenario (a sync-pause notification), so a \"mid-keystroke\" trigger doesn't apply and appears to be copied from a search/input-field scenario."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Message: \"Select resume to sync now.\"; Suggested fix: \"offers a resume now action inside the notification\"",
+      "fix": "Use one consistent action label in both the message text and the suggested fix description.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "\"Notification center, sync status\" entry → Message vs Suggested fix",
+      "severity": 3,
+      "violation": "The message names the action \"resume\" while the suggested fix calls it \"resume now,\" an inconsistent label for what should be the same control."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-003.md",
+    "artifact_sha256": "1a1779ec8aabd68cba58f4237a591ab220db9908b59af94e6cd5120dd3c72465",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:36:22Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 9,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

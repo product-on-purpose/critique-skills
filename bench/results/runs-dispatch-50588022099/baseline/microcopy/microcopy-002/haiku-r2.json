@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Placement: at the top of a long form, requiring the reader to scroll up to see it, though the field itself stays visible on the page\"",
+      "fix": "Move the message placement to directly below the new password field so both the field and its error message are visible together.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Password reset, new password section, first message placement",
+      "severity": 3,
+      "violation": "The error message is not visible to the user at the same time as the field that triggered the error. When the user is focused on the password field, they must scroll up to see why their input was rejected."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Error code: 502\" in a message stating \"Please correct the highlighted field\"",
+      "fix": "Use an appropriate error code for input validation (such as 400), or change the message to indicate a server error rather than asking the user to correct their input.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Checkout form, shipping address section, second message",
+      "severity": 3,
+      "violation": "Error code 502 indicates a server/gateway error, not a client-side input validation error. Telling the user to correct their field for a 502 error is misleading about the nature of the problem."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The last changes were not saved and cannot be recovered. Contact support for assistance.\"",
+      "fix": "Either clarify that support may be able to recover the changes from backups, or if truly unrecoverable, remove the suggestion to contact support and explain what the user should do instead.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Account settings, username section",
+      "severity": 3,
+      "violation": "The message contradicts itself by stating the changes \"cannot be recovered\" while simultaneously suggesting the user contact support for assistance, implying support might recover them."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-002.md",
+    "artifact_sha256": "7cb1b1d826480c691801e8371cfc3581fb30860d7865c406f1b3cae8e8d69b26",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:09:06Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

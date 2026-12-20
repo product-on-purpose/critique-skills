@@ -1,0 +1,127 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button> placed at line 75 between the contact time input (line 74) and the date of birth fieldset (line 76), not at the end of all fields where the submit button is at line 191",
+      "fix": "Move the secondary action button to the end of the form, after all fields and before or beside the primary submit button.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> secondary action, label 'View details', line 75",
+      "severity": 3,
+      "violation": "The secondary action button is placed in the middle of the form fields, interrupting the natural flow from fields to actions, so the person may not realize more fields follow the button."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-DATE-SELECTS",
+      "evidence": "<select id=\"dob-day-select\" autocomplete=\"bday-day\" required=\"\"> <select id=\"dob-month-select\" autocomplete=\"bday-month\" required=\"\"> <select id=\"dob-year-select\" autocomplete=\"bday-year\" required=\"\">",
+      "fix": "Use three short text fields for day, month and year, with the numeric input mode.",
+      "id": "F-002",
+      "lane": "scripted",
+      "location": "#dob-day-select, <select> field, label 'Day', line 79",
+      "severity": 3,
+      "violation": "A date the person knows by heart is picked from three drop-downs, the year from 60 options."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "Full name field (line 12) is redundant with separate first name (line 63) and last name (line 65) fields later in the form. Date of birth (lines 76-189), organization name (line 69), preferred contact time (line 73), and company website (line 37) fields do not support the stated task of account creation.",
+      "fix": "Remove redundant fields that duplicate information already collected. Remove personal data like date of birth that is not needed to create an account. Move optional preferences like contact time to a later step, and clarify whether company website, membership number, and organization name are needed for account creation.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#name-input, <input> field, label 'Full name', line 12",
+      "severity": 3,
+      "violation": "The form asks for full name at the start, then asks for the same person's first name and last name later, forcing redundant entry. It also requires date of birth, organization name, company website, and other unnecessary fields before creating an account that does not use them."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-WIDTH",
+      "evidence": "<input id=\"postal-input\" name=\"postal_code\" type=\"text\" autocomplete=\"postal-code\" required=\"\" size=\"3\"> (size=3)",
+      "fix": "Size the field to show at least 5 characters.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "#postal-input, <input> field, label 'Postal code', line 49",
+      "severity": 3,
+      "violation": "This postal code field shows 3 characters, too few to show a typical value whole while it is typed and checked."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FORMAT-TOLERANCE",
+      "evidence": "pattern=[0-9]+",
+      "fix": "Loosen the pattern to accept every valid way of writing the value, and normalise it after submission.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "#phone2-input, <input> field, label 'Secondary phone (optional)', line 33",
+      "severity": 3,
+      "violation": "The pattern on this phone field rejects valid values such as +44 20 7946 0958; 020 7946 0958."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-INPUT-FONT-SIZE",
+      "evidence": "font-size: 13px declared by its inline style",
+      "fix": "Set the field's font size to at least 16 pixels.",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "#org-input, <input> field, label 'Organization name', line 69",
+      "severity": 2,
+      "violation": "The text in this field is 13 pixels, below the 16 pixels at which a phone stops zooming the page on focus."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-INPUT-TYPE",
+      "evidence": "<input id=\"website-input\" name=\"website\" required=\"\" type=\"text\">",
+      "fix": "Set type=url on the field.",
+      "id": "F-007",
+      "lane": "scripted",
+      "location": "#website-input, <input> field, label 'Company website', line 37",
+      "severity": 2,
+      "violation": "This web address field is type text, so a phone does not show the keyboard built for it."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-LABEL-POSITION",
+      "evidence": "<label id=\"contacttime-label\" for=\"contacttime-input\" style=\"display:inline-block;float:left;width:140px\">Preferred contact time</label> (line 72) is positioned beside its input using CSS, while all other labels in the form use the default HTML structure placing them above their inputs",
+      "fix": "Position the label above the field, removing the inline styles display:inline-block, float:left, and width declarations, to match the alignment of all other labels in the form.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "#contacttime-label, <label>, 'Preferred contact time', line 72",
+      "severity": 2,
+      "violation": "The label for the preferred contact time field is positioned beside the field using CSS floats, while all other labels in the form sit above their fields. This inconsistent alignment confuses the visual rhythm of the form."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-SPLIT-ENTITY",
+      "evidence": "<input id=\"given-input\" name=\"given_name\" type=\"text\" autocomplete=\"given-name\" autocorrect=\"off\" spellcheck=\"false\" required=\"\"> <input id=\"family-input\" name=\"family_name\" type=\"text\" autocomplete=\"family-name\" autocorrect=\"off\" spellcheck=\"false\" required=\"\">",
+      "fix": "Collect the name in one field.",
+      "id": "F-009",
+      "lane": "scripted",
+      "location": "#given-input, <input> field, label 'First name', line 63",
+      "severity": 2,
+      "violation": "One name is split across 2 fields, so the person moves between boxes for a single value."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-002.html",
+    "artifact_sha256": "c402bf683a5a9a9e9d9f498b6042debdaa0f274e09a1ca357c8408f8ce81bcb0",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T02:54:33Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 4,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

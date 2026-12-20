@@ -1,0 +1,39 @@
+Location: Form tag (line 9)
+Evidence: `<form id="form">` with no action or method attributes
+Problem: The form lacks action and method attributes, making it unclear where the form will submit and how it will submit (GET/POST).
+Fix: Add `action="[endpoint]"` and `method="POST"` attributes to the form tag.
+
+Location: Street address field (line 22–29)
+Evidence: Street address field (address-line1) followed directly by phone fields with no city or state/province fields
+Problem: The shipping address is incomplete; standard e-commerce forms require city and state/province fields in addition to street address and postal code.
+Fix: Add city and state/province input fields between street address and postal code fields.
+
+Location: Membership number field (line 38–41)
+Evidence: `<input ... placeholder="Must be 8 digits" ... name="membership_number" ... required="">`
+Problem: The placeholder indicates the membership number must be exactly 8 digits, but there is no pattern validation or maxlength attribute to enforce this requirement.
+Fix: Add `pattern="[0-9]{8}"` and `maxlength="8"` attributes to enforce the 8-digit requirement.
+
+Location: Preferred shipping speed select (line 50–57)
+Evidence: `<option>Standard</option>`, `<option>Express</option>`, etc. with no value attributes
+Problem: The select options lack value attributes, so the form will submit the display text instead of consistent backend values (e.g., "Standard" instead of "standard").
+Fix: Add value attributes to each option: `<option value="standard">Standard</option>`, `<option value="express">Express</option>`, etc.
+
+Location: Preferred shipping speed select (line 50–57)
+Evidence: First option is `<option>Standard</option>` with no initial empty or default option
+Problem: Without an empty first option, "Standard" will be automatically selected by default, which may not be the user's actual preference.
+Fix: Add an empty default option as the first choice: `<option value="">Select a shipping speed</option>`.
+
+Location: Full name field (line 10–13) and Your name field (line 58–61)
+Evidence: Two separate input fields both asking for the user's name: `name="full_name"` and `name="legal_name"` with similar labels
+Problem: The form collects the user's name twice with unclear distinction between "Full name" and "Your name", creating confusion about whether these should be different values or if one field is redundant.
+Fix: Remove one of the duplicate name fields or clarify the distinction with explicit labels (e.g., "Legal name if different").
+
+Location: Organization name field (line 62–64)
+Evidence: `<input id="org-input" name="organization" type="text" style="font-size:16px" required="">`
+Problem: Inline style attribute for font-size is inconsistent with the rest of the form and suggests potential styling issues or missing CSS.
+Fix: Remove the inline style and apply consistent font sizing through a stylesheet or CSS class.
+
+Location: Preferred contact time field (line 65–67)
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: Using a text input for a time preference is semantically incorrect and provides poor user experience compared to appropriate input types.
+Fix: Change to `type="time"` for a time picker, or create a select dropdown with options like "Morning", "Afternoon", "Evening".

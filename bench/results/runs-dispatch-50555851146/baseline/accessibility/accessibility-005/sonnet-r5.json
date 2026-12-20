@@ -1,0 +1,215 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`@media (orientation: portrait) { #main-content { display: none; } }`",
+      "fix": "Remove this rule, or replace it with responsive layout CSS that never sets the main content region to `display: none`.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<style id=\"head-style\">` in `<head>`",
+      "severity": 3,
+      "violation": "This rule hides all main content whenever the viewport is in portrait orientation, which includes most phones held normally - the entire page becomes blank/unusable for a large share of mobile users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`Skip to main content` linking to `#main-content`, which is the element hidden by the portrait media query",
+      "fix": "Ensure the skip-link target is never hidden via CSS, independent of orientation.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<a href=\"#main-content\" id=\"body-skiplink\">` at top of `<body>`",
+      "severity": 3,
+      "violation": "In portrait orientation the skip link sends keyboard/screen-reader focus to an element that is `display:none`, which many browsers will not focus, leaving the user stranded with no indication of what happened."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"outline:none\"`",
+      "fix": "Delete the inline `outline:none` style, or replace it with a custom visible focus style (e.g. `:focus-visible` outline/box-shadow).",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`<a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">` in `<nav>`",
+      "severity": 3,
+      "violation": "Removing the outline strips the visible focus indicator for keyboard users on this link, violating WCAG 2.4.7 (Focus Visible), on a page whose own nav links to an \"Accessibility\" page."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`Commuters can report a service issue by calling rider services. The change takes effect on the following service day.` (near-identical to `#s3-p2`: \"Riders can report a service issue by calling rider services. Station staff can also help with the same request in person.\")",
+      "fix": "Write section-specific copy that states what weekend service changes are, and remove the duplicated boilerplate sentence.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`#s1-p1` under \"Weekend service\"",
+      "severity": 3,
+      "violation": "This is boilerplate duplicated/reused across unrelated sections and does not actually describe anything about weekend service; it reads as filler content unrelated to the \"Weekend service\" heading."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`Passengers should review the updated schedule through the mobile app. A confirmation message follows once the request is processed.` (near-identical to `#s3-p1`)",
+      "fix": "Remove the stray \"confirmation message\" sentence from this context and de-duplicate the templated copy between sections.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`#s1-p2` under \"Weekend service\"",
+      "severity": 3,
+      "violation": "\"A confirmation message follows once the request is processed\" is a non sequitur here - no request has been made in this context (the user is just reviewing a schedule) - and the whole sentence is duplicated verbatim-pattern in `#s3-p1` under a different heading."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`alt=\"A newly installed tactile paving strip along the platform edge.\"`",
+      "fix": "Move this image into the Accessibility improvements section, or add weekend-service-relevant imagery here instead.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`#s1-img1` under \"Weekend service\"",
+      "severity": 3,
+      "violation": "This image describes an accessibility infrastructure improvement, which belongs under the \"Accessibility improvements\" section (`#s3`), not \"Weekend service\" - it's misfiled."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`Riders can check real time arrivals through the online portal. Station staff can also help with the same request in person.` - second sentence identical to the one in `#s3-p2`",
+      "fix": "Replace with content specific to what schedule changes occurred, and stop reusing the identical \"Station staff can also help...\" boilerplate sentence across sections.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`#s2-p1` under \"Schedule changes\"",
+      "severity": 3,
+      "violation": "The second sentence is the same reused boilerplate fragment that appears in the Accessibility section, and the paragraph as a whole discusses real-time arrivals rather than any schedule \"changes,\" mismatching the heading."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<tr><th scope=\"col\">Zone</th><th scope=\"col\">Status</th></tr>` followed by rows showing \"On time\"",
+      "fix": "Add a `<caption>` describing the table (e.g. \"Current zone status\") and either rename the heading or add an actual schedule-changes table.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`#s2-table1` under \"Schedule changes\"",
+      "severity": 3,
+      "violation": "The table has no `<caption>` explaining its purpose to screen-reader users, and it shows current on-time status rather than any \"schedule changes,\" which mismatches the section heading."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`Route adjustments take effect on the posted effective date.`",
+      "fix": "Replace with a concrete statement, e.g. \"Route adjustments take effect December 28, 2026,\" or remove the banner.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`#s3-banner` (\"Route adjustments take effect on the posted effective date.\")",
+      "severity": 3,
+      "violation": "This statement is circular/tautological (\"the effective date is when it takes effect\") and conveys no actual information such as a date or which routes are affected."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"status-card\" id=\"s3-statuscard\">Your changes are saved.</div>`",
+      "fix": "Remove this out-of-context static message, or if it reflects real state, give it `role=\"status\"` and only render it after an actual save action.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "`#s3-statuscard` (\"Your changes are saved.\")",
+      "severity": 3,
+      "violation": "This status message appears with no preceding user action (no form has been submitted yet in the page flow) and is not marked up with `role=\"status\"`/`aria-live`, so it's both contextually confusing and inaccessible if it were dynamically shown."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"width:16px;height:16px\"` on a `role=\"button\" tabindex=\"0\"` custom control",
+      "fix": "Increase the clickable area to at least 24×24px (e.g. via padding) while keeping the visual icon size small if desired.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "`#s3-customcontrol` (icon-delete control)",
+      "severity": 3,
+      "violation": "A 16×16px interactive target is well below the recommended minimum touch target size (WCAG 2.5.5 recommends ≥24×24px, ideally 44×44px), making it hard to activate on touchscreens."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"wizard-steps\" id=\"s3-wizard\">` containing checkout-style steps",
+      "fix": "Remove this wizard block from the page, or if intentional, add context explaining what plan/payment flow it relates to.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "`#s3-wizard` (\"Choose a plan\" / \"Enter payment details\" / \"Confirm your order\")",
+      "severity": 3,
+      "violation": "This is e-commerce checkout wizard content with no relevance to transit rider service announcements or accessibility improvements, and it's dropped into the \"Accessibility improvements\" section without explanation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`For the full list of upcoming adjustments, <a href=\"/fares/history\" id=\"s3-link1\">check the current station closures</a>.`",
+      "fix": "Make the link text accurately describe the destination (e.g. link to an actual closures page, or change the text to \"fares history\" if that's really the target).",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "`#s3-linkpara`",
+      "severity": 3,
+      "violation": "The link text says \"check the current station closures\" but the destination URL is `/fares/history`, and the surrounding sentence talks about \"upcoming adjustments\" - the link text doesn't match either the href's apparent purpose or the sentence it's embedded in."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`Phone number (required)` label paired with `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">`",
+      "fix": "Add `required aria-required=\"true\"` to the `#phone` input to match the label's claim.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "`#s3-form-phone-label` / `#phone` input",
+      "severity": 3,
+      "violation": "The label text claims the field is required, but the input has no `required` or `aria-required=\"true\"` attribute, so assistive technology and form validation won't actually treat it as required."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"email\" type=\"email\">` has no `autocomplete` attribute, while the adjacent `#phone` input has `autocomplete=\"tel\"`",
+      "fix": "Add `autocomplete=\"email\"` to the `#email` input.",
+      "id": "F-015",
+      "lane": "judged",
+      "location": "`#email` input",
+      "severity": 3,
+      "violation": "Missing `autocomplete=\"email\"` is inconsistent with the phone field's handling and fails WCAG 1.3.5 (Identify Input Purpose), reducing autofill support."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">` paired with a visible error `Enter a 6 character code using letters and numbers only.`",
+      "fix": "Set `aria-invalid=\"false\"` (or omit the attribute) by default, and only set it to `true` dynamically after failed validation.",
+      "id": "F-016",
+      "lane": "judged",
+      "location": "`#promo` input",
+      "severity": 3,
+      "violation": "`aria-invalid=\"true\"` is hardcoded on a field the user hasn't interacted with yet, so screen readers announce it as erroneous before any input is entered, which is misleading."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Error text reads `Enter a 6 character code using letters and numbers only.` but the input has no `maxlength` or `pattern` attribute",
+      "fix": "Add `maxlength=\"6\"` and `pattern=\"[A-Za-z0-9]{6}\"` to the `#promo` input to match the stated requirement.",
+      "id": "F-017",
+      "lane": "judged",
+      "location": "`#promo` input / `#s3-form-promo-error`",
+      "severity": 3,
+      "violation": "The stated validation rule (6 alphanumeric characters) is not enforced anywhere in the markup, so the constraint exists only as unenforced text."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:13:28Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 17,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

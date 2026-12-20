@@ -1,0 +1,49 @@
+Location: Signup form, email field — "The connection dropped before this finished." block, Fires field
+Evidence: "Fires: on-blur"
+Problem: A dropped network connection wouldn't be detected by blurring the email field — that's a submission/async failure, not something on-blur validation can observe, so the trigger doesn't match the failure the message describes.
+Fix: Change Fires to on-submit (or the relevant async-request trigger) so it matches when a connection failure would actually surface.
+
+Location: Signup form, email field — "The connection dropped before this finished." block, Predictable mistake field
+Evidence: "Predictable mistake: yes"
+Problem: A dropped connection is an infrastructure failure, not something the user did wrong, so marking it a "predictable mistake" is incorrect — and it's inconsistent with the later "Something went wrong" system error, which is marked "no" despite being the same category of failure.
+Fix: Change Predictable mistake to "no" for this entry.
+
+Location: Signup form, email field — "The connection dropped before this finished." block, Suggested fix field
+Evidence: "Suggested fix: selectable, offers the one available next step as a direct action"
+Problem: Every other entry uses a plain "none" in this field, but this one instead describes abstract UI properties rather than stating what the fix actually is (e.g., a "Retry" button), breaking the field's schema and leaving the actual fix unspecified.
+Fix: Either name the concrete fix (e.g., "Retry button shown inline") or use "none" to match the rest of the document.
+
+Location: Checkout form, payment method — "Something went wrong" block, Container field
+Evidence: "Placement: in a banner directly above the payment method selector... / Container: inline"
+Problem: The placement explicitly describes a banner, but Container is labeled "inline," contradicting itself and the pattern used by every other entry, where "inline" always pairs with a "directly below the field" placement.
+Fix: Change Container to "banner" (or the correct non-inline category) to match the stated placement.
+
+Location: Checkout form, payment method — "Something went wrong" block, Placement field vs. Message field
+Evidence: "staying on screen until another method is chosen" / "Something went wrong. Contact support if this continues."
+Problem: The banner's dismissal condition assumes switching payment methods is the fix, but the message text never tells the user to do that — it only suggests contacting support — so the dismissal logic and the message disagree on what resolves the error.
+Fix: Either change the dismissal condition to match the message (e.g., dismiss on retry) or update the message to instruct the user to try a different payment method.
+
+Location: Checkout form, payment method — "Something went wrong" block, Predictable mistake field
+Evidence: "Predictable mistake: no"
+Problem: This generic, non-input-driven failure is marked "no" while the equally generic connection-drop error on the signup form is marked "yes," with no stated basis for treating the two system-level failures differently.
+Fix: Apply one consistent rule for classifying system/infrastructure errors as predictable or not, and align both entries to it.
+
+Location: Checkout form, payment method — "Something went wrong" block, Signal field
+Evidence: "Signal: bold text set larger than the surrounding form labels, icon" vs. the signup section's "Signal: one step bolder and larger than the field label, icon"
+Problem: The Signal field switches wording between sections for what appears to be the same visual-weight rule, leaving it unclear whether the two sections actually use different visual treatments or the document is just inconsistently worded.
+Fix: Standardize the Signal phrasing across all entries, or explicitly note where the visual treatment genuinely differs.
+
+Location: Profile settings, phone number — "You keep entering the wrong value" block, Message field
+Evidence: "You keep entering the wrong value. Re-enter it to continue."
+Problem: The message never states what is actually wrong with the value (format, length, missing country code, etc.), making it unactionable — unlike the specific guidance given in the signup form's email-format error.
+Fix: Name the specific validation rule the phone number failed, matching the specificity of the email error message.
+
+Location: Profile settings, phone number — "You keep entering the wrong value" block, Fires field
+Evidence: "Fires: on-blur"
+Problem: The message implies repeated failed attempts ("You keep entering"), but the trigger is a single on-blur event with no attempt-tracking logic specified, so the spec doesn't explain how or when "keep entering" is actually detected.
+Fix: Either specify a trigger that accounts for repetition (e.g., "on-blur after 2nd consecutive invalid entry") or reword the message so it doesn't imply repeated attempts.
+
+Location: Profile settings, phone number — "already on another account" block, Input on resubmission field
+Evidence: "Input on resubmission: cleared"
+Problem: This is the only entry in the document where input is cleared; every other entry preserves input, and clearing a correctly-formatted phone number (the issue is a conflict, not a typo) forces the user to retype a value that wasn't actually invalid.
+Fix: Change this to "preserved" to match the rest of the document and avoid pointless re-entry.

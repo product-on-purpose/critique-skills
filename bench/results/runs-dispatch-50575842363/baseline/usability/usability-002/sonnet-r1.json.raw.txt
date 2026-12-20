@@ -1,0 +1,44 @@
+Location: `#workspace-overview-overview` section, `<p>` text: "This workspace holds 5 projects, synced last week."
+Evidence: The paragraph says "5 projects" but the `<ul>` immediately below it (`workspace-overview-recent`) lists only 4 `<li>` items: Support Backlog Triage, Beta Launch Plan, Partner Integration Pilot, Mobile App Revamp.
+Problem: The stated project count doesn't match the number of items actually listed, so the workspace overview is internally inconsistent.
+Fix: Either change the copy to "4 projects" or add the missing fifth project to the list (e.g. "Customer Migration," which is referenced throughout the rest of the document but never appears in this list).
+
+Location: `workspace-overview-recent` list, and the "Customer Migration" project referenced in `#project-settings`/`#archive-confirm`/`#project-archived`
+Evidence: The list contains "Support Backlog Triage," "Beta Launch Plan," "Partner Integration Pilot," "Mobile App Revamp" — no "Customer Migration."
+Problem: "Customer Migration" is the project whose settings, invite flow, and archive flow are shown later in the document, yet it never appears in the projects list a user would click through from. There's also no per-project link in the list at all — only a single generic "Open project settings" link exists outside the list.
+Fix: Add "Customer Migration" to the list and make each list item a link to its own project-settings view (or clarify that "Open project settings" always opens "Customer Migration" specifically).
+
+Location: `#project-settings`, `<button id="project-settings-duplicate-btn">`
+Evidence: `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project"></button>`
+Problem: The button has no visible label text (only an `aria-label`) and no `href`/destination section, so it's a dead-end control with no visible affordance and no resulting state (e.g. no "project duplicated" confirmation page).
+Fix: Add visible button text (or an icon plus visible label) and link it to a result, such as a new "project-duplicated" section or the workspace overview with a new entry added.
+
+Location: `#project-settings`, `<button id="project-settings-save-btn" type="submit">Save</button>`
+Evidence: The form has no `action` attribute, and the Save button is a `type="submit"` with no following confirmation or navigation, unlike the invite and archive flows which both have explicit result pages.
+Problem: Clicking Save produces no visible outcome, so the user has no indication whether the rename succeeded.
+Fix: Link Save to a confirmation state (e.g. a "settings saved" section) consistent with how `#invite-sent` and `#project-archived` confirm their respective actions.
+
+Location: `#project-settings`, `<a id="project-settings-archive-link" href="#project-archived">Archive project</a>`
+Evidence: This link jumps directly to `#project-archived` instead of to `#archive-confirm`.
+Problem: A destructive, team-wide action (archiving a project) is performed with no confirmation step, even though a dedicated confirmation section (`#archive-confirm`) exists elsewhere in the document for exactly this purpose.
+Fix: Change the href to `#archive-confirm` so the user sees the confirmation dialog before the project is archived.
+
+Location: `#archive-confirm` section
+Evidence: No `href` anywhere in the document points to `#archive-confirm` (the archive link in `#project-settings` points to `#project-archived` instead).
+Problem: This section is completely unreachable through navigation, making it dead/orphaned content in the mockup.
+Fix: Point `project-settings-archive-link` at `#archive-confirm` (see previous finding) so this section is actually reachable.
+
+Location: `#archive-confirm`, `<p id="archive-confirm-copy">`
+Evidence: "You can restore it at any time from the archived projects list."
+Problem: No "archived projects list" page or link exists anywhere in the document, so this references a feature/destination that isn't part of the mockup.
+Fix: Either add an "archived projects" section/link reachable from the workspace overview, or remove the restore-instructions sentence.
+
+Location: `#invite-member` section
+Evidence: The form contains `<button id="invite-member-save-btn" type="submit">Save</button>` with no action, plus a separate `<a id="invite-member-continue-link" href="#invite-sent">Continue</a>` that performs the actual navigation.
+Problem: Two different controls appear to submit the same invite ("Save" and "Continue"), but only "Continue" actually proceeds anywhere — this is confusing and redundant.
+Fix: Remove the non-functional Save button, or merge the two into a single submit control that both saves and advances to `#invite-sent`.
+
+Location: `#notification-settings`, `<button id="notification-settings-save-btn" type="submit">Submit</button>`
+Evidence: This button reads "Submit," while the equivalent save actions elsewhere in the document (`project-settings-save-btn`, `invite-member-save-btn`) read "Save."
+Problem: Inconsistent terminology for the same kind of action (saving a form) across the document.
+Fix: Use the same label ("Save") for all form-submission buttons, and give it a resulting confirmation state as noted for the other forms.

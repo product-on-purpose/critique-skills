@@ -1,0 +1,39 @@
+Location: `<html lang="translanguage">`
+Evidence: `lang="translanguage"`
+Problem: "translanguage" is not a valid language code. It should use a proper BCP 47 language tag like "en" for English.
+Fix: Change `lang="translanguage"` to `lang="en"`
+
+Location: `<title>` element in `<head>`
+Evidence: `<title id="head-title"></title>`
+Problem: The page title is empty, which affects accessibility and SEO.
+Fix: Add descriptive content, e.g., `<title>Rider Service Updates</title>`
+
+Location: `<section id="s2">` heading
+Evidence: `<h4 id="s2-h">Accessibility improvements</h4>`
+Problem: This section uses `<h4>` while other sections use `<h2>`, breaking the document heading hierarchy.
+Fix: Change to `<h2 id="s2-h">Accessibility improvements</h2>`
+
+Location: `<section id="s1">` image
+Evidence: `<img src="/img/platform-update.jpg" id="s1-img1">`
+Problem: The image lacks an alt attribute for accessibility.
+Fix: Add an alt attribute, e.g., `<img src="/img/platform-update.jpg" id="s1-img1" alt="Platform update">`
+
+Location: Promo code input field in the form
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: The field is marked as invalid by default on page load, which should only occur after a validation error occurs.
+Fix: Change to `aria-invalid="false"` or omit the attribute
+
+Location: Promo code input and error message
+Evidence: `<input id="promo" type="text" aria-invalid="true">` with error `<span class="error-text" aria-live="polite" id="s3-form-promo-error">`
+Problem: The input does not use aria-describedby to associate it with the error message, making the relationship unclear to screen readers.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the input element
+
+Location: Delete icon in `<section id="s3">`
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item" id="s3-customcontrol">`
+Problem: A div with role="button" should be replaced with a semantic `<button>` element for proper keyboard handling and accessibility.
+Fix: Use `<button class="icon-delete" aria-label="Delete item" id="s3-customcontrol"><img src="/img/trash-icon.svg" alt=""></button>`
+
+Location: Phone number input in the form
+Evidence: `<input id="phone" type="tel" autocomplete="tel">` with label "Phone number (required)"
+Problem: The label indicates the field is required, but the input element lacks the required attribute.
+Fix: Add the `required` attribute: `<input id="phone" type="tel" autocomplete="tel" required>`

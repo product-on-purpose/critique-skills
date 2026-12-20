@@ -1,0 +1,138 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-EXPLAIN",
+      "evidence": "The last changes were not saved and cannot be recovered. Contact support for assistance.",
+      "fix": "Explain the cause of the data loss (system error, connection timeout, server issue, etc.) so the reader understands whether and how to prevent recurrence.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Account settings, username, message 1",
+      "severity": 3,
+      "violation": "The message reports an unrecoverable loss but provides no explanation of why the changes were not saved or what caused the failure, leaving a reader with no way to avoid or prevent a repeat."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-EXPLAIN",
+      "evidence": "Please correct the highlighted field. Error code: 502.",
+      "fix": "Explain the underlying cause (server error, timeout, temporary issue, etc.) so the reader understands whether this was their fault or a transient system failure.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Checkout form, shipping address, message 2",
+      "severity": 3,
+      "violation": "The message names a problem the reader will meet again (server error 502) but provides no explanation of why it occurred or how to avoid it on the next attempt."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SELECTABLE-FIX",
+      "evidence": "This receipt is over the 10 MB limit, which keeps uploads quick on slow connections. Reduce the file size and upload it again.",
+      "fix": "Offer a one-click compress-and-retry action, or suggest compression tools the reader can use inline, rather than describing the fix in prose only.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "File upload, receipts, message 1",
+      "severity": 3,
+      "violation": "The Suggested fix field is described rather than selectable, and the described fix names a single, unambiguous option: reduce file size. File compression could plausibly be offered as a one-click action, but instead the reader must perform compression outside the product."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SEVERITY-CONTAINER",
+      "evidence": "Container: inline; Message reports unrecoverable data loss",
+      "fix": "Use a modal dialog that halts the flow and demands attention, rather than an inline message that could be overlooked.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Account settings, username, message 1",
+      "severity": 3,
+      "violation": "The message reports total and unrecoverable data loss but uses an inline container, the weakest presentation. A failure this critical should use a modal dialog to ensure the reader cannot miss it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SEVERITY-CONTAINER",
+      "evidence": "Container: toast; Suggested fix: selectable (requires reader action to proceed)",
+      "fix": "Use a modal dialog that remains on screen until dismissed or resolved, rather than a self-clearing toast, for failures that block continuation.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Password reset, new password, message 2",
+      "severity": 3,
+      "violation": "The Container field specifies toast, a self-clearing presentation, but the failure is fully blocking: the reset link expiration prevents the reader from proceeding at all. A toast that clears itself contradicts a problem that halts the flow."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SPECIFIC",
+      "evidence": "Please correct the highlighted field. Error code: 502.",
+      "fix": "Replace with a specific problem statement naming which field or rule caused the failure, or explain what went wrong at the server level.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Checkout form, shipping address, message 2",
+      "severity": 3,
+      "violation": "The message names no field, rule, or specific cause. It is a bare something-went-wrong statement when the actual error (server issue, validation failure, specific field problem) was available to state."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-PLAIN-LANGUAGE",
+      "evidence": "Please correct the highlighted field. Error code: 502.",
+      "fix": "Replace the code or jargon term with a plain-language sentence a non-technical reader can act on.",
+      "id": "F-007",
+      "lane": "scripted",
+      "location": "Checkout form, shipping address, message 2",
+      "severity": 2,
+      "violation": "The message text carries an internal error code, a code-style token, or an engineering-jargon term standing in for a plain-language explanation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-PREVENT",
+      "evidence": "Fires: after-field-complete; Predictable mistake: yes; Message warns after the fact rather than preventing entry.",
+      "fix": "Enforce the 30-character limit during entry (maxlength attribute, input validation) rather than only reporting the error after the user has entered too much.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Checkout form, shipping address, message 1",
+      "severity": 2,
+      "violation": "The mistake (entering more than 30 characters) is common and foreseeable, and the product already knows the limit. The error appears after-field-complete, but the same limit could have been enforced during entry with an input mask or maxlength attribute."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SEVERITY-CONTAINER",
+      "evidence": "Container: inline; Suggested fix: none (no way forward except correcting the problem)",
+      "fix": "Consider a modal dialog or banner for validation failures that fully block form submission, to ensure the error is not overlooked.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Checkout form, shipping address, message 2",
+      "severity": 2,
+      "violation": "The message reports a fully blocking failure (Suggested fix: none) but uses an inline container that remains on screen. A stronger container would better match the blocking severity of the problem."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SPECIFIC",
+      "evidence": "The last changes were not saved and cannot be recovered. Contact support for assistance.",
+      "fix": "Replace with a specific problem statement explaining what failed or why recovery is impossible.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "Account settings, username, message 1",
+      "severity": 2,
+      "violation": "The message names no specific cause. It states only that changes were not saved and cannot be recovered, with no detail on what failed (file system, database, connection, etc.) when such details were available."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-002.md",
+    "artifact_sha256": "7cb1b1d826480c691801e8371cfc3581fb30860d7865c406f1b3cae8e8d69b26",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-microcopy",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T06:17:33Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 4,
+      "3": 6,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

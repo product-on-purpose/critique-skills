@@ -1,0 +1,39 @@
+Location: row-name and row-legalname
+Evidence: "Full name" input field followed later by separate "First name" and "Last name" input fields
+Problem: The form asks for both a full name and first/last name separately, which is redundant and creates confusion about which field to fill.
+Fix: Keep either the full name field OR the first/last name fields, not both. Remove row-name or remove row-legalname.
+
+Location: row-phone2 secondary phone input
+Evidence: `pattern="[0-9]+"`
+Problem: This pattern only allows digits with no dashes, spaces, or parentheses, which will reject formatted phone numbers like "123-456-7890" or "(123) 456-7890".
+Fix: Change to `pattern="[0-9\s\-().]+"` to allow common phone formatting, or remove the pattern since the field is optional.
+
+Location: row-website company website input
+Evidence: `<input id="website-input" name="website" required="" type="text">`
+Problem: Website input should use semantic type="url" for proper browser validation and autocomplete behavior.
+Fix: Change `type="text"` to `type="url"`.
+
+Location: row-member membership number input
+Evidence: Placeholder says "Must be 8 digits" and label says "(8 digits)" but no validation pattern or length constraint
+Problem: The form promises 8-digit validation through label and placeholder but doesn't enforce it in the input attributes.
+Fix: Add `pattern="[0-9]{8}"` or add both `minlength="8"` and `maxlength="8"`.
+
+Location: row-postal postal code input
+Evidence: `size="3"` with no pattern or length validation
+Problem: The size attribute only affects display width, not actual validation. Postal codes need actual validation.
+Fix: Add `pattern="[0-9]{5}(-[0-9]{4})?"` for US format, or appropriate pattern for your region, and remove or increase size attribute.
+
+Location: row-contacttime contact time input
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: Contact time should use a dedicated time picker rather than free-form text input.
+Fix: Change `type="text"` to `type="time"`.
+
+Location: row-dob date of birth year select
+Evidence: Last option is `<option>2009</option>`
+Problem: Year range ends at 2009, making someone born then only 16-17 years old as of 2026, which is likely too young for an outfitters membership.
+Fix: Extend the year range to include earlier years, or cap it at 2008 if the minimum age requirement is 18.
+
+Location: viewdetails-btn button
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">View details</button>`
+Problem: This button has no onclick handler, name attribute, or apparent function in the form.
+Fix: Either remove this incomplete button or add an onclick handler and name attribute if it performs a necessary action.

@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"A threshold is the numeric boundary that triggers an alert once a metric crosses it.\"",
+      "fix": "Move this definition to an introductory/concept section before the numbered steps, or cut it entirely since a how-to should contain only actions.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "## Open alert settings",
+      "severity": 3,
+      "violation": "This is a conceptual definition inserted into a procedural step; it doesn't tell the reader what to do under \"Open alert settings\" and breaks the how-to format's action-oriented flow."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This is because the console applies the new threshold to every future evaluation of this rule.\"",
+      "fix": "Rewrite to actually connect cause and effect, e.g. \"Confirm the unit matches, since the console applies this exact value and unit to every future evaluation of the rule\" - or remove the sentence if it adds nothing.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "## Set the new threshold",
+      "severity": 3,
+      "violation": "\"This is because\" implies it explains the preceding sentence, but the preceding sentence is about confirming the unit matches - the stated fact about future evaluations doesn't explain why units must match, making this a non sequitur."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"confirm the unit matches the metric in use.\"",
+      "fix": "Add a sentence explaining how to change/select the correct unit or where to find the metric's expected unit.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "## Set the new threshold",
+      "severity": 3,
+      "violation": "No guidance is given for what to do if the unit does not match, leaving the reader with no corrective action for a case the doc itself flags as important."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"# Configure alert thresholds\" / \"## Open alert settings\" vs. \"select the rule you want to adjust\" / \"this rule\"",
+      "fix": "Standardize on one term (e.g., \"alert rule\") throughout, or add one clarifying sentence on first use defining how alerts and rules relate.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Document-wide (headings vs. body text)",
+      "severity": 3,
+      "violation": "The doc switches between \"alert\" and \"rule\" without ever clarifying the relationship between the two terms, which can leave readers unsure whether they are configuring an alert or a rule."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Save the rule and open the rule list to confirm the new threshold appears there.\"",
+      "fix": "Add a step to test or simulate the rule (or check its next evaluation result) to confirm it behaves correctly at the new threshold, not just that the UI shows the new number.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "## Save and verify",
+      "severity": 3,
+      "violation": "Verification only checks that the displayed value changed, not that the alert actually evaluates/triggers correctly at the new threshold, so a silently broken configuration (e.g., wrong unit from the earlier step) would still \"pass\" this check."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-001.md",
+    "artifact_sha256": "b41787144ac8cc1ae14bcce23fa2b574f6ee68f1aaa9cc432628f9f148ddd713",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T21:38:28Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-ORGANIZE",
+      "evidence": "The document orders sections as: Program Overview, Eligibility, How to Apply, Approval Timeline, Required Documentation, Reimbursement Amounts, Restrictions and Exceptions, Terminology Notes, Request Steps, Special Cases, Program Coordination, Review Responsibility, Questions and Updates.",
+      "fix": "Reorder sections to match the reader's actual task sequence: Eligibility (am I qualified?), How to Apply, Approval Timeline, Required Documentation, Reimbursement Amounts, then Restrictions and Exceptions. Move Terminology Notes to the top or into a glossary. Integrate the brief Request Steps section into How to Apply.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Document structure, all sections",
+      "severity": 3,
+      "violation": "Sections appear in an order that follows an internal process (overview, details, exceptions) rather than the reader's actual question sequence (am I eligible, how do I apply, what's the timeline)."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-PARAGRAPH",
+      "evidence": "The benefits team coordinates every stipend request from intake to payout.",
+      "fix": "Rewrite the opening sentence to state the topic the rest of the paragraph covers.",
+      "id": "F-002",
+      "lane": "scripted",
+      "location": "Program Coordination, paragraph 1",
+      "severity": 3,
+      "violation": "The paragraph's opening sentence shares almost no vocabulary with the rest of the paragraph, so it does not preview the paragraph's actual topic."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-COHESION",
+      "evidence": "The benefits team coordinates every stipend request from intake to payout. A separate audit last spring reviewed unrelated travel expenses. Federal guidance on remote work continues to evolve each year. The office coffee budget was reset at the start of the quarter.",
+      "fix": "Remove sentences about travel audits, remote-work guidance, and coffee budgets. Keep only information directly relevant to the equipment stipend. Rewrite the Program Coordination section to stay on one topic.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Program Coordination (line 65)",
+      "severity": 3,
+      "violation": "Four consecutive sentences introduce completely unrelated topics (stipend coordination, travel audit, remote-work guidance, coffee budget) with no connection between them, breaking the topic thread entirely."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-CONSISTENT-TERMS",
+      "evidence": "Line 11 uses 'claim' (The stipend covers one claim per employee per benefit year) and line 18 onward uses 'request' (Employees start a stipend request in the benefits portal, The manager reviews the request, etc.).",
+      "fix": "Choose one term - either 'claim' or 'request' - and use it consistently throughout the document. Update the glossary/terminology section accordingly.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Eligibility (line 11) and How to Apply (line 18+)",
+      "severity": 2,
+      "violation": "The document refers to the same underlying action by two different terms (claim and request) interchangeably, so a reader cannot tell whether they mean the same thing or represent two different steps."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-SUBJECT-VERB-OBJECT",
+      "evidence": "Also, the stipend request, once the manager signs it, after finance confirms the budget line, moves to final processing.",
+      "fix": "Move the interrupting clause elsewhere, or split it into its own sentence.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "How to Apply, paragraph 2",
+      "severity": 2,
+      "violation": "3 comma-set-off clause(s) totalling 14 words intervene between the sentence's apparent subject and its verb."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-TRANSITIONS",
+      "evidence": "An incomplete request pauses the timeline until the missing item arrives. The...",
+      "fix": "Open the paragraph with a transition word that states its relationship to the prior paragraph.",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "Approval Timeline, paragraph 2",
+      "severity": 2,
+      "violation": "The paragraph opens with none of the fixed transition words, so the reader is not told how it relates to the paragraph before it."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-CHARACTER-ACTION",
+      "evidence": "The portal walks through each step in order. The stipend request...moves to final processing. A separate audit reviewed unrelated travel expenses. Federal guidance on remote work continues to evolve.",
+      "fix": "Replace abstract subjects with real actors: 'The benefits system walks you through each step' or 'Each step appears in order. The system moves the request to final processing. The compliance team conducted an audit. Remote-work policy evolves.'",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "How to Apply (line 19), How to Apply (line 21), Program Coordination (lines 65)",
+      "severity": 2,
+      "violation": "Four sentences use abstract nouns (portal, request, audit, guidance) as subjects instead of naming the real people or organizations performing the actions."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-PARALLELISM",
+      "evidence": "Completing the request begins with confirming eligibility, and the uploaded receipt.",
+      "fix": "Restate every item in the series with the same grammatical form.",
+      "id": "F-008",
+      "lane": "scripted",
+      "location": "Request Steps, paragraph 1",
+      "severity": 2,
+      "violation": "The series' 2 items mix grammatical forms (gerund, other) at their head words instead of sharing one form."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/clarity/clarity-003.md",
+    "artifact_sha256": "43c57ed716a4f3683bdc8f51d2d240a773f9ca1b2f7ca22f06280a1a2241d777",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "PLAIN",
+      "WILLIAMS"
+    ],
+    "skill": "critique-clarity",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-19T22:57:15Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

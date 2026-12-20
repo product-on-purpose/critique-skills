@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Two separate required fields both asking for the user's name in similar ways",
+      "fix": "Remove one field or clearly differentiate their purposes (e.g., keep only one and rename the other to \"Legal name\" if a distinction is needed).",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "\"Full name\" field (name=\"full_name\") and \"Your name\" field (name=\"legal_name\")",
+      "severity": 3,
+      "violation": "Having duplicate fields for essentially the same information is confusing and redundant."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Standard</option>` through `<option>International</option>` with no value attributes",
+      "fix": "Add value attributes to each option, like `<option value=\"standard\">Standard</option>`.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Shipping speed select options",
+      "severity": 3,
+      "violation": "Options without explicit value attributes will submit the visible text as the value, which is fragile if display text ever changes."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` but no minlength, maxlength, or pattern attribute",
+      "fix": "Add `minlength=\"8\" maxlength=\"8\" pattern=\"[0-9]{8}\"` to validate the constraint.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Membership number field",
+      "severity": 3,
+      "violation": "The placeholder promises 8 digits but there's no HTML validation to enforce this requirement."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Change to `type=\"time\"` or create a select with predefined time options.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Preferred contact time field",
+      "severity": 3,
+      "violation": "A free-text input is inappropriate for capturing a time preference; users won't know what format to use."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"font-size:16px\"` on organization name, `style=\"display:block\"` on contacttime label, `style=\"padding:12px 20px;font-size:16px\"` on viewdetails button",
+      "fix": "Move all styles to a `<style>` block in the head or an external stylesheet.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Organization name field and other inline styles",
+      "severity": 3,
+      "violation": "Inline styles scattered throughout the HTML reduce maintainability and consistency."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button>`",
+      "fix": "Either remove the button, provide a click handler with clear functionality, or improve the label to explain what it does.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "View details button",
+      "severity": 3,
+      "violation": "This button doesn't submit the form and has no visible function or JavaScript handler in the HTML."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:18:49Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 6,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

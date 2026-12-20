@@ -1,0 +1,160 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<meta charset=\"utf-8\">` and `<title>Create your Meridian Outfitters account</title>` with no `<meta name=\"viewport\">` tag anywhere in `<head>`",
+      "fix": "Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` to `<head>`, and set a consistent base font-size (e.g. 16px) for all form inputs via a stylesheet rather than one-off inline styles.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<head>` section",
+      "severity": 3,
+      "violation": "There is no viewport meta tag, yet the document later applies an inline `font-size:16px` fix (on `#org-input` and the \"View details\" button) that is a classic workaround for iOS Safari auto-zooming on form inputs smaller than 16px - a sign the page is meant to be mobile-responsive but is missing the tag that makes that work, and the fix is applied inconsistently besides."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"phone-input\" name=\"phone\" type=\"tel\" autocomplete=\"tel\" required=\"\"><p>We will text you about delivery updates.</p>`",
+      "fix": "Give the `<p>` an `id` (e.g. `phone-help`) and add `aria-describedby=\"phone-help\"` to `#phone-input`.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "row-phone (`#phone-input` and its helper paragraph)",
+      "severity": 3,
+      "violation": "The explanatory text telling the user why their phone number is required/how it's used is not programmatically associated with the input (no `aria-describedby`), so screen reader users won't hear it when focusing the field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"website-label\" for=\"website-input\">Company website</label><input id=\"website-input\" name=\"website\" type=\"url\" required=\"\">`",
+      "fix": "Remove the field, or make it optional and only shown/required for business accounts.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "row-website",
+      "severity": 3,
+      "violation": "A required \"Company website\" field is out of place in a consumer retail account signup (shipping speed, delivery texts, etc. all point to an individual shopper), forcing unrelated or unavailable business information on users who have no company website."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"member-input\" name=\"membership_number\" type=\"text\" inputmode=\"numeric\" placeholder=\"Must be 8 digits\" required=\"\">`",
+      "fix": "Add `pattern=\"[0-9]{8}\"` and `maxlength=\"8\"` (and keep persistent hint text outside the placeholder, e.g. in a `<p>` tied via `aria-describedby`).",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "row-member",
+      "severity": 3,
+      "violation": "The \"must be 8 digits\" constraint exists only as placeholder text, which disappears as soon as the user starts typing and is never actually enforced - there's no `pattern`/`maxlength`/`minlength` attribute, so any length or non-numeric input will pass client-side validation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"acctnum-label\" for=\"acctnum-input\">Account number</label><input id=\"acctnum-input\" name=\"account_number\" type=\"text\" inputmode=\"numeric\" required=\"\">`",
+      "fix": "Add explanatory helper text clarifying what this number is and why it's needed, or remove it if it isn't actually required to create an account; add an appropriate `autocomplete` token if applicable.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "row-acctnum",
+      "severity": 3,
+      "violation": "\"Account number\" is collected with no explanation of what it refers to (loyalty account? bank/payment account?) and no autocomplete attribute, which is especially concerning if it's a financial identifier being requested during basic account creation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Street address\" (row-street) appears before phone, phone2, website, membership number, account number, and shipping speed; \"Postal code\" (row-postal) doesn't appear until six unrelated fields later",
+      "fix": "Group all address fields (street, city/state, postal code) together in one fieldset, and add the missing city/state inputs.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "row-street and row-postal",
+      "severity": 3,
+      "violation": "Address-related fields are split apart by unrelated fields, and there's no city/state field between them at all - this breaks the logical grouping a user expects when entering an address and likely causes confusion or errors."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Overnight</option>` and `<option>Next-day</option>` in the same `<select>`",
+      "fix": "Remove one of the two duplicate/overlapping options, or rename them to make the distinction (if any) explicit.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "row-shipspeed",
+      "severity": 3,
+      "violation": "\"Overnight\" and \"Next-day\" are effectively the same shipping speed, so the options are redundant and will confuse users trying to pick between them."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"legalname-label\" for=\"legalname-input\">Your name</label><input id=\"legalname-input\" name=\"legal_name\" type=\"text\" autocomplete=\"name\" ...>` versus `<label id=\"name-label\" for=\"name-input\">Full name</label>` earlier in row-name",
+      "fix": "Remove the duplicate field, or if a legal name distinct from a display name is genuinely needed, relabel it clearly (e.g. \"Legal name (if different from full name)\") and explain why both are collected.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "row-legalname",
+      "severity": 3,
+      "violation": "The form asks for the user's name twice (row-name \"Full name\" and row-legalname \"Your name\") with no distinction explained, which is redundant and will confuse users about whether to enter the same or different information."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"org-input\" name=\"organization\" type=\"text\" style=\"font-size:16px\" required=\"\">`",
+      "fix": "Make the field optional (or remove it, consistent with the website-field issue), and move the font-size rule into a shared stylesheet applied consistently to all inputs.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "row-org",
+      "severity": 3,
+      "violation": "Organization name is required for what otherwise looks like an individual consumer signup, and it has an inline style applied only to this one input while every other input relies on default styling - inconsistent, ad hoc CSS."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"contacttime-label\" for=\"contacttime-input\" style=\"display:block\">Preferred contact time</label><input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Replace the free-text input with a `<select>` of time-of-day ranges or a `<input type=\"time\">` pair, and move the display style into shared CSS.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "row-contacttime",
+      "severity": 3,
+      "violation": "\"Preferred contact time\" is a free-text input with no format guidance (e.g. \"9am - 5pm EST\"), so submitted values will be inconsistent and hard to parse; the label also has a one-off inline `display:block` style not used elsewhere."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button>`",
+      "fix": "Either remove the button or implement its intended behavior (e.g. a details modal/section) with accompanying script.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "`#viewdetails-btn`",
+      "severity": 3,
+      "violation": "The button is `type=\"button\"` (so it won't submit) but there is no `<script>` anywhere in the document to give it any behavior, making it a dead control with unclear purpose next to the actual submit button."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"form\">` ... `<button id=\"submit-btn\" type=\"submit\">Create account</button>`",
+      "fix": "Add `action=\"/signup\"` (or appropriate endpoint) and `method=\"post\"` to the `<form>` tag.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "`<form id=\"form\">`",
+      "severity": 3,
+      "violation": "The form has no `action` or `method` attribute, so there's no defined destination or HTTP method for the submitted data."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T04:28:38Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 12,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

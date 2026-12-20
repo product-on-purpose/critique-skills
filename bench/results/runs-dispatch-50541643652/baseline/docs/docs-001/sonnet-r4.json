@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"A threshold is the numeric boundary that triggers an alert once a metric crosses it.\"",
+      "fix": "Move this definition to an introductory sentence before the steps begin, or remove it since it isn't needed to perform the task.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "## Open alert settings, second paragraph",
+      "severity": 3,
+      "violation": "This is a conceptual definition inserted into a procedural step list; it doesn't belong to the \"open settings\" action and interrupts the task flow of a how-to document."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"confirm the unit matches the metric in use\"",
+      "fix": "Specify where to find the unit, e.g., \"check that the unit shown next to the metric name matches the unit selector beside the threshold field.\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "## Set the new threshold, first paragraph",
+      "severity": 3,
+      "violation": "The instruction doesn't explain how to confirm this (where the unit is displayed, what to compare it against), so it isn't actionable."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This is because the console applies the new threshold to every future evaluation of this rule.\"",
+      "fix": "Remove the sentence, or rewrite it to actually explain why units must match (e.g., a mismatched unit causes the threshold to be misapplied).",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "## Set the new threshold, second paragraph",
+      "severity": 3,
+      "violation": "The sentence opens with \"This is because,\" implying it justifies the preceding unit-matching instruction, but the stated reason (future evaluations use the new value) has no logical connection to units - it's a non sequitur."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"open the rule list to confirm the new threshold appears there\"",
+      "fix": "Reword to \"confirm the rule list shows the updated threshold value and unit you entered.\"",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "## Save and verify",
+      "severity": 3,
+      "violation": "The verification only checks that the rule exists in the list, not that the displayed value actually matches the newly entered threshold, so a failed or partial save could still pass this check."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Title is plural and general, but the body only describes editing an existing single rule's threshold.",
+      "fix": "Narrow the title to match scope, e.g., \"Adjust an alert threshold,\" or expand the content to cover creating new rules/thresholds.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Title, \"# Configure alert thresholds\"",
+      "severity": 3,
+      "violation": "The title implies broader scope (e.g., configuring/creating thresholds generally) than the document delivers."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "No sentence addresses when the change takes effect.",
+      "fix": "Add a line clarifying the timing, e.g., \"the new threshold takes effect starting with the next scheduled evaluation.\"",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Whole document",
+      "severity": 3,
+      "violation": "The doc never states whether a new threshold applies immediately or only on the next evaluation cycle, which matters for users adjusting a threshold during an active alert."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "No mention of comparison direction (above/below).",
+      "fix": "Add a step instructing the user to select or verify the comparison direction alongside the threshold value.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Whole document",
+      "severity": 3,
+      "violation": "Configuring a numeric threshold normally also requires specifying or confirming the comparison operator (greater than/less than), which this document never addresses, leaving the task incomplete."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-001.md",
+    "artifact_sha256": "b41787144ac8cc1ae14bcce23fa2b574f6ee68f1aaa9cc432628f9f148ddd713",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T21:36:27Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

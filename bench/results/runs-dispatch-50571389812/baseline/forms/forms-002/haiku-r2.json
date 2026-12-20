@@ -1,0 +1,160 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"website-input\" name=\"website\" required=\"\" type=\"text\">`",
+      "fix": "Change `type=\"text\"` to `type=\"url\"`",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Company website input (row-website)",
+      "severity": 3,
+      "violation": "Website input uses type=\"text\" instead of type=\"url\", missing URL validation and proper mobile keyboard."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"member-input\" name=\"membership_number\" type=\"text\" inputmode=\"numeric\" placeholder=\"Must be 8 digits\" required=\"\">`",
+      "fix": "Add `pattern=\"[0-9]{8}\"`",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Membership number input (row-member)",
+      "severity": 3,
+      "violation": "Label states \"8 digits\" but input has no pattern validation to enforce this constraint."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"acctnum-input\" name=\"account_number\" type=\"text\" inputmode=\"numeric\" required=\"\">`",
+      "fix": "Add `pattern=\"[0-9]+\"` or appropriate validation pattern for account numbers",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Account number input (row-acctnum)",
+      "severity": 3,
+      "violation": "Numeric input has no pattern validation to restrict to valid account numbers."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"postal-input\" name=\"postal_code\" type=\"text\" autocomplete=\"postal-code\" required=\"\" size=\"3\">`",
+      "fix": "Remove `size=\"3\"` or increase to a reasonable width like `size=\"10\"`",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Postal code input (row-postal)",
+      "severity": 3,
+      "violation": "size=\"3\" is too restrictive for most postal codes (US ZIP+4 is 10 chars, UK postcodes are 6-7, etc)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"shipspeed-select\" required=\"\">`",
+      "fix": "Add `name=\"shipping_speed\"` attribute",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Shipping speed select (row-shipspeed)",
+      "severity": 3,
+      "violation": "Select element is missing a `name` attribute, so its value will not be submitted with the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"name-input\" name=\"full_name\"...` and later `<input id=\"given-input\" name=\"given_name\"...` and `<input id=\"family-input\" name=\"family_name\"...`",
+      "fix": "Remove either the full name field or the first/last name fields; keep only one approach",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Name fields (row-name and row-legalname)",
+      "severity": 3,
+      "violation": "Form collects full_name, given_name, and family_name separately, creating data redundancy and inconsistency."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"org-input\" name=\"organization\" type=\"text\" required=\"\" style=\"font-size:13px\">`",
+      "fix": "Remove `style=\"font-size:13px\"` and define styling in CSS",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Organization input (row-org)",
+      "severity": 3,
+      "violation": "Inline style attribute should be in an external stylesheet, not embedded in HTML."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Change `type=\"text\"` to `type=\"time\"`",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Preferred contact time input (row-contacttime)",
+      "severity": 3,
+      "violation": "Text input is inappropriate for a time value; should use type=\"time\" for proper time selection and browser support."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"contacttime-label\" for=\"contacttime-input\" style=\"display:inline-block;float:left;width:140px\">`",
+      "fix": "Remove all style attributes and move styling to external stylesheet",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Preferred contact time label (row-contacttime)",
+      "severity": 3,
+      "violation": "Inline styles for layout should be in CSS, not embedded in HTML."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">`",
+      "fix": "Remove `style=\"padding:12px 20px;font-size:16px\"` and define in stylesheet",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "View details button (viewdetails-btn)",
+      "severity": 3,
+      "violation": "Inline styles should be in CSS, not embedded in HTML."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"dob-day-select\" autocomplete=\"bday-day\" required=\"\">` and similar for month and year",
+      "fix": "Add `name=\"bday_day\"`, `name=\"bday_month\"`, and `name=\"bday_year\"` to respective selects",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "Date of birth selects (row-dob)",
+      "severity": 3,
+      "violation": "Day, month, and year selects are missing `name` attributes, so date of birth values will not be submitted with the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "First option is `<option>1</option>`",
+      "fix": "Add `<option value=\"\"></option>` or `<option disabled selected>Select day</option>` as the first option, and repeat for month and year selects",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "Date of birth day select (dob-day-select)",
+      "severity": 3,
+      "violation": "Select should have an empty first option to serve as a placeholder, making it clear a selection is required."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-002.html",
+    "artifact_sha256": "c402bf683a5a9a9e9d9f498b6042debdaa0f274e09a1ca357c8408f8ce81bcb0",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:55:12Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 12,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

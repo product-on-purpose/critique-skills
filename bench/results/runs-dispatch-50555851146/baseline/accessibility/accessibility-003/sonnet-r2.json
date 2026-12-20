@@ -1,0 +1,182 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Riders may request a fare adjustment through the mobile app. Station staff can also help with the same request in person.\"",
+      "fix": "Replace with content actually describing accessibility improvements (e.g., elevator/ramp status, accessible parking, boarding assistance).",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Section \"Accessibility improvements\" (`#s1-p1`)",
+      "severity": 3,
+      "violation": "This fare-adjustment boilerplate has nothing to do with accessibility and is identical to the paragraph under \"Weekend service\" (`#s2-p1`), indicating duplicated/misplaced template text rather than section-specific content."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Passengers can check real time arrivals by calling rider services. Updates post to the schedule page within one business day.\"",
+      "fix": "Remove or replace with accessibility-specific information; if arrival info belongs on the page, move it to a relevant section instead of duplicating it.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Section \"Accessibility improvements\" (`#s1-p2`)",
+      "severity": 3,
+      "violation": "Like `#s1-p1`, this real-time-arrivals text is unrelated to the \"Accessibility improvements\" heading and is reused nearly verbatim later in `#s3-statuscard` (\"Local residents can check real time arrivals...\")."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Passengers may request a fare adjustment through the mobile app. Station staff can also help with the same request in person.\"",
+      "fix": "Delete this paragraph and write content about weekend service levels, matching the zone status table that follows it.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Section \"Weekend service\" (`#s2-p1`)",
+      "severity": 3,
+      "violation": "Exact duplicate of `#s1-p1`; a fare-adjustment notice does not belong under \"Weekend service,\" which should describe weekend schedules/status."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<table id=\"s2-table1\"><tr><th scope=\"col\">Zone</th><th scope=\"col\">Status</th></tr>...`",
+      "fix": "Add a `<caption>` such as \"Weekend service status by zone.\"",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Weekend service zone table (`#s2-table1`)",
+      "severity": 3,
+      "violation": "The table has no `<caption>` or accessible name, so screen reader users get no context for what the table represents when navigating to it directly."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Local residents should review the updated schedule through the mobile app. Station staff can also help with the same request in person.\"",
+      "fix": "Rewrite as plain, section-specific copy instead of reusing the fare-adjustment template's sentence structure.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Section \"Schedule changes\" (`#s3-p1`)",
+      "severity": 3,
+      "violation": "This is the same templated sentence pattern as `#s1-p1`/`#s2-p1` with words swapped in, including the dangling phrase \"the same request\" which no longer makes sense since reviewing a schedule isn't a \"request.\""
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Passengers should review the updated schedule through the mobile app. The change takes effect on the following service day.\"",
+      "fix": "Merge the two paragraphs into one, keeping only the non-redundant details (how to review, and when changes take effect).",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Section \"Schedule changes\" (`#s3-p2`)",
+      "severity": 3,
+      "violation": "Duplicates the same \"review the updated schedule through the mobile app\" instruction already given in `#s3-p1` immediately above, adding redundancy without new information."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Route adjustments take effect on the posted effective date.\"",
+      "fix": "Remove this banner or replace it with a distinct, concrete piece of information (e.g., the actual effective date).",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Promo banner (`#s3-banner`)",
+      "severity": 3,
+      "violation": "This restates the \"takes effect\" point from `#s3-p2` yet again, and is vague (\"the posted effective date\") compared to the more concrete sentence above it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"status-card\" role=\"status\" id=\"s3-statuscard\"><p>Local residents can check real time arrivals by calling rider services...`",
+      "fix": "Remove `role=\"status\"` from static content (reserve it for a dynamically updated arrival-status element) and de-duplicate the text from `#s1-p2`.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Status card (`#s3-statuscard`)",
+      "severity": 3,
+      "violation": "`role=\"status\"` is an ARIA live region meant for dynamically-updating messages, but this div contains static content duplicated from `#s1-p2`; misusing `role=\"status\"` here can cause unexpected announcements and is semantically incorrect."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" id=\"s3-customcontrol\"><img src=\"/img/trash-icon.svg\" alt=\"\"></div>`",
+      "fix": "Use a real `<button>` element with a visible or `aria-label` description like \"Delete,\" and keep `alt=\"\"` only if the icon is purely decorative inside a labeled button.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Custom delete control (`#s3-customcontrol`)",
+      "severity": 3,
+      "violation": "This appears to function as a delete control but is a plain `<div>` with no `role=\"button\"`, no `tabindex`, no accessible name, and an empty `alt` on its only visual cue - keyboard and screen reader users cannot perceive or operate it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`#s3-step3` (style=\"order:3\") appears first in the DOM, followed by `#s3-step2` (order:2) and `#s3-step1` (order:1)",
+      "fix": "Reorder the markup to match the intended visual sequence (Choose a plan, Enter payment details, Confirm your order) instead of relying on CSS `order` to resequence it.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "Wizard steps (`#s3-wizard`)",
+      "severity": 3,
+      "violation": "The DOM order (\"Confirm your order\", \"Enter payment details\", \"Choose a plan\") contradicts the CSS-driven visual order (1,2,3), so keyboard tab order and screen reader reading order won't match the visible step sequence."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`For the full list of upcoming adjustments, <a href=\"/fares/history\" id=\"s3-link1\">read the accessibility improvements list</a>.`",
+      "fix": "Make the link text describe the actual destination, e.g., \"read the fare adjustment history,\" or correct the `href` if it should point to an accessibility-improvements page.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "\"Schedule changes\" link paragraph (`#s3-linkpara`)",
+      "severity": 3,
+      "violation": "The link text (\"accessibility improvements list\") matches neither the surrounding sentence (\"full list of upcoming adjustments\") nor the actual destination (`/fares/history`), which will confuse users and anyone navigating by link text."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label for=\"phone\" id=\"s3-form-phone-label\" style=\"color:#cc0000\">Phone number</label>`",
+      "fix": "Add a text or symbol indicator (e.g., \"Phone number (required)\" or an asterisk with accessible text) in addition to, or instead of, the color.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "Phone number field label (`#s3-form-phone-label`)",
+      "severity": 3,
+      "violation": "The label is styled red with no accompanying text/icon indicator, so the meaning conveyed by color (e.g., required field or error) is lost for colorblind users or anyone not perceiving color, violating \"don't use color alone to convey information.\""
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\"><span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">Error.</span>`",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to the `#promo` input and replace \"Error.\" with a specific message (e.g., \"Promo code is not valid\").",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "Promo code field (`#s3-form-promo-label` / `#promo` / `#s3-form-promo-error`)",
+      "severity": 3,
+      "violation": "The input is marked invalid but has no `aria-describedby` pointing to the error span, so screen readers won't automatically announce the error when focus lands on the field; the message text \"Error.\" also gives no actionable detail."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button type=\"submit\" class=\"btn-primary\" id=\"s3-form-submit\" aria-label=\"Send form now\">Submit</button>`",
+      "fix": "Remove the `aria-label` (the visible text \"Submit\" is already a sufficient accessible name) or change it to include the visible text, e.g., `aria-label=\"Submit form\"`.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "Form submit button (`#s3-form-submit`)",
+      "severity": 3,
+      "violation": "The accessible name (\"Send form now\") does not contain the visible label text (\"Submit\"), which breaks voice-control/speech-input users' ability to activate it by its visible text and violates WCAG 2.5.3 Label in Name."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-003.html",
+    "artifact_sha256": "7ad3072277b31cd7db1dfee70f10f145cbd05c22e1b19371b3c74e700fa2323c",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T01:03:36Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 14,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

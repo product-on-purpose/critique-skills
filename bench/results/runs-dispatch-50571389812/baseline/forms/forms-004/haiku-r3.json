@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"shipspeed-select\" required=\"\">`",
+      "fix": "Add `name=\"shipping_speed\"` (or similar) to the select element.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "id=\"shipspeed-select\"",
+      "severity": 3,
+      "violation": "The select element is missing a `name` attribute, so the form submission will not include this field's value."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Full name\" and \"Your name\" labels with separate input fields",
+      "fix": "Remove one of the two name fields, or clarify their distinct purposes if both are genuinely needed.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "id=\"name-input\" and id=\"legalname-input\"",
+      "severity": 3,
+      "violation": "The form asks for a personal name twice - once as \"Full name\" and again as \"Your name\" - which is redundant and confusing."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no validation",
+      "fix": "Add `pattern=\"[0-9]{8}\"` or add `minlength=\"8\" maxlength=\"8\"` to the input element.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "id=\"member-input\"",
+      "severity": 3,
+      "violation": "The placeholder promises validation (\"Must be 8 digits\"), but the input lacks a `pattern` attribute or length constraints to enforce this rule."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Overnight</option>` and `<option>Next-day</option>`",
+      "fix": "Remove the duplicate option or rename them to be distinct (e.g., \"Next-day\" and \"2-day\").",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "id=\"shipspeed-select\" options",
+      "severity": 3,
+      "violation": "These two shipping options likely represent the same service and should not be listed separately."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Change the input type to `type=\"time\"`.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "id=\"contacttime-input\"",
+      "severity": 3,
+      "violation": "The field is labeled \"Preferred contact time\" but uses `type=\"text\"` instead of `type=\"time\"`, which will not provide a time picker."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`autocorrect=\"off\"`",
+      "fix": "Remove the `autocorrect=\"off\"` attribute, or rely on other methods such as CSS or browser settings if autocorrect control is needed.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "id=\"name-input\" and id=\"legalname-input\"",
+      "severity": 3,
+      "violation": "The `autocorrect` attribute is not part of the HTML5 standard; it is a vendor-specific extension with inconsistent support."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"font-size:16px\"` on organization field, `style=\"padding:12px 20px;font-size:16px\"` on \"View details\" button, `style=\"display:block\"` on contacttime-label",
+      "fix": "Move all styling to a stylesheet and apply it consistently to all form elements.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "id=\"org-input\" and surrounding form fields",
+      "severity": 3,
+      "violation": "Inline styles are inconsistently applied across form elements, making the design appear fragmented and harder to maintain."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:21:13Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

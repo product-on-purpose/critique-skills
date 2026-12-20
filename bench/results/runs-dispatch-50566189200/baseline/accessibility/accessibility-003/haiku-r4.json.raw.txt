@@ -1,0 +1,39 @@
+Location: Section 1, paragraph 1 and Section 2, paragraph 1
+Evidence: Both sections contain "Passengers may request a fare adjustment through the mobile app. Station staff can also help with the same request in person."
+Problem: Identical content appears under two different section headings ("Accessibility improvements" and "Weekend service"), suggesting copy-paste error rather than intentional duplication.
+Fix: Replace one instance with text appropriate to that section's topic.
+
+Location: Section 3, link in paragraph with id="s3-linkpara"
+Evidence: Link text reads "read the accessibility improvements list" but href="/fares/history"
+Problem: The link text does not match the destination URL.
+Fix: Either update the link text to reference fare history or change the href to point to accessibility improvements content.
+
+Location: Section 3, trash icon image
+Evidence: `<img src="/img/trash-icon.svg" alt="">`
+Problem: Image has empty alt text, making it inaccessible to screen reader users.
+Fix: Add descriptive alt text such as "Delete" or convert to a CSS-only element if purely decorative.
+
+Location: Section 3, icon-delete div with id="s3-customcontrol"
+Evidence: `<div class="icon-delete" id="s3-customcontrol"><img src="/img/trash-icon.svg" alt=""></div>`
+Problem: This appears to be an interactive control but lacks button semantics, making it not keyboard-accessible or properly announced to screen readers.
+Fix: Convert to a `<button>` element or add `role="button"`, `tabindex="0"`, and keyboard event handlers.
+
+Location: Section 3, wizard steps section with id="s3-wizard"
+Evidence: HTML structure shows step3, step2, step1 in that order, then CSS order properties reorder them as order:3, order:2, order:1
+Problem: DOM order does not match visual order, breaking keyboard navigation and screen reader announcement order.
+Fix: Reorder the HTML elements to place step1 first, step2 second, step3 third, and remove the CSS order properties.
+
+Location: Section 3, error message for promo field
+Evidence: `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Error.</span>`
+Problem: Error message is too generic and does not explain what validation failed to the user.
+Fix: Replace "Error." with specific guidance like "Please enter a valid promo code" or the actual validation failure reason.
+
+Location: Section 3, form required fields
+Evidence: Phone label has `style="color:#cc0000"` while email label does not; no inputs have `required` attribute
+Problem: Inconsistent visual indication of which fields are required, creating ambiguity about form requirements.
+Fix: Standardize required field indication by either adding `required` attribute to all required inputs and styling consistently, or removing the red styling from the phone label.
+
+Location: Section 3, promo code input
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: The error message is not explicitly associated with the input, reducing clarity for assistive technology users.
+Fix: Add `aria-describedby="s3-form-promo-error"` to associate the error message with the input field.

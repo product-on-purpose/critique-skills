@@ -1,0 +1,49 @@
+Location: section#workspace-overview, intro paragraph
+Evidence: "This workspace holds 4 projects, synced this morning." followed by a list of only three `<li>` items (Beta Launch Plan, Holiday Campaign Assets, Partner Integration Pilot)
+Problem: The stated project count (4) doesn't match the number of projects actually listed (3).
+Fix: Either add the missing fourth project to the list or correct the count in the sentence to match the list.
+
+Location: section#workspace-overview, #workspace-overview-recent list
+Evidence: `<li>Beta Launch Plan</li>`, `<li>Holiday Campaign Assets</li>`, `<li>Partner Integration Pilot</li>`
+Problem: These project names are plain text with no links, so a user viewing "recent projects" has no way to open any of them, even though the surrounding UI (settings, invite, etc.) is fully navigable.
+Fix: Wrap each project name in an anchor linking to that project's settings (or equivalent) section.
+
+Location: section#project-settings, form input
+Evidence: `<input id="project-settings-name-input" type="text" value="Vendor Onboarding">`
+Problem: The input has no `name` attribute, so if this form were ever actually submitted, the project name value would not be sent.
+Fix: Add a `name` attribute (e.g. `name="project-name"`) to the input, and likewise to the email and digest-frequency inputs elsewhere in the document.
+
+Location: section#project-settings, #project-settings-save-btn
+Evidence: `<button id="project-settings-save-btn" type="submit">Save</button>` inside a `<form>` with no `action`/`method`, and no corresponding "saved" confirmation section
+Problem: Unlike every other terminal action in the document (Archive, Invite, Import), clicking Save has no defined destination or confirmation state, breaking the pattern established elsewhere.
+Fix: Give the Save button a link/anchor target to a confirmation state, or document that Save intentionally stays on the same page and show a visible success indicator.
+
+Location: section#project-settings, #project-settings-duplicate-btn
+Evidence: `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project"></button>`
+Problem: The button has no visible text or icon content (only an aria-label), so sighted users see an empty, unlabeled control, and it has no href/handler so it leads nowhere.
+Fix: Add visible button text or an icon with accessible labeling, and link it to a "duplicate" flow/section.
+
+Location: section#invite-member
+Evidence: `<button id="invite-member-save-btn" type="submit">Save</button>` and, separately, `<a id="invite-member-continue-link" href="#invite-sent">Continue</a>`
+Problem: There are two different controls that both appear to complete the invite action (Save and Continue), with no indication of what each actually does, which is confusing.
+Fix: Remove the redundant control, or clearly differentiate their purposes (e.g., "Save" saves a draft, "Continue" sends the invite).
+
+Location: section#invite-member, #invite-member-continue-link
+Evidence: `<a id="invite-member-continue-link" href="#invite-sent">Continue</a>`
+Problem: A state-changing action (sending an invite) is implemented as a plain anchor link rather than a form submit control, so the entered email is never actually passed/submitted when the user proceeds.
+Fix: Make "Continue" the form's submit button (or tie it to the form submission) so the entered email address is actually carried into the invite action.
+
+Location: section#invite-sent
+Evidence: "An invite was sent to the address entered above."
+Problem: Because navigation to this section happens via a plain anchor link rather than a real form submission, there is no actual connection between the address entered on the previous screen and this confirmation message, making the claim unverifiable/misleading.
+Fix: Either pass the submitted email value into this confirmation (e.g., display it explicitly) or rephrase to not imply a data linkage that doesn't exist in the markup.
+
+Location: section#archive-confirm, #archive-confirm-archive-link
+Evidence: `<a id="archive-confirm-archive-link" href="#project-archived">Archive</a>`
+Problem: A destructive, side-effecting action ("Archive") is implemented as a navigational anchor rather than a button, which is semantically incorrect and misleading about the action's consequences.
+Fix: Use a `<button type="submit">` (or button with handler) for the Archive action instead of an `<a>` tag.
+
+Location: section#notification-settings, #notification-settings-save-btn
+Evidence: `<button id="notification-settings-save-btn" type="submit">Save</button>` inside a form with no `action`/`method` and no resulting confirmation state
+Problem: As with the project-settings Save button, this control has no defined outcome, leaving the user with no feedback after saving notification preferences.
+Fix: Add an action target or visible confirmation state for this Save button, consistent with other completed flows in the document.

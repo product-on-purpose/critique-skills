@@ -1,0 +1,74 @@
+Location: section s1, paragraph id="s1-p1"
+Evidence: "Riders may request a fare adjustment through the mobile app. Station staff can also help with the same request in person."
+Problem: This content is about fare adjustments, not accessibility, yet it sits under the "Accessibility improvements" heading, so the heading does not describe the content.
+Fix: Move this paragraph to a fare/billing section, or replace it with actual accessibility-related content (ramps, elevators, accessible seating, etc.).
+
+Location: section s1, paragraph id="s1-p2"
+Evidence: "Passengers can check real time arrivals by calling rider services. Updates post to the schedule page within one business day."
+Problem: This is about real-time arrival info, unrelated to "Accessibility improvements," and the identical sentence reappears verbatim later in id="s3-statuscard" under a different heading, indicating copy-pasted boilerplate rather than section-specific content.
+Fix: Write accessibility-specific copy for this section and remove the duplicate real-time-arrivals text, consolidating it into one relevant section.
+
+Location: section s2, paragraph id="s2-p1"
+Evidence: "Passengers may request a fare adjustment through the mobile app. Station staff can also help with the same request in person."
+Problem: This is a near-verbatim duplicate of id="s1-p1" (only "Riders" vs "Passengers" differs) and has nothing to do with "Weekend service," the heading it's placed under.
+Fix: Delete this paragraph from the Weekend service section and write content that actually describes weekend service status/changes.
+
+Location: section s2, table id="s2-table1"
+Evidence: `<table id="s2-table1"><tr><th scope="col">Zone</th>...`
+Problem: The table has no `<caption>` or accessible name describing what it reports, so screen reader users get no context for the data.
+Fix: Add a `<caption>` (e.g., "Weekend service status by zone") inside the table.
+
+Location: section s3, paragraph id="s3-p1"
+Evidence: "Local residents should review the updated schedule through the mobile app. Station staff can also help with the same request in person."
+Problem: The second sentence refers to "the same request," but the first sentence describes reviewing a schedule, not making a request — the two sentences are mismatched, apparently spliced from a different template (the fare-adjustment boilerplate used elsewhere).
+Fix: Rewrite as one coherent statement, e.g., "Local residents should review the updated schedule through the mobile app; station staff can also help in person."
+
+Location: section s3, paragraph id="s3-p2"
+Evidence: "Passengers should review the updated schedule through the mobile app."
+Problem: This duplicates the first sentence of id="s3-p1" almost exactly, producing redundant content within the same section.
+Fix: Merge id="s3-p1" and id="s3-p2" into a single non-repetitive paragraph.
+
+Location: section s3, promo banner id="s3-banner"
+Evidence: "Route adjustments take effect on the posted effective date."
+Problem: This statement is circular/tautological and conveys no actual information to the rider (it doesn't say what the effective date is or where to find it).
+Fix: Replace with a concrete statement, e.g., "Route adjustments take effect January 5, 2027" or link to the specific effective-date page.
+
+Location: section s3, status card id="s3-statuscard"
+Evidence: `role="status"` wrapping "Local residents can check real time arrivals by calling rider services..."
+Problem: This is static, unchanging content duplicated from id="s1-p2", but it's marked with `role="status"` (an ARIA live region intended for dynamic updates), which can cause unnecessary or confusing announcements to assistive technology.
+Fix: Remove `role="status"` from static content, and deduplicate this text from id="s1-p2".
+
+Location: section s3, control id="s3-customcontrol"
+Evidence: `<div class="icon-delete" id="s3-customcontrol"><img src="/img/trash-icon.svg" alt=""></div>`
+Problem: This is a custom interactive-looking control built from a `<div>` with a decorative (empty-alt) icon, with no `role="button"`, no `tabindex`, and no accessible name — it is not keyboard-operable or announced to screen readers, and its purpose is unclear.
+Fix: Use a real `<button>` element with a visible or `aria-label` description (e.g., "Delete item") instead of a bare div/img.
+
+Location: section s3, wizard steps id="s3-wizard"
+Evidence: `id="s3-step3" style="order:3"` containing "Confirm your order" appears before `id="s3-step2" style="order:2"` and `id="s3-step1" style="order:1"` in the DOM
+Problem: The visual order (via CSS `order`) is 1, 2, 3, but the DOM/reading order is step3, step2, step1, so screen reader and keyboard users will encounter "Confirm your order" before "Choose a plan," contradicting the visible sequence.
+Fix: Reorder the elements in the source/DOM to match the intended visual sequence instead of relying on CSS `order` to reverse them.
+
+Location: section s3, paragraph id="s3-linkpara"
+Evidence: `<a href="/fares/history" id="s3-link1">read the accessibility improvements list</a>` preceded by "For the full list of upcoming adjustments"
+Problem: The link text says "accessibility improvements list" but the surrounding text refers to "upcoming adjustments" and the href points to `/fares/history` — none of these match, so the link text is misleading about its destination.
+Fix: Change the link text to accurately describe the destination, e.g., "view fare history" or correct the href to point to the actual upcoming-adjustments page.
+
+Location: section s3, form label id="s3-form-phone-label"
+Evidence: `style="color:#cc0000"`
+Problem: The phone number label is distinguished only by color (red), with no text or icon indicating why (e.g., "required"), which fails to convey meaning to colorblind users or screen reader users.
+Fix: Add a visible text/symbol indicator (e.g., "Phone number (required)") in addition to or instead of color.
+
+Location: section s3, form input id="promo"
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: The promo code field is marked `aria-invalid="true"` by default on page load, before the user has entered anything or submitted the form, incorrectly announcing an untouched field as invalid.
+Fix: Set `aria-invalid="false"` (or omit it) initially, and only set it to "true" after validation fails following user input/submission.
+
+Location: section s3, error text id="s3-form-promo-error"
+Evidence: `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Error.</span>`
+Problem: The error message "Error." is not descriptive (it doesn't say what's wrong), and the `promo` input has no `aria-describedby` pointing to this span, so assistive technology won't associate the error with the field.
+Fix: Write a specific message (e.g., "Promo code not recognized") and add `aria-describedby="s3-form-promo-error"` to the `promo` input.
+
+Location: section s3, submit button id="s3-form-submit"
+Evidence: `aria-label="Send form now"` on a button whose visible text is "Submit"
+Problem: The accessible name ("Send form now") does not contain the visible label text ("Submit"), which breaks voice-control users' ability to activate it by speaking the visible text and violates WCAG 2.5.3 Label in Name.
+Fix: Remove the `aria-label` (the visible text "Submit" is already a sufficient accessible name), or change it to include the visible text, e.g., `aria-label="Submit form"`.

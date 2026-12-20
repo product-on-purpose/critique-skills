@@ -1,0 +1,50 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.5",
+      "evidence": "The entire document's navigation apparatus is: &lt;a href=\"/plan\" id=\"nav-link1\"&gt;Plan a trip&lt;/a&gt; and &lt;a href=\"/accessibility\" id=\"nav-link2\"&gt;Accessibility&lt;/a&gt;, inside #nav. No search form, sitemap link, breadcrumb trail, or related-links list appears anywhere in the markup, and #footer carries only \"Privacy policy\" and \"Terms of service\" links, neither of which leads back to this page or its topic.",
+      "fix": "Add a second, independent way to locate this page: a breadcrumb trail reflecting its place in the site (e.g. Home &gt; Service updates &gt; Route updates), a site search form, or a sitemap link, placed alongside #nav rather than duplicating its two existing links.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#nav, &lt;nav&gt; primary navigation menu inside #header, lines 11-14",
+      "severity": 3,
+      "violation": "WCAG-2.4.5 requires at least two mechanisms independently capable of leading a reader to this page, unless the page is one step in a linear process. This page (rider service updates, an informational content page, not a checkout or wizard step) exposes exactly one such mechanism, #nav, with no site search, sitemap, breadcrumb trail, or related-links list to serve as a second, independent path."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WCAG-2.4.6",
+      "evidence": "#s3-h reads \"Fare adjustments\", but the section it introduces also contains #s3-customcontrol (a control labeled aria-label=\"Delete item\", unrelated to fares) and #s3-wizard, whose three steps read \"Choose a plan\", \"Enter payment details\", \"Confirm your order\", a plan/payment flow the heading gives no hint of.",
+      "fix": "Split #s3 under a heading that actually names each part, or rename #s3-h to cover the section's full scope, for example keeping \"Fare adjustments\" for the adjustment-notice paragraphs and giving the wizard and its form their own heading, such as \"Update your plan\".",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#s3-h, &lt;h2&gt; heading, visible text 'Fare adjustments', line 34",
+      "severity": 2,
+      "violation": "WCAG-2.4.6 requires a heading's wording to describe the topic of the content that follows it well enough for a reader scanning headings alone to predict that content. \"Fare adjustments\" does not describe the section's delete-item control or its choose-plan/payment/confirm-order wizard, so a reader scanning headings cannot predict that this section contains either."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-004.html",
+    "artifact_sha256": "4febe21b95880d7b0b385588ebdc9c800b2c010b439206d51d6b790cb76d11c3",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T01:30:22Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

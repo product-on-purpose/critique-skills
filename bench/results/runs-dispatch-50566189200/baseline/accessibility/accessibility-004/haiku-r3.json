@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" id=\"s3-customcontrol\">`",
+      "fix": "Convert this to a native `<button>` element, or add JavaScript to handle Space and Enter key events.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "s3-customcontrol",
+      "severity": 3,
+      "violation": "This is a custom button control that lacks keyboard event handlers. While it has role=\"button\" and tabindex, it won't respond to Enter or Space key presses, making it inaccessible to keyboard users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Label text: \"Phone number (required)\", Input element: `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">`",
+      "fix": "Add the `required` attribute to the input: `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\" required>`",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "s3-form - phone field",
+      "severity": 3,
+      "violation": "The label explicitly marks the field as required, but the input element lacks the `required` attribute, creating a mismatch between the label and the actual constraint."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">`",
+      "fix": "Remove `aria-invalid=\"true\"` or only set it to true after validation actually fails.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "s3-form-promo input",
+      "severity": 3,
+      "violation": "The aria-invalid attribute is set to true by default without user interaction or validation, misleading screen reader users into thinking there's an error before they've entered anything."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Link text: \"read the accessibility improvements list\", href: \"/fares/history\"",
+      "fix": "Either change the link text to \"read the fare history\" or update the href to point to an accessibility improvements page.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "s3-linkpara",
+      "severity": 3,
+      "violation": "The link text promises content about accessibility improvements, but the URL points to fare history, creating a mismatch between user expectations and destination."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Wizard steps are \"Choose a plan\", \"Enter payment details\", \"Confirm your order\" within the \"Fare adjustments\" section",
+      "fix": "Relocate this wizard to an appropriate page section or restructure so the content aligns with the section's intent.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "s3-wizard",
+      "severity": 3,
+      "violation": "This wizard represents a purchase flow but appears in a section about fare adjustments, creating semantic misalignment with the page section's purpose."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-004.html",
+    "artifact_sha256": "4febe21b95880d7b0b385588ebdc9c800b2c010b439206d51d6b790cb76d11c3",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:21:38Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

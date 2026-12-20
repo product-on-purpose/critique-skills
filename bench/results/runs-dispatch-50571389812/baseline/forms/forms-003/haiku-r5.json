@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Form element lacks both action and method attributes",
+      "fix": "Add `action=\"/api/signup\"` (or appropriate endpoint) and `method=\"POST\"` to the form tag.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<form id=\"form\">` opening tag",
+      "severity": 3,
+      "violation": "The form has no action attribute, so submitting it will reload the current page. It should specify where to send the data via POST or GET."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<p>Thanks for signing up.</p>` appears between the phone input and the next form row",
+      "fix": "Remove this paragraph; it should only appear on a separate confirmation page after successful submission.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Inside `<div id=\"row-phone\">`, line 32",
+      "severity": 3,
+      "violation": "A success message appears in the middle of an active form, suggesting the form has already been submitted when the user is still filling it out."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Standard</option>` with no value attribute",
+      "fix": "Add value attributes: `<option value=\"standard\">Standard</option>`, `<option value=\"express\">Express</option>`, `<option value=\"overnight\">Overnight</option>`.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`<select id=\"shipspeed-select\">` options (line 85-88)",
+      "severity": 3,
+      "violation": "Select options lack value attributes, so the form will submit the visible text instead of standardized values, making data inconsistent."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`type=\"text\"` for \"Preferred contact time\"",
+      "fix": "Change `type=\"text\"` to `type=\"time\"`.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`<input id=\"contacttime-input\">` (line 101)",
+      "severity": 3,
+      "violation": "Text input is inappropriate for time data; it cannot validate time format and provides poor UX without a time picker."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no validation attributes",
+      "fix": "Add `pattern=\"\\d{8}\"` and `maxlength=\"8\"` to enforce the stated requirement.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`<input id=\"member-input\">` (line 94)",
+      "severity": 3,
+      "violation": "The placeholder promises 8-digit validation but the input lacks a pattern or length constraints to enforce it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"padding:1px 2px;font-size:11px\"`",
+      "fix": "Remove inline style and add proper styling via CSS, e.g., `padding: 8px 12px; font-size: 14px;` or use a CSS class.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`<button id=\"viewdetails-btn\">` (line 106)",
+      "severity": 3,
+      "violation": "Inline styling makes this button nearly invisible and unusable - padding of 1px and 11px font are too small."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"font-size:16px\"` inline attribute",
+      "fix": "Move to a CSS rule (likely this targets iOS to prevent zoom on input focus, which should be handled via viewport meta tag instead).",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`<input id=\"org-input\">` (line 103)",
+      "severity": 3,
+      "violation": "Inline styles should not be used; they bypass the stylesheet and make maintenance difficult."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Full name\" field and \"Your name\" field collecting the same data with different names",
+      "fix": "Keep only one name field or clarify the purpose of each (e.g., \"Full name\" vs \"Legal name for contracts\").",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`<div id=\"row-name\">` and `<div id=\"row-legalname\">` (lines 10 - 14 and lines 99 - 102)",
+      "severity": 3,
+      "violation": "Two separate name fields serve the same purpose, creating redundancy and confusion about which is the primary name field."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-003.html",
+    "artifact_sha256": "e7de1402e93625969dc940a602a9f7b2a96d696ccdad083aa879892d05d96f46",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:13:51Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

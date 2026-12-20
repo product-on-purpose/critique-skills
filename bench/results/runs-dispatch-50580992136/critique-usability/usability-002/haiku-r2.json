@@ -1,0 +1,93 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "project-settings contains a form with a \"Save\" type=\"submit\" button that navigates to an unspecified next state; notification-settings contains a form with a \"Submit\" type=\"submit\" button that navigates to an unspecified next state. Neither form specifies in-progress feedback or result feedback.",
+      "fix": "Specify what the user sees while each form submits: a loading spinner, a disabled state on the button, a success message after submission, or a navigation to a known next state. Make the state transition explicit in the artifact.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "the project-settings section and notification-settings section, the form submit buttons",
+      "severity": 2,
+      "violation": "The form submit buttons (project-settings Save and notification-settings Submit) trigger state-changing actions but the artifact does not specify what the user sees while the form submits or what feedback indicates success. The user cannot tell if the form is processing, has succeeded, or is frozen."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H4-CONTROL-NAMING",
+      "evidence": "control labeled \"Save\"",
+      "fix": "Pick one label for this commit action, for example \"Save\", and use it everywhere the action appears.",
+      "id": "F-002",
+      "instances": [
+        {
+          "evidence": "control labeled \"Save\"",
+          "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button"
+        },
+        {
+          "evidence": "control labeled \"Submit\"",
+          "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button"
+        }
+      ],
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "This artifact uses 2 different labels for what reads as the same commit action: \"Save\", \"Submit\". A user cannot tell from the label alone whether these controls perform the same action or different ones."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H4-INTERNAL",
+      "evidence": "invite-member defines a form with a \"Save\" type=\"submit\" button and also defines a separate \"Continue\" link; both point to invite-sent. No other form-based flow in the artifact pairs a submit button with an advance-only link.",
+      "fix": "Remove the \"Continue\" link and rely on the form's \"Save\" button for submission, or if skipping validation is intentional, label the Continue link to clarify why it differs from the form submit pattern used elsewhere.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "the invite-member section",
+      "severity": 2,
+      "violation": "Two distinct interaction patterns advance to the same state: a form submit button (Save) and a separate link (Continue) both navigate to invite-sent. The artifact gives no explanation for why these two controls exist or which one the user should use, violating consistency within the same flow."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H5-PREVENT",
+      "evidence": "invite-member defines an input type=\"email\" inside a form but also defines a link id=\"invite-member-continue-link\" that points directly to invite-sent, bypassing the form's submit button and any validation it would perform.",
+      "fix": "Remove the Continue link so the only path forward is through form submission, ensuring email validation happens before proceeding. Alternatively, explicitly state in the form that the email is optional if that is intentional.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "the invite-member section",
+      "severity": 2,
+      "violation": "The \"Continue\" link allows the user to advance to the invite-sent state without submitting or validating the email input field, so the user can proceed to a confirmation screen without entering an email address. The email input is marked type=\"email\" (suggesting it is required) but validation is bypassed."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "invite-sent section contains the message \"An invite was sent to the address entered above\" with no email address displayed, while the previous screen's input field is no longer visible.",
+      "fix": "Repeat the email address in the confirmation message: \"An invite was sent to [email@example.com].\"",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "the invite-sent section",
+      "severity": 2,
+      "violation": "The confirmation screen states \"An invite was sent to the address entered above\" but does not display the actual email address, forcing the user to recall or scroll back to verify which address received the invite."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-002.html",
+    "artifact_sha256": "2fce17d6fd41a6114edd843e45c8025be3cd45b75306d739e7fa283c922ebbf6",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:46:46Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 6,
+      "3": 0,
+      "4": 0
+    },
+    "gate": "pass",
+    "severity_3_threshold": 0,
+    "suppressed_count": 1
+  }
+}

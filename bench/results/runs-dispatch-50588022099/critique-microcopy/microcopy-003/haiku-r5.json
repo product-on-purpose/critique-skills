@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-CONSTRUCTIVE",
+      "evidence": "This request timed out before it could finish.",
+      "fix": "Add a concrete next step: name the action the reader should take to resolve this.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "Search results, no matches, message 1",
+      "severity": 3,
+      "violation": "The message states that a problem exists with no imperative instruction or named next step anywhere in the text."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-GRACE",
+      "evidence": "Message text: 'This request timed out before it could finish.' Block has Suggested fix: none with no other message offering recovery.",
+      "fix": "Add acknowledgment of the reader's situation. Optionally provide retry mechanism, return time estimate, or suggest alternative action.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Search results, no matches, message 1",
+      "severity": 3,
+      "violation": "Message is a bare technical notice with no acknowledgment when it represents a total, unrecoverable failure."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-SALIENT",
+      "evidence": "Signal field: 'styled identically to informational banners elsewhere on the page, with no visual cue that this one demands action, text-label'",
+      "fix": "Adjust visual styling - use distinct color contrast, bold weight, or positional emphasis - to signal this message requires action, distinguishing it from non-actionable informational content.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Search results, no matches, message 2",
+      "severity": 2,
+      "violation": "Message lacks sufficient visual prominence to distinguish it from non-actionable informational banners on the same page."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-TIMING",
+      "evidence": "Fires: mid-keystroke",
+      "fix": "Delay the message until the field loses focus or the form is submitted, not while the reader is still typing or before they have entered anything.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "Notification center, sync status, message 1, Fires field",
+      "severity": 2,
+      "violation": "The message can appear before the reader has had a fair chance to finish entering the relevant input."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-003.md",
+    "artifact_sha256": "1a1779ec8aabd68cba58f4237a591ab220db9908b59af94e6cd5120dd3c72465",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-microcopy",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T06:28:53Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

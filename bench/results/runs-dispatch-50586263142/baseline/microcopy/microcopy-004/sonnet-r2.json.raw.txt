@@ -1,0 +1,39 @@
+Location: Two-factor setup, verification code — message 1
+Evidence: "Verification codes are 6 digits long, and this one has 5."
+Problem: The message hardcodes "5" as the wrong count, so it will be factually wrong whenever the actual mistake produces a different length (4, 7, 8 digits, etc.), since this is meant to cover the general digit-count-mismatch case.
+Fix: Make the count dynamic, e.g. "Verification codes are 6 digits long, and this one has {n}."
+
+Location: Two-factor setup, verification code — message 1
+Evidence: "Check the message again and enter all six."
+Problem: "the message" is ambiguous — it could be read as referring to this very inline error text rather than the original SMS/email that contained the code, leaving the user unsure what to go recheck.
+Fix: Name the source explicitly, e.g. "Check the text message or email with your code and enter all six digits."
+
+Location: Two-factor setup, verification code (section)
+Evidence: the section contains only a digit-count-mismatch message and an expired-code message
+Problem: The most common and predictable 2FA failure — a correctly-formatted, non-expired code that simply doesn't match the one sent — has no corresponding entry, leaving a gap in coverage for this screen.
+Fix: Add an entry for "code entered does not match the code sent" alongside the format and expiry cases.
+
+Location: Two-factor setup, verification code — message 2, Suggested fix
+Evidence: "selectable, offers a resend code button in place of the message"
+Problem: The recommendation conflates two unrelated changes (making something "selectable" and replacing the explanatory text with a button) without saying what becomes selectable, and implies dropping the security rationale rather than supplementing it.
+Fix: Split into two explicit recommendations, e.g. "Keep the explanatory text, and add a resend-code button beneath it" — and drop or clarify the "selectable" note.
+
+Location: compare "This verification code expired..." (Fires: on-submit) with "This promo code ended on 30 June..." (Fires: on-blur)
+Evidence: Fires: on-submit vs. Fires: on-blur
+Problem: Both messages depend on server-known expiry state, yet one is surfaced on blur and the other only on submit, with no stated reason for the differing timing.
+Fix: Align the firing moment for expiry-based checks, or document why the two cases should differ.
+
+Location: "Predictable mistake" field across all four entries
+Evidence: digit-count mismatch and plan mismatch are marked "Predictable mistake: yes"; both expiry messages are marked "Predictable mistake: no"
+Problem: Entering a stale/expired code (verification or promo) is at least as common and anticipatable as the format/plan mismatches, so the "no" classification for both expiry cases looks inconsistent rather than principled.
+Fix: Re-apply a consistent predictability criterion across all four entries, or state explicitly why expiry differs from mismatch cases.
+
+Location: "Signal" field across all four entries
+Evidence: "bold text set larger than the field label, icon" repeated identically in all four entries
+Problem: The two 2FA messages block submission while the two billing messages are advisory (the user can continue without the code, or just pick a different plan), yet both severities get the identical, most emphatic visual treatment.
+Fix: Reserve the strongest signal (bold + icon) for blocking errors and use a lighter signal for advisory/non-blocking promo-code notices.
+
+Location: Billing, promo code (section)
+Evidence: the section contains only an expired-code message and a plan-mismatch message
+Problem: There is no entry for a simply invalid or nonexistent promo code, a state at least as likely as the two covered here, leaving the same kind of coverage gap noted in the two-factor section.
+Fix: Add an entry for "promo code not recognized" alongside the expired and plan-mismatch cases.

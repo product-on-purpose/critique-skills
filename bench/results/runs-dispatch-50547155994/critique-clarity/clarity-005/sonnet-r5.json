@@ -1,0 +1,117 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-CONSISTENT-TERMS",
+      "evidence": "Eligibility: \"The stipend covers one claim per employee per benefit year.\" How to Apply: \"...submitting the final request.\" Terminology Notes: \"You record the stipend item on the request form. Finance reconciles the stipend item against the request log each month. Payroll releases the stipend item amount after that monthly review.\"",
+      "fix": "Pick one term for the thing the employee files and that is tracked through approval, reconciliation, and payment, and use it in every section; if claim, request, and stipend item are meant to denote different things, define each once and distinguish them explicitly.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Eligibility section, How to Apply section, and Terminology Notes section",
+      "severity": 3,
+      "violation": "Three different terms, claim, request, and stipend item, are used across the document for what appears to be the single reimbursement transaction an employee files and tracks, with no statement that they mean the same thing. A reader cannot tell whether the stipend item tracked through Finance and Payroll in Terminology Notes is the same object as the request submitted and tracked everywhere else, or a distinct object such as the purchased equipment itself."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-CONSISTENT-TERMS",
+      "evidence": "Program Overview: \"The benefits team reviews the reimbursement log after every open enrollment period... Staff can request a printed copy from the benefits team at any time.\" Questions and Updates: \"The finance liaison updates the reimbursement log after every open enrollment period. Staff can request a printed copy from the benefits team at any time.\"",
+      "fix": "Use one consistent name for whoever reviews and updates the reimbursement log in both sections, or state explicitly that the finance liaison is the benefits team member who performs this review.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Program Overview (opening section) and Questions and Updates (closing section)",
+      "severity": 3,
+      "violation": "The same reimbursement-log review, on the identical cadence, is attributed to two different actors, the benefits team and the finance liaison, in two otherwise near-identical sentences bookending the document, with no signal whether these name the same role or whether responsibility has genuinely moved from one to the other. A reader cannot tell who is actually authoritative for the log."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-ORGANIZE",
+      "evidence": "How to Apply: \"Employees start a stipend request in the benefits portal... Then, the employee reviews the confirmation summary before submitting the final request.\" Request Steps (after Approval Timeline, Required Documentation, Reimbursement Amounts, Restrictions and Exceptions, and Terminology Notes): \"Completing the request begins with confirming eligibility, and uploading the receipt.\"",
+      "fix": "Merge Request Steps into How to Apply in actual step order (confirm eligibility, upload receipt, start the request in the portal, let it auto-save, review the confirmation summary, submit) so the procedure reads as one continuous sequence.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "How to Apply section and Request Steps section (five sections apart)",
+      "severity": 3,
+      "violation": "The actual task sequence for filing a request is split across two non-adjacent sections: How to Apply states the portal-start, auto-save, and review-and-submit steps, while a prerequisite step (confirming eligibility, uploading the receipt) appears only in Request Steps, five unrelated sections later. A reader working through How to Apply has no signal that part of the sequence lives elsewhere, and must reconstruct the full procedure by jumping across the document."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-HEADINGS",
+      "evidence": "heading: Overview",
+      "fix": "Replace the heading with text specific enough to be found by scanning.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "the Overview heading",
+      "severity": 2,
+      "violation": "The heading text matches the fixed list of non-specific heading labels, so a reader scanning headings cannot tell whether the section applies to them."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-JARGON",
+      "evidence": "The manager approves items pursuant to internal discretion, notwithstanding the standard review checklist.",
+      "fix": "Replace the jargon term with a plain equivalent, or define it at first use.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "Required Documentation, paragraph 1",
+      "severity": 2,
+      "violation": "The sentence uses a legal or foreign-language jargon term from the fixed list with no plain-language definition in the same or the following sentence."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-ORGANIZE",
+      "evidence": "The benefits team reviews the reimbursement log after every open enrollment period. The most recent version supersedes the one that came before it. Likewise, the benefits team reviews the reimbursement log on the first business day of the month. Staff can request a printed copy from the benefits team at any time.",
+      "fix": "Move Eligibility (or at least its governing rule) ahead of Program Overview, or fold the log-review cadence into a later recordkeeping section so the document opens with what the reader needs to act on.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Program Overview section, both paragraphs (before the Eligibility section)",
+      "severity": 2,
+      "violation": "The document opens with internal log-review and archival cadence that a reader cannot act on, before reaching Eligibility, the first section that lets a reader determine whether the policy even applies to them. This is a background detour ahead of the first actionable content, with the rest of the section order otherwise intact."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-CHARACTER-ACTION",
+      "evidence": "Completing the request begins with confirming eligibility, and uploading the receipt.",
+      "fix": "Rewrite with the employee as the subject, for example: \"The employee confirms eligibility and uploads the receipt to begin the request.\"",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Request Steps section (its only sentence)",
+      "severity": 2,
+      "violation": "The sentence's grammatical subject is the abstraction \"Completing the request\" rather than the employee who confirms eligibility and uploads the receipt. This is the whole of the Request Steps section, so the person actually performing these actions is never named anywhere in it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "WILLIAMS-COHESION",
+      "evidence": "You record the stipend item on the request form. Finance reconciles the stipend item against the request log each month. Payroll releases the stipend item amount after that monthly review.",
+      "fix": "Open each sentence from the shared topic instead of the shifting actor, for example: \"The stipend item is recorded on the request form, reconciled by Finance against the request log each month, and released by Payroll after that review,\" or add explicit connectives between the actor-led sentences.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Terminology Notes section, first three sentences",
+      "severity": 2,
+      "violation": "Three consecutive sentences each open with a new grammatical subject (You, Finance, Payroll) with no signal connecting the new subject back to the one before it, so the reader must re-identify who is acting at every sentence boundary even though the underlying object, the stipend item, stays constant."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/clarity/clarity-005.md",
+    "artifact_sha256": "d485c68a9281bf40b7a93734fe2478b3e19d4665a4e6ebe66d0ba088c44c744e",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "PLAIN",
+      "WILLIAMS"
+    ],
+    "skill": "critique-clarity",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T01:07:50Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 6,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 1
+  }
+}

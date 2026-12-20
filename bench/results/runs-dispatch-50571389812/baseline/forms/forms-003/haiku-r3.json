@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<p>Thanks for signing up.</p>` appears within the phone field row",
+      "fix": "Remove the paragraph element entirely or move it outside the form to appear after successful submission.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Inside `<div id=\"row-phone\">`, after the phone input",
+      "severity": 3,
+      "violation": "A success message is embedded inside a form field row instead of being outside the form or displayed after submission."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\" required=\"\"` with no validation",
+      "fix": "Add `pattern=\"[0-9]{8}\" maxlength=\"8\"` to enforce the stated 8-digit requirement.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<div id=\"row-member\">`",
+      "severity": 3,
+      "violation": "The placeholder promises 8-digit enforcement but no pattern attribute or maxlength restriction is present to actually validate this."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<select id=\"shipspeed-select\" required=\"\">` with no name attribute",
+      "fix": "Add `name=\"shipping_speed\"` or similar to the select element.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`<select id=\"shipspeed-select\">`",
+      "severity": 3,
+      "violation": "The select element has no name attribute, so its value will not be submitted with the form data."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Standard</option>` `<option>Express</option>` `<option>Overnight</option>` with no value attributes",
+      "fix": "Add value attributes to each option, e.g., `<option value=\"standard\">Standard</option>`.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Shipping speed select options",
+      "severity": 3,
+      "violation": "Without value attributes, the form will submit the display text (\"Standard\", \"Express\", \"Overnight\") as values instead of coded values, making backend processing inflexible."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Two name input fields with `autocomplete=\"name\"` - one labeled \"Full name\" and another labeled \"Your name\"",
+      "fix": "Remove one of the name fields or clearly differentiate their purposes in the labels.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`<div id=\"row-legalname\">` compared to `<div id=\"row-name\">`",
+      "severity": 3,
+      "violation": "Asking users for their name twice with similar labels is confusing and suggests unclear form design."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"font-size:16px\"`",
+      "fix": "Move the font-size styling to a CSS class applied to the element.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`<div id=\"row-org\">`, the input element",
+      "severity": 3,
+      "violation": "Inline style should be managed in a stylesheet for consistency and maintainability."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Change `type=\"text\"` to `type=\"time\"` or `type=\"datetime-local\"` depending on whether time-of-day or a full timestamp is needed.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`<div id=\"row-contacttime\">`, the input element",
+      "severity": 3,
+      "violation": "A text input for contact time lacks the browser-native time/datetime picker and doesn't guide users to a standard format."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"padding:1px 2px;font-size:11px\"`",
+      "fix": "Use more standard button dimensions, e.g., `style=\"padding:6px 12px;font-size:14px\"` or remove the inline style entirely to inherit reasonable defaults.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`<button id=\"viewdetails-btn\">`",
+      "severity": 3,
+      "violation": "The button has unusually small padding (1px vertical, 2px horizontal) and 11px font size, making it difficult to click and inaccessible."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-003.html",
+    "artifact_sha256": "e7de1402e93625969dc940a602a9f7b2a96d696ccdad083aa879892d05d96f46",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:09:20Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

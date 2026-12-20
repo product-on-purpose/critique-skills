@@ -1,0 +1,118 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "the \"archive-confirm-copy\" paragraph, on the unreachable \"archive-confirm\" section, says \"You can restore it at any time from the archived projects list\", but no link, button, or section anywhere in the artifact is named or reachable as an \"archived projects list\"",
+      "fix": "Define the \"archived projects list\" as a reachable state, linked from workspace-overview or project-archived, with a restore control for each archived project; or remove the restore claim from the copy if that is out of scope.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "the \"project-archived\" section",
+      "severity": 3,
+      "violation": "NNG-H3-UNDO requires a stated way back for an action the product treats as reasonably reversible. The artifact's own copy asserts archiving is reversible via an \"archived projects list\", but that destination is never defined as a state and no control anywhere links to it, so the design as specified gives archiving no reachable reversal path at all."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H5-CONFIRM",
+      "evidence": "<a id=\"project-settings-archive-link\" href=\"#project-archived\">Archive project</a> targets \"#project-archived\" directly; no link anywhere in the artifact points at \"#archive-confirm\", the section that asks \"Archive this project?\" and states the consequence",
+      "fix": "Point \"project-settings-archive-link\" at \"#archive-confirm\" instead of \"#project-archived\", so the confirmation screen the artifact already wrote is actually on the path the archive control takes.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-archive-link\" link",
+      "severity": 3,
+      "violation": "NNG-H5-CONFIRM requires that a costly action's actual control path reach a confirmation that names the consequence before it commits. The artifact defines an archive-confirmation screen, but the only control that triggers archiving bypasses it and goes straight to the archived state, so the path a user actually takes reaches neither a confirmation nor a stated undo: one click immediately removes the project from the active list for the whole team."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<form><input id=\"project-settings-name-input\" type=\"text\" value=\"Customer Migration\"><button id=\"project-settings-save-btn\" type=\"submit\">Save</button></form> has no action attribute and no state the artifact defines as its result",
+      "fix": "Specify what confirms each of these actions: a saved/sent message, a changed control state, or a defined next screen. For the duplicate button, also specify where the new duplicate appears.",
+      "id": "F-003",
+      "instances": [
+        {
+          "evidence": "<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button> has no visible text, no associated status message, and no target state; nothing in the artifact shows where the duplicated project would appear",
+          "location": "the \"project-settings\" section, the \"project-settings-duplicate-btn\" button"
+        },
+        {
+          "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button> sits inside a form with no action attribute, and is a distinct control from \"invite-member-continue-link\", which is what actually leads to the invite-sent confirmation",
+          "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button"
+        },
+        {
+          "evidence": "<button id=\"notification-settings-save-btn\" type=\"submit\">Submit</button> sits inside a form with no action attribute and no defined next state",
+          "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button"
+        }
+      ],
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "NNG-H1 requires that a state-changing action specify what the user sees while it runs and once it finishes. This save action, and three others below, change stored state and none specifies any in-progress or result feedback beyond a submitted form's own retained field value."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H4-CONTROL-NAMING",
+      "evidence": "control labeled \"Save\"",
+      "fix": "Pick one label for this commit action, for example \"Save\", and use it everywhere the action appears.",
+      "id": "F-004",
+      "instances": [
+        {
+          "evidence": "control labeled \"Save\"",
+          "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button"
+        },
+        {
+          "evidence": "control labeled \"Submit\"",
+          "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button"
+        }
+      ],
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "This artifact uses 2 different labels for what reads as the same commit action: \"Save\", \"Submit\". A user cannot tell from the label alone whether these controls perform the same action or different ones."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "\"An invite was sent to the address entered above. It expires in 5 days if not accepted.\" is followed only by \"Back to project settings\", a link to \"#project-settings\", not to \"#invite-member\" where the address was entered",
+      "fix": "Restate the actual email address in the invite-sent confirmation text, for example \"An invite was sent to <address>.\", so the user does not need to navigate anywhere to verify it.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "the \"invite-sent\" section",
+      "severity": 2,
+      "violation": "NNG-H6-RECALL requires that information the user needs at a step be present, repeated, or retrievable in place. The confirmation refers to \"the address entered above\" rather than restating it, and its only exit link returns to project-settings rather than invite-member, so a user who wants to verify which address the invite went to has no way to see it again from this screen."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "\"The last import finished with 3 rows skipped: each referenced a project that does not exist in this workspace. Rows 63, 71, and 82 were skipped; every other row was imported.\" is followed only by \"Back to your projects\"",
+      "fix": "Add a recovery control to the import-status screen, for example a link to view or re-map the three skipped rows, or to re-run the import after the missing projects are created.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "the \"import-status\" section",
+      "severity": 2,
+      "violation": "NNG-H9-RECOVER requires that an error or partial-failure state point to a next step the user can actually take from where the message appears. This message correctly identifies which rows failed and why, but offers no way to act on it: no link to create the missing projects, no retry-import control, and no way to see the skipped rows' data, anywhere in the artifact."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-002.html",
+    "artifact_sha256": "2fce17d6fd41a6114edd843e45c8025be3cd45b75306d739e7fa283c922ebbf6",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:24:20Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 4,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

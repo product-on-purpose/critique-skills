@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-CONSTRUCTIVE",
+      "evidence": "This request timed out before it could finish.",
+      "fix": "Add a concrete next step: name the action the reader should take to resolve this.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "Search results, no matches, message 1",
+      "severity": 3,
+      "violation": "The message states that a problem exists with no imperative instruction or named next step anywhere in the text."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-SALIENT",
+      "evidence": "Signal: styled identically to informational banners elsewhere on the page, with no visual cue that this one demands action, text-label",
+      "fix": "Give this banner a visual treatment distinct from informational banners, for example a warning-weight style, an icon, or heavier emphasis, so it reads as something the reader must act on rather than ambient status text.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Search results, no matches, message 2 (\"No orders fall inside the selected date range...\")",
+      "severity": 3,
+      "violation": "The message's visual presentation is indistinguishable from the page's other purely informational banners, so a reader scanning the results panel at normal speed has no cue that this particular banner demands action (changing the date range or clearing filters) rather than just stating ambient information."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-TIMING",
+      "evidence": "Fires: mid-keystroke",
+      "fix": "Delay the message until the field loses focus or the form is submitted, not while the reader is still typing or before they have entered anything.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "Notification center, sync status, message 1, Fires field",
+      "severity": 2,
+      "violation": "The message can appear before the reader has had a fair chance to finish entering the relevant input."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-003.md",
+    "artifact_sha256": "1a1779ec8aabd68cba58f4237a591ab220db9908b59af94e6cd5120dd3c72465",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-microcopy",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T06:39:03Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Leaving this field at its default is the right choice for most teams, and raising it is worth doing only when a specific integration needs the extra room.\"",
+      "fix": "Add the default timeout value, e.g. \"The timeout field takes a duration in milliseconds, defaults to X, and the validator rejects any value below 1000.\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "## timeout section",
+      "severity": 3,
+      "violation": "The section tells readers to \"leave this field at its default\" but never states what that default value actually is, unlike the retries and logging fields which both specify their defaults explicitly."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"the validator rejects any value below 1000\"",
+      "fix": "State the maximum allowed timeout value, or explicitly note that there is no upper bound.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "## timeout section",
+      "severity": 3,
+      "violation": "Only a minimum bound is given for timeout; no maximum is stated, whereas the retries field documents a full range (0 to 10). This leaves readers unable to tell whether there is an upper limit."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"raising it is worth doing only when a specific integration needs the extra room\"",
+      "fix": "Either remove the advisory sentence or add comparable guidance to the retries and logging sections for consistency.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "## timeout section, second paragraph",
+      "severity": 3,
+      "violation": "This section mixes prescriptive usage advice into what is otherwise a factual field reference; the retries and logging sections contain no equivalent guidance, making the document's level of detail inconsistent across fields."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"it defaults to 3\" versus \"the default value is info\"",
+      "fix": "Standardize on one phrasing, e.g. \"defaults to X\" for all fields.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "## retries vs ## logging sections",
+      "severity": 3,
+      "violation": "The two sections use different phrasing to express the same kind of fact (the default value), creating unnecessary inconsistency in a reference document where uniform phrasing aids scanability."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"- Metric catalog reference\" (and the eight other list items)",
+      "fix": "Convert each entry into an actual link (e.g. Markdown link syntax pointing to the correct page) or provide the page path/slug.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "## Related pages",
+      "severity": 3,
+      "violation": "These are plain text entries with no hyperlinks or paths, so readers of this reference document cannot actually navigate to the related pages."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-003.md",
+    "artifact_sha256": "a331150eb6d723c8f7afd494e7581b28386032e9dc5e26df16244c449eef54e1",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T22:05:43Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

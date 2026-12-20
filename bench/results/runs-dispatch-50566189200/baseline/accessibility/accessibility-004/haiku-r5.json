@@ -1,0 +1,138 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "s1-p1 ends with \"Station staff can also help with the same request in person.\" and s1-p2 ends with the identical sentence.",
+      "fix": "Rewrite s1-p2's conclusion to be specific to reporting service issues, or remove the duplicate sentence from one of them.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Station updates section, paragraphs s1-p1 and s1-p2",
+      "severity": 3,
+      "violation": "Both paragraphs end with the same boilerplate text despite describing different actions (reviewing schedule vs. reporting service issues), suggesting a copy-paste error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Passengers can check real time arrivals through the online portal. Station staff can also help with the same request in person.\"",
+      "fix": "Replace the ending with text specific to schedule changes, such as how to report schedule-related inquiries.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Schedule changes section, paragraph s2-p1",
+      "severity": 3,
+      "violation": "This paragraph repeats the same boilerplate ending found in s1-p1 and s1-p2, which is a pattern indicating incomplete content customization."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Riders can report a service issue by calling rider services. Updates post to the schedule page within one business day.\"",
+      "fix": "Replace with content actually about fare adjustments, such as how riders can view fare changes or when adjustments take effect.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Fare adjustments section, paragraph s3-p1",
+      "severity": 3,
+      "violation": "This paragraph is about reporting service issues, which is unrelated to the \"Fare adjustments\" section heading."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Local residents can check real time arrivals through the online portal. A confirmation message follows once the request is processed.\"",
+      "fix": "Replace with fare-adjustment-specific content, or move this paragraph to the Schedule changes section where it's relevant.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Fare adjustments section, paragraph s3-p2",
+      "severity": 3,
+      "violation": "Checking real-time arrivals is not about fare adjustments, suggesting this content is in the wrong section."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Three step divs labeled \"Choose a plan\", \"Enter payment details\", \"Confirm your order\" with no connection to the form below.",
+      "fix": "Either remove the wizard if it's unfinished, or integrate it with the form below by adding aria-controls attributes and logic to show/hide the form steps.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Fare adjustments section, wizard-steps div",
+      "severity": 3,
+      "violation": "The wizard steps appear orphaned and unconnected to any form or multi-step process on the page."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">`",
+      "fix": "Change to `aria-invalid=\"false\"` or remove the aria-invalid attribute entirely, adding it only when validation actually fails.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Fare adjustments section, promo input field",
+      "severity": 3,
+      "violation": "The input is marked with aria-invalid=\"true\" on page load, signaling an error state before the user has entered any data."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">` followed by `<span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">Enter a 6 character code using letters and numbers only.</span>`",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to the input element.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Fare adjustments section, promo input field",
+      "severity": 3,
+      "violation": "The error message span is not connected to the input field; the input lacks aria-describedby to announce the error to screen readers."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" id=\"s3-customcontrol\"><img src=\"/img/trash-icon.svg\" alt=\"\"></div>`",
+      "fix": "Replace with `<button class=\"icon-delete\" aria-label=\"Delete item\" id=\"s3-customcontrol\"><img src=\"/img/trash-icon.svg\" alt=\"\"></button>`.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Fare adjustments section, delete icon button",
+      "severity": 3,
+      "violation": "A div is used as a button instead of a native button element, which requires JavaScript event handlers and reduces built-in accessibility."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a href=\"/fares/history\" id=\"s3-link1\">read the accessibility improvements list</a>` within text \"For the full list of upcoming adjustments\"",
+      "fix": "Change the link text to match the destination, such as \"read the fare history\" or change the href to point to the correct accessibility page.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Fare adjustments section, link to fare history",
+      "severity": 3,
+      "violation": "The link text says \"accessibility improvements list\" but the href points to \"/fares/history\" and the context refers to \"upcoming adjustments\" - the label does not match the destination."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Status card contains \"Riders can check real time arrivals at any station kiosk. Updates post to the schedule page within one business day.\" while s3-p1 contains similar text about updates posting within one business day.",
+      "fix": "Either remove the status card or rewrite it with unique, complementary information about fare adjustments.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "Fare adjustments section, status-card div",
+      "severity": 3,
+      "violation": "The status card duplicates content from earlier in the section, creating redundancy."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-004.html",
+    "artifact_sha256": "4febe21b95880d7b0b385588ebdc9c800b2c010b439206d51d6b790cb76d11c3",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:26:13Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 10,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

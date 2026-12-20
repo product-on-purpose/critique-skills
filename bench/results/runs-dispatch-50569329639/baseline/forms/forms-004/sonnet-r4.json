@@ -1,0 +1,160 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"form\">` - no `action` or `method` attribute is present anywhere on the form",
+      "fix": "Add `method=\"post\"` (and an appropriate `action`) to the `<form>` tag.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<form id=\"form\">` opening tag",
+      "severity": 3,
+      "violation": "Without an explicit method, submitting this form (which includes a password field) defaults to HTTP GET, appending all field values including the password in cleartext to the URL, where they'll leak into browser history, proxy logs, and the `Referer` header."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"password-label\" for=\"password-input\">Create a password</label>` paired with `minlength=\"8\"` on the input",
+      "fix": "Add visible helper text or a placeholder stating the minimum length (and any other password rules) next to the password field.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "row-password (`password-input`)",
+      "severity": 3,
+      "violation": "The 8-character minimum is enforced only via the `minlength` attribute; nothing in the label, placeholder, or helper text tells the user this requirement before they submit and hit a validation error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"website-label\" for=\"website-input\">Company website</label> <input id=\"website-input\" name=\"website\" type=\"url\" required=\"\">`",
+      "fix": "Remove the field or make it optional, and clarify why a company website would ever be needed on a personal shopping account.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "row-website (`website-input`)",
+      "severity": 3,
+      "violation": "This is a required field on a consumer \"create your account\" form for an outfitters retailer; requiring every individual signing up to supply a company website will block ordinary customers from completing registration."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no `pattern` or `maxlength` attribute on `<input id=\"member-input\" name=\"membership_number\" type=\"text\" inputmode=\"numeric\" required=\"\">`",
+      "fix": "Add `pattern=\"\\d{8}\"` and `maxlength=\"8\"` so the constraint is both visible during entry and enforced.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "row-member (`member-input`)",
+      "severity": 3,
+      "violation": "The \"8 digits\" requirement is communicated only through placeholder text, which disappears once the user starts typing, and nothing (`pattern`, `maxlength`) actually enforces it, so a user can submit a membership number of any length or non-numeric value."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"acctnum-label\" for=\"acctnum-input\">Account number</label> <input id=\"acctnum-input\" name=\"account_number\" type=\"text\" inputmode=\"numeric\" required=\"\">`",
+      "fix": "Either merge this with the membership number field or add label/help text clarifying how an \"account number\" differs from a \"membership number,\" and reconsider whether it needs to be required at signup.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "row-acctnum (`acctnum-input`)",
+      "severity": 3,
+      "violation": "This required field has no explanatory text, placeholder, or format hint, and its purpose heavily overlaps with the adjacent required \"Membership number\" field, leaving users unsure what distinct value to enter or why both are mandatory."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<option>Overnight</option> <option>Next-day</option>` within the same `<select>`",
+      "fix": "Remove one of the two duplicate options (or merge them into a single clearly labeled option).",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "row-shipspeed (`shipspeed-select`)",
+      "severity": 3,
+      "violation": "\"Overnight\" and \"Next-day\" describe the same shipping speed, so offering both as distinct options is confusing and ambiguous for users choosing a shipping preference."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"legalname-label\" for=\"legalname-input\">Your name</label> <input id=\"legalname-input\" name=\"legal_name\" type=\"text\" autocomplete=\"name\" ... required=\"\">`",
+      "fix": "Remove the duplicate field, or if a legally distinct name is actually needed, relabel it to explain the distinction (e.g., \"Legal name, if different from above\") and make it optional.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "row-legalname (`legalname-input`)",
+      "severity": 3,
+      "violation": "This field collects the same information as the earlier \"Full name\" field (`name-input`), forcing the user to enter their name twice under different, redundant labels."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"org-label\" for=\"org-input\">Organization name</label> <input id=\"org-input\" name=\"organization\" ... required=\"\">`",
+      "fix": "Remove the field or make it optional, scoped only to users who indicate they're registering on behalf of a business.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "row-org (`org-input`)",
+      "severity": 3,
+      "violation": "Like the company website field, a required organization name is inappropriate for an individual consumer account signup and will prevent personal shoppers from registering."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"org-input\" name=\"organization\" type=\"text\" style=\"font-size:16px\" required=\"\">`",
+      "fix": "Remove the inline style or apply the same font-size consistently to all text inputs via a shared stylesheet rule.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "row-org (`org-input`)",
+      "severity": 3,
+      "violation": "This is the only text input in the form with an inline `style` attribute; no other comparable fields (e.g., full name, street address) have matching styling, producing inconsistent visual treatment across the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Replace with a `<select>` of defined time windows or a `type=\"time\"` input with clear formatting guidance.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "row-contacttime (`contacttime-input`)",
+      "severity": 3,
+      "violation": "Preferred contact time is collected as unconstrained free text with no format hint, so submissions could be \"9am,\" \"morning,\" \"14:00,\" or anything else, making the data unreliable to parse or act on."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label id=\"contacttime-label\" for=\"contacttime-input\" style=\"display:block\">Preferred contact time</label>`",
+      "fix": "Remove the inline style or apply `display:block` consistently to all labels via shared CSS.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "row-contacttime (`contacttime-label`)",
+      "severity": 3,
+      "violation": "This is the only label in the form with an inline `style` attribute; all other labels have no styling, so this one renders inconsistently relative to the rest of the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"viewdetails-btn\" type=\"button\" style=\"padding:12px 20px;font-size:16px\">View details</button>`",
+      "fix": "Either remove the button if it has no implemented behavior, or document/wire up its action and align its styling with the submit button.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "`viewdetails-btn`",
+      "severity": 3,
+      "violation": "This button has `type=\"button\"` with no associated script, link, or described behavior in the document, and its inline padding/font-size styling differs from the unstyled \"Create account\" submit button beside it, making it both functionally unclear and visually inconsistent."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-004.html",
+    "artifact_sha256": "5869da68b9ffbb6268c3ab1228f8b6422e66e63cb511ea17bc85ea1a8e5270d5",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T04:20:58Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 12,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

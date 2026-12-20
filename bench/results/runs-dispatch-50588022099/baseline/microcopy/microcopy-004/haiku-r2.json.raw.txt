@@ -1,0 +1,14 @@
+Location: Billing, promo code section, first message
+Evidence: "This promo code ended on 30 June"
+Problem: The year is not specified. As of today (December 2026), "30 June" is ambiguous—it could refer to June 2026, which is in the past, but the user won't know without the year.
+Fix: Specify the year: "This promo code ended on 30 June 2026"
+
+Location: Two-factor setup, verification code section
+Evidence: First message "Fires: on-blur"; second message "Fires: on-submit"
+Problem: The same field's validation errors are detected at different times—5-digit errors on blur, expiry errors on submit. This inconsistency means users get feedback at unpredictable moments depending on which error they encounter.
+Fix: Standardize validation timing, or explain why the expiry check specifically requires on-submit (e.g., if it requires server verification that cannot happen on blur).
+
+Location: Two-factor setup, verification code section, second message
+Evidence: "Input on resubmission: preserved" for a code that "expired 10 minutes after it was sent"
+Problem: Preserving an expired code in the input field is misleading, since the code is no longer valid. The user will not be able to resubmit the same code.
+Fix: Clear the input field or mark the content as invalid when the code expires, so the user can enter the new code without confusion.

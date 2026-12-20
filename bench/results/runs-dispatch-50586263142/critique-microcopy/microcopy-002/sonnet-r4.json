@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-SEVERITY-CONTAINER",
+      "evidence": "Container: toast ... Placement: in a dialog centered on the password reset step, over the new password field it blocks",
+      "fix": "Present this message in a modal that the reader must dismiss or act on, matching the blocking placement already described, instead of a self-clearing toast.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Password reset, new password, message 6",
+      "severity": 3,
+      "violation": "The failure fully blocks the password-reset flow, the new password field cannot be used until it is resolved, and the message's own placement and signal describe a centered, blocking dialog, yet the Container field presents it as a self-clearing toast, which a reader who looks away can miss entirely."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-EXPLAIN",
+      "evidence": "This field takes a maximum of 30 characters. Shorten the entry and save again.",
+      "fix": "Add a brief reason for the limit, for example naming the field it stores to or why it is capped, before the instruction to shorten the entry.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Checkout form, shipping address, message 1",
+      "severity": 2,
+      "violation": "States a product-set length restriction the reader will meet again on this field with no reason attached, leaving the reader unable to judge what to abbreviate or avoid next time."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-GRACE",
+      "evidence": "The last changes were not saved and cannot be recovered. Contact support for assistance.",
+      "fix": "Add a brief acknowledgment of the loss, for example \"We're sorry, the last changes couldn't be saved,\" before directing the reader to contact support.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Account settings, username, message 7",
+      "severity": 2,
+      "violation": "Reports a total, unrecoverable loss as a bare technical notice with no acknowledgment of what the loss means for the reader, only a fact and a referral."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-PLAIN-LANGUAGE",
+      "evidence": "Please correct the highlighted field. Error code: 502.",
+      "fix": "Replace the code or jargon term with a plain-language sentence a non-technical reader can act on.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "Checkout form, shipping address, message 2",
+      "severity": 2,
+      "violation": "The message text carries an internal error code, a code-style token, or an engineering-jargon term standing in for a plain-language explanation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-EM-PREVENT",
+      "evidence": "Fires: on-submit",
+      "fix": "Validate the file format as soon as the reader selects the receipt, firing after-field-complete like the size-limit message beside it, instead of waiting for submit.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "File upload, receipts, message 4",
+      "severity": 2,
+      "violation": "The file's format is a client-readable property available the moment the reader selects it, the same way the sibling size-limit message in this section already fires at after-field-complete, yet this format check waits until on-submit to warn the reader."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-PROXIMITY",
+      "evidence": "Placement: at the top of a long form, requiring the reader to scroll up to see it, though the field itself stays visible on the page",
+      "fix": "Move the message inline, directly below the new-password field, instead of at the top of the form.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Password reset, new password, message 5",
+      "severity": 2,
+      "violation": "The message is placed at the top of a long form rather than beside the password field it concerns, requiring the reader to scroll up to find it even though the field stays on screen."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-002.md",
+    "artifact_sha256": "7cb1b1d826480c691801e8371cfc3581fb30860d7865c406f1b3cae8e8d69b26",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-microcopy",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T06:24:15Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 7,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 2
+  }
+}

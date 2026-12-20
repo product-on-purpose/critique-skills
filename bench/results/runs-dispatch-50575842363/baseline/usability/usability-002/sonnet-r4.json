@@ -1,0 +1,127 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 5 projects, synced last week.\" followed by a `<ul>` with only four `<li>` entries (Support Backlog Triage, Beta Launch Plan, Partner Integration Pilot, Mobile App Revamp)",
+      "fix": "Either add the missing fifth project to the list or correct the text to say \"4 projects.\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "section#workspace-overview, paragraph and list",
+      "severity": 3,
+      "violation": "The stated project count (5) does not match the number of projects actually listed (4)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div id=\"workspace-overview-recent\">` nested directly under the \"Your projects\" heading",
+      "fix": "Either rename the id/label to reflect that it's the complete project list, or add a visible \"Recent\" heading and a separate link to view all projects.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "section#workspace-overview, div#workspace-overview-recent",
+      "severity": 3,
+      "violation": "The element's id implies this is a \"recent\" subset of projects, but it is presented under \"Your projects\" with no label distinguishing it from the full list, making it ambiguous whether any projects are omitted."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"synced last week\"",
+      "fix": "Replace \"synced last week\" with an absolute timestamp, e.g. \"synced on Dec 13, 2026.\"",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "section#workspace-overview, paragraph under \"Your projects\"",
+      "severity": 3,
+      "violation": "The sync time is given as a vague relative phrase instead of a concrete date/time, which is ambiguous and will read differently depending on when the page is viewed."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>`",
+      "fix": "Add visible label text or an icon with accompanying text, and link/define the action it performs (e.g., navigate to a \"Project duplicated\" confirmation state).",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "section#project-settings, button#project-settings-duplicate-btn",
+      "severity": 3,
+      "violation": "The button has no visible text or icon content, so sighted users have no indication of what it does or that it exists as more than an empty box; it also has no defined action or resulting state."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form>...<button id=\"project-settings-save-btn\" type=\"submit\">Save</button></form>` with no `action` attribute and no resulting state elsewhere in the document",
+      "fix": "Add a \"Project saved\" confirmation section/state and link the save button's flow to it, consistent with the invite and archive flows.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "section#project-settings, form and button#project-settings-save-btn",
+      "severity": 3,
+      "violation": "Unlike other flows in the mockup (invite, archive) that lead to an explicit confirmation screen, saving the project name has no corresponding \"saved\" feedback state, so the outcome of this action is undefined."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a id=\"project-settings-archive-link\" href=\"#project-archived\">Archive project</a>`",
+      "fix": "Change the href to `#archive-confirm` so the user sees the confirmation step before the project is archived.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "section#project-settings, link#project-settings-archive-link",
+      "severity": 3,
+      "violation": "This destructive action link jumps straight to the \"Project archived\" result, bypassing the dedicated `#archive-confirm` (\"Archive this project?\") confirmation screen that exists elsewhere in the document."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<section id=\"archive-confirm\">` with heading \"Archive this project?\" - no `href=\"#archive-confirm\"` appears anywhere else in the document",
+      "fix": "Point the \"Archive project\" link in project-settings to `#archive-confirm` (see above) so this section becomes reachable.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "section#archive-confirm",
+      "severity": 3,
+      "violation": "This confirmation screen is unreachable; no link in the document points to it, making it dead/orphaned content."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>` alongside `<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>`",
+      "fix": "Remove the redundant Save button or merge its behavior with \"Continue\" so there is a single, clear control that sends the invite and advances to the \"Invite sent\" screen.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "section#invite-member",
+      "severity": 3,
+      "violation": "Two separate controls both appear intended to advance the invite action (a form submit button and a \"Continue\" link), but only the link actually navigates anywhere, creating an ambiguous/duplicate call to action."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"notification-settings-save-btn\" type=\"submit\">Submit</button>`",
+      "fix": "Change the button text to \"Save\" to match the convention used in project-settings and invite-member, or rename the id to reflect \"submit\" consistently.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "section#notification-settings, button#notification-settings-save-btn",
+      "severity": 3,
+      "violation": "The element's id uses \"save-btn\" (matching the naming/label convention of the other two save buttons, which both display \"Save\"), but its visible text is \"Submit,\" an inconsistent label for the same action type."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-002.html",
+    "artifact_sha256": "2fce17d6fd41a6114edd843e45c8025be3cd45b75306d739e7fa283c922ebbf6",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T04:31:32Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 9,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

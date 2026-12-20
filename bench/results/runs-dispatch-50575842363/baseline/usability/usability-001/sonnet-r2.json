@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 3 projects, synced last week.\" followed by a list with only two items: \"Data Warehouse Cutover\", \"Mobile App Revamp\"",
+      "fix": "Either add the missing third project to the list or correct the count in the paragraph to match the list.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "section#workspace-overview, paragraph and list",
+      "severity": 3,
+      "violation": "The stated project count (3) does not match the number of projects actually listed (2), and the third project referenced elsewhere in the document (\"Design System Refresh\") is never shown here."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\"></button>`",
+      "fix": "Add label text such as \"Duplicate project\" inside the button or via aria-label.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "section#project-settings, duplicate button",
+      "severity": 3,
+      "violation": "The button has no visible text, aria-label, or title, so users (and assistive technology) cannot tell what it does."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "A submit `Save` button inside the form, plus a separate `<a id=\"invite-member-continue-link\" ... >Continue</a>` leading to #invite-sent",
+      "fix": "Consolidate into a single action (e.g., one \"Send invite\" submit button) or clearly differentiate what each control does.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "section#invite-member",
+      "severity": 3,
+      "violation": "It's unclear whether \"Save\" or \"Continue\" actually sends the invite - two separate controls appear to perform the same or overlapping action with no indication of how they relate."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"An invite was sent to the address entered above.\"",
+      "fix": "Display the actual invited email address in this confirmation section, or rephrase the text to not depend on a prior screen's content.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "section#invite-sent",
+      "severity": 3,
+      "violation": "This section does not display or carry over the email address that was entered in the previous section, so \"the address entered above\" refers to nothing visible on this page."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"You can restore it at any time from the archived projects list.\" / \"it has been moved to archived projects\"",
+      "fix": "Add an archived-projects section/link, or remove the reference to it.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "section#archive-confirm and section#project-archived",
+      "severity": 3,
+      "violation": "The document refers to an \"archived projects list\" page, but no such page or link exists anywhere in the document."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Invite 3 teammates this month to unlock the advanced reporting add-on.\"",
+      "fix": "Either add support/indication for multiple invites and progress tracking, or adjust the promo copy to match the single-invite flow.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "section#workspace-overview, promo div",
+      "severity": 3,
+      "violation": "The only invite flow in the document (section#invite-member) supports inviting one teammate at a time via a single email field, with no indication of how to invite multiple teammates or track progress toward \"3\"."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-001.html",
+    "artifact_sha256": "c05697abd728a7e12a024d9a66262daeab848086127c7feea4823812a595a2e6",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:42:45Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 6,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

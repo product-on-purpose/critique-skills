@@ -1,0 +1,127 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-ACTION-HIERARCHY",
+      "evidence": "The View details button (line 81) has explicit styling: style=\"padding:12px 20px;font-size:16px\". The Submit button (line 92) has no style attribute. The View details button is placed before the final row (hear-select, lines 82-90), mixing actions with fields.",
+      "fix": "Style the primary Submit button to be more prominent than View details, using filled or darker colors for Submit and lighter styling for View details. Place both buttons at the end of the form after all fields, together in the same container.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> button, text 'View details', line 81",
+      "severity": 3,
+      "violation": "The secondary action (View details) has explicit styling making it appear as prominent as or more prominent than the primary action (Submit). The View details button is also placed in the middle of the form, mixed with field rows, rather than at the end where actions should sit."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-ADDRESS-FORMAT",
+      "evidence": "<input id=\"housenumber-input\" name=\"house_number\" type=\"text\" required=\"\">",
+      "fix": "Collect the house number and street together in one address-line field.",
+      "id": "F-002",
+      "lane": "scripted",
+      "location": "#housenumber-input, <input> field, label 'House number', line 28",
+      "severity": 3,
+      "violation": "The house number has its own field separate from the street, and it is required, so an address with no number cannot be entered."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-AUTOCOMPLETE",
+      "evidence": "<input id=\"email-input\" name=\"email\" type=\"email\" required=\"\" autocomplete=\"e-mail\">",
+      "fix": "Replace it with the standard token for this field, for example email.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "#email-input, <input> field, label 'Email address', line 16",
+      "severity": 3,
+      "violation": "The autocomplete value e-mail is not a valid autofill detail in the HTML standard, so autofill is broken for this field."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-FIELD-NECESSITY",
+      "evidence": "The form contains two fields asking for the person's name: (1) Full name (#name-input, line 12, label \"Full name\", autocomplete=\"name\") and (2) Your name (#legalname-input, line 70, label \"Your name\", autocomplete=\"name\"). Both fields carry the same autocomplete token and ask for the same information.",
+      "fix": "Remove the duplicate Your name field (#legalname-input). Keep only the Full name field, which appears first.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#legalname-input, <input> field, label 'Your name', line 70",
+      "severity": 3,
+      "violation": "The form asks for the person's name twice, creating confusion about which field to fill and doubling the work of providing the same information. The task of creating an account needs the name only once."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-ACTION-LABEL",
+      "evidence": "<button id=\"submit-btn\" type=\"submit\">",
+      "fix": "Label the button with the action it performs, such as Create account or Send message.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "#submit-btn, <button> button, text 'Submit', line 92",
+      "severity": 2,
+      "violation": "The form's primary button is labelled Submit, a generic word that says nothing about what pressing it does."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-AUTOCORRECT",
+      "evidence": "<input id=\"name-input\" name=\"full_name\" type=\"text\" autocomplete=\"name\" required=\"\">",
+      "fix": "Add autocorrect=off and spellcheck=false.",
+      "id": "F-006",
+      "lane": "scripted",
+      "location": "#name-input, <input> field, label 'Full name', line 12",
+      "severity": 2,
+      "violation": "On this name field, autocorrection and spellchecking stay on, so a phone keyboard can change a value it does not know."
+    },
+    {
+      "confidence": "high",
+      "criterion": "FORMS-CONFIRM-PASSWORD",
+      "evidence": "<input id=\"confirm-password-input\" name=\"password_again\" type=\"password\" autocomplete=\"new-password\" required=\"\">",
+      "fix": "Remove the confirmation field and offer a control that shows the password as typed.",
+      "id": "F-007",
+      "lane": "scripted",
+      "location": "#confirm-password-input, <input> field, label 'Confirm password', line 24",
+      "severity": 2,
+      "violation": "The form asks for the new password a second time to confirm it, doubling the typing for every person."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-LABEL-POSITION",
+      "evidence": "One label carries explicit CSS positioning: contacttime-label (line 78) has style=\"display:block\". All other labels in the form have no declared CSS and follow HTML's default inline rendering. This creates two different label positions within one form.",
+      "fix": "Remove the style=\"display:block\" from the contacttime label to match the alignment of other labels in the form, or apply consistent CSS to position all labels in the same way (either all above or all beside their fields).",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "#contacttime-label, <label> label, text 'Preferred contact time', line 78",
+      "severity": 2,
+      "violation": "The form mixes label alignment: the Preferred contact time label is explicitly positioned above its field (display:block), while all other labels follow the default inline rendering. This inconsistency can confuse the person completing the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "FORMS-TOUCH-TARGET",
+      "evidence": "The View details button (line 81) has explicit styling: style=\"padding:12px 20px;font-size:16px\". With top padding of 12px, font size of 16px, and bottom padding of 12px, the vertical touch target is approximately 40 CSS pixels.",
+      "fix": "Increase the button's padding or use a larger font size to reach at least 44 CSS pixels in both dimensions. For example, change to padding:16px 24px or font-size:18px.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "#viewdetails-btn, <button> button, text 'View details', line 81",
+      "severity": 2,
+      "violation": "The View details button is styled at approximately 40 CSS pixels in height (12px padding-top + 16px font-size + 12px padding-bottom), which is below the recommended 44-pixel minimum for a touch target that accommodates a fingertip."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-001.html",
+    "artifact_sha256": "531c999912c0ab6c8224cbeb2347e7644d493a84e3a9461a434deaf5f2f09cdd",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "FORMS"
+    ],
+    "skill": "critique-forms",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T02:43:37Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

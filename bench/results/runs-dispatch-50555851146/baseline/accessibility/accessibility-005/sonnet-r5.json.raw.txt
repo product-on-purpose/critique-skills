@@ -1,0 +1,84 @@
+Location: `<style id="head-style">` in `<head>`
+Evidence: `@media (orientation: portrait) { #main-content { display: none; } }`
+Problem: This rule hides all main content whenever the viewport is in portrait orientation, which includes most phones held normally — the entire page becomes blank/unusable for a large share of mobile users.
+Fix: Remove this rule, or replace it with responsive layout CSS that never sets the main content region to `display: none`.
+
+Location: `<a href="#main-content" id="body-skiplink">` at top of `<body>`
+Evidence: `Skip to main content` linking to `#main-content`, which is the element hidden by the portrait media query
+Problem: In portrait orientation the skip link sends keyboard/screen-reader focus to an element that is `display:none`, which many browsers will not focus, leaving the user stranded with no indication of what happened.
+Fix: Ensure the skip-link target is never hidden via CSS, independent of orientation.
+
+Location: `<a href="/accessibility" id="nav-link1" style="outline:none">` in `<nav>`
+Evidence: `style="outline:none"`
+Problem: Removing the outline strips the visible focus indicator for keyboard users on this link, violating WCAG 2.4.7 (Focus Visible), on a page whose own nav links to an "Accessibility" page.
+Fix: Delete the inline `outline:none` style, or replace it with a custom visible focus style (e.g. `:focus-visible` outline/box-shadow).
+
+Location: `#s1-p1` under "Weekend service"
+Evidence: `Commuters can report a service issue by calling rider services. The change takes effect on the following service day.` (near-identical to `#s3-p2`: "Riders can report a service issue by calling rider services. Station staff can also help with the same request in person.")
+Problem: This is boilerplate duplicated/reused across unrelated sections and does not actually describe anything about weekend service; it reads as filler content unrelated to the "Weekend service" heading.
+Fix: Write section-specific copy that states what weekend service changes are, and remove the duplicated boilerplate sentence.
+
+Location: `#s1-p2` under "Weekend service"
+Evidence: `Passengers should review the updated schedule through the mobile app. A confirmation message follows once the request is processed.` (near-identical to `#s3-p1`)
+Problem: "A confirmation message follows once the request is processed" is a non sequitur here — no request has been made in this context (the user is just reviewing a schedule) — and the whole sentence is duplicated verbatim-pattern in `#s3-p1` under a different heading.
+Fix: Remove the stray "confirmation message" sentence from this context and de-duplicate the templated copy between sections.
+
+Location: `#s1-img1` under "Weekend service"
+Evidence: `alt="A newly installed tactile paving strip along the platform edge."`
+Problem: This image describes an accessibility infrastructure improvement, which belongs under the "Accessibility improvements" section (`#s3`), not "Weekend service" — it's misfiled.
+Fix: Move this image into the Accessibility improvements section, or add weekend-service-relevant imagery here instead.
+
+Location: `#s2-p1` under "Schedule changes"
+Evidence: `Riders can check real time arrivals through the online portal. Station staff can also help with the same request in person.` — second sentence identical to the one in `#s3-p2`
+Problem: The second sentence is the same reused boilerplate fragment that appears in the Accessibility section, and the paragraph as a whole discusses real-time arrivals rather than any schedule "changes," mismatching the heading.
+Fix: Replace with content specific to what schedule changes occurred, and stop reusing the identical "Station staff can also help..." boilerplate sentence across sections.
+
+Location: `#s2-table1` under "Schedule changes"
+Evidence: `<tr><th scope="col">Zone</th><th scope="col">Status</th></tr>` followed by rows showing "On time"
+Problem: The table has no `<caption>` explaining its purpose to screen-reader users, and it shows current on-time status rather than any "schedule changes," which mismatches the section heading.
+Fix: Add a `<caption>` describing the table (e.g. "Current zone status") and either rename the heading or add an actual schedule-changes table.
+
+Location: `#s3-banner` ("Route adjustments take effect on the posted effective date.")
+Evidence: `Route adjustments take effect on the posted effective date.`
+Problem: This statement is circular/tautological ("the effective date is when it takes effect") and conveys no actual information such as a date or which routes are affected.
+Fix: Replace with a concrete statement, e.g. "Route adjustments take effect December 28, 2026," or remove the banner.
+
+Location: `#s3-statuscard` ("Your changes are saved.")
+Evidence: `<div class="status-card" id="s3-statuscard">Your changes are saved.</div>`
+Problem: This status message appears with no preceding user action (no form has been submitted yet in the page flow) and is not marked up with `role="status"`/`aria-live`, so it's both contextually confusing and inaccessible if it were dynamically shown.
+Fix: Remove this out-of-context static message, or if it reflects real state, give it `role="status"` and only render it after an actual save action.
+
+Location: `#s3-customcontrol` (icon-delete control)
+Evidence: `style="width:16px;height:16px"` on a `role="button" tabindex="0"` custom control
+Problem: A 16×16px interactive target is well below the recommended minimum touch target size (WCAG 2.5.5 recommends ≥24×24px, ideally 44×44px), making it hard to activate on touchscreens.
+Fix: Increase the clickable area to at least 24×24px (e.g. via padding) while keeping the visual icon size small if desired.
+
+Location: `#s3-wizard` ("Choose a plan" / "Enter payment details" / "Confirm your order")
+Evidence: `<div class="wizard-steps" id="s3-wizard">` containing checkout-style steps
+Problem: This is e-commerce checkout wizard content with no relevance to transit rider service announcements or accessibility improvements, and it's dropped into the "Accessibility improvements" section without explanation.
+Fix: Remove this wizard block from the page, or if intentional, add context explaining what plan/payment flow it relates to.
+
+Location: `#s3-linkpara`
+Evidence: `For the full list of upcoming adjustments, <a href="/fares/history" id="s3-link1">check the current station closures</a>.`
+Problem: The link text says "check the current station closures" but the destination URL is `/fares/history`, and the surrounding sentence talks about "upcoming adjustments" — the link text doesn't match either the href's apparent purpose or the sentence it's embedded in.
+Fix: Make the link text accurately describe the destination (e.g. link to an actual closures page, or change the text to "fares history" if that's really the target).
+
+Location: `#s3-form-phone-label` / `#phone` input
+Evidence: `Phone number (required)` label paired with `<input id="phone" type="tel" autocomplete="tel">`
+Problem: The label text claims the field is required, but the input has no `required` or `aria-required="true"` attribute, so assistive technology and form validation won't actually treat it as required.
+Fix: Add `required aria-required="true"` to the `#phone` input to match the label's claim.
+
+Location: `#email` input
+Evidence: `<input id="email" type="email">` has no `autocomplete` attribute, while the adjacent `#phone` input has `autocomplete="tel"`
+Problem: Missing `autocomplete="email"` is inconsistent with the phone field's handling and fails WCAG 1.3.5 (Identify Input Purpose), reducing autofill support.
+Fix: Add `autocomplete="email"` to the `#email` input.
+
+Location: `#promo` input
+Evidence: `<input id="promo" type="text" aria-invalid="true">` paired with a visible error `Enter a 6 character code using letters and numbers only.`
+Problem: `aria-invalid="true"` is hardcoded on a field the user hasn't interacted with yet, so screen readers announce it as erroneous before any input is entered, which is misleading.
+Fix: Set `aria-invalid="false"` (or omit the attribute) by default, and only set it to `true` dynamically after failed validation.
+
+Location: `#promo` input / `#s3-form-promo-error`
+Evidence: Error text reads `Enter a 6 character code using letters and numbers only.` but the input has no `maxlength` or `pattern` attribute
+Problem: The stated validation rule (6 alphanumeric characters) is not enforced anywhere in the markup, so the constraint exists only as unenforced text.
+Fix: Add `maxlength="6"` and `pattern="[A-Za-z0-9]{6}"` to the `#promo` input to match the stated requirement.

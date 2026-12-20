@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "DIATAXIS-CROSSLINK",
+      "evidence": "Metric catalog reference, Notification channel reference, Webhook delivery reference, Escalation policy reference, Time window reference, Retry backoff reference, Alert rule schema, Rate limit reference, Delivery status codes",
+      "fix": "Add an actual link (not a plain-text name) to a how-to guide for configuring an alert rule's fields and, if one exists, an explanation page for why these validation bounds and defaults were chosen.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "the Related pages listing",
+      "severity": 2,
+      "violation": "Every item in this page's one outbound listing names another reference-mode page (by its own catalog, schema, or reference naming), with no how-to for configuring timeout, retries, or logging on an alert rule and no explanation of why the validator enforces these bounds, so a reader who finishes this reference page has no link out of reference mode. None of the nine items is rendered as a markdown link either, so even a complementary-mode page among them would not be a link this page carries."
+    },
+    {
+      "confidence": "high",
+      "criterion": "DIATAXIS-NAV-LENGTH",
+      "evidence": "9 flat items, no sub-headings or nested items breaking them into groups.",
+      "fix": "Split this listing into named subgroups, either nested sub-lists or sub-headings, each holding a smaller set of related items.",
+      "id": "F-002",
+      "lane": "scripted",
+      "location": "the Related pages listing",
+      "severity": 2,
+      "violation": "This listing holds 9 items, more than 7 a reader can scan in one glance, with no subgrouping to break it up."
+    },
+    {
+      "confidence": "high",
+      "criterion": "DIATAXIS-REFERENCE-NEUTRAL",
+      "evidence": "Leaving this field at its default is the right choice for most teams, and raising it is worth doing only when a specific integration needs the extra room.",
+      "fix": "Cut the recommendation from this entry, or move it to a how-to or explanation page; state here only the field's accepted range and default, as the retries and logging entries do.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "the timeout section, second paragraph",
+      "severity": 2,
+      "violation": "This sentence recommends a particular way to set the field (keep the default unless a specific integration needs otherwise) rather than describing the field, breaking the neutral, field-by-field register the rest of the page keeps to."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-003.md",
+    "artifact_sha256": "a331150eb6d723c8f7afd494e7581b28386032e9dc5e26df16244c449eef54e1",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "DIATAXIS"
+    ],
+    "skill": "critique-docs",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-19T22:05:01Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 0,
+      "4": 0
+    },
+    "gate": "pass",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

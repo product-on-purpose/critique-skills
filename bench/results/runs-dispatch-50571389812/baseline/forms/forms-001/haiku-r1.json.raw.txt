@@ -1,0 +1,34 @@
+Location: head
+Evidence: `<meta charset="utf-8">\n<title>Create your Meridian Outfitters account</title>\n</head>`
+Problem: The document is missing a viewport meta tag, which is needed for proper mobile responsiveness.
+Fix: Add `<meta name="viewport" content="width=device-width, initial-scale=1">` to the head section.
+
+Location: row-email
+Evidence: `autocomplete="e-mail"`
+Problem: The autocomplete attribute value "e-mail" is not a standard HTML5 token; the correct value is "email".
+Fix: Change `autocomplete="e-mail"` to `autocomplete="email"`.
+
+Location: row-member
+Evidence: `<input id="member-input" name="membership_number" type="text" inputmode="numeric" placeholder="Must be 8 digits" required="">`
+Problem: The label states "8 digits" but the input has no minlength or pattern attribute to enforce this constraint.
+Fix: Add `minlength="8" maxlength="8"` attributes or add `pattern="[0-9]{8}"` to validate exactly 8 digits.
+
+Location: row-contacttime
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: A "Preferred contact time" field should use an appropriate time input type rather than plain text.
+Fix: Change `type="text"` to `type="time"`.
+
+Location: row-shipspeed
+Evidence: `<option>Standard</option>\n<option>Express</option>\n<option>Overnight</option>\n<option>Next-day</option>\n<option>International</option>`
+Problem: The select options lack value attributes; the form will submit the text content instead of explicit values.
+Fix: Add value attributes to each option: `<option value="standard">Standard</option>`, etc.
+
+Location: row-hear
+Evidence: `<option>Search engine</option>\n<option>Social media</option>\n<option>Friend or colleague</option>\n<option>Advertisement</option>\n<option>Other</option>`
+Problem: The select options lack value attributes; the form will submit the text content instead of explicit values.
+Fix: Add value attributes to each option: `<option value="search_engine">Search engine</option>`, etc.
+
+Location: row-shipspeed and row-hear
+Evidence: Both select elements are `required=""` with no empty default option as the first choice.
+Problem: Required select elements should include an empty option as the first choice to prevent accidentally selecting the first real option by default.
+Fix: Add `<option value="">Select an option</option>` as the first option in each select.

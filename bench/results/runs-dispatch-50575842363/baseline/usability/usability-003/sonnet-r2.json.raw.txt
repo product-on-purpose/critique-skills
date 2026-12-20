@@ -1,0 +1,39 @@
+Location: section#workspace-overview, <p> element
+Evidence: "This workspace holds 4 projects, synced this morning." followed by a list containing only "Beta Launch Plan", "Holiday Campaign Assets", "Partner Integration Pilot"
+Problem: The stated project count (4) doesn't match the number of items actually listed (3), and nothing labels the list as a partial/"recent" subset, so the discrepancy reads as an error.
+Fix: Either list all 4 projects, or add a visible label (e.g. "Recently updated") clarifying that the list is not the full set.
+
+Location: section#workspace-overview, <a id="workspace-overview-projects-link">
+Evidence: "Open project settings" links to #project-settings, which is hardcoded to "Vendor Onboarding"
+Problem: None of the three projects named in the overview list is "Vendor Onboarding," so the only reachable project-settings page doesn't correspond to any project the user can see, and the list items themselves aren't links to anything.
+Fix: Either make each listed project name a link into its own settings page, or rename the settings page's project to match one of the listed projects for consistency.
+
+Location: section#project-settings, <button id="project-settings-duplicate-btn">
+Evidence: `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project"></button>`
+Problem: The button has no visible text content (only an aria-label) and no href, click target, or resulting state, so sighted users see a blank control that appears to do nothing.
+Fix: Add visible label text (e.g. "Duplicate") and link/wire it to a resulting state (e.g. a new "project duplicated" confirmation section), consistent with other actions in the flow.
+
+Location: section#project-settings, <button id="project-settings-save-btn">
+Evidence: `<button id="project-settings-save-btn" type="submit">Save</button>` with no follow-up section or link
+Problem: Unlike every other terminal action in the document (invite → invite-sent, archive → project-archived, import → import-status), saving the project name produces no confirmation state, breaking the established feedback pattern.
+Fix: Add a confirmation state or at least an inline success message target reachable after Save.
+
+Location: section#invite-member
+Evidence: Both `<button id="invite-member-save-btn" type="submit">Save</button>` and `<a id="invite-member-continue-link" href="#invite-sent">Continue</a>` appear in the same form
+Problem: Two controls with overlapping, unclear purposes exist side by side — it's not evident whether Save alone sends the invite, or whether Continue is required, making the step's primary action ambiguous.
+Fix: Collapse this into a single action (e.g. remove the separate Continue link and have Save navigate to #invite-sent), matching the single-action pattern used elsewhere.
+
+Location: section#archive-confirm, <a id="archive-confirm-archive-link">
+Evidence: `<a id="archive-confirm-archive-link" href="#project-archived">Archive</a>` immediately after copy stating it "will remove it from the active projects list for everyone on the team"
+Problem: A destructive, team-wide action is implemented as a plain anchor link identical in form to "Cancel," with no distinguishing control type (e.g. button) or secondary safeguard, despite the copy emphasizing its impact.
+Fix: Render the destructive action as a distinct `<button>` (not a same-style link) and/or require an explicit secondary confirmation step given the team-wide impact described.
+
+Location: section#notification-settings, <button id="notification-settings-save-btn">
+Evidence: `<button id="notification-settings-save-btn" type="submit">Save</button>` with no subsequent confirmation section
+Problem: Same issue as the project-settings Save button — no resulting state or feedback after saving, inconsistent with the rest of the document's action→result pattern.
+Fix: Add a confirmation state or inline success indicator after saving notification settings.
+
+Location: Whole document (section#project-archived and section#workspace-overview)
+Evidence: project-archived's only exit link is `<a id="project-archived-exit-link" href="#workspace-overview">Back to your projects</a>`; workspace-overview has no link referencing archived projects
+Problem: Once a project is archived there is no path anywhere in the document to view, find, or restore it, creating a dead end for that project.
+Fix: Add a link (e.g. "View archived projects") from workspace-overview, or an "Unarchive" action, so archived projects remain reachable.

@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-NEUTRAL-TONE",
+      "evidence": "You keep entering the wrong value. Re-enter it to continue.",
+      "fix": "Rewrite the sentence to state the problem neutrally, without blaming the reader.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "Profile settings, phone number, message 1",
+      "severity": 3,
+      "violation": "The message frames the problem as something the reader personally did wrong or should have known better than to do, using a second-person accusatory construction."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-SPECIFIC",
+      "evidence": "Something went wrong. Contact support if this continues.",
+      "fix": "Name the specific problem: 'This payment method failed' or 'Payment processing is temporarily unavailable,' or the actual reason the method was rejected.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Checkout form, payment method, message 1",
+      "severity": 3,
+      "violation": "The message states only 'Something went wrong' with no indication of the specific cause, when the actual problem (payment method failed, payment processing issue, or other specific cause) was available to state."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-CONSTRUCTIVE",
+      "evidence": "The connection dropped before this finished.",
+      "fix": "Add a concrete next step: name the action the reader should take to resolve this.",
+      "id": "F-003",
+      "lane": "scripted",
+      "location": "Signup form, email field, message 1",
+      "severity": 2,
+      "violation": "The message states that a problem exists with no imperative instruction or named next step anywhere in the text."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-NOT-COLOR-ONLY",
+      "evidence": "Signal: one step bolder and larger than the field label, none",
+      "fix": "Add a non-color cue: an icon, a text label, a shape change, or bold or underline styling.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "Signup form, email field, message 2, Signal field",
+      "severity": 2,
+      "violation": "The Signal field's non-color-cue token is none, so color or highlight is the message's only stated cue."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-PRESERVE-INPUT",
+      "evidence": "Input on resubmission: cleared",
+      "fix": "Preserve the reader's entered input across the failed submission.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "Profile settings, phone number, message 2, Input on resubmission field",
+      "severity": 2,
+      "violation": "A failed submission clears what the reader already entered instead of preserving it so they can correct the specific problem in place."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-EM-SPECIFIC",
+      "evidence": "You keep entering the wrong value. Re-enter it to continue.",
+      "fix": "Name what is wrong: the phone number format, length, or why it was rejected (already on another account, invalid number, etc.).",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Profile settings, phone number, message 1",
+      "severity": 2,
+      "violation": "The message reports that the reader's input is wrong with no indication of the specific problem - format, length, duplication, or other specific cause - when the reason was available to state."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-001.md",
+    "artifact_sha256": "4cbc8444e85fc813d06d78d4b14baedf9e6dfcb8cfa5e0e43ff2c9b917bb5c70",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-microcopy",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T05:53:11Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 4,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

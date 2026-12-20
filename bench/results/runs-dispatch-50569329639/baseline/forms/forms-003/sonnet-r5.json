@@ -1,0 +1,171 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<meta charset=\"utf-8\">` followed directly by `<title>Join Meridian Outfitters</title>` with no viewport tag",
+      "fix": "Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` to the head.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<head>` section",
+      "severity": 3,
+      "violation": "There is no `<meta name=\"viewport\">` tag, so mobile browsers render at desktop width and will auto-zoom on focus for any input whose font-size is under 16px."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form id=\"form\">`",
+      "fix": "Add `method=\"post\"` and an appropriate `action` to the form tag.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<form id=\"form\">` opening tag",
+      "severity": 3,
+      "violation": "No `action` or `method` attribute is set, so the form defaults to a GET submission, which would put the password, account number, and membership number into the URL query string, exposing them in browser history, server logs, and Referer headers."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`minlength=\"6\"`",
+      "fix": "Raise `minlength` to at least 8 - 10 and/or require a mix of character types.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "row-password, password-input",
+      "severity": 3,
+      "violation": "A 6-character minimum is a weak password policy for an account that also stores an account number and membership number."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<p>Thanks for signing up.</p>`",
+      "fix": "Remove the paragraph from the form, or move it to a post-submit confirmation view.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "row-phone, inside the phone number field block",
+      "severity": 3,
+      "violation": "A \"thanks for signing up\" message is rendered mid-form, before submission, oddly nested inside the phone-number row - premature and misplaced content."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"phone2-input\" name=\"phone_secondary\" type=\"tel\" autocomplete=\"tel\">`",
+      "fix": "Give the secondary phone field a distinct treatment, e.g. `autocomplete=\"off\"`, so it isn't conflated with the primary phone.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "row-phone2, phone2-input",
+      "severity": 3,
+      "violation": "Both the primary phone and secondary phone fields share the identical `autocomplete=\"tel\"` token, so browser autofill can't tell them apart and may fill both with the same number."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"website-input\" name=\"website\" type=\"url\" required=\"\">`",
+      "fix": "Remove `required` from the website field, or clarify why a personal account mandates one.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "row-website, website-input",
+      "severity": 3,
+      "violation": "\"Company website\" is required on what otherwise reads as a personal consumer sign-up form (name, home address, phone), forcing individual customers to supply a company URL."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`placeholder=\"Must be 8 digits\"` with no `maxlength` or `pattern` attribute",
+      "fix": "Add `maxlength=\"8\"` and `pattern=\"\\d{8}\"`, and put the instruction in persistent helper text, not just the placeholder.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "row-member, member-input",
+      "severity": 3,
+      "violation": "The \"8 digits\" requirement exists only as placeholder text, which disappears once typing starts, and nothing actually enforces the digit count or length."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"acctnum-input\" name=\"account_number\" type=\"text\" required=\"\">`",
+      "fix": "Add `inputmode=\"numeric\"` (and an explicit `autocomplete` value) to match the treatment given to the membership number field.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "row-acctnum, acctnum-input",
+      "severity": 3,
+      "violation": "Unlike the similarly sensitive membership number field, this input has no `inputmode` or `autocomplete`, so it won't get a numeric keypad on mobile and lacks consistent autofill behavior."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label ...>Your name</label>` with `name=\"legal_name\"` and `autocomplete=\"name\"`",
+      "fix": "Remove the redundant field, or repurpose/relabel it for a genuinely different value with its own distinct autocomplete token.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "row-legalname, legalname-input",
+      "severity": 3,
+      "violation": "This duplicates the earlier \"Full name\" field (name-input) in purpose and autocomplete token, asking for the user's name twice and risking identical autofill into both."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"font-size:16px\"`",
+      "fix": "Move `font-size: 16px` into a shared stylesheet rule applied to all inputs, not a single inline style.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "row-org, org-input",
+      "severity": 3,
+      "violation": "Only this field sets an explicit 16px font size (apparently to block iOS Safari's zoom-on-focus); no other text input has it, so the fix is inconsistently applied and most fields will still zoom on iOS."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"contacttime-input\" name=\"contact_time\" type=\"text\" required=\"\">`",
+      "fix": "Replace with a `<select>` of time-of-day ranges or a dedicated time/time-range input.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "row-contacttime, contacttime-input",
+      "severity": 3,
+      "violation": "Preferred contact time is collected as unconstrained free text, which will yield inconsistent values (\"mornings\" vs \"9am\" vs \"any time\") that are hard to use downstream."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"padding:1px 2px;font-size:11px\"`",
+      "fix": "Increase padding/font size to a usable touch target and clarify or implement its behavior.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "viewdetails-btn",
+      "severity": 3,
+      "violation": "The \"View details\" button is rendered far below usable touch-target size (~44px guideline) with no indication of what it does."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"reset-btn\" type=\"reset\">Clear form</button>`",
+      "fix": "Remove the reset button, or require a confirmation step before clearing the form.",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "reset-btn, end of form",
+      "severity": 3,
+      "violation": "A reset button sits right beside the submit button at the end of a 14-field form; one accidental click wipes everything with no confirmation, a known usability anti-pattern."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/forms/forms-003.html",
+    "artifact_sha256": "e7de1402e93625969dc940a602a9f7b2a96d696ccdad083aa879892d05d96f46",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:54:43Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 13,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "archive-confirm reads \"Archiving \\\"Vendor Onboarding\\\" will remove it from the active projects list for everyone on the team\" and project-archived reads \"has been moved to archived projects. It no longer appears in the active projects list for anyone on the team,\" with its only control \"Back to your projects\" (#project-archived-exit-link) returning to workspace-overview, which itself has no archived-projects view or unarchive control anywhere in the artifact.",
+      "fix": "Add an archived-projects view (or a link to one) reachable from workspace-overview or project-archived, with an unarchive/restore control on each archived item.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "the archive-confirm section's \"Archive\" link (#archive-confirm-archive-link) and the project-archived state it leads to",
+      "severity": 3,
+      "violation": "Archiving is treated elsewhere in the artifact as a recoverable administrative action (it is gated by a confirmation rather than being made irreversible outright), yet no restore, unarchive, or \"view archived projects\" path exists anywhere in the document once the action commits."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H4-INTERNAL",
+      "evidence": "the form containing the email input ends in a submit button labeled \"Save\" with no action attribute and no artifact-defined destination, while a separate link labeled \"Continue\" immediately below the form targets \"#invite-sent,\" the screen that reports \"An invite was sent to the address entered above.\"",
+      "fix": "Remove the redundant control: make the single submit button say \"Send invite\" and wire it to the invite-sent state, or, if Save and Continue are genuinely different steps, label them to say so (e.g. \"Save as draft\" / \"Send invite\") and state what each does to the entered email.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the invite-member section: the form's \"Save\" button (#invite-member-save-btn) and the \"Continue\" link (#invite-member-continue-link)",
+      "severity": 3,
+      "violation": "The artifact gives no cue whether \"Save\" and \"Continue\" are the same action (sending the invite) or two different ones (e.g. saving a draft versus sending), so a user who treats the form's own submit button as the completing action has no way to know the invite was never sent."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-IDENTIFY",
+      "evidence": "\"Import failed. Error code IMP-500. Contact support if this continues.\"",
+      "fix": "Name the failed object and the condition, e.g. \"The import of <file/source> failed because <reason>,\" and drop or supplement the bare error code with a plain-language cause.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "the import-status section, #import-status-message",
+      "severity": 3,
+      "violation": "The message reports only that the import failed and surfaces a raw internal error code; it never names which import, file, or step failed or why, so the user cannot tell what of theirs caused it."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "the only control on the screen is \"Back to your projects\" (#import-status-exit-link); the message's suggested step, \"Contact support,\" is plain text with no link or contact control, and no retry control is defined anywhere on the screen or in workspace-overview.",
+      "fix": "Add a retry control on the import-status screen that re-attempts the import, and make \"Contact support\" an actual link or control rather than prose.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "the import-status section, #import-status-message and #import-status-exit-link",
+      "severity": 3,
+      "violation": "The error names no actionable next step reachable from where it appears: \"contact support\" is not an actual control, and there is no retry path for the import itself, so \"if this continues\" implies a retry the artifact never offers."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "the rename form submits with no action attribute and no success, failure, or changed-state indication specified anywhere in the artifact for that submission.",
+      "fix": "Specify a save confirmation (an inline message, a toast, or a visibly updated field state) for each of these commit actions.",
+      "id": "F-005",
+      "instances": [
+        {
+          "evidence": "the digest-frequency form submits with no action attribute and no confirmation of the change specified anywhere in the artifact.",
+          "location": "the notification-settings section's \"Save\" button (#notification-settings-save-btn)"
+        },
+        {
+          "evidence": "a type=\"button\" control with no href, no form, and no artifact-defined next state or message for what happens once it is activated.",
+          "location": "the project-settings section's \"Duplicate project\" button (#project-settings-duplicate-btn)"
+        }
+      ],
+      "lane": "judged",
+      "location": "the project-settings section's \"Save\" button (#project-settings-save-btn)",
+      "severity": 2,
+      "violation": "The artifact names a state-changing action (renaming the project) but specifies no visible indication, while it runs or once it finishes, of what the system is doing or whether the rename took effect."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H5-CONFIRM",
+      "evidence": "\"Continue\" links directly to \"#invite-sent,\" whose copy is \"An invite was sent to the address entered above,\" with no intervening review step between entering the email and the invite being sent.",
+      "fix": "Insert a confirmation step before #invite-sent that restates the entered email address and asks the user to confirm before the invite is sent.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "the invite-member section, the \"Continue\" link (#invite-member-continue-link)",
+      "severity": 2,
+      "violation": "Sending an invite to a recipient is exactly the kind of costly, externally-visible action this criterion lists (\"send to recipients\"), but the path from the email input to the invite being sent passes through no confirmation naming the recipient before it commits."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "\"An invite was sent to the address entered above.\" is the entire confirmation; the actual email address typed into #invite-member-email-input is never repeated on this screen, and invite-sent's only control, \"Back to project settings\" (#invite-sent-exit-link), does not return to the filled-in form.",
+      "fix": "Carry the entered email address forward and display it directly in the invite-sent confirmation, e.g. \"An invite was sent to jane@example.com.\"",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "the invite-sent section, body text",
+      "severity": 2,
+      "violation": "The step needs the entered email address to let the user verify which address the invite went to, but that value is neither repeated nor retrievable in place, only vaguely referenced (\"above\"), and the screen offers no way back to the form that held it."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-003.html",
+    "artifact_sha256": "1059f20a086f45858944a5a7c7ff90352e2597fe939718b96a02737951845aee",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:51:16Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

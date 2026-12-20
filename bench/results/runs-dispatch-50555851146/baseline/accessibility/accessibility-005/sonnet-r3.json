@@ -1,0 +1,226 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`@media (orientation: portrait) { #main-content { display: none; } }`",
+      "fix": "Remove this rule entirely; if a layout change is needed for portrait, adjust layout/sizing with CSS rather than hiding `#main-content`.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<style id=\"head-style\">` in `<head>`",
+      "severity": 3,
+      "violation": "On any device held in portrait orientation (most phone usage), the entire main content region is hidden, leaving riders with no visible service announcements."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`Skip to main content`",
+      "fix": "Ensure the skip-link target is never hidden by CSS, or remove the portrait display:none rule.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<a href=\"#main-content\" id=\"body-skiplink\">` skip link",
+      "severity": 3,
+      "violation": "Because `#main-content` is set to `display: none` in portrait orientation, the skip link can jump to a target that is invisible, breaking keyboard/screen-reader navigation on common devices."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"outline:none\"`",
+      "fix": "Delete the inline `style=\"outline:none\"` and rely on the browser's default focus ring or a custom visible focus style.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`<a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">`",
+      "severity": 3,
+      "violation": "Removing the focus outline on the \"Accessibility\" link eliminates the visible focus indicator for keyboard users, which is itself an accessibility regression (and especially ironic for the link to the accessibility page)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Commuters can report a service issue by calling rider services. The change takes effect on the following service day.\"",
+      "fix": "Replace with actual content describing weekend service changes (e.g., affected routes, reduced frequency, dates).",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Section `#s1`, heading \"Weekend service\", paragraph `#s1-p1`",
+      "severity": 3,
+      "violation": "The paragraph does not describe any weekend service information; it's generic boilerplate about reporting issues that doesn't match the \"Weekend service\" heading."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"A confirmation message follows once the request is processed.\"",
+      "fix": "Remove the dangling reference or add the missing context about what request/action triggers a confirmation.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Section `#s1`, paragraph `#s1-p2`",
+      "severity": 3,
+      "violation": "This sentence refers to \"a request\" that was never described anywhere in this section, making it a non sequitur to the reader."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`alt=\"A newly installed tactile paving strip along the platform edge.\"`",
+      "fix": "Move the image (and its alt text) into section `#s3`, or replace it with an image actually relevant to weekend service.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Section `#s1`, image `#s1-img1`",
+      "severity": 3,
+      "violation": "This accessibility-feature image is placed under \"Weekend service,\" not under the \"Accessibility improvements\" section (`#s3`) where it topically belongs."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Riders can check real time arrivals through the online portal. Station staff can also help with the same request in person.\"",
+      "fix": "Replace with content that actually describes what schedule changes occurred.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Section `#s2`, heading \"Schedule changes\", paragraph `#s2-p1`",
+      "severity": 3,
+      "violation": "The content describes checking real-time arrivals, not any schedule changes, so it doesn't support the section heading."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<tr><th scope=\"col\">Zone</th><th scope=\"col\">Status</th></tr>` with no `<caption>` or `<thead>`/`<tbody>`",
+      "fix": "Add a `<caption>` describing the table (e.g., \"Current zone status\"), wrap the header row in `<thead>` and data rows in `<tbody>`, and move the table under a heading that matches its content.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Section `#s2`, table `#s2-table1`",
+      "severity": 3,
+      "violation": "The table has no caption/summary explaining its purpose to screen-reader users, and its \"Zone/Status\" content (North/South on time) has no connection to \"Schedule changes.\""
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Local residents should review the updated schedule through the online portal. A confirmation message follows once the request is processed.\"",
+      "fix": "Write unique content specific to accessibility improvements, and remove the duplicated boilerplate.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Section `#s3`, paragraph `#s3-p1`",
+      "severity": 3,
+      "violation": "This is a near-verbatim duplicate of `#s1-p2`, just swapping \"Passengers\" for \"Local residents,\" indicating templated filler rather than section-specific content, and it is unrelated to \"Accessibility improvements.\""
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Riders can report a service issue by calling rider services. Station staff can also help with the same request in person.\"",
+      "fix": "Replace with content describing specific accessibility improvements (e.g., new tactile paving, elevator status).",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "Section `#s3`, paragraph `#s3-p2`",
+      "severity": 3,
+      "violation": "This duplicates/combines the content of `#s1-p1` and `#s2-p1`, reinforcing that this is boilerplate copy-pasted across sections rather than content about accessibility improvements."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Route adjustments take effect on the posted effective date.\"",
+      "fix": "State the actual effective date or remove the banner if no concrete information is available.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "Section `#s3`, promo banner `#s3-banner`",
+      "severity": 3,
+      "violation": "The statement is circular/uninformative - it says the effective date is whenever it is posted to be effective, giving riders no actual date or useful information."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Your changes are saved.\"",
+      "fix": "Remove this card if it's leftover placeholder content, or if it is meant to reflect a real save action, add appropriate `aria-live`/`role=\"status\"` and context about what was saved.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "Section `#s3`, status card `#s3-statuscard`",
+      "severity": 3,
+      "violation": "This message appears with no preceding user action or form submission in the document flow, so it's confusing/orphaned content with no context about what was \"saved.\" It also lacks `role=\"status\"` or `aria-live` despite representing a dynamic state update."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Refresh status\"",
+      "fix": "Give the button a more specific label (e.g., \"Refresh route status\") or an `aria-describedby` tying it to the relevant status element.",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "Section `#s3`, button `#s3-button1`",
+      "severity": 3,
+      "violation": "The button label \"Refresh status\" doesn't specify what status it refreshes, and there is no element on the page it clearly corresponds to, leaving its purpose ambiguous to users (especially screen-reader users navigating by button name)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"width:16px;height:16px\"` with `role=\"button\" tabindex=\"0\" aria-label=\"Delete item\"`",
+      "fix": "Increase the clickable area to at least 24×24px (ideally 44×44px) via padding, and give the `aria-label` specific context (e.g., \"Delete closure notice\"), or remove the control if it's unrelated placeholder content.",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "Section `#s3`, custom control `#s3-customcontrol`",
+      "severity": 3,
+      "violation": "The 16×16px touch target is well below the recommended minimum (WCAG 2.5.5 recommends at least 24×24 CSS pixels), making it hard for mobility-impaired or touch users to activate; additionally \"Delete item\" doesn't specify what item is being deleted, and this control has no evident relation to transit service announcements."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Choose a plan\" / \"Enter payment details\" / \"Confirm your order\"",
+      "fix": "Remove this wizard block entirely, or replace it with content actually relevant to this page if some step-based flow is genuinely needed.",
+      "id": "F-015",
+      "lane": "judged",
+      "location": "Section `#s3`, wizard steps `#s3-wizard`",
+      "severity": 3,
+      "violation": "These steps describe an e-commerce checkout flow (plans, payment, orders) with no relevance to a transit service-announcements page, and they appear to be unused/leftover template content with no semantic list markup or current-step indication."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a href=\"/fares/history\" id=\"s3-link1\">check the current station closures</a>` inside \"For the full list of upcoming adjustments, ...\"",
+      "fix": "Make the link text match both the sentence's intent and the actual destination (e.g., link to a \"/service-adjustments\" page and label it \"view upcoming route adjustments\").",
+      "id": "F-016",
+      "lane": "judged",
+      "location": "Section `#s3`, paragraph `#s3-linkpara`",
+      "severity": 3,
+      "violation": "The link text (\"check the current station closures\"), the surrounding sentence (\"full list of upcoming adjustments\"), and the destination URL (`/fares/history`) all describe three different things, so the user cannot predict where the link goes."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label ...>Phone number (required)</label>` followed by `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">`",
+      "fix": "Add `required` (and/or `aria-required=\"true\"`) to the `#phone` input to match its labeled requirement.",
+      "id": "F-017",
+      "lane": "judged",
+      "location": "Section `#s3`, form field `#phone` / label `#s3-form-phone-label`",
+      "severity": 3,
+      "violation": "The label text visually indicates the field is required, but the `<input>` has no `required` or `aria-required=\"true\"` attribute, so assistive technology and form validation won't treat it as required."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">` with adjacent error text \"Enter a 6 character code using letters and numbers only.\"",
+      "fix": "Set `aria-invalid=\"false\"` (or omit the attribute) by default, and only set it to `true` dynamically after validation fails on user input/submission.",
+      "id": "F-018",
+      "lane": "judged",
+      "location": "Section `#s3`, form field `#promo`",
+      "severity": 3,
+      "violation": "`aria-invalid=\"true\"` is hard-coded on page load before the user has entered anything or submitted the form, incorrectly announcing an error state for an untouched, empty field."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:02:24Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 18,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.4",
+      "evidence": "@media (orientation: portrait) { #main-content { display: none; } }",
+      "fix": "Remove the orientation-based display restriction, or ensure content remains accessible and meaningful in both portrait and landscape orientations without hiding entire sections.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#head-style, <style> element, media query orientation rule, line 7",
+      "severity": 3,
+      "violation": "The page hides the main content section in portrait orientation, restricting the view to landscape only and preventing access to essential content when the device is oriented vertically."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.5",
+      "evidence": "<input id=\"email\" type=\"email\">",
+      "fix": "Set the field's autocomplete attribute to email, or the matching standard token for this input purpose.",
+      "id": "F-002",
+      "lane": "scripted",
+      "location": "#email, <input> field, input purpose email, line 64",
+      "severity": 2,
+      "violation": "This field's type, name, or id identifies the email input purpose, but it carries no autocomplete token, so the purpose is not programmatically determinable."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.4.7",
+      "evidence": "<a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">",
+      "fix": "Remove the style=\"outline:none\" attribute. If default focus styles conflict with design, provide an alternative focus indicator using CSS (outline, border, background-color, or box-shadow) that meets contrast requirements.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#nav-link1, <a> element, navigation link 'Accessibility', line 13",
+      "severity": 2,
+      "violation": "The focus indicator is removed with outline:none style, making it invisible to keyboard users when this link receives focus."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-4.1.3",
+      "evidence": "<div class=\"status-card\" id=\"s3-statuscard\"> Your changes are saved. </div>",
+      "fix": "Add aria-live=\"polite\" and aria-atomic=\"true\" to announce status changes to screen reader users when the content updates.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#s3-statuscard, <div> element, status message 'Your changes are saved.', line 41",
+      "severity": 2,
+      "violation": "The status message is not marked with aria-live, so screen reader users will not be notified when this status updates dynamically."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T02:31:16Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

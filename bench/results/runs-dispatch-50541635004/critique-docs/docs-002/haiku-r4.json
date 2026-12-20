@@ -1,0 +1,50 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "DIATAXIS-HEADING-DEPTH",
+      "evidence": "Heading level jumped from 2 (Open the test console) to 4 (Check the sidebar updated) with no intermediate level between them.",
+      "fix": "Insert a level 3 heading between Open the test console and Check the sidebar updated, or promote Check the sidebar updated to level 3.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "the Check the sidebar updated heading",
+      "severity": 2,
+      "violation": "This heading is nested more than one level deeper than the heading immediately before it, so a reader or a tool relying on heading level cannot reconstruct which section this one belongs under."
+    },
+    {
+      "confidence": "high",
+      "criterion": "DIATAXIS-TUTORIAL-ACTION",
+      "evidence": "The sentence \"The status indicator takes a few seconds to update while the delivery pipeline processes the event in the background.\" pauses the action sequence to explain why the learner must wait, breaking the tutorial's pure action register.",
+      "fix": "Move the explanation after the visible result is reached (after checking the delivery log), or remove it entirely and let the learner discover the delay through the action itself.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the paragraph after \"Trigger the sample alert\"",
+      "severity": 2,
+      "violation": "The tutorial pauses its action sequence to explain an underlying mechanism before the learner reaches the promised result, interrupting the guided action flow a learner expects to follow straight through."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-002.md",
+    "artifact_sha256": "25c4dd0ebb76ed338a3330329de0387044967be4fa65c3db44b1e3042d579c91",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "DIATAXIS"
+    ],
+    "skill": "critique-docs",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-19T21:36:40Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 0,
+      "4": 0
+    },
+    "gate": "pass",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

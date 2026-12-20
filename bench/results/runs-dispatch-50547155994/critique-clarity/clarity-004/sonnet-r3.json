@@ -1,0 +1,84 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-CONSISTENT-TERMS",
+      "evidence": "Eligibility and How to Apply both call the person submitting the stipend request \"Employees\"/\"the employee\"; Approval Timeline switches to \"The requester gets an automatic reminder after three days.\"",
+      "fix": "Change \"The requester gets an automatic reminder\" to \"The employee gets an automatic reminder\" to match the term used everywhere else in the document.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Approval Timeline, final sentence ('The requester gets an automatic reminder after three days.')",
+      "severity": 2,
+      "violation": "PLAIN-CONSISTENT-TERMS: employee and requester are used interchangeably for the same person with no signal they are meant to mean the same thing, forcing the reader to confirm the requester is not a different party (e.g., the manager or finance office) mentioned in the same section."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-CONSISTENT-TERMS",
+      "evidence": "Eligibility: \"The stipend covers one claim per employee per benefit year.\" How to Apply: \"Employees start a stipend request in the benefits portal.\" Every later section (Approval Timeline, Program Coordination, Review Responsibility) calls the same thing a \"request\" or \"stipend request\"; \"claim\" is used exactly once, in Eligibility.",
+      "fix": "Replace \"one claim per employee per benefit year\" with \"one request per employee per benefit year\" so the eligibility limit uses the same term the rest of the document uses for the submission.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Eligibility, para 1 ('The stipend covers one claim...') vs. How to Apply, para 1 ('Employees start a stipend request...')",
+      "severity": 2,
+      "violation": "PLAIN-CONSISTENT-TERMS: two terms, claim and request/stipend request, are used for the identical per-benefit-year submission with no defined-terms note or stated equivalence, so a careful reader has to check whether a \"claim\" is the same thing as the \"request\" described everywhere else."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "PLAIN-ORGANIZE",
+      "evidence": "Program Overview: \"the IT asset group tracks the equipment catalog on the first business day of the month.\" Special Cases: \"The finance liaison publishes the equipment catalog at the start of the fiscal year.\" Questions and Updates: \"The benefits team reviews the equipment catalog at the start of the fiscal year.\"",
+      "fix": "Consolidate the three equipment-catalog statements into one place (for example, under Program Overview) and name there how the IT asset group's monthly tracking, the finance liaison's annual publication, and the benefits team's annual review relate to each other.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Program Overview para 2; Special Cases; Questions and Updates",
+      "severity": 2,
+      "violation": "PLAIN-ORGANIZE: information about who maintains the equipment catalog and when is split across three non-adjacent sections with no cross-reference tying them together, so a reader trying to find out who is responsible for the catalog has to assemble the answer from three separate, far-apart places instead of one."
+    },
+    {
+      "confidence": "high",
+      "criterion": "PLAIN-ORGANIZE",
+      "evidence": "\"Request Steps\" (\"Completing the request begins with confirming eligibility, and uploading the receipt.\") appears after Required Documentation, Reimbursement Amounts, Restrictions and Exceptions, and Terminology Notes, even though it restates the start of the same process \"How to Apply\" already describes four sections earlier.",
+      "fix": "Move \"Request Steps\" immediately after \"How to Apply\" (or merge its content into that section) so the step sequence sits where a reader looking for it will find it.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Section order: Request Steps (9th of 13 sections) vs. How to Apply (3rd of 13 sections)",
+      "severity": 2,
+      "violation": "PLAIN-ORGANIZE: the section stating the request's step sequence is separated from, and placed well after, the \"How to Apply\" section a reader looking for \"what are the steps\" would check first, tracking the order the document was assembled in rather than the reader's actual task sequence."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WILLIAMS-CHARACTER-ACTION",
+      "evidence": "\"Completing the request begins with confirming eligibility, and uploading the receipt.\"",
+      "fix": "Rewrite as \"The employee completes the request by confirming eligibility and uploading the receipt\" so the real actor, not the abstracted process, is the subject.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Request Steps, sole sentence",
+      "severity": 2,
+      "violation": "WILLIAMS-CHARACTER-ACTION: the sentence's grammatical subject is the abstract gerund phrase \"Completing the request,\" standing in for the employee who actually confirms eligibility and uploads the receipt, rather than naming that employee as the subject."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/clarity/clarity-004.md",
+    "artifact_sha256": "1b91bbd4d62f348ad0b0760933515d3704a42a18c42826b29e83cf27de9da23a",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "PLAIN",
+      "WILLIAMS"
+    ],
+    "skill": "critique-clarity",
+    "skill_version": "0.1.3",
+    "timestamp": "2026-12-20T00:22:04Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 6,
+      "3": 0,
+      "4": 0
+    },
+    "gate": "pass",
+    "severity_3_threshold": 0,
+    "suppressed_count": 1
+  }
+}

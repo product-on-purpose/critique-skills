@@ -1,0 +1,59 @@
+Location: `<form id="form">` opening tag
+Evidence: `<form id="form">` — no `action` or `method` attribute is present anywhere on the form
+Problem: Without an explicit method, submitting this form (which includes a password field) defaults to HTTP GET, appending all field values including the password in cleartext to the URL, where they'll leak into browser history, proxy logs, and the `Referer` header.
+Fix: Add `method="post"` (and an appropriate `action`) to the `<form>` tag.
+
+Location: row-password (`password-input`)
+Evidence: `<label id="password-label" for="password-input">Create a password</label>` paired with `minlength="8"` on the input
+Problem: The 8-character minimum is enforced only via the `minlength` attribute; nothing in the label, placeholder, or helper text tells the user this requirement before they submit and hit a validation error.
+Fix: Add visible helper text or a placeholder stating the minimum length (and any other password rules) next to the password field.
+
+Location: row-website (`website-input`)
+Evidence: `<label id="website-label" for="website-input">Company website</label> <input id="website-input" name="website" type="url" required="">`
+Problem: This is a required field on a consumer "create your account" form for an outfitters retailer; requiring every individual signing up to supply a company website will block ordinary customers from completing registration.
+Fix: Remove the field or make it optional, and clarify why a company website would ever be needed on a personal shopping account.
+
+Location: row-member (`member-input`)
+Evidence: `placeholder="Must be 8 digits"` with no `pattern` or `maxlength` attribute on `<input id="member-input" name="membership_number" type="text" inputmode="numeric" required="">`
+Problem: The "8 digits" requirement is communicated only through placeholder text, which disappears once the user starts typing, and nothing (`pattern`, `maxlength`) actually enforces it, so a user can submit a membership number of any length or non-numeric value.
+Fix: Add `pattern="\d{8}"` and `maxlength="8"` so the constraint is both visible during entry and enforced.
+
+Location: row-acctnum (`acctnum-input`)
+Evidence: `<label id="acctnum-label" for="acctnum-input">Account number</label> <input id="acctnum-input" name="account_number" type="text" inputmode="numeric" required="">`
+Problem: This required field has no explanatory text, placeholder, or format hint, and its purpose heavily overlaps with the adjacent required "Membership number" field, leaving users unsure what distinct value to enter or why both are mandatory.
+Fix: Either merge this with the membership number field or add label/help text clarifying how an "account number" differs from a "membership number," and reconsider whether it needs to be required at signup.
+
+Location: row-shipspeed (`shipspeed-select`)
+Evidence: `<option>Overnight</option> <option>Next-day</option>` within the same `<select>`
+Problem: "Overnight" and "Next-day" describe the same shipping speed, so offering both as distinct options is confusing and ambiguous for users choosing a shipping preference.
+Fix: Remove one of the two duplicate options (or merge them into a single clearly labeled option).
+
+Location: row-legalname (`legalname-input`)
+Evidence: `<label id="legalname-label" for="legalname-input">Your name</label> <input id="legalname-input" name="legal_name" type="text" autocomplete="name" ... required="">`
+Problem: This field collects the same information as the earlier "Full name" field (`name-input`), forcing the user to enter their name twice under different, redundant labels.
+Fix: Remove the duplicate field, or if a legally distinct name is actually needed, relabel it to explain the distinction (e.g., "Legal name, if different from above") and make it optional.
+
+Location: row-org (`org-input`)
+Evidence: `<label id="org-label" for="org-input">Organization name</label> <input id="org-input" name="organization" ... required="">`
+Problem: Like the company website field, a required organization name is inappropriate for an individual consumer account signup and will prevent personal shoppers from registering.
+Fix: Remove the field or make it optional, scoped only to users who indicate they're registering on behalf of a business.
+
+Location: row-org (`org-input`)
+Evidence: `<input id="org-input" name="organization" type="text" style="font-size:16px" required="">`
+Problem: This is the only text input in the form with an inline `style` attribute; no other comparable fields (e.g., full name, street address) have matching styling, producing inconsistent visual treatment across the form.
+Fix: Remove the inline style or apply the same font-size consistently to all text inputs via a shared stylesheet rule.
+
+Location: row-contacttime (`contacttime-input`)
+Evidence: `<input id="contacttime-input" name="contact_time" type="text" required="">`
+Problem: Preferred contact time is collected as unconstrained free text with no format hint, so submissions could be "9am," "morning," "14:00," or anything else, making the data unreliable to parse or act on.
+Fix: Replace with a `<select>` of defined time windows or a `type="time"` input with clear formatting guidance.
+
+Location: row-contacttime (`contacttime-label`)
+Evidence: `<label id="contacttime-label" for="contacttime-input" style="display:block">Preferred contact time</label>`
+Problem: This is the only label in the form with an inline `style` attribute; all other labels have no styling, so this one renders inconsistently relative to the rest of the form.
+Fix: Remove the inline style or apply `display:block` consistently to all labels via shared CSS.
+
+Location: `viewdetails-btn`
+Evidence: `<button id="viewdetails-btn" type="button" style="padding:12px 20px;font-size:16px">View details</button>`
+Problem: This button has `type="button"` with no associated script, link, or described behavior in the document, and its inline padding/font-size styling differs from the unstyled "Create account" submit button beside it, making it both functionally unclear and visually inconsistent.
+Fix: Either remove the button if it has no implemented behavior, or document/wire up its action and align its styling with the submit button.

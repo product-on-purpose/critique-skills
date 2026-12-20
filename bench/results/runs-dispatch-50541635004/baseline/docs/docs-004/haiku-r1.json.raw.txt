@@ -1,0 +1,24 @@
+Location: signing_secret field description
+Evidence: "used to verify the payload signature on receipt"
+Problem: The documentation does not specify the signature algorithm, where the signature is located in the request (header or body), or how a receiver should implement verification.
+Fix: Explain the signing mechanism, e.g., "HMAC-SHA256 signature included in the X-Signature-256 header; computed as HMAC-SHA256(payload_body, signing_secret)."
+
+Location: retry_policy field description
+Evidence: "accepts one of none, linear, or exponential, and the default value is exponential"
+Problem: The documentation does not define what each option means in practice—how many retries occur, what the timing or backoff strategy is, or when retries are triggered.
+Fix: Specify the behavior for each option, e.g., "none = no retries; linear = retry up to 3 times with 5s between attempts; exponential = retry up to 5 times with delays increasing by 2x (starting at 1s)."
+
+Location: endpoint_url field description
+Evidence: "accepts an HTTPS URL"
+Problem: The documentation does not state whether HTTP URLs are rejected, what constitutes a valid URL, or how the system handles invalid or unreachable endpoints.
+Fix: Clarify the validation rules, e.g., "Must be a valid HTTPS URL (HTTP is not supported). Validation occurs at save time; malformed URLs are rejected with an error."
+
+Location: Document structure
+Evidence: The three fields are described with no indication of which are required
+Problem: It is not clear whether all three fields must be provided, or which (if any) are optional.
+Fix: Add a column or note indicating required vs. optional status for each field.
+
+Location: Webhook delivery reference (overall)
+Evidence: Reference mentions "webhook payload for each triggered alert" but provides no details on payload structure
+Problem: The payload contents, format, and structure are not documented, making it impossible for users to know what to expect when the webhook is called.
+Fix: Add a section documenting the payload structure with example JSON and descriptions of each field.

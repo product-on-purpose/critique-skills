@@ -1,0 +1,149 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Station staff can also help with the same request in person.\" appears verbatim in all three paragraphs",
+      "fix": "Write a distinct, specific sentence for each paragraph (or remove the sentence where it adds nothing).",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Section \"Station updates\" - paragraphs s1-p1, s1-p2, and Section \"Schedule changes\" - paragraph s2-p1",
+      "severity": 3,
+      "violation": "The same boilerplate closing sentence is repeated unchanged for three different, unrelated actions (reviewing a schedule, reporting an issue, checking arrivals), which reads as templated filler rather than real content and adds no information."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "src=\"/img/platform-update.jpg\" but alt=\"Crews repainting the accessible parking spaces near the station entrance.\"",
+      "fix": "Replace the alt text with an accurate description of what the platform-update image actually shows, or move the image to a section about parking/accessibility work if that's what it depicts.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "img#s1-img1 in Section \"Station updates\"",
+      "severity": 3,
+      "violation": "The alt text describes parking-lot repainting, which has no connection to the \"platform update\" filename or to the surrounding content about checking schedules/reporting issues at the station."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "s1-p2: \"Commuters can report a service issue by calling rider services.\" / s3-p1: \"Riders can report a service issue by calling rider services.\"",
+      "fix": "State the \"report a service issue\" instruction once in the appropriate section, and write fare-specific content for s3-p1.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Paragraph s1-p2 (\"Station updates\") compared with paragraph s3-p1 (\"Fare adjustments\")",
+      "severity": 3,
+      "violation": "The identical \"report a service issue\" instruction is duplicated almost word-for-word under two unrelated headings, suggesting misplaced or copy-pasted content rather than fare-specific guidance."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "s2-p1/s3-p2: \"check real time arrivals through the online portal\" vs. s3-statuscard: \"check real time arrivals at any station kiosk\"",
+      "fix": "Confirm the correct channel(s) and use consistent wording across all three instances.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Paragraph s2-p1 (\"Schedule changes\"), paragraph s3-p2, and div#s3-statuscard (both \"Fare adjustments\")",
+      "severity": 3,
+      "violation": "The same action (checking real-time arrivals) is described as being done through two different, contradictory channels (online portal vs. station kiosk) in different places, which could confuse riders about where to actually look."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Updates post to the schedule page within one business day.\" appears verbatim in both",
+      "fix": "Keep the sentence in one location and tailor the other to its actual purpose.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Paragraph s3-p1 and div#s3-statuscard (\"Fare adjustments\")",
+      "severity": 3,
+      "violation": "Duplicate sentence repeated across a paragraph and an unrelated status card with no added context, another instance of templated filler content."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Link text \"read the accessibility improvements list\" points to href=\"/fares/history\"",
+      "fix": "Change the link text to accurately describe the fare-adjustments destination (e.g., \"view the full fare adjustment schedule\").",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Paragraph s3-linkpara, link #s3-link1",
+      "severity": 3,
+      "violation": "The link text describes accessibility improvements, but the destination is a fare history page; the text does not describe where the link actually goes, which is misleading and fails link-purpose accessibility guidance."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\">` with a trash icon",
+      "fix": "Remove the control if unused, or attach it to the specific item it is meant to delete with a more specific aria-label (e.g., \"Remove promo code\").",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "div#s3-customcontrol (\"Fare adjustments\")",
+      "severity": 3,
+      "violation": "A \"Delete item\" control is placed on a page with no list of items and nothing identifiable to delete, making it an orphaned, non-functional control that will confuse keyboard and screen-reader users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Choose a plan\" / \"Enter payment details\" / \"Confirm your order\" rendered as plain `<div class=\"step\">` elements",
+      "fix": "Remove the wizard if it doesn't belong on this page, or if it does, mark it up as an ordered list with `aria-current=\"step\"` on the active step.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "div#s3-wizard and its steps (\"Fare adjustments\")",
+      "severity": 3,
+      "violation": "This e-commerce-style checkout wizard is unrelated to a transit fare-adjustment notice, and the steps use no list semantics or `aria-current` to indicate progress, so assistive technology cannot convey that this is a multi-step sequence or which step is active."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Label text \"Phone number (required)\" but `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">` has no `required` or `aria-required` attribute",
+      "fix": "Add `required` (and/or `aria-required=\"true\"`) to the phone input.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Form field s3-form-phone-label / input#phone (\"Fare adjustments\")",
+      "severity": 3,
+      "violation": "The field is visually/textually marked required but is not enforced or exposed as required in markup, so validation and assistive technology won't treat it as mandatory."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">`",
+      "fix": "Set aria-invalid dynamically based on actual validation state, defaulting to \"false\" (or omitted) until validation runs.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "input#promo (\"Fare adjustments\" form)",
+      "severity": 3,
+      "violation": "aria-invalid is hardcoded to \"true\" regardless of state, so the field is announced as invalid even before the user has entered anything or submitted the form."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" ...>` has no `aria-describedby`, while the error text sits in a separate `<span id=\"s3-form-promo-error\">`",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to the promo input.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "input#promo and span#s3-form-promo-error (\"Fare adjustments\" form)",
+      "severity": 3,
+      "violation": "The error message is not programmatically associated with the promo input, so screen reader users focused on the field won't hear the error/requirement text."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-004.html",
+    "artifact_sha256": "4febe21b95880d7b0b385588ebdc9c800b2c010b439206d51d6b790cb76d11c3",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T01:26:13Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 11,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

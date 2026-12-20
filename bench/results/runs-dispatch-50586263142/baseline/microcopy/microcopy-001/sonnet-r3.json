@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Predictable mistake: yes\" attached to \"Message: The connection dropped before this finished.\"",
+      "fix": "Change this entry's \"Predictable mistake\" to \"no\" to match the equivalent system-failure entry in the Checkout section.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Signup form, email field, first entry (connection-dropped message), \"Predictable mistake\" line",
+      "severity": 3,
+      "violation": "A dropped connection is a system/network failure, not something the user did, so marking it a \"predictable mistake\" is wrong - and it's inconsistent with the equivalent system-error entry in Checkout (\"Something went wrong...\") which is correctly marked \"Predictable mistake: no.\""
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"The connection dropped before this finished.\"",
+      "fix": "Name the action that failed, e.g. \"The connection dropped before your email could be verified.\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Signup form, email field, first entry, Message line",
+      "severity": 3,
+      "violation": "\"this\" has no stated antecedent, so the message doesn't actually tell the user what failed (the submission? an email check? page load?)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "first entry \"one step bolder and larger than the field label, icon\" vs. second entry \"one step bolder and larger than the field label, none\"",
+      "fix": "Give both messages the same icon treatment, or document the reason the connection error gets an icon and the format error doesn't.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Signup form, email field - Signal field, comparing both entries",
+      "severity": 3,
+      "violation": "Two inline error states on the same field share identical text emphasis but differ on whether an icon appears, with no explanation for the difference, making the signal inconsistent for same-severity errors on one field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Placement: in a banner directly above the payment method selector...\" paired with \"Container: inline\"",
+      "fix": "Set Container to \"banner\" (or rewrite Placement to describe an inline treatment) so the fields agree.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Checkout form, payment method, first entry (\"Something went wrong\"), Container vs. Placement",
+      "severity": 3,
+      "violation": "The placement explicitly describes a banner container, but the Container field says \"inline\" - the two fields contradict each other."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Something went wrong. Contact support if this continues.\" / \"...staying on screen until another method is chosen\"",
+      "fix": "Either make the message specific to the payment method, or change the dismissal rule to clear on retry/resubmission rather than requiring a method switch.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Checkout form, payment method, first entry, Placement dismissal condition vs. Message",
+      "severity": 3,
+      "violation": "The message is generic and doesn't implicate the chosen payment method, yet the banner only clears when the user picks a different method - implying the current method is at fault, which contradicts the message's generic framing."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Message: You keep entering the wrong value. Re-enter it to continue.\" / \"Suggested fix: none\"",
+      "fix": "Replace with a specific, non-blaming message describing the actual requirement (e.g. the expected digit count or format) and update \"Suggested fix\" to reflect that change.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Profile settings, phone number, first entry (\"You keep entering the wrong value\")",
+      "severity": 3,
+      "violation": "The message doesn't explain what's actually wrong with the value or how to correct it, and it blames the user (\"You keep entering\") instead of describing the validation failure - yet it's marked as needing no fix, unlike the equally vague first Signup entry which does get a suggested fix."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Input on resubmission: cleared\"",
+      "fix": "Change \"Input on resubmission\" to \"preserved\" for this entry.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Profile settings, phone number, second entry (\"already on another account\"), \"Input on resubmission\" line",
+      "severity": 3,
+      "violation": "Every other entry in the document preserves user input on resubmission; clearing it here is inconsistent and needlessly forces the user to retype a number that was never actually invalid - the issue is an account conflict, not a bad value."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-001.md",
+    "artifact_sha256": "4cbc8444e85fc813d06d78d4b14baedf9e6dfcb8cfa5e0e43ff2c9b917bb5c70",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T05:47:20Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

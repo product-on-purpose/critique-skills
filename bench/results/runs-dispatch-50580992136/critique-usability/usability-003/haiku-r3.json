@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "The archive-confirm section links to project-archived (id='project-archived'). The project-archived confirmation states the project 'has been moved to archived projects' and 'no longer appears in the active projects list' but provides no link to unarchive or restore.",
+      "fix": "Specify an unarchive or restore action. Add a link or control on the project-archived state or elsewhere in the interface to allow users to restore the project to active status.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "project-archived state; no unarchive path specified anywhere",
+      "severity": 3,
+      "violation": "Archive action changes stored state but specifies no reversal path. The artifact shows archiving removes the project from the active list but provides no unarchive capability."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H9-IDENTIFY",
+      "evidence": "The import-status section (id='import-status') displays 'Import failed. Error code IMP-500. Contact support if this continues.' The message reports only that import failed and shows a system error code but names neither the user action nor the specific condition that caused failure.",
+      "fix": "Replace the generic error message with a specific description of what failed in the import process (e.g., 'Import failed: file format not supported' or 'Import failed: insufficient permissions'). Provide actionable next steps tied to the specific problem.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "import-status error message",
+      "severity": 3,
+      "violation": "Error message reports failure using internal codes but does not identify specifically what failed or what aspect of the import process caused the error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "The project-settings section contains a form with 'Save' button (id='project-settings-save-btn') but specifies no next state or feedback on submission. Similarly, notification-settings has a Save button with no specified result.",
+      "fix": "Specify what feedback the user receives after submitting each form: a loading state during processing, a success message on completion, or a navigated next state. For the duplicate action, specify the resulting state after duplication completes.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "project-settings form Save button, notification-settings form Save button, project-settings Duplicate button",
+      "severity": 2,
+      "violation": "Form submission buttons (Save project name, Save notification settings) and the Duplicate project button lack specified feedback about action status or completion. The artifact does not indicate what the user sees while these actions run or once they finish."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "The invite-sent section (id='invite-sent') shows only 'An invite was sent to the address entered above. It expires in 5 days if not accepted.' The actual email address is never displayed, requiring the user to recall what they typed in the previous step.",
+      "fix": "Display the email address on the invite-sent confirmation screen so the user can verify that the correct address received the invite without relying on memory.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "invite-sent confirmation message",
+      "severity": 2,
+      "violation": "Confirmation message references information from the previous step without displaying it. The user must remember what they entered to verify correctness."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "The import-status section provides only an 'import-status-exit-link' back to workspace-overview. The error message text suggests 'Contact support if this continues' but the artifact specifies no way to contact support from this state or anywhere else visible from the error screen.",
+      "fix": "Either remove the suggestion to contact support, or add a visible support contact link or action on the error state that is reachable from where the error message appears.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "import-status state; no support contact path",
+      "severity": 2,
+      "violation": "Error message suggests a recovery action (contact support) that is not available from the error state. The user cannot take the suggested next step."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-003.html",
+    "artifact_sha256": "1059f20a086f45858944a5a7c7ff90352e2597fe939718b96a02737951845aee",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T05:04:14Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

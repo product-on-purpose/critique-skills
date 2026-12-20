@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"styled identically to informational banners elsewhere on the page, with no visual cue that this one demands action\"",
+      "fix": "Either reword the message to remove action language, or update the Signal field to describe the visual affordances that would support the message's directives.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Search results, no matches - empty date range, Signal field",
+      "severity": 3,
+      "violation": "The Signal field states there's no visual cue for action, yet the message itself reads \"Change the date range, or clear the filters to see every order.\" - instructing the user to take action. This is a contradiction."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Signal: \"no visual cue that this one demands action\"; Suggested fix: \"selectable, offers a clear filters button beside the message\"",
+      "fix": "Restructure to separate current state (what exists now and is broken) from recommended state (what should exist instead), or add a note clarifying the relationship between these fields.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Search results, no matches - empty date range, Signal and Suggested fix fields",
+      "severity": 3,
+      "violation": "The document describes a current state with no visual cue, then suggests adding one, but doesn't clarify whether these fields document the current problematic state and desired future state or describe the same moment."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Message: \"Select resume to sync now\"; Signal: \"bold text at the top of the notification list, icon\"",
+      "fix": "Update the Signal field to describe the interactive affordance (button, link, or other selectable element) that would allow the user to perform the action the message instructs.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Notification center, sync status - Message and Signal fields",
+      "severity": 3,
+      "violation": "The message instructs the user to \"select resume,\" implying an interactive element, but the Signal field describes only bold text and an icon without mentioning a button or selectable component. The Suggested fix addresses this, but the Signal doesn't match the message."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: mid-keystroke\"",
+      "fix": "Change the trigger to a stable state like \"on-pause,\" \"on-blur,\" or a specific user action rather than mid-keystroke.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Notification center, sync status, Fires field",
+      "severity": 3,
+      "violation": "Notifications should not fire while the user is actively typing, as this interrupts input, shifts focus, and can cause unintended behavior."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: none\"",
+      "fix": "Provide a concrete suggestion such as \"offers a retry button with technical error details\" or \"suggests contacting support with an error code.\"",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Search results, no matches - timeout scenario, Suggested fix field",
+      "severity": 3,
+      "violation": "An error state (timeout) with no suggested fix leaves users without guidance on how to proceed or what went wrong."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-003.md",
+    "artifact_sha256": "1a1779ec8aabd68cba58f4237a591ab220db9908b59af94e6cd5120dd3c72465",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:29:34Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

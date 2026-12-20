@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"accepts one of none, linear, or exponential, and the default value is exponential\"",
+      "fix": "Add concrete definitions for each value, e.g. retry intervals/backoff formula and the maximum number of attempts for each policy.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "## retry_policy",
+      "severity": 3,
+      "violation": "The enum values are named but never defined - there is no explanation of what \"linear\" or \"exponential\" retry actually does (interval length, backoff multiplier, max attempts, cap), so a reader cannot predict delivery behavior."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"a string used to verify the payload signature on receipt\"",
+      "fix": "Document the algorithm (e.g., HMAC-SHA256), the response/request header name carrying the signature, and the exact signing input format.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "## signing_secret",
+      "severity": 3,
+      "violation": "The signing algorithm, the header the signature is delivered in, and the exact scheme used to combine the secret with the payload are never specified, so an implementer cannot actually verify a signature."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"accepts an HTTPS URL that receives the webhook payload for each triggered alert\"",
+      "fix": "State the HTTP method used (e.g., POST), what response is treated as success (e.g., 2xx), and the request timeout.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "## endpoint_url",
+      "severity": 3,
+      "violation": "No HTTP method, success status-code criteria, or timeout is specified, yet these determine when a delivery is considered failed and subject to retry_policy."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "all three field entries describe only the accepted values, with no required/optional marker",
+      "fix": "Add an explicit required/optional designation to each field, and describe fallback behavior when optional fields are unset.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Whole document (## endpoint_url, ## signing_secret, ## retry_policy)",
+      "severity": 3,
+      "violation": "It's not stated whether endpoint_url or signing_secret are required, or what happens to delivery/signing if signing_secret is omitted."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"the default value is exponential\"",
+      "fix": "Verify this default against the actual implementation and correct it if it doesn't match.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "## retry_policy",
+      "severity": 3,
+      "violation": "Defaulting to the most aggressive retry behavior rather than a conservative one (e.g., \"none\" or \"linear\") is unusual and may not match the actual system default, risking retry storms if the documentation is wrong."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/docs/docs-004.md",
+    "artifact_sha256": "7f41536ab3c3f7bc93a3dde86b8e81cee5dab0339f2b1d472e9222a20b42d7ae",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-19T22:14:31Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

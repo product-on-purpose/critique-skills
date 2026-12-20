@@ -1,0 +1,138 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "lang=\"translanguage\"",
+      "fix": "Change to a valid language code such as lang=\"en\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "HTML lang attribute",
+      "severity": 3,
+      "violation": "\"translanguage\" is not a valid language code and will not be recognized by browsers or assistive technologies."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<title id=\"head-title\"></title>",
+      "fix": "Add descriptive text: <title>Rider Service Updates</title>",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Title element in head",
+      "severity": 3,
+      "violation": "Title is empty, providing no meaningful information to users, search engines, or assistive technologies."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<img src=\"/img/platform-update.jpg\" id=\"s1-img1\">",
+      "fix": "Add alt attribute: <img src=\"/img/platform-update.jpg\" id=\"s1-img1\" alt=\"Platform update illustration\">",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Image in section 1",
+      "severity": 3,
+      "violation": "Image is missing the required alt attribute, making it inaccessible to screen reader users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<h4 id=\"s2-h\">Accessibility improvements</h4>",
+      "fix": "Change to <h2 id=\"s2-h\">Accessibility improvements</h2>",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Section 2 heading",
+      "severity": 3,
+      "violation": "Heading hierarchy is broken; h4 appears after h2, skipping h3."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\">",
+      "fix": "Replace with <button class=\"icon-delete\" aria-label=\"Delete item\" type=\"button\">",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Custom button control in section 3",
+      "severity": 3,
+      "violation": "Interactive control uses div with role=\"button\" instead of native button element, limiting functionality and accessibility."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<a href=\"/fares/history\" id=\"s3-link1\">click here</a>",
+      "fix": "Change to descriptive text: <a href=\"/fares/history\" id=\"s3-link1\">View full list of upcoming adjustments</a>",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Link in section 3",
+      "severity": 3,
+      "violation": "Link text \"click here\" is not descriptive and provides no context about where the link leads."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<select id=\"topic\"><option>Northbound</option><option>Southbound</option></select>",
+      "fix": "Add name attribute: <select id=\"topic\" name=\"topic\">",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Select element in form",
+      "severity": 3,
+      "violation": "Select element is missing the name attribute required for form submission."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">",
+      "fix": "Add required attribute: <input id=\"phone\" type=\"tel\" autocomplete=\"tel\" required>",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Phone input in form",
+      "severity": 3,
+      "violation": "Input is marked as required in the label but lacks the required HTML attribute."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<input id=\"promo\" type=\"text\" aria-invalid=\"true\">",
+      "fix": "Set to false initially: <input id=\"promo\" type=\"text\" aria-invalid=\"false\">",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Promo input in form",
+      "severity": 3,
+      "violation": "aria-invalid is set to true by default on page load when no validation error exists yet, which misleads users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<input id=\"promo\" type=\"text\" aria-invalid=\"true\"> followed by <span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">",
+      "fix": "Add aria-describedby: <input id=\"promo\" type=\"text\" aria-invalid=\"false\" aria-describedby=\"s3-form-promo-error\">",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "Promo input error message in form",
+      "severity": 3,
+      "violation": "Input lacks aria-describedby attribute to associate it with the error message, breaking semantic connection."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-001.html",
+    "artifact_sha256": "b77434495ba317f02a2893c44d8492c53a53179dc8963e2b24e68c0f2ada10b5",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T01:46:52Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 10,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 4 projects, synced last week.\" followed by a list with only 3 `<li>` items (Holiday Campaign Assets, Support Backlog Triage, Mobile App Revamp)",
+      "fix": "Either change the count to \"3 projects\" or add a fourth `<li>`, and if the list is meant to be a partial/recent subset, say so explicitly in the visible copy.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`#workspace-overview`, intro paragraph and the `<ul>` inside `#workspace-overview-recent`",
+      "severity": 3,
+      "violation": "The stated project count (4) doesn't match the number of projects actually listed (3), with no label (e.g. \"recent\") visible to the user explaining the discrepancy."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`value=\"Q3 Roadmap\"` shown as the project being edited (and later archived in `#archive-confirm`/`#project-archived`)",
+      "fix": "Make the project name consistent - use one of the names already listed in the overview (e.g. \"Mobile App Revamp\") throughout project-settings, invite-member, archive-confirm, and project-archived.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`#project-settings`, `<input id=\"project-settings-name-input\">`",
+      "severity": 3,
+      "violation": "\"Q3 Roadmap\" never appears in the \"Your projects\" list in `#workspace-overview`, so there's no way to tell which listed project this settings/archive flow belongs to."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>`",
+      "fix": "Add visible text or an icon (with the `aria-label` retained for accessibility) so the button's purpose is visually apparent.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`#project-settings`, `<button id=\"project-settings-duplicate-btn\" ...>`",
+      "severity": 3,
+      "violation": "The button has no visible text and no icon/content, only an `aria-label`, so sighted users see a blank, purposeless control."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form>` ... `<button id=\"project-settings-save-btn\" type=\"submit\">Save</button>` with no `action` or `method` attribute on the `<form>`",
+      "fix": "Add `action=\"#<same-section>\"` (or remove the `type=\"submit\"`/use `type=\"button\"`) so saving doesn't navigate away from the current section.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "All three `<form>` elements (`#project-settings`, `#invite-member`, `#notification-settings`)",
+      "severity": 3,
+      "violation": "Clicking a submit button with no form action triggers a default GET submission that reloads the page and drops the `#section` hash, breaking the anchor-based navigation the rest of the mockup relies on."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>` alongside `<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>`",
+      "fix": "Remove the redundant \"Continue\" link and have the Save button itself lead to `#invite-sent`, or clarify what distinct role each control plays.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`#invite-member`",
+      "severity": 3,
+      "violation": "\"Continue\" navigates straight to the \"Invite sent\" confirmation regardless of whether \"Save\" was ever clicked, so the invite can appear to be sent without the form actually being submitted."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"An invite was sent to the address entered above.\"",
+      "fix": "Reword to avoid positional reference, e.g. \"An invite was sent to the address you entered,\" or echo the submitted email address directly in this section.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`#invite-sent`",
+      "severity": 3,
+      "violation": "\"Above\" only makes sense if the user is scrolling a continuous page; in the anchor-navigation model used elsewhere (one section shown at a time), the referenced email input isn't visible from this section."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-004.html",
+    "artifact_sha256": "1f9a3a218edd2e0b388c6cf21a4d8405b6481a00abff29e574797380a9734380",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T05:21:48Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 6,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

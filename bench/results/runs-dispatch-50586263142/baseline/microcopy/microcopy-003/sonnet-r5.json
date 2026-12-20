@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Message: This request timed out before it could finish.\" listed under the heading \"Search results, no matches\"",
+      "fix": "Move this entry to a separate \"request failed\" heading, or rename/split the section so timeout and no-matches states aren't conflated.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "\"Search results, no matches\" section, first entry",
+      "severity": 3,
+      "violation": "This entry describes a request timeout/failure, not a no-matches state, so it is filed under a heading that doesn't match its content."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: on-submit\"",
+      "fix": "Change the trigger to something like \"on-timeout\" or \"on-request-failure.\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "\"Search results, no matches,\" first entry, Fires field",
+      "severity": 3,
+      "violation": "A timeout occurs only after the request has been pending and failed to complete, so labeling the trigger \"on-submit\" misrepresents when the message actually appears."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: none\"",
+      "fix": "Add a retry affordance (e.g., a \"Try again\" button) to the suggested fix.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "\"Search results, no matches,\" first entry, Suggested fix field",
+      "severity": 3,
+      "violation": "The message implies the user should try again, but no retry action is offered, leaving no path forward after a timeout."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"styled identically to informational banners elsewhere on the page, with no visual cue that this one demands action\"",
+      "fix": "Give this message a distinct visual treatment (e.g., accent styling or icon) that signals it requires action.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "\"Search results, no matches,\" second entry, Signal field",
+      "severity": 3,
+      "violation": "The message asks the user to take action (change the date range or clear filters) but is visually indistinguishable from passive informational banners, undermining its own call to action."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Predictable mistake: no\"",
+      "fix": "Mark this as a predictable mistake and design the message/affordance accordingly.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "\"Search results, no matches,\" second entry, Predictable mistake field",
+      "severity": 3,
+      "violation": "Selecting a date range that excludes all orders is a common, foreseeable user error, so marking it \"no\" misclassifies the scenario."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Placement: \"directly under the sync status row\" / Signal: \"bold text at the top of the notification list\"",
+      "fix": "Reconcile the fields so Placement and Signal describe one consistent location.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "\"Notification center, sync status\" entry, Placement vs. Signal fields",
+      "severity": 3,
+      "violation": "The two fields give contradictory locations for the same message - under a specific row versus at the top of the whole list."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: mid-keystroke\"",
+      "fix": "Replace with the correct trigger, e.g., \"on-connection-change\" or \"on-sync-paused.\"",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "\"Notification center, sync status\" entry, Fires field",
+      "severity": 3,
+      "violation": "A sync-status/metered-connection notification has no relationship to keystroke input; this trigger doesn't logically apply to the described scenario."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Message: \"Select resume to sync now.\" / Suggested fix: \"offers a resume now action\"",
+      "fix": "Use one consistent label for the action in both the message copy and the suggested fix.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "\"Notification center, sync status\" entry, Message vs. Suggested fix fields",
+      "severity": 3,
+      "violation": "The action is named inconsistently - \"resume\" in the message copy versus \"resume now\" in the suggested fix - leaving the actual control label ambiguous."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-003.md",
+    "artifact_sha256": "1a1779ec8aabd68cba58f4237a591ab220db9908b59af94e6cd5120dd3c72465",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:52:13Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

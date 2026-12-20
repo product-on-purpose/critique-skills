@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Predictable mistake: yes\" for \"The connection dropped before this finished.\"",
+      "fix": "Change \"Predictable mistake\" to \"no\".",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Signup form, email field, first message, Predictable mistake property",
+      "severity": 3,
+      "violation": "Connection failures are unpredictable network errors, not user mistakes. This classification contradicts the nature of the error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: selectable, offers the one available next step as a direct action\"",
+      "fix": "Rewrite with specific action, such as \"Suggested fix: provide a retry button\" or \"Suggested fix: none\" if no specific fix applies.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Signup form, email field, first message, Suggested fix property",
+      "severity": 3,
+      "violation": "\"Selectable\" is undefined and ambiguous; the fix doesn't clearly describe what action to take. This doesn't follow the pattern of other suggested fixes."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"one step bolder and larger than the field label, icon\" compared to other signals like \"bold text set larger than the field label, icon\"",
+      "fix": "Standardize to \"bold text set larger than the field label, icon\" to match other messages.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Signup form, email field, first message, Signal property",
+      "severity": 3,
+      "violation": "Inconsistent terminology for describing visual emphasis. \"One step bolder and larger\" is vague and differs from the standardized language used in the rest of the document."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Placement: \"in a banner directly above the payment method selector\"; Container: \"inline\"",
+      "fix": "Either change Container to \"banner\" or revise Placement to describe inline positioning.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Checkout form, payment method, first message",
+      "severity": 3,
+      "violation": "A banner is a block-level container, not an inline element. These two properties contradict each other."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Message text: \"You keep entering the wrong value. Re-enter it to continue.\"",
+      "fix": "Provide specific validation requirements, such as \"Phone number must include an area code and 7 digits (e.g., 555-123-4567).\"",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Profile settings, phone number, first message",
+      "severity": 3,
+      "violation": "The error message doesn't specify what is wrong (format, length, invalid characters, etc.), leaving users unable to understand how to fix the error."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-001.md",
+    "artifact_sha256": "4cbc8444e85fc813d06d78d4b14baedf9e6dfcb8cfa5e0e43ff2c9b917bb5c70",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T05:58:39Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

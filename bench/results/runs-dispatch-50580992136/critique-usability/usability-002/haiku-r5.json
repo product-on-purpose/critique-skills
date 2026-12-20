@@ -1,0 +1,93 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-EXIT",
+      "evidence": "project-settings-archive-link has href='#project-archived', but archive-confirm section is defined elsewhere and is never reached via any navigation path",
+      "fix": "Change the href from '#project-archived' to '#archive-confirm' so the user reaches the confirmation screen before the success state",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "project-settings section, project-settings-archive-link anchor",
+      "severity": 3,
+      "violation": "Archive flow navigation bypasses the confirmation screen: the link in project-settings targets project-archived (success state) instead of archive-confirm (confirmation), so a user following this control never sees the confirmation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "project-settings-save-btn submits the form; artifact defines no result state or message after submission",
+      "fix": "Define what screen or state appears after the Save button is clicked, or add a success/failure message to the form",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "project-settings section, project-settings-save-btn button",
+      "severity": 2,
+      "violation": "Save project name action specifies no visible indication of success or failure, leaving the user uncertain whether the save completed."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "invite-sent section defines only one outgoing link: 'Back to project settings'. No revoke, cancel, or correction control is defined.",
+      "fix": "Add a 'Revoke invite' or 'Send another invite' action to the invite-sent state so the user can correct mistakes before the invite is accepted",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "invite-member and invite-sent sections",
+      "severity": 2,
+      "violation": "Send invite action is treated as committed but the artifact shows no way to revoke or cancel an invite that was sent, leaving no recovery path if the user sends to the wrong address."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H4-CONTROL-NAMING",
+      "evidence": "control labeled \"Save\"",
+      "fix": "Pick one label for this commit action, for example \"Save\", and use it everywhere the action appears.",
+      "id": "F-004",
+      "instances": [
+        {
+          "evidence": "control labeled \"Save\"",
+          "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button"
+        },
+        {
+          "evidence": "control labeled \"Submit\"",
+          "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button"
+        }
+      ],
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "This artifact uses 2 different labels for what reads as the same commit action: \"Save\", \"Submit\". A user cannot tell from the label alone whether these controls perform the same action or different ones."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "invite-sent section says 'An invite was sent to the address entered above' but the email address value is not shown anywhere on the screen",
+      "fix": "Display the email address on the invite-sent confirmation screen so the user can verify which address was invited",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "invite-sent section, invite-sent message text",
+      "severity": 2,
+      "violation": "Invite success screen says 'An invite was sent to the address entered above' but does not display the actual email address, so the user cannot verify which address received the invite without navigating back."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-002.html",
+    "artifact_sha256": "2fce17d6fd41a6114edd843e45c8025be3cd45b75306d739e7fa283c922ebbf6",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:54:44Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 4,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

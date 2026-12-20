@@ -1,0 +1,99 @@
+Location: section #s1, p#s1-p1 (style attribute)
+Evidence: `style="color:#999999"`
+Problem: Light gray text on a presumably white background yields a contrast ratio of roughly 2.9:1, failing WCAG AA (4.5:1) for normal text — notably inside the "Accessibility improvements" section itself.
+Fix: Remove the inline color override or replace it with a color that meets at least 4.5:1 contrast against the background.
+
+Location: section #s1, h2#s1-h and paragraphs #s1-p1/#s1-p2
+Evidence: Heading "Accessibility improvements" followed by text about reviewing schedules at a kiosk and requesting fare adjustments via the app
+Problem: The section heading does not match its content — neither paragraph discusses accessibility improvements.
+Fix: Either rewrite the heading to reflect the actual content (e.g., "Schedule and fare updates") or replace the paragraphs with content about accessibility improvements.
+
+Location: p#s1-p1 and p#s1-p2
+Evidence: Both end with the identical sentence "Updates post to the schedule page within one business day."
+Problem: The same boilerplate closing sentence is reused for two unrelated actions (reviewing a schedule vs. requesting a fare adjustment), and a fare-adjustment request logically wouldn't cause "the schedule page" to update.
+Fix: Write a closing sentence specific to each action's actual outcome instead of reusing identical boilerplate.
+
+Location: p#s1-p2, p#s2-p1, p#s3-p1, p#s3-p2, div#s3-statuscard
+Evidence: "Local residents" (s1-p2, s2-p1, s3-p2), "Passengers" (s1-p1, s3-p1), "Riders" (s3-statuscard)
+Problem: Three different terms are used interchangeably to refer to the same audience across parallel sentences, which reads as inconsistent/templated copy.
+Fix: Standardize on a single term (e.g., "Riders") throughout the document.
+
+Location: img#s1-img1 (alt attribute)
+Evidence: `alt="A transit operator inspecting the platform screen doors before the morning shift."`
+Problem: The image's described content has no connection to the surrounding text about schedule kiosks and fare adjustments, and doesn't illustrate "accessibility improvements" either.
+Fix: Replace the image with one relevant to the section's content, or rewrite the alt text to describe an accessibility-related improvement.
+
+Location: section #s2, h2#s2-h and p#s2-p1
+Evidence: Heading "Schedule changes" followed by "Local residents can check real time arrivals through the mobile app."
+Problem: Checking real-time arrivals is not a "schedule change," so the heading doesn't describe the paragraph's content.
+Fix: Rename the heading to match (e.g., "Real-time arrivals") or add content about actual schedule changes.
+
+Location: p#s2-p1
+Evidence: "A confirmation message follows once the request is processed."
+Problem: Checking real-time arrivals is a lookup, not a submitted request, so "confirmation message" and "processed" don't logically apply.
+Fix: Remove this sentence or replace it with wording appropriate to a real-time lookup (e.g., results display immediately).
+
+Location: table#s2-table1
+Evidence: `<table id="s2-table1"><tr><th scope="col">Zone</th>...`
+Problem: The table has no `<caption>` (or accessible name) describing what it represents, making it harder for screen reader users to understand its purpose out of context.
+Fix: Add a `<caption>` element, e.g. "Current zone status," as the first child of the table.
+
+Location: section #s3, h2#s3-h
+Evidence: Heading "Weekend service" followed by fare-adjustment text, a status card, a delete control, a checkout wizard, and a form with Route/Email/Phone/Promo fields
+Problem: None of the section's content relates to weekend service; the heading is entirely mismatched with what follows.
+Fix: Rename the heading to reflect the actual mixed content, or move/remove content so it matches a "Weekend service" topic.
+
+Location: p#s3-p1
+Evidence: "Passengers may request a fare adjustment through the mobile app." (compare p#s1-p2: "Local residents may request a fare adjustment through the mobile app.")
+Problem: This duplicates the fare-adjustment content already given in section #s1, creating redundant, repeated information in an unrelated section.
+Fix: Remove the duplicate sentence or consolidate fare-adjustment guidance into a single location.
+
+Location: p#s3-p2 and div#s3-statuscard
+Evidence: "Local residents can report a service issue by calling rider services" vs. "Riders can report a service issue through the online portal."
+Problem: Two adjacent blocks describe reporting a service issue through two different, inconsistent channels (phone vs. online portal), duplicating the same instruction with contradictory details.
+Fix: Merge into one consistent statement listing all valid reporting channels.
+
+Location: div#s3-banner (style attribute)
+Evidence: `style="width:960px"`
+Problem: A fixed pixel width of 960px will overflow the viewport on mobile devices, despite the page declaring `width=device-width` in its viewport meta tag, causing horizontal scrolling/layout breakage.
+Fix: Replace the fixed width with a responsive value (e.g., `max-width:960px; width:100%`).
+
+Location: div#s3-statuscard (style attribute)
+Evidence: `style="height:60px;overflow:hidden"` on a `role="status"` element
+Problem: A fixed height with hidden overflow can visually clip the status text for sighted users if the message is longer than expected, even though it remains in the accessibility tree.
+Fix: Remove the fixed height/overflow constraint or use `min-height` so content is never visually truncated.
+
+Location: div#s3-customcontrol
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item">`
+Problem: A "Delete item" control appears with no corresponding listed item or context anywhere on this service-announcements page, making it an orphaned, confusing control.
+Fix: Remove the control if unused, or connect it to an actual deletable item with clear context.
+
+Location: div#s3-wizard (steps 1–3)
+Evidence: "Choose a plan", "Enter payment details", "Confirm your order"
+Problem: This is a checkout/purchase wizard entirely unrelated to transit service announcements, out of place in this document.
+Fix: Remove the wizard component or replace it with content relevant to service announcements.
+
+Location: p#s3-linkpara
+Evidence: "For the full list of upcoming adjustments, <a href=\"/fares/history\">read the accessibility improvements list</a>."
+Problem: The link text ("accessibility improvements list") matches neither the sentence's own topic ("upcoming adjustments") nor the destination URL (`/fares/history`), making it misleading, especially for screen-reader users navigating by link text alone.
+Fix: Rewrite the link text to accurately describe the `/fares/history` destination, e.g. "view fare change history."
+
+Location: form#s3-form, label#s3-form-topic-label and select#topic
+Evidence: `<label for="topic-alt" ...>Route</label>` next to `<select id="topic">`
+Problem: The label's `for` attribute ("topic-alt") doesn't match the select element's `id` ("topic"), so the label is not programmatically associated with the control.
+Fix: Change the label's `for` to "topic" (or change the select's `id` to "topic-alt") so they match.
+
+Location: form#s3-form, label#s3-form-phone-label and input#phone
+Evidence: Label text "Phone number (required)" on an input with no `required` or `aria-required` attribute
+Problem: The visible label asserts the field is required, but the markup doesn't enforce or expose that requirement, so assistive tech and form validation won't treat it as required.
+Fix: Add `required` (and/or `aria-required="true"`) to the `#phone` input.
+
+Location: form#s3-form, input#promo
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: The field is hardcoded as invalid (`aria-invalid="true"`) before any user interaction, so screen reader users will be told the empty, untouched field is already in error.
+Fix: Remove `aria-invalid="true"` from the initial markup and set it dynamically only after validation fails.
+
+Location: form#s3-form, input#promo and span#s3-form-promo-error
+Evidence: `<input id="promo" ...>` followed by `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Enter a 6 character code...</span>`
+Problem: The error message is not linked to the input via `aria-describedby`, so screen reader users focused on the field won't hear the error text.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the `#promo` input.

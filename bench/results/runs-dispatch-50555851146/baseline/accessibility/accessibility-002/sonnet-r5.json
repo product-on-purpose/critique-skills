@@ -1,0 +1,215 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`content=\"width=device-width, initial-scale=1, user-scalable=no\"`",
+      "fix": "Remove `user-scalable=no` (and any `maximum-scale` restriction) from the viewport meta tag.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "<meta name=\"viewport\"> tag in <head> (id=\"head-viewport\")",
+      "severity": 3,
+      "violation": "`user-scalable=no` disables pinch-to-zoom, blocking low-vision users from magnifying the page and violating WCAG 1.4.4 (Resize Text) / 1.4.10 (Reflow)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Title is \"Cascadia Regional Transit: Service Announcements\" while the h1 reads \"Fare and service announcements\"",
+      "fix": "Make the <title> and <h1> consistent, e.g. title \"Cascadia Regional Transit: Fare and Service Announcements\".",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "<title> (id=\"head-title\") vs <h1> (id=\"main-h1\")",
+      "severity": 3,
+      "violation": "The page title and the main heading describe the page differently (\"Service Announcements\" vs \"Fare and service announcements\"), which can confuse users navigating by title/heading and screen-reader users scanning the title."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Heading \"Accessibility improvements\" followed by \"Passengers should review the updated schedule at any station kiosk...\" and \"Local residents may request a fare adjustment through the mobile app...\"",
+      "fix": "Either move this content under a correctly named heading (e.g. \"Fare and schedule updates\") or replace the paragraphs with actual accessibility-related content.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Section s1, heading \"Accessibility improvements\" (id=\"s1-h\") and paragraphs s1-p1/s1-p2",
+      "severity": 3,
+      "violation": "Neither paragraph under this heading discusses accessibility; the content is about schedule review and fare adjustment, mismatching the section heading."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"color:#999999\"` on \"Passengers should review the updated schedule at any station kiosk. Updates post to the schedule page within one business day.\"",
+      "fix": "Remove the inline color override or change it to a color with at least 4.5:1 contrast against the background.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Section s1, paragraph s1-p1",
+      "severity": 3,
+      "violation": "#999999 text on a white background gives a contrast ratio of roughly 2.85:1, failing the WCAG AA 4.5:1 minimum for normal text."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Local residents may request a fare adjustment through the mobile app. Updates post to the schedule page within one business day.\"",
+      "fix": "Replace the second sentence with one that actually describes what happens after a fare adjustment request (e.g. processing time or confirmation method).",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Section s1, paragraph s1-p2 (id=\"s1-p2\")",
+      "severity": 3,
+      "violation": "The second sentence (about schedule-page updates) doesn't logically follow from the first sentence (about requesting a fare adjustment); this reads like reused boilerplate text pasted into the wrong paragraph."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Local residents can check real time arrivals through the mobile app. A confirmation message follows once the request is processed.\"",
+      "fix": "Remove or rewrite the second sentence to describe real-time arrival checking, not a request/confirmation flow.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Section s2, paragraph s2-p1 (id=\"s2-p1\")",
+      "severity": 3,
+      "violation": "Checking real-time arrivals is a query, not a submitted \"request\" that gets \"processed\" with a confirmation message - the second sentence doesn't match the action described in the first."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<table id=\"s2-table1\"><tr><th scope=\"col\">Zone</th><th scope=\"col\">Status</th></tr>...`",
+      "fix": "Add a `<caption>` such as \"Current zone status\" inside the table.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Section s2, table (id=\"s2-table1\")",
+      "severity": 3,
+      "violation": "The table has no `<caption>`, so screen-reader users who navigate directly to the table lack context about what it represents."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"promo-banner\" id=\"s3-banner\" style=\"width:960px\">`",
+      "fix": "Replace the fixed width with a responsive value (e.g. `max-width:960px; width:100%`).",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Section s3, promo banner (id=\"s3-banner\")",
+      "severity": 3,
+      "violation": "A fixed 960px width will overflow or force horizontal scrolling on narrow mobile viewports, contradicting the responsive `width=device-width` viewport meta tag."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"status-card\" role=\"status\" id=\"s3-statuscard\" style=\"height:60px;overflow:hidden\">`",
+      "fix": "Remove the fixed height and `overflow:hidden`, allowing the card to grow with its content (use `min-height` if a minimum size is needed).",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "Section s3, status card (id=\"s3-statuscard\")",
+      "severity": 3,
+      "violation": "A fixed height with `overflow:hidden` on a live-region status card can clip its text when the user zooms or increases text size, violating WCAG 1.4.10 (Reflow) / 1.4.4 (Resize Text)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Riders can report a service issue through the online portal. Updates post to the schedule page within one business day.\"",
+      "fix": "Rewrite the second sentence to describe what happens after a service issue report (e.g. expected response time), not schedule-page updates.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "Section s3, status card paragraph (inside id=\"s3-statuscard\")",
+      "severity": 3,
+      "violation": "The second sentence about schedule-page updates doesn't logically relate to reporting a service issue, again suggesting reused/mismatched boilerplate text."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"border:1px solid #9d9d9d\"` on `<button class=\"btn-secondary\">Refresh status</button>`",
+      "fix": "Darken the border color to reach at least 3:1 contrast against the background.",
+      "id": "F-011",
+      "lane": "judged",
+      "location": "Section s3, button (id=\"s3-button1\")",
+      "severity": 3,
+      "violation": "A #9d9d9d border on a white background has roughly 2.9:1 contrast, failing the WCAG 1.4.11 non-text contrast minimum of 3:1 for identifying UI component boundaries."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" id=\"s3-customcontrol\"><img src=\"/img/trash-icon.svg\" alt=\"\"></div>`",
+      "fix": "Replace with a native `<button aria-label=\"Delete item\">` and remove it unless there is an actual deletable item it should act on; if kept, clarify via visible context what is being deleted.",
+      "id": "F-012",
+      "lane": "judged",
+      "location": "Section s3, custom control (id=\"s3-customcontrol\")",
+      "severity": 3,
+      "violation": "This is a custom `div`-based button rather than a native `<button>`, which omits default keyboard activation (Enter/Space) and role semantics in the markup; additionally, a \"Delete item\" control is unexplained and out of place on a weekend-service announcements page with no visible item to delete."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"wizard-steps\" id=\"s3-wizard\">` containing \"Choose a plan\", \"Enter payment details\", \"Confirm your order\"",
+      "fix": "Remove this wizard block from the weekend-service section, or if intentional, give it a heading, use an ordered list, and mark the active step with `aria-current=\"step\"`.",
+      "id": "F-013",
+      "lane": "judged",
+      "location": "Section s3, wizard steps (id=\"s3-wizard\")",
+      "severity": 3,
+      "violation": "A multi-step checkout/payment wizard is unrelated to \"Weekend service\" announcements and appears to be leftover content from another page; it also lacks any heading, semantic list markup, or `aria-current` to indicate progress for assistive technology."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a href=\"/fares/history\" id=\"s3-link1\">read the accessibility improvements list</a>` inside \"For the full list of upcoming adjustments, read the accessibility improvements list.\"",
+      "fix": "Change the link text to something accurate, e.g. \"view the list of upcoming fare adjustments.\"",
+      "id": "F-014",
+      "lane": "judged",
+      "location": "Section s3, link paragraph (id=\"s3-linkpara\")",
+      "severity": 3,
+      "violation": "The link text \"accessibility improvements list\" does not describe its destination (`/fares/history`, a fare-adjustment history page) nor match the surrounding sentence about \"upcoming adjustments,\" violating WCAG 2.4.4 (Link Purpose) and misleading users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label for=\"topic-alt\" id=\"s3-form-topic-label\">Route</label>` paired with `<select id=\"topic\">`",
+      "fix": "Change the label's `for` to `topic` (or change the select's id to `topic-alt`) so they match.",
+      "id": "F-015",
+      "lane": "judged",
+      "location": "Section s3, form (id=\"s3-form\"), Route field",
+      "severity": 3,
+      "violation": "The label's `for` attribute references `topic-alt`, which doesn't exist; the actual select has `id=\"topic\"`, so the label is not programmatically associated with the control."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label for=\"phone\" ...>Phone number (required)</label>` with `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">`",
+      "fix": "Add `required` (and/or `aria-required=\"true\"`) to the phone input.",
+      "id": "F-016",
+      "lane": "judged",
+      "location": "Section s3, form (id=\"s3-form\"), Phone field",
+      "severity": 3,
+      "violation": "The label text visually states the field is required, but the input has no `required` or `aria-required=\"true\"` attribute, so assistive technology and form validation won't treat it as mandatory."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">` with `<span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">Enter a 6 character code...</span>`",
+      "fix": "Set `aria-invalid` dynamically based on validation state (default to `false` or omit it until validated), and add `aria-describedby=\"s3-form-promo-error\"` to the input.",
+      "id": "F-017",
+      "lane": "judged",
+      "location": "Section s3, form (id=\"s3-form\"), Promo code field",
+      "severity": 3,
+      "violation": "`aria-invalid=\"true\"` is hardcoded regardless of actual input state (so the field is announced as invalid even before the user types anything), and the input has no `aria-describedby` pointing to the error message, so screen readers won't reliably associate the error text with the field."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-002.html",
+    "artifact_sha256": "77a0e7586bb29a0807dde74bad599c5697360ab159315d8c672e432e2dedf0fd",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T00:50:17Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 17,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}
