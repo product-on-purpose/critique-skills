@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Message: \"The connection dropped before this finished.\" - Predictable mistake: yes",
+      "fix": "Change \"Predictable mistake\" to \"no\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Signup form, email field, first message",
+      "severity": 3,
+      "violation": "A connection drop is a network/system error unpredictable to users, not a mistake they caused or can anticipate. This contradicts the \"yes\" value."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "First message has \"Signal: one step bolder and larger than the field label, icon\" and second message has \"Signal: one step bolder and larger than the field label, none\"",
+      "fix": "Use consistent icon treatment - either both include an icon or both omit it, or document the visual distinction strategy",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Signup form, email field",
+      "severity": 3,
+      "violation": "Two error messages appearing inline below the same field use different icon signals despite similar severity and placement, creating inconsistent visual hierarchy for the same field."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Message: \"You keep entering the wrong value. Re-enter it to continue.\"",
+      "fix": "Replace with specific guidance, such as \"Enter a valid phone number in the format +1-555-1234\" or identify what constraint is violated",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Profile settings, phone number, first message",
+      "severity": 3,
+      "violation": "The message does not specify what is wrong with the input or what format is expected, leaving users unable to fix the error."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Placement: \"in a banner directly above the payment method selector, staying on screen until another method is chosen\"",
+      "fix": "Either move the error directly below the field, or document the banner placement as an intentional pattern for form-wide errors",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Checkout form, payment method, first message",
+      "severity": 3,
+      "violation": "This message is placed in a banner above the selector rather than directly below the field that caused the error, unlike all other error messages which are colocated below their fields - breaking the established placement pattern."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-001.md",
+    "artifact_sha256": "4cbc8444e85fc813d06d78d4b14baedf9e6dfcb8cfa5e0e43ff2c9b917bb5c70",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:01:05Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

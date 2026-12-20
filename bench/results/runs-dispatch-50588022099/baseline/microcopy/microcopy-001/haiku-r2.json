@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Predictable mistake: yes\" combined with \"The connection dropped before this finished.\"",
+      "fix": "Change \"Predictable mistake: yes\" to \"Predictable mistake: no\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Signup form, email field - Message 1",
+      "severity": 3,
+      "violation": "Connection errors are system/network errors, not predictable user mistakes. This classification contradicts the error type."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Fires: on-blur\" but message describes \"The connection dropped before this finished.\"",
+      "fix": "Change \"Fires: on-blur\" to \"Fires: on-submit\" or \"Fires: after-field-complete\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Signup form, email field - Message 1",
+      "severity": 3,
+      "violation": "Connection errors occur during network operations (on-submit, after-field-complete), not when the user leaves a field. The trigger timing is misaligned with the error type."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Message text: \"The connection dropped before this finished.\"",
+      "fix": "Clarify the message to specify what operation failed (e.g., \"The connection dropped while validating this email address.\")",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Signup form, email field - Message 1",
+      "severity": 3,
+      "violation": "The referent of \"this\" is unclear - does it refer to email validation, duplicate checking, or another operation?"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: selectable, offers the one available next step as a direct action\"",
+      "fix": "Provide concrete action language (e.g., \"Provide a 'Retry' button\")",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Signup form, email field - Message 1",
+      "severity": 3,
+      "violation": "The suggested fix is vague and unclear. What specific action should the user take, and what is \"the one available next step\"?"
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"You keep entering the wrong value. Re-enter it to continue.\" with \"Predictable mistake: yes\"",
+      "fix": "Include the validation requirement in the message (e.g., \"Phone number must include 10 digits\")",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Profile settings, phone number - Message 1",
+      "severity": 3,
+      "violation": "For a predictable mistake where the user can fix it themselves, the message should explain the validation rule rather than only stating the user is wrong."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Something went wrong. Contact support if this continues.\" with \"Predictable mistake: no\" and \"Suggested fix: none\"",
+      "fix": "Add a suggested fix that offers concrete next steps (e.g., \"Provide an option to try another payment method or display a specific error code\")",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Checkout form, payment method - Message 1",
+      "severity": 3,
+      "violation": "This message is too generic for a system error. The user needs either specific details about what failed or actionable guidance on recovery steps."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-001.md",
+    "artifact_sha256": "4cbc8444e85fc813d06d78d4b14baedf9e6dfcb8cfa5e0e43ff2c9b917bb5c70",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T05:55:58Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 6,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

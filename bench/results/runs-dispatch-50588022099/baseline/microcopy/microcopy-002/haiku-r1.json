@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Please correct the highlighted field. Error code: 502.\"",
+      "fix": "Use a server-error message like \"Something went wrong on our end. Please try again.\" instead of asking users to correct input when a server error occurs.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Checkout form, shipping address - Message 2",
+      "severity": 3,
+      "violation": "Error code 502 is a server-side failure (Bad Gateway), not a user input validation error. The message is misleading because it asks the user to correct their input when the actual issue is beyond their control."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Placement: at the top of a long form, requiring the reader to scroll up to see it, though the field itself stays visible on the page\" and \"Fires: after-field-complete\"",
+      "fix": "Display the error message directly below the password field instead of at the top of the form.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Password reset, new password - Message 1",
+      "severity": 3,
+      "violation": "The error message is positioned away from the field it refers to and requires scrolling to see, even though the field itself remains visible. This violates the principle of placing validation errors near the problematic input."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Message states \"cannot be recovered\" but metadata shows \"Input on resubmission: preserved\"",
+      "fix": "Change the message to \"Your changes weren't saved. Please try again.\" to align with the actual system behavior.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Account settings, username - Message 1",
+      "severity": 3,
+      "violation": "The message contradicts the documented behavior. If input is preserved for resubmission, the user's changes are not actually unrecoverable."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-002.md",
+    "artifact_sha256": "7cb1b1d826480c691801e8371cfc3581fb30860d7865c406f1b3cae8e8d69b26",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T06:06:20Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

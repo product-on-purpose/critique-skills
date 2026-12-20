@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Message: \"The connection dropped before this finished.\" / Predictable mistake: yes",
+      "fix": "Change \"Predictable mistake: yes\" to \"Predictable mistake: no\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Signup form, email field, first message",
+      "severity": 3,
+      "violation": "A network connection drop is a system error, not a predictable user mistake. The \"Predictable mistake\" field should be \"no\"."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Signal: one step bolder and larger than the field label, icon\"",
+      "fix": "Standardize to \"Signal: bold text set larger than the field label, icon\"",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Signup form, email field (signal description)",
+      "severity": 3,
+      "violation": "This signal description uses different phrasing than the other messages in the document. All other message signals use \"bold text set larger than,\" not \"one step bolder and larger than.\""
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Placement: in a banner directly above the payment method selector, staying on screen until another method is chosen\"",
+      "fix": "Move the behavioral detail to a separate field or remove it from placement. Placement should read: \"in a banner directly above the payment method selector\"",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Checkout form, payment method, first message (placement)",
+      "severity": 3,
+      "violation": "The placement field includes behavioral information (\"staying on screen until another method is chosen\") that is not present in any other message's placement description. This breaks consistency."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Suggested fix: selectable, offers the one available next step as a direct action\"",
+      "fix": "Clarify the suggested fix. If it means to add a retry button, state: \"selectable, offers a retry action\" or similar.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Signup form, email field, first message",
+      "severity": 3,
+      "violation": "This suggested fix is unclear and illogical for a connection error. It doesn't explain what action should be offered or how it resolves a dropped connection."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/microcopy/microcopy-001.md",
+    "artifact_sha256": "4cbc8444e85fc813d06d78d4b14baedf9e6dfcb8cfa5e0e43ff2c9b917bb5c70",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T05:53:47Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 4,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}
