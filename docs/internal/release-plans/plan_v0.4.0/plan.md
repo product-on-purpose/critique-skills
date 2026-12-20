@@ -46,8 +46,8 @@ merge of PR 195.
   from `main` first.
 - **E91 is no longer blocked by held branches.** E82, E85 and E86 are merged, so E91 (shared lane
   code) can start. Its order against E80 is still to decide, because E80 also edits shared code.
-- **Still open:** re-running the cross-library PRD recipe after E82, which the backlog's E82 entry
-  names. It calls a model, so it needs the maintainer's go.
+- **Done 2026-12-19:** the cross-library PRD recipe was re-run after E82, on the maintainer's go.
+  It shows 15 findings instead of 29, and none quotes a table.
 
 ## Progress (2026-12-18)
 
