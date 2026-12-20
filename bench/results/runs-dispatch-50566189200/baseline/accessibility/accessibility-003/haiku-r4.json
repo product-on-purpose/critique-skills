@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Both sections contain \"Passengers may request a fare adjustment through the mobile app. Station staff can also help with the same request in person.\"",
+      "fix": "Replace one instance with text appropriate to that section's topic.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Section 1, paragraph 1 and Section 2, paragraph 1",
+      "severity": 3,
+      "violation": "Identical content appears under two different section headings (\"Accessibility improvements\" and \"Weekend service\"), suggesting copy-paste error rather than intentional duplication."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Link text reads \"read the accessibility improvements list\" but href=\"/fares/history\"",
+      "fix": "Either update the link text to reference fare history or change the href to point to accessibility improvements content.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Section 3, link in paragraph with id=\"s3-linkpara\"",
+      "severity": 3,
+      "violation": "The link text does not match the destination URL."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<img src=\"/img/trash-icon.svg\" alt=\"\">`",
+      "fix": "Add descriptive alt text such as \"Delete\" or convert to a CSS-only element if purely decorative.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Section 3, trash icon image",
+      "severity": 3,
+      "violation": "Image has empty alt text, making it inaccessible to screen reader users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" id=\"s3-customcontrol\"><img src=\"/img/trash-icon.svg\" alt=\"\"></div>`",
+      "fix": "Convert to a `<button>` element or add `role=\"button\"`, `tabindex=\"0\"`, and keyboard event handlers.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Section 3, icon-delete div with id=\"s3-customcontrol\"",
+      "severity": 3,
+      "violation": "This appears to be an interactive control but lacks button semantics, making it not keyboard-accessible or properly announced to screen readers."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "HTML structure shows step3, step2, step1 in that order, then CSS order properties reorder them as order:3, order:2, order:1",
+      "fix": "Reorder the HTML elements to place step1 first, step2 second, step3 third, and remove the CSS order properties.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Section 3, wizard steps section with id=\"s3-wizard\"",
+      "severity": 3,
+      "violation": "DOM order does not match visual order, breaking keyboard navigation and screen reader announcement order."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">Error.</span>`",
+      "fix": "Replace \"Error.\" with specific guidance like \"Please enter a valid promo code\" or the actual validation failure reason.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Section 3, error message for promo field",
+      "severity": 3,
+      "violation": "Error message is too generic and does not explain what validation failed to the user."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Phone label has `style=\"color:#cc0000\"` while email label does not; no inputs have `required` attribute",
+      "fix": "Standardize required field indication by either adding `required` attribute to all required inputs and styling consistently, or removing the red styling from the phone label.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Section 3, form required fields",
+      "severity": 3,
+      "violation": "Inconsistent visual indication of which fields are required, creating ambiguity about form requirements."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">`",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to associate the error message with the input field.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Section 3, promo code input",
+      "severity": 3,
+      "violation": "The error message is not explicitly associated with the input, reducing clarity for assistive technology users."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-003.html",
+    "artifact_sha256": "7ad3072277b31cd7db1dfee70f10f145cbd05c22e1b19371b3c74e700fa2323c",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:11:17Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

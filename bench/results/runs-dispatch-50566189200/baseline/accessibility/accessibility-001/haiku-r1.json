@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`lang=\"translanguage\"`",
+      "fix": "Use a valid language tag such as `lang=\"en\"` for English.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<html>` element, lang attribute",
+      "severity": 3,
+      "violation": "\"translanguage\" is not a valid language code and doesn't conform to BCP 47."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<img src=\"/img/platform-update.jpg\" id=\"s1-img1\">`",
+      "fix": "Add an alt attribute describing the image content, e.g., `alt=\"Platform update diagram\"`.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Section s1, img element with id=\"s1-img1\"",
+      "severity": 3,
+      "violation": "The image lacks an alt attribute, making it inaccessible to screen reader users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<h4 id=\"s2-h\">Accessibility improvements</h4>`",
+      "fix": "Change the h4 to h2 to maintain proper heading hierarchy.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Section s2, h4 element with id=\"s2-h\"",
+      "severity": 3,
+      "violation": "The heading hierarchy is broken; an h4 appears between h2 elements, skipping h3 and creating an invalid outline."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Select, email, phone, and promo fields lack name attributes",
+      "fix": "Add name attributes to each field (e.g., `name=\"topic\"`, `name=\"email\"`, `name=\"phone\"`, `name=\"promo\"`).",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Form in section s3 with id=\"s3-form\"",
+      "severity": 3,
+      "violation": "Form fields missing name attributes will not be submitted with the form data, making the form non-functional."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Label states `Phone number (required)` but input is `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">`",
+      "fix": "Add the required attribute: `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\" required>`.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Phone input with id=\"phone\"",
+      "severity": 3,
+      "violation": "The label indicates this field is required, but the input element lacks a required attribute to enforce this."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">`",
+      "fix": "Remove aria-invalid or set it dynamically only when validation actually fails.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Promo input with id=\"promo\"",
+      "severity": 3,
+      "violation": "aria-invalid is hardcoded to \"true\", indicating the field is always invalid regardless of actual validation state."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Input has `aria-invalid=\"true\"` but no connection to the error message; error message lacks aria-describedby reference",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to the input element.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Promo input with id=\"promo\" and error message with id=\"s3-form-promo-error\"",
+      "severity": 3,
+      "violation": "The error message is not associated with the input field, so screen readers cannot connect them."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-001.html",
+    "artifact_sha256": "b77434495ba317f02a2893c44d8492c53a53179dc8963e2b24e68c0f2ada10b5",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T01:43:11Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

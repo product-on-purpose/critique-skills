@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`@media (orientation: portrait) { #main-content { display: none; } }`",
+      "fix": "Remove this media query or modify it to ensure content is visible in both portrait and landscape orientations.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Line 10, style element",
+      "severity": 3,
+      "violation": "This CSS hides the main content when the device is in portrait orientation, making the page unusable on mobile devices."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"outline:none\"`",
+      "fix": "Remove the outline:none style or provide a visible focus indicator using CSS (e.g., outline, box-shadow, or background-color).",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Line 14, Accessibility navigation link",
+      "severity": 3,
+      "violation": "Removing the outline without providing an alternative focus indicator prevents keyboard users from seeing which element has focus."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`style=\"width:16px;height:16px\"`",
+      "fix": "Increase the button size to at least 44×44 pixels.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Lines 50 - 54, custom icon-delete button",
+      "severity": 3,
+      "violation": "This button target is only 16×16 pixels, which is below the WCAG AAA minimum of 44×44 pixels and difficult to click for many users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Link text \"check the current station closures\" with `href=\"/fares/history\"`",
+      "fix": "Change either the link text to match the destination or change the href to match the text.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Line 63, link in Accessibility improvements section",
+      "severity": 3,
+      "violation": "The link text promises station closure information but the URL points to fare history, creating a mismatch between user expectations and destination."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label for=\"phone\" id=\"s3-form-phone-label\">Phone number (required)</label>` with `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">`",
+      "fix": "Add the `required` attribute to the input element.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Lines 70 - 71, phone number field",
+      "severity": 3,
+      "violation": "The label indicates the field is required, but the input element lacks the `required` attribute to enforce this constraint."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">` followed by `<span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">Enter a 6 character code using letters and numbers only.</span>`",
+      "fix": "Add `aria-errormessage=\"s3-form-promo-error\"` to the input element.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Lines 73 - 74, promo code input and error message",
+      "severity": 3,
+      "violation": "The input has `aria-invalid=\"true\"` but no `aria-errormessage` attribute to associate it with the error message span."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:28:24Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 6,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

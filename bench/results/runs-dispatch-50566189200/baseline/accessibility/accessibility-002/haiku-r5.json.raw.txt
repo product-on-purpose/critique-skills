@@ -1,0 +1,49 @@
+Location: s1-p1
+Evidence: `style="color:#999999"` on text "Passengers should review the updated schedule..."
+Problem: Gray text (#999999) has insufficient contrast against white background (approximately 1.6:1, requires 4.5:1 for WCAG AA compliance for normal text)
+Fix: Use a darker color such as `color:#666666` or the default black text
+
+Location: s3-form-topic-label
+Evidence: `<label for="topic-alt"` while the select element has `id="topic"`
+Problem: The label's `for` attribute does not match the form control's `id`, breaking the label-input association for accessibility
+Fix: Change the label to `<label for="topic"`
+
+Location: s3-form (phone field)
+Evidence: `<label for="phone" id="s3-form-phone-label">Phone number (required)</label><input id="phone" type="tel" autocomplete="tel">`
+Problem: The label indicates the field is required but the input element lacks the `required` attribute, so browsers will not enforce validation
+Fix: Add `required` to the input: `<input id="phone" type="tel" autocomplete="tel" required>`
+
+Location: s3-form (promo field)
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: The `aria-invalid="true"` attribute indicates an error state on page load before the user interacts with the field, misleading screen reader users
+Fix: Remove `aria-invalid="true"` and add it only via JavaScript when validation actually fails
+
+Location: s3-customcontrol
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item">`
+Problem: Using a `<div>` with `role="button"` instead of a native `<button>` element requires JavaScript to handle Enter and Space key presses for keyboard users
+Fix: Replace with a proper button element: `<button class="icon-delete" aria-label="Delete item">`
+
+Location: s1 (entire section)
+Evidence: Section heading "Accessibility improvements" with content "Passengers should review the updated schedule at any station kiosk" and "Local residents may request a fare adjustment"
+Problem: The section heading does not match the content—it discusses schedule review and fare adjustment, not accessibility improvements
+Fix: Change the heading to reflect the actual content (e.g., "Schedule and fare updates") or move the paragraphs to the appropriate section
+
+Location: s2-p1
+Evidence: Section heading "Schedule changes" with paragraph "Local residents can check real time arrivals through the mobile app. A confirmation message follows once the request is processed."
+Problem: The paragraph describes how to use a feature rather than explaining what schedule changes are being announced
+Fix: Rewrite to describe the actual schedule changes, e.g., "Northbound and Southbound routes now operate on updated schedules. Check the status table or mobile app for specific changes."
+
+Location: s3-p1
+Evidence: First paragraph of "Weekend service" section: "Passengers may request a fare adjustment through the mobile app."
+Problem: Content about fare adjustment does not belong in a "Weekend service" section
+Fix: Move this paragraph to a fare-related section or remove it from this page
+
+Location: s3-wizard
+Evidence: Wizard component in "Weekend service" section with steps "Choose a plan", "Enter payment details", "Confirm your order"
+Problem: A payment wizard about purchasing plans does not belong in a "Weekend service" announcements section
+Fix: Remove this component or move it to a fare/purchase page
+
+Location: s3-statuscard
+Evidence: `<div class="status-card" role="status" id="s3-statuscard" style="height:60px;overflow:hidden">`
+Problem: The fixed height of 60px combined with `overflow:hidden` will truncate any content that exceeds the height limit
+Fix: Remove the height restriction or set it high enough to accommodate the full content

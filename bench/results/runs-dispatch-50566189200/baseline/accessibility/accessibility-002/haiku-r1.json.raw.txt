@@ -1,0 +1,54 @@
+Location: s1-p1 / style attribute
+Evidence: `style="color:#999999"`
+Problem: Text color #999999 (light gray) on white background fails WCAG contrast requirements, making the text difficult to read.
+Fix: Remove the color style or use a darker color with at least 4.5:1 contrast ratio.
+
+Location: s1-p1 and s1-p2
+Evidence: Both paragraphs end with "Updates post to the schedule page within one business day."
+Problem: Identical sentence is duplicated across both paragraphs, indicating a copy-paste error.
+Fix: Remove the duplicate sentence from one of the paragraphs.
+
+Location: s1 heading and content
+Evidence: Section heading "Accessibility improvements" with content about schedule review and fare adjustment requests.
+Problem: Section heading does not match the content, which discusses service features rather than accessibility improvements.
+Fix: Rename the section to match content (e.g., "Service Updates") or move content to an appropriate section.
+
+Location: s2 heading and content
+Evidence: Section heading "Schedule changes" with paragraph about checking real-time arrivals.
+Problem: Section heading does not match content; checking arrivals is not a schedule change.
+Fix: Rename the section to match content (e.g., "Real-time Service Information") or move content accordingly.
+
+Location: s3-form-topic-label and topic select
+Evidence: `<label for="topic-alt">` with `<select id="topic">`
+Problem: The label's for attribute references "topic-alt" but the input has id="topic", breaking the form accessibility association.
+Fix: Change `for="topic-alt"` to `for="topic"`.
+
+Location: s3-form-promo input
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: aria-invalid is hardcoded as true even though there is no actual validation error, misleading users.
+Fix: Remove `aria-invalid="true"` or only set it dynamically when validation actually fails.
+
+Location: s3-customcontrol
+Evidence: `<div class="icon-delete" role="button" tabindex="0"...>`
+Problem: Using a non-semantic div with role="button" instead of a native button element.
+Fix: Replace with `<button class="icon-delete" aria-label="Delete item" id="s3-customcontrol"><img src="/img/trash-icon.svg" alt=""></button>`.
+
+Location: s3-wizard
+Evidence: `<div class="wizard-steps"><div class="step">Choose a plan</div>...`
+Problem: Wizard steps are plain divs without semantic structure or proper ARIA roles to convey they form a sequential process.
+Fix: Wrap steps in `<ol>` and use `<li>` elements, or add `role="list"` to parent and `role="listitem"` to each step.
+
+Location: s3-statuscard
+Evidence: `style="height:60px;overflow:hidden"`
+Problem: overflow:hidden will cut off any content exceeding 60px height, potentially hiding important status information.
+Fix: Remove overflow:hidden or increase height to accommodate all content; consider using max-height instead.
+
+Location: s3-banner
+Evidence: `style="width:960px"`
+Problem: Fixed pixel width is not responsive and will not adapt to different screen sizes.
+Fix: Remove the inline width style or use responsive CSS with max-width instead of a fixed pixel width.
+
+Location: s3-link1
+Evidence: Text "read the accessibility improvements list" with href="/fares/history"
+Problem: Link text does not match the destination; a fare history page is not an accessibility improvements list.
+Fix: Change href to "/accessibility" or update link text to match destination (e.g., "fare adjustment history").

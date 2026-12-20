@@ -1,0 +1,24 @@
+Location: s3-customcontrol
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item" id="s3-customcontrol">`
+Problem: This is a custom button control that lacks keyboard event handlers. While it has role="button" and tabindex, it won't respond to Enter or Space key presses, making it inaccessible to keyboard users.
+Fix: Convert this to a native `<button>` element, or add JavaScript to handle Space and Enter key events.
+
+Location: s3-form - phone field
+Evidence: Label text: "Phone number (required)", Input element: `<input id="phone" type="tel" autocomplete="tel">`
+Problem: The label explicitly marks the field as required, but the input element lacks the `required` attribute, creating a mismatch between the label and the actual constraint.
+Fix: Add the `required` attribute to the input: `<input id="phone" type="tel" autocomplete="tel" required>`
+
+Location: s3-form-promo input
+Evidence: `<input id="promo" type="text" aria-invalid="true">`
+Problem: The aria-invalid attribute is set to true by default without user interaction or validation, misleading screen reader users into thinking there's an error before they've entered anything.
+Fix: Remove `aria-invalid="true"` or only set it to true after validation actually fails.
+
+Location: s3-linkpara
+Evidence: Link text: "read the accessibility improvements list", href: "/fares/history"
+Problem: The link text promises content about accessibility improvements, but the URL points to fare history, creating a mismatch between user expectations and destination.
+Fix: Either change the link text to "read the fare history" or update the href to point to an accessibility improvements page.
+
+Location: s3-wizard
+Evidence: Wizard steps are "Choose a plan", "Enter payment details", "Confirm your order" within the "Fare adjustments" section
+Problem: This wizard represents a purchase flow but appears in a section about fare adjustments, creating semantic misalignment with the page section's purpose.
+Fix: Relocate this wizard to an appropriate page section or restructure so the content aligns with the section's intent.

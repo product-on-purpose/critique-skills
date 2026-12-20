@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`@media (orientation: portrait) { #main-content { display: none; } }`",
+      "fix": "Remove this media query or redesign it to display content appropriately on portrait viewports.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "style element in head (head-style)",
+      "severity": 3,
+      "violation": "This CSS hides all main content when viewed in portrait orientation, making the entire page inaccessible on mobile devices where users most need transit information."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">Accessibility</a>`",
+      "fix": "Remove the `style=\"outline:none\"` attribute from the link.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Navigation accessibility link (nav-link1)",
+      "severity": 3,
+      "violation": "The inline style removes the focus outline, making the link invisible to keyboard navigation users."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"status-card\" id=\"s3-statuscard\">Your changes are saved.</div>`",
+      "fix": "Add `role=\"status\" aria-live=\"polite\"` to the div.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Status card section (s3-statuscard)",
+      "severity": 3,
+      "violation": "Dynamic status messages won't be announced to screen reader users; the message needs to be in a live region to alert users of state changes."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\"...>`",
+      "fix": "Replace with a semantic `<button type=\"button\" class=\"icon-delete\" aria-label=\"Delete item\">` element.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Delete control in accessibility improvements section (s3-customcontrol)",
+      "severity": 3,
+      "violation": "Using a div with role=\"button\" instead of a semantic button element won't function without custom JavaScript; click and keyboard handlers are missing."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Three divs `<div class=\"step\">` with no aria-current attribute or indication of which step is active.",
+      "fix": "Add `aria-current=\"step\"` to the active step and add `aria-label=\"Step N of 3\"` to each step div.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Wizard steps in accessibility improvements section (s3-wizard)",
+      "severity": 3,
+      "violation": "Users cannot determine which step in the wizard process is currently active; there is no programmatic indication of state."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a href=\"/fares/history\" id=\"s3-link1\">check the current station closures</a>`",
+      "fix": "Change link text to \"check the fares history\" or update the href to match the text.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Link in accessibility improvements section (s3-linkpara)",
+      "severity": 3,
+      "violation": "Link text says \"station closures\" but the URL destination is \"/fares/history\", creating a mismatch between the stated and actual destination."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label for=\"phone\">Phone number (required)</label>` with `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">` missing required attribute.",
+      "fix": "Add the `required` attribute to the phone input element.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Phone number field in form (s3-form)",
+      "severity": 3,
+      "violation": "The label indicates the field is required but the input element doesn't programmatically enforce or communicate this requirement."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">` with error message `<span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">Enter a 6 character code using letters and numbers only.</span>`",
+      "fix": "Add `aria-describedby=\"s3-form-promo-error\"` to the promo input element.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "Promo code field in form (s3-form)",
+      "severity": 3,
+      "violation": "The error message is not programmatically associated with the input field, so screen readers won't announce the relationship."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:36:19Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 8,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

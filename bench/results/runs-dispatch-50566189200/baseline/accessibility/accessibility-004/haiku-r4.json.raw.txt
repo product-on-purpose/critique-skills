@@ -1,0 +1,19 @@
+Location: Within the div with id="s3-customcontrol"
+Evidence: `<div class="icon-delete" role="button" tabindex="0" aria-label="Delete item" id="s3-customcontrol">`
+Problem: A div with role="button" is used instead of a semantic HTML button element, which should be preferred for clickable controls.
+Fix: Replace the div with `<button type="button" class="icon-delete" aria-label="Delete item" id="s3-customcontrol">` and move the img inside it.
+
+Location: Phone number field label and input
+Evidence: `<label for="phone" id="s3-form-phone-label">Phone number (required)</label>` followed by `<input id="phone" type="tel" autocomplete="tel">`
+Problem: The label indicates this field is required, but the input element lacks the required attribute, so the browser will not enforce this requirement.
+Fix: Add `required` attribute to the phone input: `<input id="phone" type="tel" autocomplete="tel" required>`
+
+Location: Promo code input and error message
+Evidence: `<input id="promo" type="text" aria-invalid="true">` followed by `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Enter a 6 character code using letters and numbers only.</span>`
+Problem: The input shows aria-invalid="true" on initial page load with the error message always visible, but there are no validation attributes (pattern, maxlength) to enforce the validation rule.
+Fix: Either remove aria-invalid and hide the error message until validation occurs, or add validation attributes like `pattern="[A-Za-z0-9]{6}"` and `maxlength="6"` to the input.
+
+Location: Link in s3-linkpara paragraph
+Evidence: `<a href="/fares/history" id="s3-link1">read the accessibility improvements list</a>`
+Problem: The link text refers to "accessibility improvements" but the href points to "/fares/history", which does not match the stated destination.
+Fix: Change either the href to match the content (e.g., "/accessibility/improvements") or update the link text to reflect the actual destination (e.g., "read the fare history").

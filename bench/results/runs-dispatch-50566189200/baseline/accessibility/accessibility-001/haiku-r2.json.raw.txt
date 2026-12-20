@@ -1,0 +1,34 @@
+Location: `<html>` tag, `lang` attribute
+Evidence: `lang="translanguage"`
+Problem: "translanguage" is not a valid language code and will not be recognized by browsers or assistive technologies.
+Fix: Replace with a valid language code, such as `lang="en"` for English.
+
+Location: `<title>` element in head
+Evidence: `<title id="head-title"></title>`
+Problem: The page title is empty, which provides no context for users or search engines.
+Fix: Add descriptive text between the tags, such as `<title>Rider Service Updates</title>`.
+
+Location: Section s2, heading element
+Evidence: `<h4 id="s2-h">Accessibility improvements</h4>` appears after `<h2 id="s1-h">` in s1
+Problem: The heading hierarchy breaks by jumping from h2 directly to h4, skipping h3. This violates proper outline structure and can confuse assistive technology.
+Fix: Change `<h4>` to `<h2>` to maintain a valid heading hierarchy.
+
+Location: Section s1, image element
+Evidence: `<img src="/img/platform-update.jpg" id="s1-img1">`
+Problem: The image has no `alt` attribute, which is required for accessibility and fails to describe the image content to screen reader users.
+Fix: Add an `alt` attribute with descriptive text, such as `alt="Platform update showing new station layout"`.
+
+Location: Section s3, form phone input
+Evidence: `<label for="phone" id="s3-form-phone-label">Phone number (required)</label>` followed by `<input id="phone" type="tel" autocomplete="tel">`
+Problem: The label text indicates the field is required, but the input element lacks the `required` attribute, so the browser will not enforce this requirement.
+Fix: Add the `required` attribute to the input: `<input id="phone" type="tel" autocomplete="tel" required>`.
+
+Location: Section s3, form promo input
+Evidence: `<input id="promo" type="text" aria-invalid="true">` with error message in `<span class="error-text" aria-live="polite" id="s3-form-promo-error">`
+Problem: The input has `aria-invalid="true"` but is not linked to its error message, so screen reader users may not know which error corresponds to which field.
+Fix: Add `aria-describedby="s3-form-promo-error"` to the input element.
+
+Location: Section s3, form element
+Evidence: `<form id="s3-form">` with no `action` or `method` attributes
+Problem: The form lacks an `action` attribute, so it has no defined submission destination and will not function without JavaScript.
+Fix: Add an appropriate `action` attribute, such as `<form id="s3-form" action="/submit-rider-request" method="post">`.

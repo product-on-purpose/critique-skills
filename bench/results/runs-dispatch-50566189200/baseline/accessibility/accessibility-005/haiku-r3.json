@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`@media (orientation: portrait) { #main-content { display: none; } }`",
+      "fix": "Remove this media query or replace it with a responsive layout that adapts content display rather than hiding it.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Line 8, style media query",
+      "severity": 3,
+      "violation": "This hides all main content on mobile devices (portrait orientation), making service announcements inaccessible exactly when riders need them most."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a href=\"/accessibility\" id=\"nav-link1\" style=\"outline:none\">Accessibility</a>`",
+      "fix": "Remove the `style=\"outline:none\"` attribute.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "Line 14, accessibility navigation link",
+      "severity": 3,
+      "violation": "The `outline:none` style removes the visual focus indicator, breaking keyboard navigation accessibility."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\" id=\"s3-customcontrol\">`",
+      "fix": "Either use a native `<button>` element or add JavaScript to handle keyboard events (keydown for Enter/Space).",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Line 68, custom delete button",
+      "severity": 3,
+      "violation": "This div is marked as a button but lacks keyboard event handling; it won't respond to Enter or Space key presses without JavaScript listeners."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<div class=\"wizard-steps\" id=\"s3-wizard\">` containing three `<div class=\"step\">` elements",
+      "fix": "Add `aria-current=\"step\"` to the active step, `aria-label=\"Step X of 3\"` to each step, and optionally wrap in a `<fieldset>` to group them semantically.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Line 76-85, wizard steps section",
+      "severity": 3,
+      "violation": "The wizard steps have no accessibility attributes indicating which step is current or how many steps exist in the process."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a href=\"/fares/history\" id=\"s3-link1\">check the current station closures</a>`",
+      "fix": "Either change the link URL to match the text (e.g., `/station-closures`), or change the text to match the URL (e.g., \"review fare history\").",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Line 87, misleading link text",
+      "severity": 3,
+      "violation": "The link destination `/fares/history` does not match the link text about \"current station closures,\" creating a mismatch between what users expect to find and where the link goes."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<label for=\"phone\" id=\"s3-form-phone-label\">Phone number (required)</label>` followed by `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">`",
+      "fix": "Add `required` attribute to the input: `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\" required>`.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Line 94, phone number field",
+      "severity": 3,
+      "violation": "The label indicates the field is required, but the input element lacks the `required` attribute, so browsers won't enforce the requirement."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"promo\" type=\"text\" aria-invalid=\"true\">`",
+      "fix": "Remove `aria-invalid=\"true\"` or set it dynamically via JavaScript only after validation fails.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "Line 97, promo code field",
+      "severity": 3,
+      "violation": "The input has `aria-invalid=\"true\"` by default, signaling an error state to screen readers before the user has entered anything."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-005.html",
+    "artifact_sha256": "0f8493f220745495c0706928266e57a6f8d8bacbcd1737ff17dc3965ce55df7b",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:31:37Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

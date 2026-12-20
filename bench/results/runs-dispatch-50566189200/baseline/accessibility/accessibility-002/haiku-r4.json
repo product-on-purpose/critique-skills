@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "style=\"color:#999999\"",
+      "fix": "Use a darker color such as #333333 or #474747 to meet the 4.5:1 contrast ratio minimum.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "s1-p1 paragraph",
+      "severity": 3,
+      "violation": "Gray text (#999999) has insufficient contrast against the light background, failing WCAG AA color contrast requirements of at least 4.5:1 for normal text."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "role=\"status\" ... style=\"height:60px;overflow:hidden\"",
+      "fix": "Remove overflow:hidden or change to overflow:visible to allow full content display.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "s3-statuscard div",
+      "severity": 3,
+      "violation": "A live region (role=\"status\") with overflow:hidden may clip content and prevent status updates from being fully visible or announced."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<div class=\"icon-delete\" role=\"button\" tabindex=\"0\" aria-label=\"Delete item\">",
+      "fix": "Either convert the div to a <button> element, or add JavaScript to handle keydown events for Enter (keyCode 13) and Space (keyCode 32).",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "s3-customcontrol div",
+      "severity": 3,
+      "violation": "Custom button elements must respond to keyboard events (Enter and Space keys), but this div lacks keyboard event handlers."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<label for=\"topic-alt\"> paired with <select id=\"topic\">",
+      "fix": "Change the label's for attribute from \"topic-alt\" to \"topic\".",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "s3-form-topic-label",
+      "severity": 3,
+      "violation": "The label's for attribute references \"topic-alt\" but the select element has id=\"topic\", so the label is not properly associated with the select."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<label>Phone number (required)</label> paired with <input id=\"phone\" type=\"tel\">",
+      "fix": "Add required attribute to the input element.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "s3-form phone input",
+      "severity": 3,
+      "violation": "The label text indicates the phone field is required, but the input element lacks a required attribute to enforce or communicate this requirement."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<input id=\"promo\" type=\"text\" aria-invalid=\"true\">",
+      "fix": "Dynamically set aria-invalid based on actual validation results using JavaScript.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "s3-form-promo input",
+      "severity": 3,
+      "violation": "The promo input has aria-invalid permanently set to \"true\", which signals to assistive technology that the field is always in an error state regardless of actual validation."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "<input id=\"promo\" type=\"text\" aria-invalid=\"true\"> paired with <span class=\"error-text\" aria-live=\"polite\" id=\"s3-form-promo-error\">",
+      "fix": "Add aria-describedby=\"s3-form-promo-error\" to the promo input element.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "s3-form-promo input and error message",
+      "severity": 3,
+      "violation": "The error message is not explicitly associated with the promo input using aria-describedby, so assistive technology users cannot reliably determine which field the error applies to."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-002.html",
+    "artifact_sha256": "77a0e7586bb29a0807dde74bad599c5697360ab159315d8c672e432e2dedf0fd",
+    "contract_version": "1.0.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T02:00:21Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

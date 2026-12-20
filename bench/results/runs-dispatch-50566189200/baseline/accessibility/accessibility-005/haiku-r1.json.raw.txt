@@ -1,0 +1,29 @@
+Location: Line 10, style element
+Evidence: `@media (orientation: portrait) { #main-content { display: none; } }`
+Problem: This CSS hides the main content when the device is in portrait orientation, making the page unusable on mobile devices.
+Fix: Remove this media query or modify it to ensure content is visible in both portrait and landscape orientations.
+
+Location: Line 14, Accessibility navigation link
+Evidence: `style="outline:none"`
+Problem: Removing the outline without providing an alternative focus indicator prevents keyboard users from seeing which element has focus.
+Fix: Remove the outline:none style or provide a visible focus indicator using CSS (e.g., outline, box-shadow, or background-color).
+
+Location: Lines 50–54, custom icon-delete button
+Evidence: `style="width:16px;height:16px"`
+Problem: This button target is only 16×16 pixels, which is below the WCAG AAA minimum of 44×44 pixels and difficult to click for many users.
+Fix: Increase the button size to at least 44×44 pixels.
+
+Location: Line 63, link in Accessibility improvements section
+Evidence: Link text "check the current station closures" with `href="/fares/history"`
+Problem: The link text promises station closure information but the URL points to fare history, creating a mismatch between user expectations and destination.
+Fix: Change either the link text to match the destination or change the href to match the text.
+
+Location: Lines 70–71, phone number field
+Evidence: `<label for="phone" id="s3-form-phone-label">Phone number (required)</label>` with `<input id="phone" type="tel" autocomplete="tel">`
+Problem: The label indicates the field is required, but the input element lacks the `required` attribute to enforce this constraint.
+Fix: Add the `required` attribute to the input element.
+
+Location: Lines 73–74, promo code input and error message
+Evidence: `<input id="promo" type="text" aria-invalid="true">` followed by `<span class="error-text" aria-live="polite" id="s3-form-promo-error">Enter a 6 character code using letters and numbers only.</span>`
+Problem: The input has `aria-invalid="true"` but no `aria-errormessage` attribute to associate it with the error message span.
+Fix: Add `aria-errormessage="s3-form-promo-error"` to the input element.

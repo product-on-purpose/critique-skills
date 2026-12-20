@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.3.2",
+      "evidence": "DOM order: #s3-step3, #s3-step2, #s3-step1; CSS visual order via style=\"order:3\", style=\"order:2\", style=\"order:1\" creates mismatch",
+      "fix": "Reorder the HTML source to match the visual sequence (Choose a plan, Enter payment details, Confirm your order), or remove inline order styles and use flexbox/grid with correct source order.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#s3-wizard, <div> container with class wizard-steps, line 47",
+      "severity": 3,
+      "violation": "The visual sequence created by CSS order property does not match the source order, so keyboard and screen-reader users encounter steps out of logical sequence."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-3.3.1",
+      "evidence": "#promo input (line 67) has aria-invalid=\"true\" but no aria-errormessage attribute; error message #s3-form-promo-error (line 68) contains generic text 'Error.' with no descriptive detail; no programmatic association",
+      "fix": "Add aria-errormessage=\"s3-form-promo-error\" to the #promo input, and replace 'Error.' with a descriptive message (e.g., 'Promo code must contain 6 alphanumeric characters').",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#s3-form-promo-error, <span> element, line 68",
+      "severity": 3,
+      "violation": "The error message is not descriptive and not programmatically associated with the invalid input, so users cannot understand what went wrong or how to correct it."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-4.1.2",
+      "evidence": "#s3-customcontrol (line 44) is a <div> with class icon-delete and child <img alt=\"\">; no role, no aria-label, no button semantics, no accessible name; purpose unclear to assistive technology",
+      "fix": "Convert to a <button> element, or add role=\"button\" and aria-label=\"Delete\" to the <div>, and ensure keyboard activation is supported.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#s3-customcontrol, <div> element with class icon-delete, line 44",
+      "severity": 3,
+      "violation": "The custom control has no accessible name, role, or state information, making it impossible for assistive technology users to understand what the control is or what it does."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-1.4.1",
+      "evidence": "#s3-form-phone-label styled color:#cc0000; no asterisk, no aria-required, no 'required' text; phone input at line 65 has no required attribute",
+      "fix": "Add required attribute to #phone input, add aria-required=\"true\", or add an asterisk and explanatory text to the label indicating required status.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#s3-form-phone-label, <label> element, line 64",
+      "severity": 2,
+      "violation": "Red color alone is used to indicate that the phone field is required, but color is not a reliable indicator for users who cannot perceive color or use assistive technology."
+    },
+    {
+      "confidence": "high",
+      "criterion": "WCAG-2.5.3",
+      "evidence": "visible text 'Submit', accessible name 'Send form now'",
+      "fix": "Include the visible label text at the start of the aria-label value, or remove the aria-label and rely on the visible text.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "#s3-form-submit, <button> control, visible label 'Submit', line 69",
+      "severity": 2,
+      "violation": "The control's visible text does not appear within its accessible name, so a voice-control user naming the visible label cannot activate it."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/accessibility/accessibility-003.html",
+    "artifact_sha256": "7ad3072277b31cd7db1dfee70f10f145cbd05c22e1b19371b3c74e700fa2323c",
+    "contract_version": "1.1.0",
+    "model": "claude-haiku-4-5-20251001",
+    "rubrics": [
+      "WCAG"
+    ],
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.2",
+    "timestamp": "2026-12-20T02:03:23Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 3,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

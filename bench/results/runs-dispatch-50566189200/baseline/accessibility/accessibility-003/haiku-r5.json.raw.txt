@@ -1,0 +1,39 @@
+Location: Sections s1-p1 and s2-p1
+Evidence: Both contain "Passengers may request a fare adjustment through the mobile app. Station staff can also help with the same request in person."
+Problem: Identical text appears under two different section headings (Accessibility improvements and Weekend service), indicating a copy-paste error.
+Fix: Replace s2-p1 with content specifically relevant to weekend service updates.
+
+Location: Link in s3-linkpara
+Evidence: `<a href="/fares/history">read the accessibility improvements list</a>`
+Problem: Link text describes "accessibility improvements list" but href points to "/fares/history", creating a mismatch between link label and destination.
+Fix: Either change the link text to match the destination (e.g., "read the fares history") or change href to "/accessibility" to match the link text.
+
+Location: Image in s3-customcontrol
+Evidence: `<img src="/img/trash-icon.svg" alt="">`
+Problem: The icon appears functional (in a div with class="icon-delete") but has empty alt text and no button element or ARIA attributes to convey its purpose to assistive technology.
+Fix: Add descriptive alt text (e.g., alt="Delete") or convert the div to a proper button element with appropriate ARIA attributes.
+
+Location: Element s3-statuscard
+Evidence: `<div class="status-card" role="status"><p>Local residents can check real time arrivals by calling rider services...</p></div>`
+Problem: The role="status" implies content that updates dynamically to report status changes, but this element contains only static text.
+Fix: Remove role="status" unless the element is meant to contain dynamic status information that updates in response to user actions or external changes.
+
+Location: Wizard steps container s3-wizard
+Evidence: HTML source order is step3→step2→step1 with CSS order styles of 3→2→1 respectively, visually appearing as 1→2→3
+Problem: The document order (3,2,1) is reversed from visual order (1,2,3), causing screen reader users to encounter steps in the wrong sequence.
+Fix: Reorder HTML elements so step1 appears first in source, followed by step2, then step3.
+
+Location: Input element id="promo"
+Evidence: `<input id="promo" type="text" aria-invalid="true">` with no aria-describedby attribute
+Problem: The input has aria-invalid="true" but lacks aria-describedby pointing to the associated error message, breaking the accessible relationship between error state and explanation.
+Fix: Add aria-describedby="s3-form-promo-error" to the input element.
+
+Location: Error message span s3-form-promo-error
+Evidence: `<span class="error-text" aria-live="polite">Error.</span>`
+Problem: Error message is non-descriptive; "Error." alone doesn't explain what validation failed or how to correct it.
+Fix: Replace with specific error text like "Promo code is invalid" or "Enter a valid promo code".
+
+Location: Phone label s3-form-phone-label
+Evidence: `<label for="phone" style="color:#cc0000">Phone number</label>` with input lacking required attribute
+Problem: The phone label is styled red, suggesting it may be required, but the input element has no aria-required attribute or other accessible required indicator.
+Fix: Add aria-required="true" to the input element, or add a visible asterisk (*) to the label, to make the required status clear to all users.
