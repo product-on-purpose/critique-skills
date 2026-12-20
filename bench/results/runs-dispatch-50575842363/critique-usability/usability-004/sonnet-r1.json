@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "the \"archive-confirm\" section reads: \"Archiving 'Q3 Roadmap' will remove it from the active projects list for everyone on the team. You can restore it at any time from the archived projects list.\"; the \"project-archived\" section repeats the same claim; no \"archived projects list\" state, link, or control exists anywhere in the artifact",
+      "fix": "Define the archived projects list as a state the artifact links to, at minimum from \"project-archived\" and from \"workspace-overview\", with a restore control inside it, or remove the restore claim from the archive copy until that path exists.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "the \"archive-confirm\" section, the archive confirmation copy",
+      "severity": 3,
+      "violation": "The artifact tells the user archiving is reversible \"at any time from the archived projects list,\" but that list is never defined as a reachable state and no control anywhere links to it, so the stated reversal path does not actually exist in the design as specified."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H4-INTERNAL",
+      "evidence": "the form's <button id=\"invite-member-save-btn\" type=\"submit\">Save</button> has no action attribute and defines no next state, while a separate <a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a> immediately below it is the only control whose target is the \"invite-sent\" confirmation state",
+      "fix": "Remove the Save button from invite-member and make Continue (relabeled to match the artifact's own commit pattern, e.g. \"Save\" or \"Send invite\") the form's single submit control, or otherwise state in place what Save does differently from Continue.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button and the \"invite-member-continue-link\" link",
+      "severity": 3,
+      "violation": "Every other form in this artifact (project-settings, notification-settings) establishes \"Save\" as the one control that commits a form. In invite-member that pattern breaks: Save goes nowhere and gives no feedback, while a second, differently-labeled control (\"Continue\") is the one that actually sends the invite. A user who clicks Save, as the artifact has taught them to do elsewhere, gets no indication that the invite was not sent and no steer toward Continue."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"notification-settings-save-btn\" type=\"submit\">Save</button> has no form action attribute and the \"notification-settings\" section defines no confirmation of the save",
+      "fix": "Add a save confirmation to the \"notification-settings\" section, matching whatever feedback the fix for project-settings establishes, so the pattern is consistent across the artifact.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "The same gap as the project-settings Save action: the digest-frequency Save trigger is specified with no stated in-progress or result feedback, so a user cannot tell whether the new frequency was stored."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button> has no enclosing form, no href, and no target naming any other state the artifact defines",
+      "fix": "Define what the user sees after clicking Duplicate project: a confirmation message, an updated project list showing the duplicate, or a next state, whichever this flow actually produces.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-duplicate-btn\" button",
+      "severity": 2,
+      "violation": "Duplicating a project is a state-changing action, but the artifact specifies no in-progress indication, no success message, and no next state at all for it, not even a return to an updated project list, so a user who clicks it cannot tell whether anything happened."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "the project name form's only control is <button id=\"project-settings-save-btn\" type=\"submit\">Save</button>, with no form action attribute and no success or failure message defined anywhere in the \"project-settings\" section",
+      "fix": "Add a save confirmation (a message, a changed control state, or a defined next state) to the \"project-settings\" section so clicking Save tells the user what happened.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "This Save action's trigger is specified but the artifact names no in-progress or result feedback: no confirmation message, no error state, no changed control state, so a user who clicks Save has no way to tell whether the project name was stored."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "the \"invite-sent\" section reads: \"An invite was sent to the address entered above.\" with no field, value, or link anywhere in that section showing the actual email address",
+      "fix": "Show the actual email address that was entered on the invite-sent confirmation, instead of referring to it as \"entered above.\"",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "the \"invite-sent\" section, the confirmation copy",
+      "severity": 2,
+      "violation": "The confirmation state refers to \"the address entered above\" rather than showing it, but invite-sent is a separate defined state from invite-member, so there is nothing \"above\" on this screen to check against; the user has no way to verify which address the invite went to without navigating back to invite-member."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "the \"import-status\" section's only control is <a id=\"import-status-exit-link\" href=\"#workspace-overview\">Back to your projects</a>; the message names 4 skipped rows and their cause but the section offers no retry, re-import, or link to the skipped rows themselves, and no other state in the artifact offers a way to start a new import either",
+      "fix": "Add a control on the \"import-status\" section that lets the user retry the import, view the skipped rows, or re-import a corrected file, rather than only a link back to the project list.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "the \"import-status\" section, the import result message and its only control",
+      "severity": 2,
+      "violation": "The import-status message correctly identifies what went wrong, but names no next step the user can take to fix the 4 skipped rows, and the only control on the screen leaves the import flow entirely rather than offering a path to retry or correct the skipped rows."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-004.html",
+    "artifact_sha256": "1f9a3a218edd2e0b388c6cf21a4d8405b6481a00abff29e574797380a9734380",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T05:20:26Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

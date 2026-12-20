@@ -1,0 +1,93 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "project-settings-duplicate-btn has aria-label \"Duplicate project\" but no href, no form action, and the artifact defines no resulting state, message, or change anywhere",
+      "fix": "Specify what happens after Duplicate project is activated: a new entry in the projects list, a confirmation message, or a new state, so the user can confirm the action took effect.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the unlabeled duplicate-project button",
+      "severity": 3,
+      "violation": "Duplicating a project is a state-changing action with no specified in-progress or result feedback at all, so the artifact gives the user no way to ever learn whether the duplicate was created."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "the copy states \"You can restore it at any time from the archived projects list\", but no section, link, or control named an archived-projects list exists anywhere in the artifact",
+      "fix": "Add a reachable \"archived projects\" state with a restore control, linked from workspace-overview or project-archived, so the stated restoration path actually exists in the spec.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the \"archive-confirm\" section, the archive confirmation copy",
+      "severity": 3,
+      "violation": "Archiving is treated as reversible and the artifact tells the user a restoration path exists, but that path is never actually reachable from any state the artifact defines, so as specified there is no way back."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "the form around project-settings-name-input has no action attribute and the button reads only \"Save\"; nothing on the page or afterward indicates whether the save succeeded",
+      "fix": "Specify a visible confirmation after Save, such as an inline success message or a changed control state, so the user can tell the save completed.",
+      "id": "F-003",
+      "instances": [
+        {
+          "evidence": "invite-member-save-btn submits a form with no action and no following state; the invite is actually sent only by the separate \"Continue\" link, so it is unclear what, if anything, Save does",
+          "location": "the \"invite-member\" section, the \"Save\" button beside the email field"
+        },
+        {
+          "evidence": "notification-settings-save-btn submits a form with no action attribute and no success or failure indication defined anywhere in the artifact",
+          "location": "the \"notification-settings\" section, the \"Save\" button for digest frequency"
+        }
+      ],
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"Save\" button for the project name field",
+      "severity": 2,
+      "violation": "The project name form specifies a commit action (Save) but names no loading, success, or failure indication; the field still shows the same pre-filled value before and after, so the artifact gives the user no way to tell whether the save took effect."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "\"An invite was sent to the address entered above.\" is the only text on this screen; no email address is shown or repeated here",
+      "fix": "Display the email address that was invited directly on the invite-sent confirmation, instead of referring back to a value entered on a previous screen.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "the \"invite-sent\" section",
+      "severity": 2,
+      "violation": "The confirmation step refers to information (\"the address entered above\") that is not present at this step, so a user who wants to verify which address received the invite cannot do so without leaving this screen."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "import-status-message names the 4 skipped rows and their cause, but the section's only control is \"Back to your projects\"",
+      "fix": "Add a control reachable from this state that lets the user address the skipped rows, such as a retry-import action or a link to create the missing referenced projects.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "the \"import-status\" section",
+      "severity": 2,
+      "violation": "The import error identifies exactly what went wrong, but offers no recovery action: no retry, no link to create or fix the missing referenced projects, and no way to re-import just the skipped rows."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-004.html",
+    "artifact_sha256": "1f9a3a218edd2e0b388c6cf21a4d8405b6481a00abff29e574797380a9734380",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T05:40:11Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 3,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

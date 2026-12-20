@@ -1,0 +1,113 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-DEADEND",
+      "evidence": "the \"invite-sent\" section defines 0 controls whose target names another defined state (1 incoming link from elsewhere in the artifact).",
+      "fix": "Add a control inside the \"invite-sent\" section whose target is another state the artifact defines, for example a back, cancel, or continue control.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "the \"invite-sent\" section",
+      "severity": 3,
+      "violation": "This state offers no control whose target names another state the artifact defines, so a user who reaches it has no path to leave it within the artifact."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "archive-confirm-copy reads \"You can restore it at any time from the archived projects list.\" No section, heading, or link anywhere in the artifact is named or targets an archived projects list; project-archived's only control is <a id=\"project-archived-exit-link\" href=\"#workspace-overview\">Back to your projects</a>.",
+      "fix": "Add the archived projects list as a defined state with a restore control, linked from project-archived (and ideally from workspace-overview), or remove the restore claim from the confirmation copy if no such path is planned.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the archive-confirm section's confirmation copy, and the project-archived section",
+      "severity": 3,
+      "violation": "The design treats archiving as reversible and names the reversal path in its own confirmation copy, but that path, an archived projects list, is never defined or linked anywhere in the artifact, so a user who archives a project has no way, in the artifact as specified, to reach the restore they were promised."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button> has no action target or feedback specified, and the next control in the same section, <a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>, jumps straight to the invite-sent confirmation that reads \"An invite was sent to the address entered above.\"",
+      "fix": "Collapse this to one commit control that both sends the invite and navigates to the confirmation, or if two controls are intentional, state in place what each one does and what becomes of the entered email if Continue is clicked without Save.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "the invite-member section, the Save button and the Continue link",
+      "severity": 2,
+      "violation": "The artifact defines two separate controls for finishing this screen and never says which one actually sends the invite or what clicking Save by itself does, so a user cannot tell whether the invite has been sent until they separately click Continue, and cannot tell what Save alone accomplished."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"project-settings-save-btn\" type=\"submit\">Save</button> sits inside a <form> with no action attribute and nothing after it naming a result; <button id=\"notification-settings-save-btn\" type=\"submit\">Save</button> is the same pattern on the notification-settings screen.",
+      "fix": "Specify a visible save confirmation on each screen, for example an inline status message near the Save button, or name the state the save transitions to.",
+      "id": "F-004",
+      "instances": [
+        {
+          "location": "the project-settings section, the project-settings-save-btn button"
+        },
+        {
+          "location": "the notification-settings section, the notification-settings-save-btn button"
+        }
+      ],
+      "lane": "judged",
+      "location": "the project-settings section's Save button, and the notification-settings section's Save button",
+      "severity": 2,
+      "violation": "Neither screen's artifact specifies any visible indication of what happens once Save is clicked: no success message, no changed control state, and no named next state, so a user who edits the project name or the digest frequency and clicks Save cannot tell whether the change was kept."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H6-LABELED",
+      "evidence": "<button> with no text content and no accessible-name attribute",
+      "fix": "Add visible text to this control, or an aria-label attribute naming what it does.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-duplicate-btn\" button",
+      "severity": 2,
+      "violation": "This control has neither visible text nor an accessible-name attribute, so nothing on screen names what the control does."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H8",
+      "evidence": "<div id=\"workspace-overview-promo-referral\">Invite 3 teammates this month to unlock the advanced reporting add-on.</div> appears in reading order after the project list but before both <a id=\"workspace-overview-projects-link\">Open project settings</a> and <a id=\"workspace-overview-import-link\">View last import result</a>.",
+      "fix": "Move the promotional banner below the navigation controls this screen's task needs, or remove it from this screen.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "the workspace-overview section, the promo-referral div",
+      "severity": 2,
+      "violation": "This screen's task, drawn from its own heading \"Your projects\", is managing and navigating projects, and an unrelated promotional element is placed ahead of both controls that serve that task in the artifact's own reading order, delaying the user from reaching them."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "<p id=\"import-status-message\">The last import finished with 2 rows skipped: each referenced a project that does not exist in this workspace. Rows 15 and 99 were skipped; every other row was imported.</p> is followed only by <a id=\"import-status-exit-link\" href=\"#workspace-overview\">Back to your projects</a>.",
+      "fix": "Add a control reachable from this screen that lets the user address the cause, for example a link to create the missing projects or to re-run the import for just the skipped rows.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "the import-status section",
+      "severity": 2,
+      "violation": "The message identifies exactly what failed and why, but the artifact names no control on this screen for acting on it: no link to create or reassign the missing projects, no retry, so the two skipped rows have no path to resolution anywhere the artifact defines."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-001.html",
+    "artifact_sha256": "c05697abd728a7e12a024d9a66262daeab848086127c7feea4823812a595a2e6",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T03:35:17Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

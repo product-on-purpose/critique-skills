@@ -1,0 +1,44 @@
+Location: section#workspace-overview, paragraph and list
+Evidence: "This workspace holds 5 projects, synced last week." followed by a `<ul>` with only four `<li>` entries (Support Backlog Triage, Beta Launch Plan, Partner Integration Pilot, Mobile App Revamp)
+Problem: The stated project count (5) does not match the number of projects actually listed (4).
+Fix: Either add the missing fifth project to the list or correct the text to say "4 projects."
+
+Location: section#workspace-overview, div#workspace-overview-recent
+Evidence: `<div id="workspace-overview-recent">` nested directly under the "Your projects" heading
+Problem: The element's id implies this is a "recent" subset of projects, but it is presented under "Your projects" with no label distinguishing it from the full list, making it ambiguous whether any projects are omitted.
+Fix: Either rename the id/label to reflect that it's the complete project list, or add a visible "Recent" heading and a separate link to view all projects.
+
+Location: section#workspace-overview, paragraph under "Your projects"
+Evidence: "synced last week"
+Problem: The sync time is given as a vague relative phrase instead of a concrete date/time, which is ambiguous and will read differently depending on when the page is viewed.
+Fix: Replace "synced last week" with an absolute timestamp, e.g. "synced on Dec 13, 2026."
+
+Location: section#project-settings, button#project-settings-duplicate-btn
+Evidence: `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project"></button>`
+Problem: The button has no visible text or icon content, so sighted users have no indication of what it does or that it exists as more than an empty box; it also has no defined action or resulting state.
+Fix: Add visible label text or an icon with accompanying text, and link/define the action it performs (e.g., navigate to a "Project duplicated" confirmation state).
+
+Location: section#project-settings, form and button#project-settings-save-btn
+Evidence: `<form>...<button id="project-settings-save-btn" type="submit">Save</button></form>` with no `action` attribute and no resulting state elsewhere in the document
+Problem: Unlike other flows in the mockup (invite, archive) that lead to an explicit confirmation screen, saving the project name has no corresponding "saved" feedback state, so the outcome of this action is undefined.
+Fix: Add a "Project saved" confirmation section/state and link the save button's flow to it, consistent with the invite and archive flows.
+
+Location: section#project-settings, link#project-settings-archive-link
+Evidence: `<a id="project-settings-archive-link" href="#project-archived">Archive project</a>`
+Problem: This destructive action link jumps straight to the "Project archived" result, bypassing the dedicated `#archive-confirm` ("Archive this project?") confirmation screen that exists elsewhere in the document.
+Fix: Change the href to `#archive-confirm` so the user sees the confirmation step before the project is archived.
+
+Location: section#archive-confirm
+Evidence: `<section id="archive-confirm">` with heading "Archive this project?" — no `href="#archive-confirm"` appears anywhere else in the document
+Problem: This confirmation screen is unreachable; no link in the document points to it, making it dead/orphaned content.
+Fix: Point the "Archive project" link in project-settings to `#archive-confirm` (see above) so this section becomes reachable.
+
+Location: section#invite-member
+Evidence: `<button id="invite-member-save-btn" type="submit">Save</button>` alongside `<a id="invite-member-continue-link" href="#invite-sent">Continue</a>`
+Problem: Two separate controls both appear intended to advance the invite action (a form submit button and a "Continue" link), but only the link actually navigates anywhere, creating an ambiguous/duplicate call to action.
+Fix: Remove the redundant Save button or merge its behavior with "Continue" so there is a single, clear control that sends the invite and advances to the "Invite sent" screen.
+
+Location: section#notification-settings, button#notification-settings-save-btn
+Evidence: `<button id="notification-settings-save-btn" type="submit">Submit</button>`
+Problem: The element's id uses "save-btn" (matching the naming/label convention of the other two save buttons, which both display "Save"), but its visible text is "Submit," an inconsistent label for the same action type.
+Fix: Change the button text to "Save" to match the convention used in project-settings and invite-member, or rename the id to reflect "submit" consistently.

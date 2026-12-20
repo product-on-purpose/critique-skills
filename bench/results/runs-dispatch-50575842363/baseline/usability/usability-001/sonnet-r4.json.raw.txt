@@ -1,0 +1,39 @@
+Location: section#workspace-overview, paragraph "This workspace holds 3 projects, synced last week."
+Evidence: "holds 3 projects" followed immediately by a list containing only "Data Warehouse Cutover" and "Mobile App Revamp"
+Problem: The stated project count (3) doesn't match the number of projects actually listed (2), and nothing marks the list as partial (e.g., "recent" or "showing 2 of 3"), so it reads as a contradiction.
+Fix: Either add the third project to the list or change the list heading/copy to clarify it only shows a subset (e.g., "Recently opened" with a "view all" link), and make the count match what's shown.
+
+Location: section#workspace-overview, div#workspace-overview-recent
+Evidence: `<li>Data Warehouse Cutover</li>` and `<li>Mobile App Revamp</li>` are plain text with no links, while the only reachable project-settings page (via "Open project settings") shows a different project, "Design System Refresh"
+Problem: The listed projects aren't clickable, so there's no way to reach their settings; meanwhile the single "Open project settings" link leads to a project that isn't even shown in the list, breaking the expected navigation flow.
+Fix: Make each list item a link to its own project's settings, and ensure "Open project settings" either lets the user choose a project or links to one that's actually listed.
+
+Location: section#workspace-overview, div#workspace-overview-promo-referral
+Evidence: "Invite 3 teammates this month to unlock the advanced reporting add-on."
+Problem: This promo has no associated link or button, so there's no way to act on it (e.g., no path to an invite flow) directly from this message.
+Fix: Wrap the promo text in a link/button to the invite flow (e.g., point to #invite-member) or remove the promo if it's not actionable in this mockup.
+
+Location: section#project-settings, button#project-settings-duplicate-btn
+Evidence: `<button id="project-settings-duplicate-btn" type="button"></button>`
+Problem: The button has no text content, leaving it with no visible or accessible label, and it has no associated destination or behavior described anywhere in the document.
+Fix: Add a visible label (e.g., "Duplicate project") and either link/wire it to a duplicate-confirmation flow or remove it if out of scope.
+
+Location: section#invite-member
+Evidence: form contains `<button id="invite-member-save-btn" type="submit">Save</button>` with no form action, plus a separate `<a id="invite-member-continue-link" href="#invite-sent">Continue</a>`
+Problem: Two competing calls to action appear to do the same job (complete the invite) — the submit button goes nowhere (no form action) while the "Continue" link is what actually advances the flow, which is confusing and inconsistent with how a single primary action should work.
+Fix: Collapse this to one action — either make "Save" the button that submits and redirects to #invite-sent, or remove the redundant "Continue" link.
+
+Location: section#invite-sent
+Evidence: Section contains only `<h2>Invite sent</h2>` and a `<p>`, with no links or buttons at all
+Problem: This is a dead-end screen — there is no way to navigate back to project settings, the workspace, or anywhere else from here.
+Fix: Add a link back to #project-settings or #workspace-overview, consistent with every other terminal state in the document (e.g., #project-archived).
+
+Location: section#archive-confirm, p#archive-confirm-copy
+Evidence: "You can restore it at any time from the archived projects list."
+Problem: No "archived projects list" page or link exists anywhere in the document, so this references a feature that isn't reachable, leaving users with no way to act on the stated restore capability.
+Fix: Add an "archived projects" section/link (e.g., from #workspace-overview or #project-archived) or remove the claim if that view isn't part of this mockup.
+
+Location: section#archive-confirm and section#project-archived
+Evidence: "will remove it from the active projects list for everyone on the team" / "It no longer appears in the active projects list for anyone on the team" vs. the top-level heading "Your projects"
+Problem: The workspace overview frames projects as personal ("Your projects"), but the archive copy describes a shared, team-wide list, creating an inconsistent mental model of whether projects are personal or team-shared.
+Fix: Align the language — either rename "Your projects" to something like "Team projects" or adjust the archive copy to match the personal framing used elsewhere.

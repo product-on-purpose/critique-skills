@@ -1,0 +1,39 @@
+Location: `#workspace-overview`, intro paragraph and project list
+Evidence: "This workspace holds 4 projects, synced last week." followed by a `<ul>` containing only 3 `<li>` items (Holiday Campaign Assets, Support Backlog Triage, Mobile App Revamp)
+Problem: The stated project count (4) doesn't match the number of items actually listed (3).
+Fix: Either correct the copy to say "3 projects" or add the missing fourth project to the list, and if the list is intentionally partial, label it as such (e.g., "Recent projects").
+
+Location: `#project-settings` name input, compared to the `#workspace-overview` project list
+Evidence: `<input id="project-settings-name-input" type="text" value="Q3 Roadmap">` while the workspace's listed projects are Holiday Campaign Assets, Support Backlog Triage, and Mobile App Revamp
+Problem: The project being edited and later archived throughout the settings/archive flow ("Q3 Roadmap") never appears in the only list of the workspace's projects, making the flow reference a project that doesn't exist.
+Fix: Add "Q3 Roadmap" to the workspace-overview project list, or change the settings flow to reference one of the listed projects.
+
+Location: `#project-settings`, duplicate button
+Evidence: `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project"></button>`
+Problem: The button has no visible text or icon content, so sighted users have no way to perceive or identify this control, even though it is labeled for assistive technology.
+Fix: Add visible text (e.g., "Duplicate") or an icon plus visually-hidden label inside the button.
+
+Location: `#archive-confirm`, confirmation copy
+Evidence: "You can restore it at any time from the archived projects list."
+Problem: No "archived projects list" page, section, or link exists anywhere in the document, so the restore path this text promises is unreachable.
+Fix: Add an archived-projects view (with a restore action) and link to it, or remove the claim if that feature isn't part of this flow.
+
+Location: `#project-settings`, `#invite-member`, and `#notification-settings` forms (Save buttons)
+Evidence: `<button id="project-settings-save-btn" type="submit">Save</button>` and equivalents, with no `<form>` in the document having an `action` attribute or a defined post-save state
+Problem: Submitting any of these forms has no defined destination or feedback, so in a real browser it would just reload the current page with no confirmation that the save succeeded.
+Fix: Give each form an explicit next state (route the save button to a confirmation section, or show inline success feedback on submit).
+
+Location: `#invite-member`
+Evidence: `invite-member-save-btn` ("Save") inside the form, alongside a separate `invite-member-continue-link` ("Continue") that links to `#invite-sent`
+Problem: It's ambiguous which control actually sends the invite — "Save" looks like the submit action but leads nowhere, while "Continue" (outside the form) is what actually advances to "Invite sent," so the invite could appear sent without the email field ever being validated or submitted.
+Fix: Consolidate to one action — make "Continue" the form's submit button (renamed "Send invite") and remove the redundant "Save" button, or vice versa.
+
+Location: `<head>`
+Evidence: `<meta charset="utf-8">` is present but there is no `<meta name="viewport" ...>` tag
+Problem: Without a viewport meta tag, the page will not scale or lay out correctly on mobile browsers.
+Fix: Add `<meta name="viewport" content="width=device-width, initial-scale=1">`.
+
+Location: all form controls (e.g., `project-settings-name-input`, `invite-member-email-input`, `notification-settings-digest-input`)
+Evidence: `<input id="project-settings-name-input" type="text" value="Q3 Roadmap">` — no `name` attribute
+Problem: None of the form controls in the document have a `name` attribute, so if any of these forms were submitted normally, no field values would be included in the request.
+Fix: Add a `name` attribute to each form control (e.g., `name="project-name"`, `name="email"`, `name="digest-frequency"`).

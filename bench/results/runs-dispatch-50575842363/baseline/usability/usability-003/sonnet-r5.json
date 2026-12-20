@@ -1,0 +1,138 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 4 projects, synced this morning.\" followed by a list of only three `<li>` items (Beta Launch Plan, Holiday Campaign Assets, Partner Integration Pilot)",
+      "fix": "Either add the missing fourth project to the list or correct the count in the sentence to match the list.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "section#workspace-overview, intro paragraph",
+      "severity": 3,
+      "violation": "The stated project count (4) doesn't match the number of projects actually listed (3)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<li>Beta Launch Plan</li>`, `<li>Holiday Campaign Assets</li>`, `<li>Partner Integration Pilot</li>`",
+      "fix": "Wrap each project name in an anchor linking to that project's settings (or equivalent) section.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "section#workspace-overview, #workspace-overview-recent list",
+      "severity": 3,
+      "violation": "These project names are plain text with no links, so a user viewing \"recent projects\" has no way to open any of them, even though the surrounding UI (settings, invite, etc.) is fully navigable."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<input id=\"project-settings-name-input\" type=\"text\" value=\"Vendor Onboarding\">`",
+      "fix": "Add a `name` attribute (e.g. `name=\"project-name\"`) to the input, and likewise to the email and digest-frequency inputs elsewhere in the document.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "section#project-settings, form input",
+      "severity": 3,
+      "violation": "The input has no `name` attribute, so if this form were ever actually submitted, the project name value would not be sent."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-save-btn\" type=\"submit\">Save</button>` inside a `<form>` with no `action`/`method`, and no corresponding \"saved\" confirmation section",
+      "fix": "Give the Save button a link/anchor target to a confirmation state, or document that Save intentionally stays on the same page and show a visible success indicator.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "section#project-settings, #project-settings-save-btn",
+      "severity": 3,
+      "violation": "Unlike every other terminal action in the document (Archive, Invite, Import), clicking Save has no defined destination or confirmation state, breaking the pattern established elsewhere."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>`",
+      "fix": "Add visible button text or an icon with accessible labeling, and link it to a \"duplicate\" flow/section.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "section#project-settings, #project-settings-duplicate-btn",
+      "severity": 3,
+      "violation": "The button has no visible text or icon content (only an aria-label), so sighted users see an empty, unlabeled control, and it has no href/handler so it leads nowhere."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>` and, separately, `<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>`",
+      "fix": "Remove the redundant control, or clearly differentiate their purposes (e.g., \"Save\" saves a draft, \"Continue\" sends the invite).",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "section#invite-member",
+      "severity": 3,
+      "violation": "There are two different controls that both appear to complete the invite action (Save and Continue), with no indication of what each actually does, which is confusing."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>`",
+      "fix": "Make \"Continue\" the form's submit button (or tie it to the form submission) so the entered email address is actually carried into the invite action.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "section#invite-member, #invite-member-continue-link",
+      "severity": 3,
+      "violation": "A state-changing action (sending an invite) is implemented as a plain anchor link rather than a form submit control, so the entered email is never actually passed/submitted when the user proceeds."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"An invite was sent to the address entered above.\"",
+      "fix": "Either pass the submitted email value into this confirmation (e.g., display it explicitly) or rephrase to not imply a data linkage that doesn't exist in the markup.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "section#invite-sent",
+      "severity": 3,
+      "violation": "Because navigation to this section happens via a plain anchor link rather than a real form submission, there is no actual connection between the address entered on the previous screen and this confirmation message, making the claim unverifiable/misleading."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a id=\"archive-confirm-archive-link\" href=\"#project-archived\">Archive</a>`",
+      "fix": "Use a `<button type=\"submit\">` (or button with handler) for the Archive action instead of an `<a>` tag.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "section#archive-confirm, #archive-confirm-archive-link",
+      "severity": 3,
+      "violation": "A destructive, side-effecting action (\"Archive\") is implemented as a navigational anchor rather than a button, which is semantically incorrect and misleading about the action's consequences."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"notification-settings-save-btn\" type=\"submit\">Save</button>` inside a form with no `action`/`method` and no resulting confirmation state",
+      "fix": "Add an action target or visible confirmation state for this Save button, consistent with other completed flows in the document.",
+      "id": "F-010",
+      "lane": "judged",
+      "location": "section#notification-settings, #notification-settings-save-btn",
+      "severity": 3,
+      "violation": "As with the project-settings Save button, this control has no defined outcome, leaving the user with no feedback after saving notification preferences."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-003.html",
+    "artifact_sha256": "1059f20a086f45858944a5a7c7ff90352e2597fe939718b96a02737951845aee",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T05:13:55Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 10,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

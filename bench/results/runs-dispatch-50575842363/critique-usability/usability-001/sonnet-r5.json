@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-DEADEND",
+      "evidence": "the \"invite-sent\" section defines 0 controls whose target names another defined state (1 incoming link from elsewhere in the artifact).",
+      "fix": "Add a control inside the \"invite-sent\" section whose target is another state the artifact defines, for example a back, cancel, or continue control.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "the \"invite-sent\" section",
+      "severity": 3,
+      "violation": "This state offers no control whose target names another state the artifact defines, so a user who reaches it has no path to leave it within the artifact."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "archive-confirm's copy states \"You can restore it at any time from the archived projects list\", but no section, heading, or link anywhere in the artifact is named or targets anything resembling an archived-projects list, and project-archived's only control is \"Back to your projects\"",
+      "fix": "Add the archived-projects list as a defined state with a way to restore a project from it, and link to it from project-archived, or remove the restore claim from archive-confirm's copy if no such state exists.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the \"archive-confirm\" section, the \"Archive\" control, and the \"project-archived\" section it leads to",
+      "severity": 3,
+      "violation": "The archive action is presented as reversible and the confirmation names the reversal path by name, but that path is never defined as a reachable control anywhere in the artifact, so a user who archives the project, which the artifact says removes it from view for the whole team, has no way back in the design as specified."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "each section's form ends in a <button type=\"submit\">Save</button> with no following confirmation text, no changed control state, and no transition to another defined state anywhere in the artifact",
+      "fix": "After each Save, specify what the user sees: an inline confirmation message, a changed control state, or a transition to a defined confirmation state, the way the archive and invite flows already do.",
+      "id": "F-003",
+      "instances": [
+        {
+          "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button"
+        },
+        {
+          "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button"
+        },
+        {
+          "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button"
+        }
+      ],
+      "lane": "judged",
+      "location": "the \"project-settings\", \"invite-member\", and \"notification-settings\" sections, their Save buttons",
+      "severity": 2,
+      "violation": "Three separate state-changing Save actions (project name, invite email, digest frequency) specify a trigger but no visible indication of what happens once each is submitted, so a user who clicks Save cannot tell whether the change took effect."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H6-LABELED",
+      "evidence": "<button> with no text content and no accessible-name attribute",
+      "fix": "Add visible text to this control, or an aria-label attribute naming what it does.",
+      "id": "F-004",
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-duplicate-btn\" button",
+      "severity": 2,
+      "violation": "This control has neither visible text nor an accessible-name attribute, so nothing on screen names what the control does."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "the section's only content is \"An invite was sent to the address entered above. It expires in 5 days if not accepted.\", with no email address displayed anywhere in the section",
+      "fix": "Redisplay the entered email address in the invite-sent confirmation text itself, rather than referring to it as \"above\".",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "the \"invite-sent\" section",
+      "severity": 2,
+      "violation": "The confirmation text refers to \"the address entered above\" as though the entry form were still visible, but invite-sent is a separate state from invite-member and does not redisplay the address, so the user has no way to verify which address the invite actually went to, and, since this state has no outgoing control at all, no way to go back and check either."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H8",
+      "evidence": "the promotional div \"Invite 3 teammates this month to unlock the advanced reporting add-on.\" sits in reading order after the recent-projects list but before both of the screen's primary links, \"Open project settings\" and \"View last import result\"",
+      "fix": "Move the referral promotion below the primary navigation links, or to a location that does not sit between the project list and the controls that act on it.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "the \"workspace-overview\" section, the \"workspace-overview-promo-referral\" element",
+      "severity": 2,
+      "violation": "An element serving neither this screen's primary task (reviewing and navigating to projects) nor a secondary task of it is placed ahead of both primary navigation controls in reading order, competing with them for the user's attention on the page whose stated purpose is \"Your projects\"."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "\"The last import finished with 2 rows skipped: each referenced a project that does not exist in this workspace. Rows 15 and 99 were skipped; every other row was imported.\", followed only by a \"Back to your projects\" link",
+      "fix": "Add a control on this screen that lets the user act on rows 15 and 99 directly, such as a link to re-import just the skipped rows or to the records that need a valid project reference.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "the \"import-status\" section",
+      "severity": 2,
+      "violation": "The message identifies exactly what failed and why, but names no next step for fixing the two skipped rows, and the section's only control exits the screen entirely rather than offering a retry, a corrected re-import, or a link to edit the offending rows."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-001.html",
+    "artifact_sha256": "c05697abd728a7e12a024d9a66262daeab848086127c7feea4823812a595a2e6",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:00:01Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

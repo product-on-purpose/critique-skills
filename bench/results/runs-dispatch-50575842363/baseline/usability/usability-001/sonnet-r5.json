@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 3 projects, synced last week.\" followed by a list (`#workspace-overview-recent`) containing only \"Data Warehouse Cutover\" and \"Mobile App Revamp\"",
+      "fix": "Either list all 3 projects (including \"Design System Refresh\") or change the count to match the number of projects actually shown/referenced.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`<section id=\"workspace-overview\">`, intro paragraph",
+      "severity": 3,
+      "violation": "The text claims 3 projects but only 2 are ever shown anywhere in the document, and the project actually reachable via \"Open project settings\" (\"Design System Refresh\") is not one of the two listed, so the count and the list don't reconcile."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\"></button>`",
+      "fix": "Add visible label text, e.g. `<button id=\"project-settings-duplicate-btn\" type=\"button\">Duplicate project</button>`.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`<section id=\"project-settings\">`, `<button id=\"project-settings-duplicate-btn\" type=\"button\"></button>`",
+      "severity": 3,
+      "violation": "The button has no text content or accessible label, so its purpose (presumably \"Duplicate project\") is not conveyed to any reader or assistive technology."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "input value is `\"Design System Refresh\"`, but the workspace overview's project list only shows \"Data Warehouse Cutover\" and \"Mobile App Revamp\"",
+      "fix": "Add \"Design System Refresh\" to the workspace overview list (or change the settings page to reference one of the listed projects).",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`<section id=\"project-settings\">`, `#project-settings-name-input` value, compared to `#workspace-overview-recent`",
+      "severity": 3,
+      "violation": "The project whose settings/archive flow the document walks through is never represented in the workspace's own project listing, making the navigation path internally inconsistent."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>` and `<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>` both present",
+      "fix": "Remove the redundant control - either make Save navigate to `#invite-sent` on success and drop the Continue link, or remove the Save button and keep only Continue, gated on a filled email field.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`<section id=\"invite-member\">`",
+      "severity": 3,
+      "violation": "Two separate controls appear to perform the same \"send invite\" action with no indication of which one actually submits the form; \"Continue\" is a plain link that goes to the confirmation page regardless of whether Save/the form was ever used or the email field was filled in."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "section contains only `<h2>Invite sent</h2>` and a `<p>`, with no `<a>` link anywhere",
+      "fix": "Add a link back to project settings or the workspace overview, e.g. `<a href=\"#project-settings\">Back to project settings</a>`.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`<section id=\"invite-sent\">`",
+      "severity": 3,
+      "violation": "This is the only page in the mockup with no way to navigate onward (every other page has a back/exit/continue link), leaving the user stuck."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"You can restore it at any time from the archived projects list.\"",
+      "fix": "Either add an archived-projects-list section/link, or remove the sentence referencing it.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`<section id=\"archive-confirm\">`, `<p id=\"archive-confirm-copy\">`",
+      "severity": 3,
+      "violation": "No \"archived projects list\" page or link exists anywhere in the document, so this promised destination is unreachable."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"notification-settings-save-btn\" type=\"submit\">Save</button>` followed only by `<a id=\"notification-settings-back-link\" href=\"#project-settings\">Back to project settings</a>`",
+      "fix": "Either add a confirmation page/message after saving, or make the pattern consistent by removing confirmation pages from the invite flow too.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`<section id=\"notification-settings\">`",
+      "severity": 3,
+      "violation": "Unlike the invite flow (which has a dedicated \"Invite sent\" confirmation page), saving notification settings has no confirmation state, which is an inconsistent pattern for an otherwise parallel \"Save\" action."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-001.html",
+    "artifact_sha256": "c05697abd728a7e12a024d9a66262daeab848086127c7feea4823812a595a2e6",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T04:00:55Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

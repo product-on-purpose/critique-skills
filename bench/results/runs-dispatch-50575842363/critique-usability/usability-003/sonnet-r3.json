@@ -1,0 +1,108 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "\"Vendor Onboarding\" has been moved to archived projects. It no longer appears in the active projects list for anyone on the team. The only control on this screen is \"Back to your projects\" (#project-archived-exit-link); no restore, unarchive, or archived-projects view appears anywhere in the artifact.",
+      "fix": "Add a restore or unarchive control, for example on the project-archived state itself or via an archived-projects list reachable from the workspace overview screen, and name it explicitly in the artifact.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "Project archived screen (#project-archived), reached from the Archive this project confirmation",
+      "severity": 3,
+      "violation": "Archiving hides a project rather than destroying it, a reasonably reversible action in this product, but the artifact names no reversal path anywhere: no unarchive control, no archived-projects list, nothing. This breaches NNG-H3-UNDO's requirement that a reasonably reversible committed action offer a stated way back."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"project-settings-save-btn\" type=\"submit\">Save</button> with no success message, changed control state, or next screen defined anywhere in the artifact for this action.",
+      "fix": "Specify what the user sees after clicking Save: a visible saved confirmation message, a momentary saved state on the button, or a transition to a screen showing the updated name. Apply the same fix to every instance listed.",
+      "id": "F-002",
+      "instances": [
+        {
+          "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>, with no stated effect and no defined relationship to the separate Continue control on the same screen.",
+          "location": "Invite a team member screen, Save button (#invite-member-save-btn)"
+        },
+        {
+          "evidence": "<button id=\"notification-settings-save-btn\" type=\"submit\">Save</button> with no confirmation or result state defined after it.",
+          "location": "Notifications screen, Save button (#notification-settings-save-btn)"
+        },
+        {
+          "evidence": "<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>, a state-changing control whose outcome (a new duplicated project) is never shown or confirmed anywhere in the artifact.",
+          "location": "Project settings screen, Duplicate project button (#project-settings-duplicate-btn)"
+        }
+      ],
+      "lane": "judged",
+      "location": "Project settings screen, Save button (#project-settings-save-btn)",
+      "severity": 2,
+      "violation": "Save commits a state-changing action (editing the project name) but the artifact specifies no in-progress or result feedback at all, no confirmation message, no changed button state, and no transition to a screen that reflects the change, breaching NNG-H1's requirement that a state-changing action's outcome be visibly indicated."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H4-INTERNAL",
+      "evidence": "The form's own submit control, <button id=\"invite-member-save-btn\" type=\"submit\">Save</button>, sits above two links outside the form, <a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a> and <a id=\"invite-member-cancel-link\" href=\"#project-settings\">Cancel</a>; it is Continue, not Save, that reaches the invite-sent confirmation.",
+      "fix": "Either remove the Save button and let Continue be the form's own submit control, or state explicitly what Save does (for example, saves a draft invite) and how it differs from Continue.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "Invite a team member screen (#invite-member)",
+      "severity": 2,
+      "violation": "On the project settings and notification settings screens, the same pattern (a form followed by a trailing link) means the trailing link is plain navigation to another screen while the form's own button does the committing. Here the trailing link, Continue, is instead what commits the invite, while Save's effect on the entered email is never stated. The same interaction pattern carries two different meanings in the artifact with no cue marking the difference, breaching NNG-H4-INTERNAL's requirement that one interaction pattern stand for exactly one thing."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "\"An invite was sent to the address entered above. It expires in 5 days if not accepted.\" The email input on the prior invite-member screen, <input id=\"invite-member-email-input\" type=\"email\">, carries no value attribute, so the address is not displayed here or recoverable by returning to that screen.",
+      "fix": "Display the entered email address directly in the confirmation text, for example \"An invite was sent to {email}.\"",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "Invite sent screen (#invite-sent)",
+      "severity": 2,
+      "violation": "The confirmation text points back to \"the address entered above\" but that value is neither repeated on this screen nor retrievable on the screen it refers to, so the user has no way to verify which address received the invite, breaching NNG-H6-RECALL's requirement that information a step refers to be present or retrievable at that step."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-IDENTIFY",
+      "evidence": "\"Import failed. Error code IMP-500. Contact support if this continues.\"",
+      "fix": "Name the specific cause in plain language, for example \"The file exceeded the 50 MB limit\" or \"3 rows had an invalid date in column C,\" keeping the code as a secondary reference for support rather than the only information given.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "Import status screen (#import-status)",
+      "severity": 2,
+      "violation": "The message reports only that the import failed and surfaces a raw error code, without naming which file, field, or step caused the failure, so the user cannot tell what about their own action or data triggered it. This breaches NNG-H9-IDENTIFY's requirement that error text be specific enough for the user to identify the cause."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "The message says \"Contact support if this continues,\" but the only control on the screen is <a id=\"import-status-exit-link\" href=\"#workspace-overview\">Back to your projects</a>; no retry control and no link, address, or form for contacting support appears anywhere in the artifact.",
+      "fix": "Add a retry control that re-triggers the import, and make the support contact an actual link, address, or form reachable from this screen.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "Import status screen (#import-status)",
+      "severity": 2,
+      "violation": "The suggested recovery step, contacting support, is not reachable from the error state itself, and no retry control is offered either, so the only actionable path from this screen is to abandon the task. This breaches NNG-H9-RECOVER's requirement that a suggested next step be available where the message appears."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-003.html",
+    "artifact_sha256": "1059f20a086f45858944a5a7c7ff90352e2597fe939718b96a02737951845aee",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:57:45Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

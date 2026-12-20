@@ -1,0 +1,115 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-DEADEND",
+      "evidence": "the \"invite-sent\" section defines 0 controls whose target names another defined state (1 incoming link from elsewhere in the artifact).",
+      "fix": "Add a control inside the \"invite-sent\" section whose target is another state the artifact defines, for example a back, cancel, or continue control.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "the \"invite-sent\" section",
+      "severity": 3,
+      "violation": "This state offers no control whose target names another state the artifact defines, so a user who reaches it has no path to leave it within the artifact."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "archive-confirm-copy states: \"You can restore it at any time from the archived projects list.\" No section, heading, or link naming an archived projects list, or anything equivalent, appears anywhere else in the artifact.",
+      "fix": "Define the archived projects list screen this copy refers to, with a restore control on it, and link to it from somewhere in the artifact such as workspace-overview, or remove the restore claim from the confirmation copy if no such path exists.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the archive-confirm section, the archive-confirm-copy paragraph",
+      "severity": 3,
+      "violation": "NNG-H3-UNDO requires a stated way back for a reversible action; the artifact names one here, but the archived projects list it points to is not a state the artifact defines anywhere, so the promised reversal path does not actually exist in the artifact."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "the project-settings form contains only <input id=\"project-settings-name-input\" type=\"text\" value=\"Design System Refresh\"> and <button id=\"project-settings-save-btn\" type=\"submit\">Save</button>, with no confirmation message, status text, or changed control state described anywhere in the section once Save is pressed.",
+      "fix": "Add a status indication for each Save action, such as a success message naming what changed or a changed control state (for example the button reading Saved briefly), so the user can tell the save took effect.",
+      "id": "F-003",
+      "instances": [
+        {
+          "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button> with no confirmation or status text following it anywhere in the section.",
+          "location": "the invite-member section, the Save button inside the email form"
+        },
+        {
+          "evidence": "<button id=\"notification-settings-save-btn\" type=\"submit\">Save</button> with no confirmation or status text following it anywhere in the section.",
+          "location": "the notification-settings section, the Save button inside the digest frequency form"
+        }
+      ],
+      "lane": "judged",
+      "location": "the project-settings section, the Save button inside the project name form",
+      "severity": 2,
+      "violation": "NNG-H1 requires that a state-changing action specify what the user sees while it runs and once it finishes; the Save action's trigger is specified but its feedback is not, and the same gap recurs on invite-member-save-btn and notification-settings-save-btn."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H5-PREVENT",
+      "evidence": "<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a> sits outside the form that holds invite-member-email-input and invite-member-save-btn, and its target, invite-sent, states: \"An invite was sent to the address entered above.\"",
+      "fix": "Make reaching invite-sent depend on the email form's own successful submission, for example by routing invite-sent from the Save button's success path or disabling Continue until the email field holds a valid value, rather than linking to it independently of the form.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "the invite-member section, the Continue link",
+      "severity": 2,
+      "violation": "NNG-H5-PREVENT requires the design to rule out an ordering the system cannot honor; the artifact lets a user reach invite-sent by following Continue without the email form ever being submitted, so invite-sent's own claim that an address was entered is not guaranteed by anything the artifact specifies."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H6-LABELED",
+      "evidence": "<button> with no text content and no accessible-name attribute",
+      "fix": "Add visible text to this control, or an aria-label attribute naming what it does.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-duplicate-btn\" button",
+      "severity": 2,
+      "violation": "This control has neither visible text nor an accessible-name attribute, so nothing on screen names what the control does."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H8",
+      "evidence": "<div id=\"workspace-overview-promo-referral\">Invite 3 teammates this month to unlock the advanced reporting add-on.</div> is placed after the recent-projects list and before both the \"Open project settings\" and \"View last import result\" links, the two controls that carry out this screen's primary tasks.",
+      "fix": "Move the promo-referral banner below the navigation links, or into a clearly secondary area of the screen, so the primary navigation precedes it in reading order.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "the workspace-overview section, between the recent projects list and the navigation links",
+      "severity": 2,
+      "violation": "NNG-H8 asks that a screen's primary task not be outranked by an unrelated element; in this unstyled mockup where reading order is the available signal, the promotional referral banner sits ahead of both links that lead to the screen's primary tasks."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "import-status-message states: \"The last import finished with 2 rows skipped: each referenced a project that does not exist in this workspace. Rows 15 and 99 were skipped; every other row was imported.\" The section's only control is <a id=\"import-status-exit-link\" href=\"#workspace-overview\">Back to your projects</a>.",
+      "fix": "Add a recovery control to this screen, such as a link to re-run the import for the skipped rows or to create the missing referenced projects, rather than only a link back to the overview.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "the import-status section, the import-status-message paragraph",
+      "severity": 2,
+      "violation": "NNG-H9-RECOVER requires a next step the user can take from where the message appears; this message names the exact cause of the skipped rows, but the screen's only control returns to the project list, with no retry, re-import, or fix-and-resubmit path named anywhere in the artifact."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-001.html",
+    "artifact_sha256": "c05697abd728a7e12a024d9a66262daeab848086127c7feea4823812a595a2e6",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T03:54:51Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

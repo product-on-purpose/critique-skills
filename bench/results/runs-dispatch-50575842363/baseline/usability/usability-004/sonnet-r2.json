@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 4 projects, synced last week.\" followed by a list containing only three `<li>` items (Holiday Campaign Assets, Support Backlog Triage, Mobile App Revamp)",
+      "fix": "Either add the missing fourth project to the list or change the count to \"3 projects.\"",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "#workspace-overview, introductory paragraph",
+      "severity": 3,
+      "violation": "The stated project count (4) does not match the number of projects actually listed (3)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"You can restore it at any time from the archived projects list.\"",
+      "fix": "Add an \"Archived projects\" section with a link to it (e.g., from #workspace-overview), or remove the claim about restoring from that list.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "#archive-confirm, paragraph with id \"archive-confirm-copy\"",
+      "severity": 3,
+      "violation": "The document has no archived-projects list section or link anywhere, so this references a destination that doesn't exist in the mockup."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"\\\"Q3 Roadmap\\\" has been moved to archived projects. It no longer appears in the active projects list for anyone on the team.\"",
+      "fix": "Provide a link to an archived-projects view from this section, or remove the reference.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "#project-archived",
+      "severity": 3,
+      "violation": "Like the archive-confirm copy, this references \"archived projects\" as a destination, but no such page or link exists for the user to actually view or restore it from."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "The form has a submit `<button id=\"invite-member-save-btn\">Save</button>` with no action, plus a separate `<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>`",
+      "fix": "Remove the redundant \"Continue\" link and have the \"Save\" button itself navigate to #invite-sent, or remove \"Save\" and keep only \"Continue.\"",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "#invite-member",
+      "severity": 3,
+      "violation": "Two competing controls exist for completing the invite - the \"Save\" button performs no navigation, while the unrelated \"Continue\" link is what actually advances to the \"invite sent\" state, so the invite can be marked sent without ever using Save. This is inconsistent with the rest of the document, where a single control advances each flow (e.g., the single \"Archive\" link in #archive-confirm)."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"An invite was sent to the address entered above.\"",
+      "fix": "Either display the actual submitted email address on the invite-sent page, or reword the copy to not imply it's visible \"above\" (e.g., \"An invite was sent to the address you entered.\").",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "#invite-sent",
+      "severity": 3,
+      "violation": "\"#invite-sent\" is a separate section from \"#invite-member,\" so the email address entered in the prior form is not shown \"above\" on this page - there is nothing above this text referencing an address."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>`",
+      "fix": "Add visible button text (e.g., \"Duplicate\") or an icon with accompanying visible label text.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "#project-settings, duplicate button",
+      "severity": 3,
+      "violation": "The button has no visible text or icon content, relying solely on an aria-label, so sighted users see an empty, unlabeled control."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-004.html",
+    "artifact_sha256": "1f9a3a218edd2e0b388c6cf21a4d8405b6481a00abff29e574797380a9734380",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T05:29:11Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 6,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

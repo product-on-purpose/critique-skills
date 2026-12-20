@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-DEADEND",
+      "evidence": "the \"invite-sent\" section defines 0 controls whose target names another defined state (1 incoming link from elsewhere in the artifact).",
+      "fix": "Add a control inside the \"invite-sent\" section whose target is another state the artifact defines, for example a back, cancel, or continue control.",
+      "id": "F-001",
+      "lane": "scripted",
+      "location": "the \"invite-sent\" section",
+      "severity": 3,
+      "violation": "This state offers no control whose target names another state the artifact defines, so a user who reaches it has no path to leave it within the artifact."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H4-INTERNAL",
+      "evidence": "The form's \"Save\" button (<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>) has no action target and leads to no state the artifact defines, while a separate \"Continue\" link (<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>) outside the form is what actually reaches \"invite-sent\". On every other screen in the artifact (\"project-settings\", \"notification-settings\"), \"Save\" is the sole control and fully commits that screen's task.",
+      "fix": "Remove the inert Save button from invite-member, or make it the single control that both validates and sends the invite, so \"Save\" keeps the one meaning it has everywhere else in the artifact.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the \"invite-member\" section",
+      "severity": 3,
+      "violation": "NNG-H4-INTERNAL requires that one label carry one meaning throughout the artifact. Here \"Save\" means \"fully commit this screen's task\" on project-settings and notification-settings, but on invite-member it leads nowhere defined while a differently-labeled control does the actual committing, so a user applying the meaning learned elsewhere can click Save, get no outcome, and never click Continue, leaving the invite unsent with no indication anything is wrong."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"project-settings-save-btn\" type=\"submit\">Save</button> and <button id=\"notification-settings-save-btn\" type=\"submit\">Save</button> both submit with no action target and no message, state, or indicator defined anywhere in the artifact for what happens after the click.",
+      "fix": "Add a stated outcome for each Save action, for example an inline confirmation message (\"Project name saved\" / \"Digest frequency saved\") or a visibly changed control state, so the artifact specifies what the user sees once the save completes.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button, and the \"notification-settings\" section, the \"notification-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "NNG-H1 requires that a state-changing action specify a visible indication of what the system is doing and what the outcome was. Neither Save control's surrounding markup nor any linked state names a confirmation, a saved indicator, or any other outcome, so the artifact commits to no feedback for either commit."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "\"Archiving \\\"Design System Refresh\\\" will remove it from the active projects list for everyone on the team. You can restore it at any time from the archived projects list.\" No \"archived projects list\" state, section, or control exists anywhere else in the artifact.",
+      "fix": "Add the archived projects list as a defined state in the artifact, and link to it from the \"project-archived\" section (and from wherever the active projects list lives), so the restore path the confirmation copy promises is actually reachable.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "the \"archive-confirm\" section, the \"archive-confirm-copy\" paragraph",
+      "severity": 2,
+      "violation": "NNG-H3-UNDO requires that a reasonably reversible action's reversal path be named and locatable. The restore path is named in prose but the artifact defines no archived-projects-list state and no control anywhere, including in the \"project-archived\" section, that leads to one, so the stated way back does not actually exist in the design as specified."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H6-LABELED",
+      "evidence": "<button> with no text content and no accessible-name attribute",
+      "fix": "Add visible text to this control, or an aria-label attribute naming what it does.",
+      "id": "F-005",
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-duplicate-btn\" button",
+      "severity": 2,
+      "violation": "This control has neither visible text nor an accessible-name attribute, so nothing on screen names what the control does."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "\"An invite was sent to the address entered above. It expires in 5 days if not accepted.\" The actual email address is not restated, and the \"invite-sent\" section defines no control at all, so there is no way back to \"invite-member\" to re-check which address was used.",
+      "fix": "Restate the actual email address in the invite-sent confirmation, for example \"An invite was sent to jane@example.com\", so the user does not need to recall or re-navigate to confirm it.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "the \"invite-sent\" section",
+      "severity": 2,
+      "violation": "NNG-H6-RECALL requires that information the user needs at a step be present at that step rather than held over from an earlier screen. The confirmation needs the user to recall or re-derive the address from the previous screen, and the artifact provides no way back to verify it since this state has no outgoing control."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H8",
+      "evidence": "\"Invite 3 teammates this month to unlock the advanced reporting add-on.\" This promotional element sits in reading order after the recent-projects list and before both of the screen's primary navigation links (\"Open project settings\", \"View last import result\").",
+      "fix": "Move the promotional referral element below the navigation links that accomplish the screen's primary task, or remove it from this screen, so it no longer sits ahead of project settings and import status in reading order.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "the \"workspace-overview\" section, the \"workspace-overview-promo-referral\" element",
+      "severity": 2,
+      "violation": "NNG-H8 requires that a screen's elements not outrank its primary task controls for the user's attention. In this unstyled mockup, reading order is the available signal for prominence, and the promotional referral banner is read before either control that accomplishes the workspace-overview screen's own task, ahead of the task the screen exists for."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-001.html",
+    "artifact_sha256": "c05697abd728a7e12a024d9a66262daeab848086127c7feea4823812a595a2e6",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T03:48:14Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 6,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 1
+  }
+}

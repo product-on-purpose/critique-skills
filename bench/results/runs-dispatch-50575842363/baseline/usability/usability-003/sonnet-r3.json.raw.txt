@@ -1,0 +1,44 @@
+Location: section#workspace-overview, p element
+Evidence: "This workspace holds 4 projects, synced this morning." followed by a list of only 3 `<li>` items (Beta Launch Plan, Holiday Campaign Assets, Partner Integration Pilot)
+Problem: The stated project count (4) doesn't match the number of projects actually listed (3), with no label indicating the list is partial (e.g. "recent" or "showing 3 of 4").
+Fix: Either change the count to match the list, add a 4th project to the list, or add visible text clarifying the list only shows a subset of projects.
+
+Location: section#workspace-overview, #workspace-overview-recent list
+Evidence: `<li>Beta Launch Plan</li>`, `<li>Holiday Campaign Assets</li>`, `<li>Partner Integration Pilot</li>`
+Problem: The project names are plain text with no links, so there is no way to open a specific project from the workspace overview — only a single generic "Open project settings" link exists, disconnected from any particular project.
+Fix: Wrap each `<li>` project name in an anchor linking to that project's settings (or document that per-project links are out of scope for this mockup).
+
+Location: section#project-settings, input#project-settings-name-input
+Evidence: `<input id="project-settings-name-input" type="text" value="Vendor Onboarding">`
+Problem: The project settings screen is pre-filled with "Vendor Onboarding," a project name that doesn't appear anywhere in the workspace overview's project list, making it unclear which project is actually being edited.
+Fix: Use a project name that matches one of the listed projects, or add a visible heading on the settings screen naming the project being edited.
+
+Location: section#project-settings, button#project-settings-save-btn
+Evidence: `<form>...<button id="project-settings-save-btn" type="submit">Save</button></form>` with no `action` attribute on the `<form>`
+Problem: Unlike every other interactive element in the document, which navigates via an anchor `href` to a defined next screen, this submit button has no destination — in a browser it would just reload/resubmit the current page, breaking the flow.
+Fix: Give the Save button a defined destination (e.g. an `href`-based navigation consistent with the rest of the mockup, or a documented no-op behavior) instead of a bare form submit.
+
+Location: section#project-settings, button#project-settings-duplicate-btn
+Evidence: `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project"></button>`
+Problem: This button has no visible label, no href, and no associated action of any kind, so clicking it produces no observable result, unlike every other control in the mockup which leads somewhere.
+Fix: Either link/wire the Duplicate button to a target state (e.g. a new "project duplicated" screen) or remove it if duplication isn't in scope for this mockup.
+
+Location: section#invite-member, a#invite-member-continue-link
+Evidence: `<input id="invite-member-email-input" type="email">` (no `required` attribute) followed by `<a id="invite-member-continue-link" href="#invite-sent">Continue</a>`
+Problem: "Continue" unconditionally navigates to the invite-sent confirmation regardless of whether an email address was entered, so a user can reach a "invite sent" confirmation without ever providing an address.
+Fix: Make the email field required and gate navigation to #invite-sent on it having a value, or add messaging for the empty-input case.
+
+Location: section#invite-sent, p element
+Evidence: "An invite was sent to the address entered above."
+Problem: Because the preceding screen doesn't enforce or display the entered address, this confirmation text asserts a fact ("the address entered above") that may not exist, especially if the email field was left blank.
+Fix: Either echo the actual entered address on this screen or rephrase the message to not assume a specific address was captured.
+
+Location: section#archive-confirm, a#archive-confirm-archive-link
+Evidence: `<a id="archive-confirm-archive-link" href="#project-archived">Archive</a>`
+Problem: A destructive, state-changing action ("Archive") is implemented as a plain hyperlink rather than a button, which is semantically incorrect and can mislead assistive technology users about the nature of the action.
+Fix: Change the Archive control to a `<button>` (ideally inside a form submission) rather than an `<a>` link.
+
+Location: section#archive-confirm vs section#project-archived
+Evidence: archive-confirm: "remove it from the active projects list for everyone on the team." / project-archived: "no longer appears in the active projects list for anyone on the team."
+Problem: The two screens describe the same consequence with inconsistent wording ("everyone" vs. "anyone"), which reads as unpolished/inconsistent copy for what should be the same statement before and after confirmation.
+Fix: Use identical or deliberately parallel phrasing in both messages.

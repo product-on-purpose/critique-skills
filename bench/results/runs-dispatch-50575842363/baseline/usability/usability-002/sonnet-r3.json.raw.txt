@@ -1,0 +1,34 @@
+Location: section#workspace-overview, <p> and <ul> in #workspace-overview-recent
+Evidence: "This workspace holds 5 projects, synced last week." followed by a list of only 4 `<li>` items (Support Backlog Triage, Beta Launch Plan, Partner Integration Pilot, Mobile App Revamp)
+Problem: The stated project count (5) does not match the number of projects actually listed (4).
+Fix: Either add the missing fifth project to the list or change the text to "4 projects".
+
+Location: section#project-settings, button#project-settings-duplicate-btn
+Evidence: `<button id="project-settings-duplicate-btn" type="button" aria-label="Duplicate project"></button>`
+Problem: The button has no visible text content, only an aria-label, so sighted users see an unlabeled/blank control.
+Fix: Add visible button text (e.g. "Duplicate") or an icon with accompanying visible label, keeping the aria-label only as supplementary.
+
+Location: section#project-settings, button#project-settings-duplicate-btn
+Evidence: Every other interactive control in the document either submits a form that leads somewhere or has an href to another section; this button has neither an href nor any linked result section (e.g. no "#project-duplicated").
+Problem: Clicking "Duplicate project" has no defined outcome in the mockup, unlike every other action which navigates to a resulting state.
+Fix: Either link/route the duplicate action to a result section showing the duplicated project, or remove the control if duplication isn't part of this flow.
+
+Location: section#project-settings, a#project-settings-archive-link
+Evidence: `<a id="project-settings-archive-link" href="#project-archived">Archive project</a>`
+Problem: This link jumps straight to the final "Project archived" state, bypassing the "archive-confirm" confirmation section that exists elsewhere in the document for exactly this purpose.
+Fix: Point this link to `#archive-confirm` instead of `#project-archived`, so the confirmation step is shown before the project is archived.
+
+Location: section#archive-confirm
+Evidence: No other element in the document contains `href="#archive-confirm"`
+Problem: The "Archive this project?" confirmation section is never linked to from anywhere, making it unreachable/dead content in the current flow.
+Fix: Update the archive link in #project-settings to point to `#archive-confirm` (see previous finding) so this section becomes part of the reachable flow.
+
+Location: section#archive-confirm, p#archive-confirm-copy
+Evidence: "You can restore it at any time from the archived projects list." (also echoed conceptually in #project-archived's text)
+Problem: An "archived projects list" is referenced as a destination/feature but no such section or link exists anywhere in the document.
+Fix: Either add an "archived projects list" section with a link to it, or remove/reword the reference to that feature.
+
+Location: section#notification-settings, button#notification-settings-save-btn
+Evidence: `<button id="notification-settings-save-btn" type="submit">Submit</button>` versus "Save" used on #project-settings-save-btn and #invite-member-save-btn
+Problem: Inconsistent button labeling for the same kind of action (saving a form) across the mockup.
+Fix: Change the button text to "Save" to match the labeling convention used elsewhere.

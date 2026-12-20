@@ -1,0 +1,127 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 3 projects, synced last week.\" followed by a list with only \"Data Warehouse Cutover\" and \"Mobile App Revamp\"",
+      "fix": "Either list all 3 projects here or adjust the stated count, and give each listed project a direct link into its own settings page.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "`#workspace-overview`, intro paragraph and recent-projects list",
+      "severity": 3,
+      "violation": "The stated count of 3 projects doesn't match the 2 items shown, and the third project referenced later in the document (Design System Refresh, in project-settings) has no visible entry in this list or link tied to it."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"Invite 3 teammates this month to unlock the advanced reporting add-on.\"",
+      "fix": "Add a progress indicator (e.g., \"1 of 3 invited\") or remove the specific count if it isn't tracked anywhere.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "`#workspace-overview-promo-referral`",
+      "severity": 3,
+      "violation": "The promo references a cumulative goal (\"3 teammates this month\") but nothing in the document tracks progress toward it, and the invite flow only supports inviting one teammate at a time with no counter or link back to this goal."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-save-btn\" type=\"submit\">Save</button>` has no form action and no linked resulting state",
+      "fix": "Add a confirmation page/toast state that this button leads to, matching the pattern used elsewhere (e.g., archive-confirm → project-archived).",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "`#project-settings`, Save button",
+      "severity": 3,
+      "violation": "Saving the project name has no visible effect in the prototype - unlike Archive or Invite, there's no confirmation state reachable after this action."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\"></button>`",
+      "fix": "Add label text such as \"Duplicate project\".",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "`#project-settings`, duplicate button",
+      "severity": 3,
+      "violation": "The button has no visible label text, so a user can't tell what action it performs."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "form with `<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>` plus a separate `<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>`",
+      "fix": "Remove the redundant Save button, or make clear that Continue is the only control that submits the invite.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "`#invite-member`",
+      "severity": 3,
+      "violation": "Two different controls appear to complete the same invite action (Save vs. Continue) with no explanation of how they relate, making the flow ambiguous."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"An invite was sent to the address entered above.\"",
+      "fix": "Reference the submitted address explicitly (e.g., interpolate the entered email) instead of using positional language like \"above.\"",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "`#invite-sent`",
+      "severity": 3,
+      "violation": "\"above\" refers to the email input on the previous section, which isn't present on this page - the wording only works if sections are read as one continuous scroll, not as separate screens in a flow."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "Section contains only an `<h2>` and a `<p>`, no links",
+      "fix": "Add a link back to project settings or workspace overview, consistent with other terminal states like `#project-archived`.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "`#invite-sent`",
+      "severity": 3,
+      "violation": "This page is a dead end - there is no way to navigate back to project settings or the workspace from here."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"You can restore it at any time from the archived projects list.\"",
+      "fix": "Add an archived-projects-list section with a restore path, or remove the claim from the copy.",
+      "id": "F-008",
+      "lane": "judged",
+      "location": "`#archive-confirm`",
+      "severity": 3,
+      "violation": "No \"archived projects list\" page, section, or link exists anywhere in the document, so this references an unreachable feature."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"notification-settings-save-btn\" type=\"submit\">Save</button>` with no resulting confirmation state",
+      "fix": "Add a confirmation state or inline success message after saving.",
+      "id": "F-009",
+      "lane": "judged",
+      "location": "`#notification-settings`, Save button",
+      "severity": 3,
+      "violation": "Like the project-settings Save button, this gives no feedback or navigation after saving, leaving the user unsure whether the digest frequency was updated."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-001.html",
+    "artifact_sha256": "c05697abd728a7e12a024d9a66262daeab848086127c7feea4823812a595a2e6",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T03:49:54Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 9,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

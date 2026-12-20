@@ -1,0 +1,119 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "Following \"Archive\" leads to the \"project-archived\" state, whose text reads: \"'Vendor Onboarding' has been moved to archived projects. It no longer appears in the active projects list for anyone on the team.\" No link or control anywhere in the artifact targets a restore, unarchive, or \"view archived projects\" state.",
+      "fix": "Add a restore or unarchive control, reachable from the \"project-archived\" state or from an \"archived projects\" list, that returns the project to the active list.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "the \"archive-confirm\" section, the \"Archive\" link",
+      "severity": 3,
+      "violation": "Breaches NNG-H3-UNDO: archiving is a reasonably reversible action in the product the artifact describes (the copy itself distinguishes 'archived' from deleted, implying a retrievable state), yet no reversal path is named anywhere in the artifact."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H9-IDENTIFY",
+      "evidence": "\"Import failed. Error code IMP-500. Contact support if this continues.\"",
+      "fix": "Replace the generic code with a plain-language statement of the failure cause, for example which file, field, or limit was involved, and keep the code only as optional supporting detail.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the \"import-status\" section, the import-status-message paragraph",
+      "severity": 3,
+      "violation": "Breaches NNG-H9-IDENTIFY: the message surfaces a raw internal error code instead of naming, in plain language, which of the user's files or actions caused the failure."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"project-settings-save-btn\" type=\"submit\">Save</button> sits inside a <form> with no action attribute; the artifact defines no confirmation message, status indicator, or next state reached after this control is used.",
+      "fix": "Specify a visible confirmation shown after Save completes (an inline message, a toast, or a defined success state), or specify a next state the submit leads to.",
+      "id": "F-003",
+      "instances": [
+        {
+          "evidence": "<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>; the artifact defines no resulting state, confirmation, or feedback of any kind for this control.",
+          "location": "the \"project-settings\" section, the \"Duplicate project\" button"
+        },
+        {
+          "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button> inside the invite form; the artifact defines no feedback or next state for this control, distinct from the separate \"Continue\" link in the same section.",
+          "location": "the \"invite-member\" section, the \"Save\" button"
+        },
+        {
+          "evidence": "<button id=\"notification-settings-save-btn\" type=\"submit\">Save</button>; the artifact defines no confirmation or next state reached after it.",
+          "location": "the \"notification-settings\" section, the \"Save\" button"
+        }
+      ],
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"Save\" button",
+      "severity": 2,
+      "violation": "Breaches NNG-H1: this is a state-changing action (saving the project name) and the artifact names no visible indication, while it runs or once it finishes, of what happened."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-EXIT",
+      "evidence": "<a id=\"invite-member-cancel-link\" href=\"#project-settings\">Cancel</a>; the artifact does not state whether the email address entered in the field above is discarded, retained, or sent when this control is used.",
+      "fix": "State explicitly that Cancel discards the entered email address, or specify that the value is retained if the user re-enters the flow.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "the \"invite-member\" section, the \"Cancel\" link",
+      "severity": 2,
+      "violation": "Breaches NNG-H3-EXIT: the exit from this flow is visible and predictably labeled, but the artifact never says what becomes of the work already entered before this control is taken."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-EXIT",
+      "evidence": "<a id=\"project-settings-back-link\" href=\"#workspace-overview\">Back to your projects</a>; the artifact does not say what becomes of an edited but unsaved \"Project name\" value when this link is used.",
+      "fix": "State explicitly what becomes of an edited but unsaved \"Project name\" value when this link is used, or persist the edit so returning to this screen does not lose it.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"Back to your projects\" link",
+      "severity": 2,
+      "violation": "Breaches NNG-H3-EXIT: the exit from this flow is visible and predictably labeled, but the artifact never says what becomes of the work already entered before this control is taken."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H4-INTERNAL",
+      "evidence": "The section defines a \"Save\" submit button inside its form and, immediately after the form, a separate \"Continue\" link to \"#invite-sent\". The \"invite-sent\" state's own text (\"An invite was sent to the address entered above\") implies \"Continue\" is what sends the invite, but nothing in the artifact says whether \"Save\" performs a distinct action, the same action, or nothing.",
+      "fix": "Either remove the \"Save\" button and let \"Continue\" alone submit the form, or rename the controls to state their distinct effects, for example \"Save draft\" and \"Send invite\".",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "the \"invite-member\" section, the \"Save\" button and the \"Continue\" link",
+      "severity": 2,
+      "violation": "Breaches NNG-H4-INTERNAL: two controls on the same screen carry an unstated relationship to one meaning (sending the invite), with no cue in the artifact as to whether they coincide or differ."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "\"An invite was sent to the address entered above. It expires in 5 days if not accepted.\" The actual email address value entered on the prior \"invite-member\" step is not displayed or otherwise retrievable on this screen.",
+      "fix": "Display the actual email address value on the invite-sent confirmation, for example \"An invite was sent to jane@example.com\".",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "the \"invite-sent\" section",
+      "severity": 2,
+      "violation": "Breaches NNG-H6-RECALL: the information the user needs to verify at this step, which address the invite went to, was shown only on an earlier screen and is neither repeated nor referenced in place here."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-003.html",
+    "artifact_sha256": "1059f20a086f45858944a5a7c7ff90352e2597fe939718b96a02737951845aee",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T05:05:04Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 6,
+      "3": 2,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 1
+  }
+}

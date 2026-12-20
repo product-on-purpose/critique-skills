@@ -1,0 +1,114 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H5-CONFIRM",
+      "evidence": "<a id=\"project-settings-archive-link\" href=\"#project-archived\">Archive project</a> targets \"#project-archived\" directly; the artifact's only confirmation state for this action, <section id=\"archive-confirm\">, is never linked to by anything else in the document, so the control's own path never reaches it",
+      "fix": "Point \"project-settings-archive-link\" at \"#archive-confirm\" instead of \"#project-archived\", and have the confirm state's own \"Archive\" control lead to \"#project-archived\", so the control's actual path passes through the confirmation before the action commits. Separately, define the \"archived projects list\" the confirmation text promises, or remove the promise.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-archive-link\" link",
+      "severity": 3,
+      "violation": "Archiving removes the project from the active list for every team member, but the single control that triggers it goes straight to the completed \"project-archived\" state, bypassing the \"archive-confirm\" state the artifact defines for this exact purpose. The restoration statement (\"You can restore it at any time from the archived projects list\") lives only on that bypassed, unreachable screen, and no \"archived projects list\" state exists anywhere in the artifact, so a user taking the only path the design provides commits the action with no confirmation and no reachable stated way back."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"project-settings-save-btn\" type=\"submit\">Save</button> sits in a <form> with no action target and no following state; the artifact defines no message, changed control state, or next state that appears once the button fires",
+      "fix": "Specify what the user sees immediately after each Save/Submit control fires: an in-place confirmation message, a changed control state, or an explicit next state the control leads to.",
+      "id": "F-002",
+      "instances": [
+        {
+          "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button> defines no result state or message of its own, separate from the unrelated \"Continue\" link beside it",
+          "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button"
+        },
+        {
+          "evidence": "<button id=\"notification-settings-save-btn\" type=\"submit\">Submit</button> defines no result state or message after it fires",
+          "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button"
+        }
+      ],
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "This save action changes stored project data but the artifact specifies no visible indication of what the system is doing or what the outcome was once Save is clicked: no success message, no changed field state, no linked next state."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H4-CONTROL-NAMING",
+      "evidence": "control labeled \"Save\"",
+      "fix": "Pick one label for this commit action, for example \"Save\", and use it everywhere the action appears.",
+      "id": "F-003",
+      "instances": [
+        {
+          "evidence": "control labeled \"Save\"",
+          "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button"
+        },
+        {
+          "evidence": "control labeled \"Submit\"",
+          "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button"
+        }
+      ],
+      "lane": "scripted",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "This artifact uses 2 different labels for what reads as the same commit action: \"Save\", \"Submit\". A user cannot tell from the label alone whether these controls perform the same action or different ones."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H4-INTERNAL",
+      "evidence": "the \"invite-member\" section offers both <button id=\"invite-member-save-btn\" type=\"submit\">Save</button> inside its form and a separate <a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>, with the \"invite-sent\" state's own text (\"An invite was sent to the address entered above\") implying the send happens on Continue, not Save",
+      "fix": "Collapse this into one commit control for the invite-member screen, or, if both are intentionally separate steps, label each with what it does (for example \"Save draft\" and \"Send invite\") and state the relationship between them.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button",
+      "severity": 2,
+      "violation": "The \"save\" interaction pattern carries two different meanings in this artifact: in project-settings and notification-settings a Save/Submit control is the one and only commit action for its screen, but in invite-member a Save button and a separate Continue link both sit on the path to sending the invite with no stated division of labor between them, so the user cannot tell whether Save alone sends the invite, whether Continue is required, or what either does on its own."
+    },
+    {
+      "confidence": "high",
+      "criterion": "NNG-H6-RECALL",
+      "evidence": "\"An invite was sent to the address entered above.\" is the only reference to the email address on this state; the address itself, entered on the previous \"invite-member\" screen, is not repeated anywhere in \"invite-sent\"",
+      "fix": "Repeat the entered email address in the invite-sent confirmation text, for example \"An invite was sent to name@example.com\", instead of referring back to a value on a screen the user has left.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "the \"invite-sent\" section",
+      "severity": 2,
+      "violation": "The confirmation state asks the user to recall or trust a value (\"the address entered above\") that is no longer on screen, instead of repeating it, so the user cannot verify which address was actually invited without navigating back."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H9-RECOVER",
+      "evidence": "\"The last import finished with 3 rows skipped: each referenced a project that does not exist in this workspace. Rows 63, 71, and 82 were skipped; every other row was imported.\" is followed only by <a id=\"import-status-exit-link\" href=\"#workspace-overview\">Back to your projects</a>",
+      "fix": "Add a control on the import-status state that lets the user act on the named rows, for example re-mapping the missing project and re-importing just the skipped rows, rather than only a link back to the overview.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "the \"import-status\" section",
+      "severity": 2,
+      "violation": "The import-status state names the problem precisely (which rows, why) but offers no recovery action for it: no way to fix the project reference for rows 63, 71, and 82 and retry, or to re-upload just those rows, from the state where the problem is reported."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-002.html",
+    "artifact_sha256": "2fce17d6fd41a6114edd843e45c8025be3cd45b75306d739e7fa283c922ebbf6",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T04:36:13Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 5,
+      "3": 1,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

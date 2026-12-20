@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 4 projects, synced last week.\" followed by a list with only three `<li>` entries (Holiday Campaign Assets, Support Backlog Triage, Mobile App Revamp)",
+      "fix": "Either update the count to 3, add the missing fourth project to the list, or add visible text (e.g. \"showing 3 most recent of 4\") clarifying that the list is a subset.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "section#workspace-overview, <p> element",
+      "severity": 3,
+      "violation": "The stated project count (4) doesn't match the number of projects actually listed (3), and nothing in the visible text indicates the list is partial."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a id=\"workspace-overview-projects-link\" href=\"#project-settings\">Open project settings</a>` leads to a settings form with `value=\"Q3 Roadmap\"`",
+      "fix": "Name the specific project in the link text (e.g. \"Open settings for Q3 Roadmap\") and/or include \"Q3 Roadmap\" in the visible projects list so the destination is recognizable.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "section#workspace-overview, a#workspace-overview-projects-link",
+      "severity": 3,
+      "violation": "The link text doesn't say which project it opens, and the project it actually opens (\"Q3 Roadmap\") is not one of the three projects listed above it, so a user has no way to know what they're about to edit."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<form>...<button id=\"project-settings-save-btn\" type=\"submit\">Save</button></form>` with no `action` attribute on the `<form>`",
+      "fix": "Make Save behave like the rest of the prototype, e.g. change it to an anchor/button that navigates to a confirmation state, or add an explicit `action`/handler consistent with the mockup's anchor-based flow.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "section#project-settings, form button#project-settings-save-btn (and similarly invite-member-save-btn, notification-settings-save-btn)",
+      "severity": 3,
+      "violation": "Unlike every other control in the document, which navigates via `href=\"#section-id\"`, these Save buttons perform a default form submission (page reload), breaking the click-through navigation pattern and giving no confirmation that anything was saved."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>`",
+      "fix": "Add visible text (e.g. \"Duplicate\") to the button, or an icon plus visible text, rather than relying solely on `aria-label`.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "section#project-settings, button#project-settings-duplicate-btn",
+      "severity": 3,
+      "violation": "The button has no visible text content at all, only an `aria-label`, so sighted users see a blank control and it fails WCAG 2.5.3 (Label in Name) since there's no visible label to match."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>` has no `href`, no destination section, and no sibling confirmation page",
+      "fix": "Either link/route it to a new section (e.g. a duplicate-confirmation state) or remove the control if duplication isn't in scope for this mockup.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "section#project-settings, button#project-settings-duplicate-btn",
+      "severity": 3,
+      "violation": "Every other action in this section (notifications, invite, archive) navigates to a corresponding section, but \"Duplicate project\" leads nowhere, making it a dead-end control in an otherwise fully click-through mockup."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>` and `<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>` exist as separate, independent controls",
+      "fix": "Remove the redundant Save button and have the form itself submit to the invite-sent state, or require a valid email (e.g. via `required` plus actual validation logic) before Continue is reachable.",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "section#invite-member",
+      "severity": 3,
+      "violation": "\"Continue\" navigates straight to the \"Invite sent\" confirmation regardless of whether Save was ever clicked or an email was entered, so the flow can reach \"An invite was sent to the address entered above\" with no address having been entered or saved."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"You can restore it at any time from the archived projects list.\"",
+      "fix": "Add a section/link for an archived-projects list (and link to it from project-archived/workspace-overview), or remove the claim if that feature is out of scope.",
+      "id": "F-007",
+      "lane": "judged",
+      "location": "section#archive-confirm, p#archive-confirm-copy",
+      "severity": 3,
+      "violation": "No \"archived projects list\" section, link, or any other reference to one exists anywhere in the document, so this points to a feature the mockup never provides a way to reach."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-004.html",
+    "artifact_sha256": "1f9a3a218edd2e0b388c6cf21a4d8405b6481a00abff29e574797380a9734380",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T05:50:28Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 7,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}

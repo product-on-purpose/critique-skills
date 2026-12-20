@@ -1,0 +1,93 @@
+{
+  "findings": [
+    {
+      "confidence": "high",
+      "criterion": "NNG-H1",
+      "evidence": "<button id=\"project-settings-save-btn\" type=\"submit\">Save</button> sits in a <form> with no action or method attribute, and no part of the artifact names a loading state, confirmation message, or transition that follows this submit.",
+      "fix": "Define a confirmation message or state that the \"project-settings\" save transitions to or displays once it commits, naming the outcome to the user.",
+      "id": "F-001",
+      "instances": [
+        {
+          "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button> sits in a <form> with no action or method attribute, and no part of the artifact names what this submit does or shows.",
+          "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button"
+        },
+        {
+          "evidence": "<button id=\"notification-settings-save-btn\" type=\"submit\">Save</button> sits in a <form> with no action or method attribute, and no part of the artifact names what this submit does or shows.",
+          "location": "the \"notification-settings\" section, the \"notification-settings-save-btn\" button"
+        }
+      ],
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-save-btn\" button",
+      "severity": 2,
+      "violation": "NNG-H1 requires that a state-changing action specify a visible indication of what the system is doing and what the outcome was; this Save control commits a form submission with no in-progress or result feedback named anywhere in the artifact."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-EXIT",
+      "evidence": "The selectable field <select id=\"notification-settings-digest-input\"> and <a id=\"notification-settings-back-link\" href=\"#project-settings\">Back to project settings</a> sit in the same section, with nothing in the artifact stating what happens to an unsaved selection when this link is taken.",
+      "fix": "State that an unsaved selection is discarded by this link, or require the user to save or explicitly confirm discarding before \"Back to project settings\" becomes reachable.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "the \"notification-settings\" section, the \"notification-settings-back-link\" link",
+      "severity": 2,
+      "violation": "NNG-H3-EXIT requires an exit to cost the user nothing already entered before anything commits; this exit is reachable while the digest-frequency selection is unsaved, and the artifact never says whether that selection survives or is silently discarded."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-EXIT",
+      "evidence": "The editable field <input id=\"project-settings-name-input\" type=\"text\" value=\"Q3 Roadmap\"> and <a id=\"project-settings-back-link\" href=\"#workspace-overview\">Back to your projects</a> sit in the same section, with nothing in the artifact stating what happens to an edited, unsaved name when this link is taken.",
+      "fix": "State that unsaved changes are discarded by this link, or require the user to save or explicitly confirm discarding before \"Back to your projects\" becomes reachable.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "the \"project-settings\" section, the \"project-settings-back-link\" link",
+      "severity": 2,
+      "violation": "NNG-H3-EXIT requires an exit to cost the user nothing already entered before anything commits; this exit is reachable while the name field holds an unsaved edit, and the artifact never says whether that edit survives or is silently discarded."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H3-UNDO",
+      "evidence": "\"Archiving \\\"Q3 Roadmap\\\" will remove it from the active projects list for everyone on the team. You can restore it at any time from the archived projects list.\" No section, link, or control named an archived-projects list (or equivalent) exists anywhere in the artifact.",
+      "fix": "Add an archived-projects-list state to the artifact, reachable from the workspace overview, with a restore control inside it, or remove the restoration claim from this copy if no such path is planned.",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "the \"archive-confirm\" section, the \"archive-confirm-copy\" paragraph",
+      "severity": 2,
+      "violation": "NNG-H3-UNDO requires that a reversible action's stated reversal path actually be named and reachable; the only reversal this copy promises, \"the archived projects list\", is not a state the artifact defines or links to from anywhere, so the restoration has no path in the design as specified."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "NNG-H4-INTERNAL",
+      "evidence": "<button id=\"invite-member-save-btn\" type=\"submit\">Save</button> and <a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a> sit on the same form, while in the \"project-settings\" and \"notification-settings\" sections the same Save-button-on-a-form pattern is each form's only committing control.",
+      "fix": "Remove the Save button from \"invite-member\" and let Continue be the form's single commit control, or state in place what each of the two controls does differently.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "the \"invite-member\" section, the \"invite-member-save-btn\" button and the \"invite-member-continue-link\" link",
+      "severity": 2,
+      "violation": "NNG-H4-INTERNAL requires one interaction pattern to stand for exactly one thing throughout the artifact; the Save-button pattern means \"this form's one committing action\" on two other screens, but on this screen a second control, Continue, is the one that actually reaches a result state, with nothing on screen saying what Save itself does."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-004.html",
+    "artifact_sha256": "1f9a3a218edd2e0b388c6cf21a4d8405b6481a00abff29e574797380a9734380",
+    "contract_version": "1.1.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "NNG"
+    ],
+    "skill": "critique-usability",
+    "skill_version": "0.1.2",
+    "timestamp": "2026-12-20T05:33:53Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 6,
+      "3": 0,
+      "4": 0
+    },
+    "gate": "pass",
+    "severity_3_threshold": 0,
+    "suppressed_count": 1
+  }
+}

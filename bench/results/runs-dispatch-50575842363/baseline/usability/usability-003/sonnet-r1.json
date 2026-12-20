@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"This workspace holds 4 projects, synced this morning.\" followed by a `<ul>` containing only three `<li>` entries (Beta Launch Plan, Holiday Campaign Assets, Partner Integration Pilot)",
+      "fix": "Either add the fourth project to the list, correct the count to 3, or add a visible label (e.g. \"Recent projects\") clarifying that the list is a subset of the total.",
+      "id": "F-001",
+      "lane": "judged",
+      "location": "workspace-overview section, intro paragraph and project list",
+      "severity": 3,
+      "violation": "The stated project count (4) doesn't match the number of projects actually listed (3), with no label indicating the list is partial (e.g. \"recent\" vs \"all\")."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<a id=\"workspace-overview-projects-link\" href=\"#project-settings\">Open project settings</a>` leads to a settings form with `value=\"Vendor Onboarding\"`, a name absent from the three listed projects",
+      "fix": "Link each project list item to its own settings instance, or change the mock project name in project-settings to match one of the three listed projects.",
+      "id": "F-002",
+      "lane": "judged",
+      "location": "workspace-overview section, \"Open project settings\" link and its target in project-settings",
+      "severity": 3,
+      "violation": "The project list items are plain text (not links), so there is no way to open settings for Beta Launch Plan, Holiday Campaign Assets, or Partner Integration Pilot; the one reachable settings screen is for an unlisted fourth project, making the link's target inconsistent with what the user sees on the overview."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "`<button id=\"project-settings-duplicate-btn\" type=\"button\" aria-label=\"Duplicate project\"></button>`",
+      "fix": "Add visible text (e.g. \"Duplicate project\") inside the button, or supply an icon plus the aria-label if icon-only styling is intended.",
+      "id": "F-003",
+      "lane": "judged",
+      "location": "project-settings section, duplicate button",
+      "severity": 3,
+      "violation": "The button has no visible text content (only an aria-label), so sighted users see an empty, unlabeled control with no indication of its purpose, inconsistent with the other labeled buttons/links in the same section."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "form contains `<button id=\"invite-member-save-btn\" type=\"submit\">Save</button>` and, outside the form, `<a id=\"invite-member-continue-link\" href=\"#invite-sent\">Continue</a>`",
+      "fix": "Collapse this into a single action (make the submit button itself navigate to #invite-sent, and remove or repurpose the redundant Continue link).",
+      "id": "F-004",
+      "lane": "judged",
+      "location": "invite-member section, form and links",
+      "severity": 3,
+      "violation": "There are two competing calls to action for the same task - a form \"Save\" button and a separate \"Continue\" link - with no indication of how they relate; it's unclear whether Save actually sends the invite or whether Continue is the real trigger, and a user could reach \"Invite sent\" via Continue without ever using Save."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "\"An invite was sent to the address entered above. It expires in 5 days if not accepted.\"",
+      "fix": "Route to this screen only from the form's submit action, or reword the copy to not assert a send occurred if reached independently of the Save button.",
+      "id": "F-005",
+      "lane": "judged",
+      "location": "invite-sent section",
+      "severity": 3,
+      "violation": "This screen asserts the invite was sent, but it's reached via the \"Continue\" link rather than via submitting the invite form, so the claim of an action having occurred isn't tied to any actual submission in the flow."
+    },
+    {
+      "confidence": "medium",
+      "criterion": "BASELINE-GENERIC",
+      "evidence": "archive-confirm-copy reads \"...for everyone on the team\" while project-archived reads \"...for anyone on the team\"",
+      "fix": "Use identical phrasing in both messages (pick one of \"everyone\"/\"anyone\" and apply it consistently).",
+      "id": "F-006",
+      "lane": "judged",
+      "location": "archive-confirm section vs. project-archived section",
+      "severity": 3,
+      "violation": "The two related messages describing the same effect use inconsistent wording (\"everyone\" vs. \"anyone\"), which reads as unpolished/inconsistent copy for what should be the same statement before and after confirmation."
+    }
+  ],
+  "run": {
+    "artifact": "bench/corpus/usability/usability-003.html",
+    "artifact_sha256": "1059f20a086f45858944a5a7c7ff90352e2597fe939718b96a02737951845aee",
+    "contract_version": "1.0.0",
+    "model": "claude-sonnet-5",
+    "rubrics": [
+      "BASELINE"
+    ],
+    "skill": "baseline-generic",
+    "skill_version": "1.0.0",
+    "timestamp": "2026-12-20T04:45:04Z"
+  },
+  "summary": {
+    "by_severity": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 6,
+      "4": 0
+    },
+    "gate": "fail",
+    "severity_3_threshold": 0,
+    "suppressed_count": 0
+  }
+}
