@@ -5,6 +5,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.3.3] - 2026-12-21
+
+A patch release that ships E80 (output-bound lane slots), cut on the maintainer's go of 2026-12-21. Every skill's version moves, because every skill now reports differently: `critique-accessibility` to 0.2.2, `critique-argument`, `critique-clarity` and `critique-microcopy` to 0.1.3, and `critique-docs`, `critique-forms` and `critique-usability` to 0.1.2. No criterion was added. Each version is measured at its own version, in run set `bench-2026-12-19`, so no published figure is carried forward.
+
 ### Changed
 
 - **Each lane now has its own slots below severity 3, and every skill is re-measured with it (E80).**
