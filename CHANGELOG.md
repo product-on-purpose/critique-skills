@@ -5,7 +5,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- **The README's install section now says the marketplace pins `v0.3.3`.** The `product-on-purpose` registry re-pinned `critique-skills` to `v0.3.3` (`660b231`) at registry 1.138.0 ([agent-plugins PR 167](https://github.com/product-on-purpose/agent-plugins/pull/167)) on the day it was released, and the line had named `v0.3.2`. The registry's listing description did not move, because it names no skill version.
 
 ## [0.3.3] - 2026-12-21
 
