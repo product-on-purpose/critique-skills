@@ -2,7 +2,7 @@
 title: "v0.4.0 execution plan: ship the Windows fixes, correct the skills, re-measure once, then adoption tools"
 type: release-plan
 created: 2026-11-29
-status: in progress (P1 done and v0.3.1 cut 2026-11-30; E82, E85 and E86 shipped to main 2026-12-18 under ADR 0044; v0.3.2 cut 2026-12-18; E80 re-measured and merged 2026-12-20; v0.3.3 cut 2026-12-21; P5's adoption tools are next)
+status: in progress (P1 done and v0.3.1 cut 2026-11-30; E82, E85 and E86 shipped to main 2026-12-18 under ADR 0044; v0.3.2 cut 2026-12-18; E80 re-measured and merged 2026-12-20; v0.3.3 cut 2026-12-21; v0.4.0 cut 2026-12-22 with E97; E99 moved to the next release)
 base: main at 470409f
 owner: the maintainer (rulings, paid runs, releases); an agent session (everything else)
 ---
@@ -24,6 +24,14 @@ each has a GitHub issue.
 - The first adoption tools ship: a readable gate report and a disposition helper.
 
 Nothing in it adds a new skill. New components wait on why-gate rulings (Gate G7).
+
+## Progress (2026-12-22)
+
+**v0.4.0 is released with E97 (readable gate report).** Two rounds of adversarial review came before it. The
+release also carries a fix found that day: an em dash or en dash in a flagged sentence stopped a critique.
+SARIF output was left out of E97 and can be its own item if a consumer asks for it. E99
+(disposition-log helper) moved to the next release, so v0.4.0 meets this plan's definition of done
+except for that half of its adoption-tools line. E104 (GitHub Action) no longer waits on anything.
 
 ## Progress (2026-12-21)
 

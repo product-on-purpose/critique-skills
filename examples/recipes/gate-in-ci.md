@@ -92,7 +92,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: product-on-purpose/critique-skills
-          ref: v0.3.3
+          ref: v0.4.0
           path: .critique-skills
 
       - name: Setup Python
@@ -106,7 +106,7 @@ jobs:
       - name: Gate on the critique envelope
         env:
           PYTHONPATH: ${{ github.workspace }}/.critique-skills
-        run: python -m contract.validate critique/checkout-help-envelope.json --gate --threshold 0
+        run: python -m contract.validate critique/checkout-help-envelope.json --gate --threshold 0 --report github
 ```
 
 `--threshold 0` is set explicitly rather than left to fall back to whatever the envelope declares,

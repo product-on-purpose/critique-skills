@@ -5,6 +5,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.4.0] - 2026-12-22
+
+A minor release, because a failed gate gains a report and `contract.validate` gains the `--report` option (E97, the readable gate report). It also fixes a defect that stopped a critique on any document with an em dash or en dash in a flagged sentence. It was cut on the maintainer's go of 2026-12-22. No skill version, criterion or published figure moves. E99 (disposition-log helper), which the v0.4.0 plan had listed for this release, moves to the next one.
+
 ### Added
 
 - **A failed gate now says which findings failed it (E97).** `python -m contract.validate <file> --gate`
