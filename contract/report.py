@@ -50,10 +50,20 @@ MAX_SUMMARY_BYTES = 1_000_000
 # character, including the ones that reorder text on screen, is shown as an escape.
 _KEPT_FORMAT_CHARACTERS = {chr(0x200C), chr(0x200D)}
 
-_LINE_ANCHOR = re.compile(r"\blines?\s+(\d{1,7})(?:\s*-\s*(\d{1,7}))?\b", re.IGNORECASE)
+# How a scripted lane ends a location that has a line. A judged location also cites lines, but in many
+# forms, often several at once, and it is the model's claim rather than a measurement. Pinning an
+# annotation to one of them would point at the wrong place with confidence.
+_SCRIPTED_LINE = re.compile(r"\bline ([1-9][0-9]{0,6})$")
 
-# Characters with a meaning in GitHub-flavoured Markdown prose, `$` included because it opens math.
-_MARKDOWN_SPECIAL = re.compile(r"([\\`*_\[\]|~#$])")
+# Text GitHub turns into something live in prose. A backslash disarms Markdown's own punctuation. It
+# does not disarm math (`$`), mentions and email addresses (`@`), issue references (`#1`, `GH-1`), or
+# links and emoji (`:`, `www.`), which GitHub finds after Markdown is parsed; a span around the
+# character does, because none of those patterns match across an element.
+_MARKDOWN_SPECIAL = re.compile(r"([\\`*_\[\]|~])|([$@#:]|www(?=\.)|GH(?=-\d))", re.IGNORECASE)
+
+# An issue message can quote a whole field. Its start says what was quoted and its end says why it was
+# refused, so a long one loses its middle.
+_ISSUE_HEAD, _ISSUE_TAIL = 700, 300
 
 
 @dataclass(frozen=True)
@@ -106,6 +116,8 @@ def build_report(envelope: dict[str, Any], *, code: int, threshold: int | None =
 
 
 def _visible(character: str) -> str:
+    if character.isprintable():
+        return character
     if character == "\n":
         return "\\n"
     if character == "\r":
@@ -127,6 +139,8 @@ def _visible(character: str) -> str:
 def one_line(text: str) -> str:
     """`text` as one printable line: line breaks, control characters, lone surrogates and invisible
     formatting characters become visible escapes, and a tab becomes a space."""
+    if text.isprintable():
+        return text
     return "".join(_visible(character) for character in text)
 
 
@@ -140,8 +154,19 @@ def log_line(text: str) -> str:
     return re.sub(r"^(\s*)::", r"\1: :", line)
 
 
+def issue_line(text: str) -> str:
+    """`log_line` for a message that may quote a field of any length."""
+    if len(text) > _ISSUE_HEAD + _ISSUE_TAIL:
+        text = f"{text[:_ISSUE_HEAD]} [...] {text[-_ISSUE_TAIL:]}"
+    return log_line(text)
+
+
+def _disarm(match: re.Match[str]) -> str:
+    return f"\\{match[1]}" if match[1] else f"<span>{match[2]}</span>"
+
+
 def _markdown_text(text: str) -> str:
-    return _MARKDOWN_SPECIAL.sub(r"\\\1", html.escape(one_line(text), quote=False))
+    return _MARKDOWN_SPECIAL.sub(_disarm, html.escape(one_line(text), quote=False))
 
 
 def _markdown_code(text: str) -> str:
@@ -226,7 +251,10 @@ def _trailer(report: GateReport, limit: int) -> list[str]:
 
 
 def render_markdown(report: GateReport, *, limit: int = MAX_LISTED) -> str:
-    """A Markdown section, headed by the artifact, that can be appended to other sections."""
+    """A Markdown section, headed by the artifact, that can be appended to other sections.
+
+    Its lines are log-safe as well as inert Markdown, because `--report markdown` prints them to a
+    stdout that a runner may be reading."""
     line = headline(report)
     parts = [
         f"### Critique {'gate failed' if report.failed else 'gate passed'}: {_markdown_code(report.artifact)}",
@@ -249,7 +277,7 @@ def render_markdown(report: GateReport, *, limit: int = MAX_LISTED) -> str:
             parts.append(f"- **Also at:** {_markdown_text(also)}")
     for note in _trailer(report, limit):
         parts += ["", note]
-    return "\n".join(parts) + "\n"
+    return "\n".join(log_line(part) for part in parts) + "\n"
 
 
 def _escape_data(text: str) -> str:
@@ -278,21 +306,17 @@ def _annotation_target(report: GateReport, base: Path, workspace: Path) -> tuple
         relative = target.relative_to(workspace.resolve()).as_posix()
         if not target.is_file():
             return None, False
-        unchanged = hashlib.sha256(target.read_bytes()).hexdigest() == report.artifact_sha256
-    except (OSError, ValueError):
+        with target.open("rb") as handle:
+            unchanged = hashlib.file_digest(handle, "sha256").hexdigest() == report.artifact_sha256
+    except (OSError, ValueError, RuntimeError):  # RuntimeError: a symlink loop, before Python 3.13
         return None, False
     return relative, unchanged
 
 
-def _line_properties(location: str) -> dict[str, int]:
-    """The line or line range a location names, or nothing when it names none or more than one."""
-    anchors = _LINE_ANCHOR.findall(location)
-    if len(anchors) != 1:
-        return {}
-    start, end = int(anchors[0][0]), int(anchors[0][1] or anchors[0][0])
-    if start < 1 or end < start:
-        return {}
-    return {"line": start, "endLine": end} if end > start else {"line": start}
+def _line_properties(finding: dict[str, Any]) -> dict[str, int]:
+    """The line a scripted finding was measured at, or nothing."""
+    anchor = _SCRIPTED_LINE.search(finding["location"]) if finding["lane"] == "scripted" else None
+    return {"line": int(anchor[1])} if anchor else {}
 
 
 def render_annotations(report: GateReport, *, base: Path, workspace: Path) -> str:
@@ -309,7 +333,7 @@ def render_annotations(report: GateReport, *, base: Path, workspace: Path) -> st
         if path is not None:
             properties["file"] = one_line(path)
             if unchanged:
-                properties.update(_line_properties(finding["location"]))
+                properties.update(_line_properties(finding))
         properties["title"] = f"Severity {finding['severity']}: {finding['criterion']} ({report.skill})"
         message = [
             one_line(finding["violation"]),
@@ -336,6 +360,8 @@ def append_summary(report: GateReport, summary_path: Path) -> bool:
     Lists fewer findings when the full section does not fit. Returns False when not even the headline
     fits, in which case nothing is written: going over the limit loses the whole step's summary.
     """
+    if summary_path.exists() and not summary_path.is_file():
+        raise OSError(f"'{summary_path}' is not a regular file")
     used = summary_path.stat().st_size if summary_path.exists() else 0
     limit = MAX_LISTED
     while True:

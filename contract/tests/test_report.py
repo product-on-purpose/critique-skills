@@ -17,6 +17,7 @@ from pathlib import Path
 import pytest
 
 from contract import report as gate_report
+from contract import validate
 from contract.validate import main
 
 from .fixtures import envelope_for, findings_with_severities
@@ -154,11 +155,11 @@ def test_annotation_points_at_the_line_only_when_the_file_is_the_one_checked(tmp
     page = tmp_path / "docs" / "prd.md"
     page.parent.mkdir()
     page.write_bytes(b"one\ntwo\nthree\n")
-    envelope = _envelope([4], location="Goals section, lines 2-3")
+    envelope = _envelope([4], location="#total, <p> element, line 2")
     envelope["run"]["artifact_sha256"] = hashlib.sha256(page.read_bytes()).hexdigest()
 
     _github(tmp_path, monkeypatch, envelope)
-    assert "::error file=docs/prd.md,line=2,endLine=3,title=" in capsys.readouterr().out
+    assert "::error file=docs/prd.md,line=2,title=" in capsys.readouterr().out
 
     page.write_bytes(b"a new first line\none\ntwo\nthree\n")
     _github(tmp_path, monkeypatch, envelope)
@@ -177,20 +178,63 @@ def test_annotation_names_no_file_it_cannot_stand_behind(tmp_path, monkeypatch, 
 
 
 @pytest.mark.parametrize(
-    ("location", "expected"),
+    ("lane", "location", "expected"),
     [
-        ("line 12", {"line": 12}),
-        ("lines 23-27", {"line": 23, "endLine": 27}),
-        ("line 23 - 27, second list", {"line": 23, "endLine": 27}),
-        ("line 4 and line 9", {}),
-        ("line 0", {}),
-        ("lines 9-3", {}),
-        ("the headline 5 deadline 7", {}),
-        ("Section 2", {}),
+        ("scripted", "Terminology Notes, line 51", {"line": 51}),
+        ("judged", "Terminology Notes, line 51", {}),
+        ("scripted", "lines 12 and 40", {}),
+        ("scripted", "line 1,204", {}),
+        ("scripted", "line 5.2", {}),
+        ("scripted", "line 3 of the second code block", {}),
+        ("scripted", "line 0", {}),
+        ("scripted", "the headline 5", {}),
+        ("scripted", "Section 2", {}),
     ],
 )
-def test_line_is_read_only_when_there_is_exactly_one(location, expected):
-    assert gate_report._line_properties(location) == expected
+def test_only_a_scripted_findings_own_line_is_used(lane, location, expected):
+    assert gate_report._line_properties({"lane": lane, "location": location}) == expected
+
+
+def test_annotation_path_is_resolved_from_where_the_gate_ran(tmp_path):
+    """A job may run in a subdirectory, and GitHub wants the path from the workspace root."""
+    page = tmp_path / "app" / "docs" / "prd.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("x", encoding="utf-8")
+    out = gate_report.render_annotations(_report(_envelope([4]), 1), base=tmp_path / "app", workspace=tmp_path)
+    assert "file=app/docs/prd.md," in out
+
+
+def test_the_gate_resolves_the_artifact_from_its_own_directory(tmp_path, monkeypatch, capsys):
+    page = tmp_path / "app" / "docs" / "prd.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("x", encoding="utf-8")
+    monkeypatch.setenv("GITHUB_WORKSPACE", str(tmp_path))
+    monkeypatch.chdir(tmp_path / "app")
+    main([_write(tmp_path, _envelope([4])), "--gate", "--report", "github"])
+    assert "file=app/docs/prd.md," in capsys.readouterr().out
+
+
+def test_a_symlink_loop_at_the_artifact_costs_only_the_file_name(tmp_path, monkeypatch, capsys):
+    loop = tmp_path / "docs" / "prd.md"
+    loop.parent.mkdir()
+    try:
+        loop.symlink_to(loop)
+    except OSError:
+        pytest.skip("this account cannot create symlinks")
+    code, summary = _github(tmp_path, monkeypatch, _envelope([4]))
+    assert code == 1 and "gate failed" in summary
+    assert "::error title=" in capsys.readouterr().out
+
+
+def test_one_failing_part_does_not_take_the_others_with_it(tmp_path, monkeypatch, capsys):
+    def broken(*args, **kwargs):
+        raise RuntimeError("boom\n::error::x")
+
+    monkeypatch.setattr(gate_report, "render_annotations", broken)
+    code, summary = _github(tmp_path, monkeypatch, _envelope([4]))
+    err = capsys.readouterr().err
+    assert code == 1 and "gate failed" in summary and "RuntimeError: boom" in err
+    assert _command_lines(err) == []
 
 
 def test_annotations_stop_at_the_number_github_shows_and_say_so(tmp_path):
@@ -208,8 +252,65 @@ def test_github_report_marks_an_unusable_envelope_as_a_pipeline_problem(tmp_path
     out = capsys.readouterr().out
     assert code == 3 and summary is None
     assert out.startswith("::error title=The critique gate could not reach a verdict::")
-    assert main([str(tmp_path / "absent.json"), "--gate", "--report", "github"]) == 4
-    assert "could not reach a verdict" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("flag", [["--report", "github"], ["--report=github"], ["--rep", "github"]])
+def test_every_usage_error_is_annotated(tmp_path, capsys, flag):
+    good = _write(tmp_path, _envelope([1]))
+    for argv in (["absent.json"], [good, "--threshold", "-1"], [good, "--threshold", "x"], [good, "--nope"]):
+        assert main([*argv, "--gate", *flag]) == 4
+        assert capsys.readouterr().out.startswith("::error title=The critique gate could not reach a verdict::")
+
+
+def test_a_missing_dependency_is_annotated(tmp_path, monkeypatch, capsys):
+    monkeypatch.setitem(sys.modules, "jsonschema", None)
+    validate._root_validator.cache_clear()
+    try:
+        assert main([_write(tmp_path, _envelope([4])), "--gate", "--report", "github"]) == 4
+    finally:
+        validate._root_validator.cache_clear()
+    out, err = capsys.readouterr()
+    assert "jsonschema" in out and out.startswith("::error title=The critique gate could not")
+    assert "pip install" in err
+
+
+@pytest.mark.parametrize("gate", ["--gate", "--gat", "--g"])
+def test_an_abbreviated_gate_flag_keeps_the_gate_exit_codes(tmp_path, gate):
+    assert main([str(tmp_path / "absent.json"), gate]) == 4
+
+
+def test_a_document_nested_too_deeply_is_a_usage_error_not_severity_4(tmp_path, capsys):
+    path = tmp_path / "deep.json"
+    path.write_text("[" * 200_000 + "]" * 200_000, encoding="utf-8")
+    assert main([str(path), "--gate"]) == 4
+    assert "nested too deeply" in capsys.readouterr().err
+
+
+def test_a_long_validation_error_keeps_its_start_and_its_reason(tmp_path, capsys):
+    path = _write(tmp_path, _envelope([4], evidence="x" * 100_000))
+    assert main([path, "--gate", "--report", "github"]) == 3
+    out, err = capsys.readouterr()
+    assert len(out) < 2_000 and len(err) < 2_000
+    assert "findings[0].evidence" in err and "is too long" in err
+
+
+def test_annotation_evidence_is_cut_so_the_message_fits(tmp_path):
+    out = gate_report.render_annotations(
+        _report(_envelope([4], evidence="x" * 2000), 1), base=tmp_path, workspace=tmp_path
+    )
+    assert out.endswith("x" * 497 + "...")
+
+
+def test_the_limits_are_githubs():
+    """GitHub rejects a step summary over 1 MiB and drops error annotations after the tenth."""
+    assert gate_report.MAX_SUMMARY_BYTES < 1024 * 1024
+    assert gate_report.MAX_ANNOTATIONS == 10
+
+
+def test_annotation_escaping_matches_githubs_toolkit():
+    assert gate_report.error_command("50% a\nb: c, d", title="a: b, 5%") == (
+        "::error title=a%3A b%2C 5%25::50%25 a%0Ab: c, d"
+    )
 
 
 def test_summary_lists_fewer_findings_rather_than_overflow(tmp_path, monkeypatch):
@@ -245,16 +346,52 @@ def _command_lines(output):
     ]
 
 
+def _parts(text):
+    """Every place an envelope or a caller can put text, all hostile at once."""
+    envelope = _envelope([4], evidence=text, violation=text, fix=text, location=text[:390].strip())
+    envelope["findings"][0]["instances"] = [{"location": text[:390].strip()}, {"location": "b\n" + text[:380].strip()}]
+    envelope["run"]["artifact"] = "docs/##[error]a, ::b.md"
+    return envelope
+
+
+def test_markdown_on_stdout_cannot_issue_a_workflow_command(tmp_path, capsys):
+    """`--report markdown` prints to a stdout the runner may be reading, for example through tee."""
+    assert main([_write(tmp_path, _parts(HOSTILE)), "--gate", "--report", "markdown"]) == 1
+    out, err = capsys.readouterr()
+    assert _command_lines(out) == [] and _command_lines(err) == []
+
+
+@pytest.mark.parametrize("content", ["{nope", b"\xff\xfe\xfa".decode("latin-1"), None])
+def test_a_file_name_cannot_issue_a_workflow_command(tmp_path, capsys, content):
+    """`for envelope in critique/*.json` lets a pull request choose the name. The name is passed
+    straight to main() because Windows cannot create such a file."""
+    name = "a\n::error::pwned##[error].json"
+    with pytest.MonkeyPatch.context() as patch:
+        if content is not None:
+            def read(path):
+                return json.loads(content)
+            patch.setattr(validate, "load_document", read)
+        assert main([name, "--gate", "--report", "github"]) == 4
+    out, err = capsys.readouterr()
+    assert _command_lines(err) == []
+    assert len(_command_lines(out)) == 1 and out.count("\n") == 1
+
+
+def test_a_document_key_cannot_start_a_line_with_a_command(tmp_path, capsys):
+    path = _write(tmp_path, {" ::error::k\u2014": 1})
+    assert main([path, "--gate"]) == 3
+    assert _command_lines(capsys.readouterr().err) == []
+
+
 def test_quoted_text_cannot_issue_a_workflow_command(tmp_path, monkeypatch, capsys):
-    hostile = {field: HOSTILE for field in ("evidence", "violation", "fix")}
-    envelope = _envelope([4], location=HOSTILE[:390].strip(), **hostile)
-    envelope["findings"][0]["instances"] = [{"location": "::error::a"}, {"location": "b\n::error::c"}]
-    code, _ = _github(tmp_path, monkeypatch, envelope)
+    code, _ = _github(tmp_path, monkeypatch, _parts(HOSTILE))
     out, err = capsys.readouterr()
     assert code == 1
     assert _command_lines(err) == []
     commands = _command_lines(out)
     assert len(commands) == 1 and commands[0].startswith("::error title=")
+    assert not re.search("[\x00-\x09\x0b-\x1f\u2028\u202e]", out), "no field reaches the log unescaped"
+    assert commands[0].count("%0A") == 3, "four lines: a line break inside a field is shown, not sent"
 
 
 def test_validation_errors_cannot_issue_a_workflow_command(tmp_path, capsys):
@@ -278,13 +415,17 @@ def test_ordinary_text_is_left_alone():
 
 
 def test_markdown_carries_no_live_markup_from_a_finding():
-    envelope = _envelope([4], evidence=HOSTILE, violation=HOSTILE, fix=HOSTILE)
-    markdown = gate_report.render_markdown(_report(envelope, 1))
-    prose = [line for line in markdown.splitlines() if not line.startswith("- **Evidence:**")]
-    joined = "\n".join(prose)
-    assert "<img" not in joined and "</details>" not in joined
-    assert not re.search(r"(?<!\\)\]\(", joined), "an unescaped bracket would make a link"
-    assert not re.search(r"(?<!\\)\$", joined)
+    """Checked per field, because each field is escaped on its own line of code. The patterns are the
+    ones GitHub makes live after Markdown is parsed, which a backslash does not stop."""
+    live = HOSTILE + " @octocat a@b.example www.evil.example #1 GH-1 :rocket:"
+    markdown = gate_report.render_markdown(_report(_parts(live), 1))
+    for label in ("Problem", "Where", "Fix", "Also at"):
+        line = next(line for line in markdown.splitlines() if line.startswith(f"- **{label}:**"))
+        text = line.removeprefix(f"- **{label}:** ")
+        assert "<img" not in text and "</details>" not in text, label
+        assert not re.search(r"(?<!\\)[\[\]`|]", text), f"{label}: unescaped Markdown punctuation"
+        assert not re.search(r"[$@#:]", re.sub(r"<span>[$@#:]</span>", "", text)), label
+        assert "www." not in text and "GH-" not in text, label
     evidence = next(line for line in markdown.splitlines() if line.startswith("- **Evidence:**"))
     fence = re.search(r"`+", evidence).group()
     assert len(fence) == 5 and evidence.count(fence) == 2, "a longer fence than any run inside"
@@ -334,3 +475,57 @@ def test_text_the_code_page_lacks_does_not_change_the_exit_code(tmp_path, style)
     assert done.returncode == 2, done.stderr
     assert "Traceback" not in done.stderr.decode("utf-8")
     assert "arrow \u2192 \u65e5\u672c \\ud800 end" in done.stderr.decode("utf-8")
+
+
+# --------------------------------------------------------------------------
+# A log stream that breaks: the reviewer's `--gate 2>&1 | head -1`
+# --------------------------------------------------------------------------
+
+
+def _gate_process(tmp_path, envelope, *flags, unbuffered, **streams):
+    env = {**os.environ, "PYTHONPATH": str(REPO_ROOT)}
+    env.pop("PYTHONUNBUFFERED", None)
+    if unbuffered:
+        env["PYTHONUNBUFFERED"] = "1"
+    argv = [sys.executable, "-m", "contract.validate", _write(tmp_path, envelope), "--gate", *flags]
+    return subprocess.run(argv, cwd=tmp_path, env=env, timeout=60, **streams)
+
+
+@pytest.mark.parametrize("unbuffered", [False, True])
+@pytest.mark.parametrize("broken", ["stdout", "stderr", "both"])
+@pytest.mark.parametrize("style", ["text", "markdown", "github"])
+@pytest.mark.parametrize(("severities", "expected"), [([1], 0), ([3], 2)])
+def test_a_reader_that_went_away_does_not_change_the_exit_code(
+    tmp_path, unbuffered, broken, style, severities, expected
+):
+    read_end, write_end = os.pipe()
+    os.close(read_end)
+    try:
+        streams = {
+            name: write_end if broken in (name, "both") else subprocess.DEVNULL for name in ("stdout", "stderr")
+        }
+        done = _gate_process(tmp_path, _envelope(severities), "--report", style, unbuffered=unbuffered, **streams)
+    finally:
+        os.close(write_end)
+    assert done.returncode == expected
+
+
+@pytest.mark.skipif(not Path("/dev/full").exists(), reason="needs /dev/full")
+@pytest.mark.parametrize("unbuffered", [False, True])
+def test_a_full_disk_does_not_change_the_exit_code(tmp_path, unbuffered):
+    with open("/dev/full", "wb") as full:
+        done = _gate_process(tmp_path, _envelope([3]), unbuffered=unbuffered, stdout=subprocess.DEVNULL, stderr=full)
+    assert done.returncode == 2
+
+
+def test_a_closed_stderr_does_not_send_the_report_to_stdout(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(sys, "stderr", None)
+    assert main([_write(tmp_path, _envelope([4])), "--gate"]) == 1
+    assert capsys.readouterr().out == "valid\n"
+
+
+def test_valid_comes_before_the_report_in_a_merged_log(tmp_path):
+    done = _gate_process(
+        tmp_path, _envelope([4]), unbuffered=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+    )
+    assert done.stdout.decode("utf-8").splitlines()[0] == "valid"
