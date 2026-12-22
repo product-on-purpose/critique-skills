@@ -130,6 +130,11 @@ class EvidenceVerdict:
 # --------------------------------------------------------------------------
 
 
+# The contract bans em and en dashes, so an envelope quotes "a - b" where the artifact has an em dash.
+# Both forms compare equal here, or a faithful quotation would be reported as not in the artifact.
+_DASHES_RE = re.compile(f" ?[{chr(0x2013)}{chr(0x2014)}] ?| - ")
+
+
 def _normalize_quotes(text: str) -> str:
     for curly, straight in CURLY_QUOTES.items():
         text = text.replace(curly, straight)
@@ -137,7 +142,7 @@ def _normalize_quotes(text: str) -> str:
 
 
 def normalize(text: str) -> str:
-    """Decode HTML entities, unify curly and straight quotes, and collapse whitespace.
+    """Decode HTML entities, unify quotes and dashes, and collapse whitespace.
 
     Applied identically to the evidence string and the artifact text, so a difference in
     formatting alone never decides the verdict. The artifact's raw source is normalized this way
@@ -148,7 +153,7 @@ def normalize(text: str) -> str:
     text = html.unescape(text)
     text = _normalize_quotes(text)
     text = re.sub(r"\s+", " ", text).strip()
-    return text
+    return _DASHES_RE.sub("-", text)
 
 
 def _non_space_len(text: str) -> int:

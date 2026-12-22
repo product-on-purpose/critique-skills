@@ -5,6 +5,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **A document with an em dash or en dash no longer stops a critique.** The contract bans both
+  characters, and the scripted checks quoted them as written, so one in a flagged sentence made the
+  whole envelope invalid. The user got an internal error and no findings, from the scripted lane and
+  from the full skill. The shared code now rewrites the dash and cuts a quotation that is over the
+  contract's length limit, for all seven skills. The evidence check compares the two forms as equal.
+  The benchmark corpus contains neither character, which is why no test or measurement found this, and
+  why no published figure moves.
+
 ### Changed
 
 - **The README's install section now says the marketplace pins `v0.3.3`.** The `product-on-purpose` registry re-pinned `critique-skills` to `v0.3.3` (`660b231`) at registry 1.138.0 ([agent-plugins PR 167](https://github.com/product-on-purpose/agent-plugins/pull/167)) on the day it was released, and the line had named `v0.3.2`. The registry's listing description did not move, because it names no skill version.
