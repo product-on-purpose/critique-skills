@@ -363,6 +363,12 @@ change either. The recall figures behind the drop have overlapping bands between
 same cannot be said of 0.343 to 0.201 with any stated confidence. Its cause is not established.
 [E109 (critique-argument's Haiku consistency)](../backlog/enhancements.md) investigates it.
 
+**Added 2026-12-21: E109 found no sign that the skill or the model got worse.** The skill's
+and the critic's instructions were unchanged apart from two metadata lines, and the fall is within
+reach of chance for a five-run reading. It also found a scorer defect, E110: two identical line ranges score as disagreeing.
+Repairing it would put argument at 0.270 and clarity, which sets the Haiku floor, at 0.324. Argument
+would still be below the floor. No figure here has moved, because a rescore needs a ruling first.
+
 **The scripted lane now reads 1.000 in 13 of 14 cells.** This is E80's own result: with its own
 slots below severity 3, the scripted lane no longer competes with the judged lane, so its findings
 repeat exactly. The exception is `critique-clarity` on haiku, at 0.950. One envelope,

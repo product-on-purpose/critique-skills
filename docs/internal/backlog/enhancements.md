@@ -2872,4 +2872,88 @@ here first, so they enter now. The same Confidence vocabulary applies: **verifie
   the figures were read, the cause was not.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. The breakdown is free; any re-measure needs the maintainer's go.
-- **Rank at intake:** unranked (added 2026-12-20). **Status:** open.
+- **Rank at intake:** unranked (added 2026-12-20). **Status:** closed 2026-12-21 with the finding
+  below. It called no model and changed no figure. E110 and E111 carry the two fixes it points to.
+
+**Finding (2026-12-21): nothing shows that the skill or the model got worse. The fall is within reach
+of chance, and a five-run reading of this cell is too noisy to say more.**
+
+*What did not change.* Between the two runs, the critic prompt, `references/`, the three argument
+documents and the scripted lane's output on them were identical. `SKILL.md` differs by two metadata
+lines. Both runs used the same dated Haiku snapshot and the same CLI version. Two things the model can
+touch did change: the contract schema, which moved to 1.1.0, and the merge script it runs. Nothing
+points to either as a cause, and the breakdown cannot rule them out. The baseline prompt's
+Haiku consistency on the same documents held steady (0.600, 0.625, 0.654 across three run sets).
+
+*Where the agreement was lost.* All of it is in the judged lane. The three artifacts contribute 0.061
+(`argument-001`), 0.032 (`argument-002`) and 0.048 (`argument-003`) of the 0.141 fall. The runs still
+name nearly the same criteria: agreement on criteria alone went from 0.521 to 0.492. They agree less
+on the place: when two runs report the same judged criterion, the scorer matched their locations in
+36 of 58 pairs in October and 22 of 50 in December.
+
+*Why chance is the best explanation (medium confidence).* Reassigning the ten runs at random between
+the two dates gives a gap this large 5.3% of the time. That understates chance, because this cell was
+looked at for being the lowest of 14, and the lowest of 14 cells reaches that level about half the
+time with nothing going on. The clean document moves the figure by itself: two runs that both find
+nothing score 1.0, and October had two such runs where December had one. A third reading, PR 122's
+unmerged run of 2026-11-03, read 0.367 with a small critic edit and a different `TOULMIN.md`. Drawing
+five runs per document from all four readings gives anything from 0.209 to 0.461 in 95% of draws, and
+0.201 or lower in 1.6%. So 0.201 is an unusually low reading, not an impossible one.
+
+*What does hold the cell down in every reading.* Haiku writes locations in mixed forms: a section
+title, one line, a line range, or a phrase the scorer cannot read. Across this cell's five run sets,
+one of them superseded and one unmerged, a line range never matched a section title (0 of 32 pairs), and an unreadable location never matched
+anything (0 of 44). Part of that is a scorer defect, E110. The rest is the skill never naming one form
+to use, E111. Neither explains the December fall: PR 122's run had as many such locations as
+December's (19% against 18%) and read 0.367.
+
+*What it would take to know more.* More runs of this one cell. Ten runs per document would narrow the
+95% range to about 0.255 to 0.392. That is a paid run and needs the maintainer's go.
+
+## E110 - The markdown location scorer says two identical line ranges disagree
+
+- **Target:** `bench/metrics/resolve_markdown.py` (`self_match`, `_LINE_RANGE`) and its tests
+- **Change:** A location such as `lines 23-27` covers several paragraphs, so it resolves to a set of
+  paragraphs with no single paragraph and no section. `self_match` needs one side to name a single
+  paragraph, or both to name a section, so that location does not match itself, a second range over the same lines, or the
+  section that holds it. Separately, `line 23-28` (singular, with a range) is read as line 23 alone,
+  which is unresolvable when line 23 is a heading. Done: a location always matches itself, a range
+  matches an overlapping range and the section that contains all of it, `line N-M` parses as a range,
+  tests cover each case, every committed envelope is rescored offline, and the change in each figure
+  is stated.
+- **Why:** `bench/README.md` lists `lines <n>-<m>` as a supported anchor and says two runs that name
+  the same place differently score as agreeing. The scorer does the opposite, so consistency reads
+  low wherever a model cites ranges.
+- **Evidence:** measured 2026-12-21 on the committed envelopes, with the committed scorer first
+  reproducing every `bench-2026-12-19` cell. With the fix, `critique-argument` on haiku reads 0.270
+  instead of 0.201 (and 0.388 instead of 0.343 at `bench-2026-10-28`), `critique-clarity` on haiku
+  reads 0.324 instead of 0.323, and no other `bench-2026-12-19` cell moves. Argument would still sit
+  0.055 below the Haiku floor. The effect on recall and precision was not measured.
+- **Derives from:** E109's breakdown.
+- **Size:** S. **Release:** unscheduled. **Category:** measurement. **Confidence:** verified.
+- **Blocks:** E111
+- **Depends on:** The same ruling as E92, because it moves published figures with no new model run.
+  Do it in the same rescore as E92 and E93.
+- **Rank at intake:** unranked (added 2026-12-21). **Status:** open.
+
+## E111 - Tell the critic one form to write a location in
+
+- **Target:** `agents/critique-critic.md` step 5, or each skill's `SKILL.md`
+- **Change:** Nothing the critic reads names a form for a judged finding's `location`, so Haiku mixes
+  section titles, line numbers, line ranges and loose phrases within one run set. Done: the critic
+  asks for one form per artifact type (for prose, the section title plus a paragraph number), the
+  skills are re-measured, and same-criterion place agreement and consistency are reported before and
+  after.
+- **Why:** A user who runs the same critique twice should be able to line the findings up. On
+  `critique-argument` with Haiku, two runs that report the same judged criterion agreed on the place
+  in only 22 of 50 pairs in `bench-2026-12-19`.
+- **Evidence:** E109's breakdown. PR 122 tried a related edit, prose locations instead of objects, and
+  was closed unmerged because the bench could not show it helping. This differs: it fixes the form,
+  and place agreement measures it directly.
+- **Derives from:** E109's breakdown.
+- **Size:** M, plus a paid re-measure. **Release:** unscheduled. **Category:** skills.
+  **Confidence:** medium. The mixed forms are measured; that an instruction fixes them is not.
+- **Blocks:** Nothing
+- **Depends on:** E110, so the scorer can see the improvement, and the maintainer's go for the paid
+  run, because the critic file is every skill's measured prompt.
+- **Rank at intake:** unranked (added 2026-12-21). **Status:** open.
