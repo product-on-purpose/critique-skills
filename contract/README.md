@@ -88,6 +88,8 @@ A pattern reaches only the fields the schema types, which left `selector` as a w
 
 Exit 1 takes precedence over exit 2. Codes 3 and 4 exist so a malformed envelope can never be mistaken for a passing gate. Without `--gate`, the CLI exits 0 when the document is valid and 1 when it is not. A negative `--threshold` is a usage error, not a stricter setting: `severity_3_threshold` is a count with a minimum of 0, and a negative value would fail a run with no severity-3 findings at all. A valid document with no `summary`, which is to say a disposition log, is also a usage error under `--gate`, because no gate verdict exists to report and reporting 0 would read as a pass.
 
+**The verdict and the report are separate.** The exit code is computed first. A gate that exits 1 or 2 then lists the findings that failed it on stderr, and `--report markdown` or `--report github` adds a second form (`contract/report.py`). Stdout stays the single line `valid` unless one of those two is asked for. No report, and no failure to write one, changes an exit code. Every string a report takes from an envelope is treated as untrusted, because evidence quotes the artifact.
+
 **Set `--threshold` when you gate on an envelope you did not produce.** The stored `severity_3_threshold` makes the exit code computable from `summary` alone, which is what it is for, but the producer of an envelope is the skill under test. Rule 11 warns when a run passes only because of its own declared threshold; `--strict` turns that warning into exit 3, and an explicit `--threshold` settles it outright.
 
 ## Rules the validator enforces beyond the schema

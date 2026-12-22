@@ -116,6 +116,8 @@ $ echo $?
 
 $ python -m contract.validate golden-01-envelope.json --gate --threshold 0
 valid
+gate failed (exit 2): 0 severity-4 findings, 2 severity-3 findings; 0 severity-3 allowed
+[the failing findings follow]
 $ echo $?
 2
 ```

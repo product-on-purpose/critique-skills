@@ -25,7 +25,9 @@
 Checking out this repository does not execute anything on its own. A skill's scripted lane and the
 contract validator are local, stdlib-plus-one-dependency Python: each reads the artifact file (or
 inline content) and the skill's own reference files, and writes only its own findings or validation
-output to stdout. Neither imports `subprocess`, network modules, or `eval`/`exec`; `skills/` and
+output to stdout and stderr. There is one exception, and it is opt-in: `contract.validate --gate --report
+github` appends its report to the job summary file that GitHub Actions names in
+`GITHUB_STEP_SUMMARY`. Neither imports `subprocess`, network modules, or `eval`/`exec`; `skills/` and
 `contract/` contain none of those calls. A test holds this sentence to the code on every pull request:
 `scripts/tests/test_shipped_code_claims.py` parses every shipped Python file under those two
 directories, tests excluded, and fails on any such import or call.

@@ -204,6 +204,8 @@ python -m contract.validate examples/usability/envelope.json
 valid
 python -m contract.validate examples/usability/envelope.json --gate
 valid
+gate failed (exit 2): 0 severity-4 findings, 1 severity-3 finding; 0 severity-3 allowed
+[the failing findings follow]
 (exit code 2, meaning "fail": one severity-3 finding above the default threshold of 0)
 
 python -m contract.validate examples/usability/dispositions.json

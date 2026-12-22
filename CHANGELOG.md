@@ -5,6 +5,29 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **A failed gate now says which findings failed it (E97).** `python -m contract.validate <file> --gate`
+  used to print `valid` and an exit code, so a developer whose build failed had to open the envelope to
+  learn why. A gate that exits 1 or 2 now lists each failing finding on stderr with its rule, severity,
+  location, evidence and fix. `--report github` adds GitHub Actions error annotations and a job-summary
+  section, and `--report markdown` prints Markdown to stdout. Stdout is still the single line `valid`
+  by default, and no exit code changes: the verdict is computed first, and a report that cannot be
+  written leaves it alone. Evidence quotes the artifact, so every report shows control characters as
+  escapes and disarms text that would otherwise run as a workflow command or render as Markdown.
+  `SECURITY.md` names the one file this can append to. The new module is `contract/report.py`.
+
+### Fixed
+
+- **A gate's exit code no longer depends on who is reading its output (E97).** `--gate 2>&1 | head -1`
+  closes the log early, and a stream that broke could end the process with Python's own exit code
+  instead of the gate's. Every write is now guarded.
+- **A document that breaks the validator is a usage error, exit 4 under `--gate`.** Deep nesting or a
+  number too large to convert ended in a traceback and exit 1, which the gate reserves for a
+  severity-4 finding.
+- **A file name can no longer act as a workflow command.** Error messages printed the envelope's name
+  as it was, and `for envelope in critique/*.json` lets a pull request choose that name.
+
 ### Changed
 
 - **The README's install section now says the marketplace pins `v0.3.3`.** The `product-on-purpose` registry re-pinned `critique-skills` to `v0.3.3` (`660b231`) at registry 1.138.0 ([agent-plugins PR 167](https://github.com/product-on-purpose/agent-plugins/pull/167)) on the day it was released, and the line had named `v0.3.2`. The registry's listing description did not move, because it names no skill version.
