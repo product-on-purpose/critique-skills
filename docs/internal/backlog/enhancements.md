@@ -2587,7 +2587,8 @@ the session's local research notes.
 - **Size:** M. **Release:** unscheduled. **Category:** contract. **Confidence:** reported.
 - **Blocks:** A GitHub Action that wraps the scripted lanes (not filed)
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** unranked (added 2026-11-29). **Status:** open.
+- **Rank at intake:** unranked (added 2026-11-29). **Status:** done 2026-12-22 (PR 225), released in v0.4.0
+  without the optional SARIF output.
 - **Tracked as:** issue #170 (filed 2026-11-29).
 
 ## E98 - Build the version-bump script the version manifest promises

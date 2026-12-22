@@ -121,13 +121,13 @@ measurement needs a paid run.
 | E79 | Decide whether SKILL.md's top-level checks and rubric_sources keys should move for portability | M | unscheduled |
 | E91 | Move the code the seven scripted lanes copy into skills/_shared | M | unscheduled |
 | E94 | Band the false-positive rate on clean artifacts | M | unscheduled |
-| E97 | A readable gate report for CI | M | unscheduled |
 | E99 | A helper for writing disposition logs | S | unscheduled |
 | E102 | Measure whether a no-model "template tell" detector scores on the corpus | M | unscheduled |
+| E104 | A composite GitHub Action that runs the scripted lanes in CI | M | unscheduled |
 | E105 | A baseline (ratchet) gate that fails only on new scripted findings | M | unscheduled |
 
-Not ready, and why: E103 (held-out corpus) waits on E102, and E104 (a GitHub Action) waits on
-E97 (readable gate report). E89 (a lane passes the gate on input it never assessed) needs a contract ruling,
+Not ready, and why: E103 (held-out corpus) waits on E102. E104 (a GitHub Action) became ready on
+2026-12-22, when E97 (readable gate report) shipped in v0.4.0. E89 (a lane passes the gate on input it never assessed) needs a contract ruling,
 and E92 and E93 (the HTML scorer's anchors) and E110 (the markdown scorer's line ranges) need a ruling
 that a rescore may move published figures. E111 (one form for a judged location) waits on E110.
 E100 (a Windows CI leg) became ready on 2026-11-29, when E87 and E88 closed, and was done on 2026-11-30.

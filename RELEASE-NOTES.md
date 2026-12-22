@@ -6,6 +6,27 @@ Curated, user-facing highlights. For the full technical history, see `CHANGELOG.
 
 Nothing yet.
 
+## 0.4.0 - 2026-12-22
+
+**A failed gate now tells you what failed, and a dash in your document no longer breaks a critique.**
+
+This is a minor release. No skill version, criterion or published figure moves.
+
+### A failed gate says why
+
+`python -m contract.validate <file> --gate` used to print `valid` and an exit code, so someone whose build failed had to open the JSON to learn why. It now lists each finding that failed the gate, with its rule, severity, place, evidence and fix.
+
+In GitHub Actions, add `--report github` to also get error annotations on the pull request and a readable section in the job summary. `--report markdown` prints the same report as Markdown. Exit codes mean what they did before. [Gate in CI](docs/how-to/gate-in-ci.md#reading-a-failed-gate) has an example.
+
+### A dash no longer stops a critique
+
+The finding format bans em dashes and en dashes. When a scripted check quoted a sentence that held one, the whole result was rejected, and you got an internal error instead of findings. Every skill now rewrites the dash in its quotation. One case remains: a file whose own name contains a dash is still refused.
+
+### The gate's exit code is harder to upset
+
+- Exit 1 now only ever means a severity-4 finding. A log reader that closes early, a full disk, or a malformed document could previously end the command with exit 1.
+- A file name chosen by a pull request can no longer act as a GitHub Actions command.
+
 ## 0.3.3 - 2026-12-21
 
 **A critique now keeps room for both kinds of finding.**

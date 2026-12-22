@@ -108,6 +108,8 @@ Location, for non-linear artifacts, has a second, reserved channel: `finding.sel
 
 Exit 1 takes precedence over exit 2, so a run with both a severity-4 finding and an over-threshold severity-3 count exits 1. Exits 3 and 4 exist so a malformed envelope, or a CLI invocation gone wrong, can never be mistaken for a passing gate. Without `--gate`, the CLI exits 0 for a valid document and 1 for an invalid one. Two invocations that look like edge cases are usage errors on purpose: a negative `--threshold`, which would fail a run with no severity-3 findings at all, and `--gate` on a disposition log, which is a perfectly valid document that has no gate verdict to report.
 
+A gate that exits 1 or 2 also lists the findings that failed it, and `--report` adds a GitHub Actions or Markdown form. See [Reading a failed gate](../how-to/gate-in-ci.md#reading-a-failed-gate).
+
 **Pass `--threshold` when the envelope is not yours.** Storing the threshold is what keeps the exit code computable from `summary` alone, but the thing that produced the envelope is the skill being judged, and a run may declare a threshold generous enough to pass itself. The counts cannot be faked, since the validator reconciles them against `findings[]`; the pass mark can be. The validator warns when a run passes only because of its own threshold, `--strict` makes that warning fatal, and an explicit `--threshold` removes the question.
 
 This table mirrors [`contract/README.md`](../../contract/README.md), section "Gate exit codes"; if the two ever disagree, that file is the one to trust, since it is the validator's own specification.
