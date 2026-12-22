@@ -6,6 +6,32 @@ Curated, user-facing highlights. For the full technical history, see `CHANGELOG.
 
 Nothing yet.
 
+## 0.3.3 - 2026-12-21
+
+**A critique now keeps room for both kinds of finding.**
+
+This is a patch release. Every skill's version moves, because every skill now shows a different set of findings below severity 3. No criterion was added.
+
+### Each lane gets its own places below severity 3
+
+A critique keeps every finding at severity 3 or 4, and at most five below that. Those five places used to go to whichever findings ranked first, whatever produced them. On a long document the scripted checks could take all five, so nothing the model judged was shown. Elsewhere, the model's findings could push out a scripted one that the next run would keep. Now scripted findings fill at most three of the five places and the model's findings fill the rest ([ADR 0043](docs/internal/decisions/0043-output-bound-lane-slots.md)). Scripted findings now repeat exactly from run to run in 13 of the 14 measured skill and tier combinations.
+
+The new versions are `critique-accessibility` 0.2.2; `critique-argument`, `critique-clarity` and `critique-microcopy` 0.1.3; and `critique-docs`, `critique-forms` and `critique-usability` 0.1.2.
+
+### What the published figures now say
+
+Every skill was re-measured on both pinned model tiers at its new version, so every figure on the scoreboard and the site is measured, not carried. Two results are worth reading before relying on a skill:
+
+- `critique-clarity` on Sonnet no longer beats the rubric-free baseline. Its recall is 0.980 against the baseline's 0.990, though its precision is twice the baseline's. The benchmark's clarity documents changed in the same period, and on the two that did not change, clarity's precision held.
+- `critique-argument` on Haiku is the least consistent cell this library has measured, at 0.201. Its recall fell on both tiers. The new slots cannot have caused it, because no argument finding was ever cut by the limit. Its cause is not established, and E109 investigates it.
+
+The consistency floors were re-derived from the new measurements, to 0.409 on Sonnet and 0.323 on Haiku ([ADR 0038](docs/internal/decisions/0038-consistency-threshold-v2-per-tier-floors.md)).
+
+### For contributors and maintainers
+
+- Each `SKILL.md` declares `metadata.chain: critique-critic`, the subagent it delegates to.
+- `bench/results/README.md` records the re-measure: which changes between the two run sets could and could not be separated, and two open issues in the run.
+
 ## 0.3.2 - 2026-12-18
 
 **Three scripted checks stop reporting things the document does not hold.**
