@@ -2,7 +2,7 @@
 title: "v0.4.0 execution plan: ship the Windows fixes, correct the skills, re-measure once, then adoption tools"
 type: release-plan
 created: 2026-11-29
-status: in progress (P1 done and v0.3.1 cut 2026-11-30; E82, E85 and E86 shipped to main 2026-12-18 under ADR 0044; E80 re-measured and merged 2026-12-20; no release cut yet)
+status: in progress (P1 done and v0.3.1 cut 2026-11-30; E82, E85 and E86 shipped to main 2026-12-18 under ADR 0044; v0.3.2 cut 2026-12-18; E80 re-measured and merged 2026-12-20; v0.3.3 cut 2026-12-21; P5's adoption tools are next)
 base: main at 470409f
 owner: the maintainer (rulings, paid runs, releases); an agent session (everything else)
 ---
@@ -24,6 +24,20 @@ each has a GitHub issue.
 - The first adoption tools ship: a readable gate report and a disposition helper.
 
 Nothing in it adds a new skill. New components wait on why-gate rulings (Gate G7).
+
+## Progress (2026-12-21)
+
+All four P2 skill fixes have reached marketplace users, in two patch releases instead of one v0.4.0.
+
+- **v0.3.2 (2026-12-18)** carried E82, E85 and E86.
+  [PR 217](https://github.com/product-on-purpose/critique-skills/pull/217).
+- **v0.3.3 (2026-12-21)** carried E80 with every skill re-measured, and the marketplace pins it.
+  [PR 222](https://github.com/product-on-purpose/critique-skills/pull/222).
+- **E109 (argument's Haiku consistency) is closed.** It found no change in the skill or the model that
+  explains the 0.201 reading. It filed E110 (a markdown scorer defect, waiting on Gate G5) and E111
+  (one form for a judged location, which needs a paid run).
+- **What is left for v0.4.0 is E97 (readable gate report) and E99 (disposition-log helper).** Neither
+  needs a gate. P4's release steps then apply again, for v0.4.0 itself.
 
 ## Progress (2026-12-18, later)
 
@@ -157,7 +171,7 @@ Standing rules:
 | **G2** | Go for the shared paid re-measure | **Ruled E on 2026-12-18** ([ADR 0044](../../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)): no re-measure for E82, E85 and E86, whose scripted output on the measured documents is identical, so each ships with a patch version move and carried figures. E80 changes what every skill shows, so it alone still needs a re-measure, about 600 cells and 20 hours by E96's estimate, and that still needs the maintainer's go. | E80 |
 | **G3** | Release now, or with the skill fixes? **Ruled A on 2026-11-30**: v0.3.1 was cut that day. | **A**, cut v0.3.1 as soon as P1 lands, carrying E84, E87, E88 and the P1 guards. **B**, wait and ship everything as v0.4.0 after P3. Recommendation: **A**. Three Windows fixes are now waiting, which is a stronger case than E84 alone was when H1 was declined on 2026-11-16, and none of them adds a criterion, which ROADMAP's patch rule requires. | P4 |
 | **G4** | E89 (lanes that never assessed their input): the contract field | An ADR for contract 1.2.0. The candidate design is an `assessed: false` run field that the gate does not count as a pass. | P5's E89 |
-| **G5** | E92 and E93 (the HTML location scorer): may a rescore with no new model run move published figures? | Recommendation: yes, with every delta stated in the PR and in `bench/results/README.md`. | P6's E92 and E93 |
+| **G5** | E92 and E93 (the HTML location scorer) and E110 (the markdown scorer's line ranges): may a rescore with no new model run move published figures? | Recommendation: yes, with every delta stated in the PR and in `bench/results/README.md`. | P6's E92, E93 and E110 |
 | **G6** | E79 (frontmatter portability for claude.ai) | Rule yes or no. If yes, it becomes a build that rides P3's version moves. | Nothing else |
 | **G7** | Why-gate rulings on N6 to N10, and the N5 report review | One walk. Recommendation order: N6 (`/critique` command) first, then N7 (`critique-requirements`). | Any new component |
 | **G8** | E45 Provisional rulings (BYOR) and the agent-skills-toolkit tier decision (E69) | Carried over from earlier sessions, and still waiting. | E45, E69 |
@@ -253,6 +267,8 @@ run the skill's scripted lane on every `git ls-files 'bench/corpus/**'` artifact
 | Item | Issue | Gate | Notes |
 |---|---|---|---|
 | E92 and E93 (HTML scorer: line anchors, bare-word ids) | [#165](https://github.com/product-on-purpose/critique-skills/issues/165), [#166](https://github.com/product-on-purpose/critique-skills/issues/166) | G5 | One rescore of committed envelopes, free; state every delta |
+| E110 (markdown scorer: a line range does not match itself) | issue not filed | G5 | Same rescore as E92 and E93 |
+| E111 (one form for a judged location) | issue not filed | a paid run | After E110 |
 | E102 (template-tell detector) | [#175](https://github.com/product-on-purpose/critique-skills/issues/175) | none to measure | Regenerating the corpus would need a paid run |
 | E94 (clean-artifact false-positive band) | [#167](https://github.com/product-on-purpose/critique-skills/issues/167) | a paid top-up | Generation is free |
 | E38 (accessibility location on id-poor markup) | [#151](https://github.com/product-on-purpose/critique-skills/issues/151) | a paid run | Can ride P3's dispatch if the artifact lands first |

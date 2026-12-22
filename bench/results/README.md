@@ -311,7 +311,8 @@ shipped versions is `critique-argument` 0.1.3 on haiku, 0.201, the lowest this l
 ADR 0038's amendment of 2026-12-20 re-derived both floors from the core skills: **0.409** on sonnet
 and **0.323** on haiku, both `critique-clarity` 0.1.3. Argument sits 0.122 below the haiku floor and,
 as a stretch skill, blocks no release. The output bound removed no argument finding in either run
-set, so E80 cannot explain the drop, and its cause is not established
+set, so E80 cannot explain the drop. A breakdown on 2026-12-21 found no change in the skill's or
+the critic's instructions that explains it, and found it within reach of chance for a five-run reading
 ([E109](../../docs/internal/backlog/enhancements.md)). The judged-only readings at the new versions
 are `critique-clarity` 0.071 on haiku and 0.228 on sonnet, `critique-argument` 0.123 on haiku,
 `critique-usability` 0.253 on haiku and 0.548 on sonnet, and `critique-accessibility` 0.378 on haiku
@@ -1233,6 +1234,14 @@ the pre-1.2.0 file.
 
 ## Known issues in the measurement tooling
 
+- **OPEN: the markdown scorer says two identical line ranges disagree (E110).** A location such as
+  `lines 23-27` covers several paragraphs, and `self_match` in `bench/metrics/resolve_markdown.py`
+  needs one side to name a single paragraph or both to name a section, so such a location does not
+  match even itself.
+  Consistency reads low where a model cites ranges. In `bench-2026-12-19` a repair would move
+  `critique-argument` on haiku from 0.201 to 0.270 and `critique-clarity` on haiku from 0.323 to
+  0.324, and no other cell's consistency. The published figures are unrepaired, because a rescore
+  that moves them needs the maintainer's ruling.
 - **OPEN: one `bench-2026-12-19` envelope cannot have come from the committed output bound.**
   `runs-dispatch-50547166143/critique-clarity/clarity-003/haiku-r3.json` shows two judged findings
   below severity 3 and no scripted one, and its summary reports three suppressed. Its four sibling
