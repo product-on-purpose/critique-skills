@@ -16,9 +16,11 @@ This is a public statement of sequence, not a schedule. It says what shipped, wh
 
 ---
 
-## Now: v0.3.2
+## Now: v0.3.3
 
-v0.3.2 is a patch release. It fixes three scripted checks that reported things the document did not hold: `critique-accessibility` 0.2.1 no longer measures contrast against a CSS-variable or gradient background it cannot see, `critique-clarity` and `critique-argument` 0.1.2 no longer grade tables, code and other non-prose markdown as prose, and `critique-microcopy` 0.1.2 reports input that is not in its format instead of grading it. No criterion was added. Each moved version shows the figures measured on its predecessor, labelled as such, because its scripted output on every benchmark document is unchanged ([ADR 0044](docs/internal/decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)).
+v0.3.3 is a patch release that ships E80: below severity 3, scripted findings fill at most three of the five places a critique keeps, and the model's findings fill the rest. Every skill's version moved with a paid re-measure on both pinned tiers, so every published figure is measured at the shipped version. The consistency floors were re-derived to 0.409 on Sonnet and 0.323 on Haiku.
+
+v0.3.2 was a patch release. It fixes three scripted checks that reported things the document did not hold: `critique-accessibility` 0.2.1 no longer measures contrast against a CSS-variable or gradient background it cannot see, `critique-clarity` and `critique-argument` 0.1.2 no longer grade tables, code and other non-prose markdown as prose, and `critique-microcopy` 0.1.2 reports input that is not in its format instead of grading it. No criterion was added. Each moved version shows the figures measured on its predecessor, labelled as such, because its scripted output on every benchmark document is unchanged ([ADR 0044](docs/internal/decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)).
 
 v0.3.1 carried three Windows fixes, gate exit codes that no longer mistake a usage error for a quality failure, and faster checks on large documents. The rest of this section describes v0.3.0, which both patch.
 

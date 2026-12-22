@@ -7,6 +7,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **The README's install section now says the marketplace pins `v0.3.3`.** The `product-on-purpose` registry re-pinned `critique-skills` to `v0.3.3` (`660b231`) at registry 1.138.0 ([agent-plugins PR 167](https://github.com/product-on-purpose/agent-plugins/pull/167)) on the day it was released, and the line had named `v0.3.2`. The registry's listing description did not move, because it names no skill version.
+
+## [0.3.3] - 2026-12-21
+
+A patch release that ships E80 (output-bound lane slots), cut on the maintainer's go of 2026-12-21. Every skill's version moves, because every skill now reports differently: `critique-accessibility` to 0.2.2, `critique-argument`, `critique-clarity` and `critique-microcopy` to 0.1.3, and `critique-docs`, `critique-forms` and `critique-usability` to 0.1.2. No criterion was added. Each version is measured at its own version, in run set `bench-2026-12-19`, so no published figure is carried forward.
+
+### Changed
+
 - **Each lane now has its own slots below severity 3, and every skill is re-measured with it (E80).**
   [ADR 0043](docs/internal/decisions/0043-output-bound-lane-slots.md): scripted findings fill at most
   three of the five slots, and judged findings fill the rest. Every skill's version moves:
