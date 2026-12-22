@@ -1011,8 +1011,9 @@ def _use_utf8_output() -> None:
             pass  # A stream that cannot be reconfigured is left as it was.
 
 
-def _emit(text: str, stream: Any) -> None:
-    """Write `text` and a newline to a stream, and never raise.
+def _emit(text: str, stream: Any) -> bool:
+    """Write `text` and a newline to a stream. Never raises; False means the text was lost to
+    something other than a reader that went away.
 
     The exit code is the verdict, so a reader that went away must not
     change it. `--gate 2>&1 | head -1` closes the pipe before a report is
@@ -1023,19 +1024,27 @@ def _emit(text: str, stream: Any) -> None:
     stream is None and is skipped: print() would fall back to stdout.
     """
     if stream is None:
-        return
+        return True
     try:
         stream.write(text + "\n")
         stream.flush()
-    except (OSError, ValueError):
+    except UnicodeError:
+        return False  # the stream still works; only this text does not fit its encoding
+    except (OSError, ValueError) as exc:
         try:
-            os.dup2(os.open(os.devnull, os.O_WRONLY), stream.fileno())
-        except (OSError, ValueError):
+            target = stream.fileno()
+            null = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(null, target)
+            os.close(null)
+        except (OSError, ValueError, AttributeError):
             pass
+        return isinstance(exc, BrokenPipeError)
+    return True
 
 
 def _out(text: str) -> None:
-    _emit(text, sys.stdout)
+    if not _emit(text, sys.stdout):
+        _err("warning: standard output could not be written, so it is incomplete; the exit code is not affected")
 
 
 def _err(text: str) -> None:
@@ -1112,8 +1121,9 @@ def main(argv: list[str] | None = None) -> int:
     Wraps `_main` so a missing third-party dependency is reported as one
     actionable line rather than an import traceback, using the same exit-code
     convention every other environment error here uses (4 under --gate, 1
-    otherwise). A document nested too deeply to walk is reported the same
-    way: its traceback exited 1, which --gate reserves for severity 4.
+    otherwise). So is any other exception. A document can be built to raise
+    one, for example with deep nesting or a number too large to convert, and
+    a traceback exits 1, which --gate reserves for a severity-4 finding.
     """
     _use_utf8_output()
     try:
@@ -1124,6 +1134,8 @@ def main(argv: list[str] | None = None) -> int:
         return 4 if _argv_requests_gate(argv) else 1
     except RecursionError:
         return _usage_error(argv, "the document is nested too deeply to check")
+    except Exception as exc:  # noqa: BLE001 - see the docstring
+        return _usage_error(argv, f"the document could not be checked ({type(exc).__name__}: {exc})")
 
 
 def _main(argv: list[str] | None = None) -> int:

@@ -22,8 +22,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **A gate's exit code no longer depends on who is reading its output (E97).** `--gate 2>&1 | head -1`
   closes the log early, and a stream that broke could end the process with Python's own exit code
   instead of the gate's. Every write is now guarded.
-- **A document nested too deeply to check is a usage error, exit 4 under `--gate`.** It ended in a
-  traceback and exit 1, which the gate reserves for a severity-4 finding.
+- **A document that breaks the validator is a usage error, exit 4 under `--gate`.** Deep nesting or a
+  number too large to convert ended in a traceback and exit 1, which the gate reserves for a
+  severity-4 finding.
 - **A file name can no longer act as a workflow command.** Error messages printed the envelope's name
   as it was, and `for envelope in critique/*.json` lets a pull request choose that name.
 

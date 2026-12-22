@@ -182,6 +182,7 @@ def test_annotation_names_no_file_it_cannot_stand_behind(tmp_path, monkeypatch, 
     [
         ("scripted", "Terminology Notes, line 51", {"line": 51}),
         ("judged", "Terminology Notes, line 51", {}),
+        ("scripted", "#name, <input>, line 11; also #legal, <input>, line 62", {"line": 11}),
         ("scripted", "lines 12 and 40", {}),
         ("scripted", "line 1,204", {}),
         ("scripted", "line 5.2", {}),
@@ -529,3 +530,32 @@ def test_valid_comes_before_the_report_in_a_merged_log(tmp_path):
         tmp_path, _envelope([4]), unbuffered=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
     )
     assert done.stdout.decode("utf-8").splitlines()[0] == "valid"
+
+
+@pytest.mark.parametrize(
+    "text",
+    ['{"x": ' + "9" * 5000 + "}", '{"run": {}, "findings": [], "summary": {"severity_3_threshold": 1e999}}'],
+    ids=["too many digits", "infinity"],
+)
+def test_a_number_too_large_to_convert_is_not_a_severity_4_failure(tmp_path, capsys, text):
+    path = tmp_path / "huge.json"
+    path.write_text(text, encoding="utf-8")
+    assert main([str(path), "--gate", "--report", "github"]) == 4
+    out, err = capsys.readouterr()
+    assert "could not be checked" in err and out.startswith("::error title=The critique gate could not")
+
+
+@pytest.mark.skipif(not Path("/dev/full").exists(), reason="needs /dev/full")
+def test_a_report_lost_to_a_full_disk_says_so(tmp_path):
+    with open("/dev/full", "wb") as full:
+        done = _gate_process(tmp_path, _envelope([1]), "--report", "markdown", unbuffered=False, stdout=full, stderr=subprocess.PIPE)
+    assert done.returncode == 0 and b"standard output could not be written" in done.stderr
+
+
+def test_a_stream_without_a_descriptor_is_survivable(tmp_path, monkeypatch):
+    class Broken:
+        def write(self, text):
+            raise OSError("gone")
+
+    monkeypatch.setattr(sys, "stdout", Broken())
+    assert main([_write(tmp_path, _envelope([3])), "--gate"]) == 2

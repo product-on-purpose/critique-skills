@@ -315,7 +315,9 @@ def _annotation_target(report: GateReport, base: Path, workspace: Path) -> tuple
 
 def _line_properties(finding: dict[str, Any]) -> dict[str, int]:
     """The line a scripted finding was measured at, or nothing."""
-    anchor = _SCRIPTED_LINE.search(finding["location"]) if finding["lane"] == "scripted" else None
+    # A location that also names a second place, "...; also #other, line 62", annotates the first.
+    location = finding["location"].split("; also ", 1)[0]
+    anchor = _SCRIPTED_LINE.search(location) if finding["lane"] == "scripted" else None
     return {"line": int(anchor[1])} if anchor else {}
 
 
