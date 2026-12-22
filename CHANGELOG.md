@@ -19,6 +19,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **A document with an em dash or en dash no longer stops a critique.** The contract bans both
+  characters, and the scripted checks quoted them as written, so one in a flagged sentence made the
+  whole envelope invalid. The user got an internal error and no findings, from the scripted lane and
+  from the full skill. The shared code now rewrites the dash and cuts a quotation that is over the
+  contract's length limit, for all seven skills. The evidence check compares the two forms as equal.
+  The benchmark corpus contains neither character, which is why no test or measurement found this, and
+  why no published figure moves.
 - **A gate's exit code no longer depends on who is reading its output (E97).** `--gate 2>&1 | head -1`
   closes the log early, and a stream that broke could end the process with Python's own exit code
   instead of the gate's. Every write is now guarded.

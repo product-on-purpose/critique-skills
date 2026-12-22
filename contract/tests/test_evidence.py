@@ -237,3 +237,11 @@ def test_report_bench_envelopes_tallies_by_lane():
     assert tallies, "expected at least one lane tally from a non-empty run folder"
     total_findings = sum(t.total for t in tallies.values())
     assert total_findings > 0
+
+
+def test_a_quotation_whose_dash_was_rewritten_is_still_a_quotation():
+    """The contract bans em and en dashes, so the envelope cannot quote one exactly."""
+    em, en = chr(0x2014), chr(0x2013)
+    artifact = f"The plan was approved{em}finally {em} on pages 5{en}10 of the minutes."
+    for quoted in ("The plan was approved - finally - on pages 5-10", "The plan was approved - finally - on pages 5 - 10"):
+        assert classify_evidence(quoted, artifact).verdict == "quotation"
