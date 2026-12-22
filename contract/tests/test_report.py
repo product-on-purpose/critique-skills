@@ -391,7 +391,7 @@ def test_quoted_text_cannot_issue_a_workflow_command(tmp_path, monkeypatch, caps
     assert _command_lines(err) == []
     commands = _command_lines(out)
     assert len(commands) == 1 and commands[0].startswith("::error title=")
-    assert not re.search("[\x00-\x09\x0b-\x1f\u2028\u202e]", out), "no field reaches the log unescaped"
+    assert all(c.isprintable() or c == "\n" for c in out), "no field reaches the log unescaped"
     assert commands[0].count("%0A") == 3, "four lines: a line break inside a field is shown, not sent"
 
 
