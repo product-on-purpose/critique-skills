@@ -3,10 +3,12 @@
 Local-first, version-controlled backlogs (Standard sec 7.1). Two files, plus this index:
 
 - **[enhancements.md](enhancements.md)** - features, fixes and refinements to components that already
-  exist. 111 items, `E1` through `E111`.
+  exist. 125 items, `E1` through `E125`.
 - **[new-components.md](new-components.md)** - proposals to ADD a skill, command, subagent, hook or
   chain. 10 items, `N1` through `N10`, each with a recorded why-gate verdict or, for N6 to N10, a
   verdict waiting on the maintainer.
+- **[2026-12-22_value-review.md](2026-12-22_value-review.md)** - what would help users most, ranked, with
+  the evidence. Its order is a recommendation until the maintainer rules on it.
 - **The working order** for the open builds is the
   [v0.4.0 plan](../release-plans/plan_v0.4.0/plan.md), and every open build has a GitHub issue.
 
@@ -103,7 +105,7 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**12 items depend on nothing and can start today.** Derived from each item's own
+**21 items depend on nothing and can start today.** Derived from each item's own
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80 closed on
 2026-12-20 after its paid re-measure, and E109 (argument's Haiku consistency) closed on 2026-12-21.
 A fix whose benchmark output is unchanged ships with a version move that carries its predecessor's
@@ -125,11 +127,23 @@ measurement needs a paid run.
 | E102 | Measure whether a no-model "template tell" detector scores on the corpus | M | unscheduled |
 | E104 | A composite GitHub Action that runs the scripted lanes in CI | M | unscheduled |
 | E105 | A baseline (ratchet) gate that fails only on new scripted findings | M | unscheduled |
+| E112 | Fix the false alarms the HTML checks raise on ordinary pages | S | unscheduled |
+| E114 | Measure the scripted checks on real documents, judged by hand | M | unscheduled |
+| E115 | Show which findings two or more runs agree on | M | unscheduled |
+| E116 | Remove the dead ends from a new user's first hour | S | unscheduled |
+| E117 | Accept a file whose name contains an em dash or en dash | S | unscheduled |
+| E120 | Turn accepted findings into a checklist or issues | S | unscheduled |
+| E123 | Judge the findings the benchmark counts as wrong | S | unscheduled |
+| E124 | Keep the HTML checks quick, and working, on large or deep pages | S | unscheduled |
+| E125 | Make a re-measure cheaper by reusing what did not change | S | unscheduled |
 
 Not ready, and why: E103 (held-out corpus) waits on E102. E104 (a GitHub Action) became ready on
 2026-12-22, when E97 (readable gate report) shipped in v0.4.0. E89 (a lane passes the gate on input it never assessed) needs a contract ruling,
 and E92 and E93 (the HTML scorer's anchors) and E110 (the markdown scorer's line ranges) need a ruling
 that a rescore may move published figures. E111 (one form for a judged location) waits on E110.
+E113 (a passable clarity gate) waits on E114 and a paid run, E118 (grouping repeats) on a paid run, E121
+(remembering rejections) on E99, E122 (coverage statement) on E89, and E119 (introducing the library from
+its siblings) on the maintainer's yes.
 E100 (a Windows CI leg) became ready on 2026-11-29, when E87 and E88 closed, and was done on 2026-11-30.
 
 With S-07's AC-4 closed, every criterion in that spec passes and
