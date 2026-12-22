@@ -21,17 +21,24 @@ CLI usage:
 
     python -m contract.validate <file.json>
     python -m contract.validate <file.json> --gate [--threshold N] [--strict]
+                                            [--report text|markdown|github]
 
 Without --gate the CLI exits 0 when the document is valid and 1 when it
 is not. With --gate it exits 0 (clean), 1 (any severity 4), 2 (severity-3
 count above the threshold), 3 (not a contract-valid document), or 4
 (usage error: bad arguments, unreadable or unparseable file).
+
+A gate that exits 1 or 2 also says which findings failed it, on stderr, so
+stdout stays the single line `valid`. `--report` adds a second form; see
+contract/report.py. No report, and no failure to write one, changes an exit
+code.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from dataclasses import dataclass, field
@@ -40,6 +47,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterator
 
+from contract import report as gate_report
 from contract.textio import read_document_text
 
 SCHEMA_PATH = Path(__file__).resolve().parent / "critique-contract.schema.json"
@@ -971,7 +979,140 @@ def _build_parser() -> _ArgumentParser:
             "to errors."
         ),
     )
+    parser.add_argument(
+        "--report",
+        choices=("text", "markdown", "github"),
+        default=None,
+        help=(
+            "With --gate, how to report the findings that failed it. 'text' (the default) lists "
+            "them on stderr. 'markdown' also prints Markdown to stdout in place of 'valid'. "
+            "'github' also prints GitHub Actions error annotations to stdout and appends the "
+            "Markdown to the job summary file that $GITHUB_STEP_SUMMARY names."
+        ),
+    )
     return parser
+
+
+def _use_utf8_output() -> None:
+    """Make both streams able to print any finding.
+
+    A report quotes the artifact, and a character the platform's code page
+    lacks, or a lone surrogate, would otherwise raise UnicodeEncodeError
+    out of main(): Python's exit code 1, which --gate reserves for "a
+    severity-4 finding" (the E84 and E87 defects).
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            reconfigure(encoding="utf-8", errors="backslashreplace")
+        except (ValueError, OSError):
+            pass  # A stream that cannot be reconfigured is left as it was.
+
+
+def _emit(text: str, stream: Any) -> bool:
+    """Write `text` and a newline to a stream. Never raises; False means the text was lost to
+    something other than a reader that went away.
+
+    The exit code is the verdict, so a reader that went away must not
+    change it. `--gate 2>&1 | head -1` closes the pipe before a report is
+    finished. Unhandled, that is Python's exit code 1 (a severity-4
+    finding), or 120 when the interpreter fails to flush on the way out.
+    So the write is flushed here, and a stream that fails is pointed at the
+    null device, which gives the final flush somewhere to go. A closed
+    stream is None and is skipped: print() would fall back to stdout.
+    """
+    if stream is None:
+        return True
+    try:
+        stream.write(text + "\n")
+        stream.flush()
+    except UnicodeError:
+        return False  # the stream still works; only this text does not fit its encoding
+    except (OSError, ValueError) as exc:
+        try:
+            target = stream.fileno()
+            null = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(null, target)
+            os.close(null)
+        except (OSError, ValueError, AttributeError):
+            pass
+        return isinstance(exc, BrokenPipeError)
+    return True
+
+
+def _out(text: str) -> None:
+    if not _emit(text, sys.stdout):
+        _err("warning: standard output could not be written, so it is incomplete; the exit code is not affected")
+
+
+def _err(text: str) -> None:
+    _emit(text, sys.stderr)
+
+
+def _print_gate_report(doc: dict[str, Any], code: int, threshold: int | None, style: str) -> None:
+    """Print the report for a gate verdict that has already been decided.
+
+    Never raises. The exit code is the gate; the report explains it, and an
+    explanation that fails must not turn a pass into a failure or change
+    which failure it was. Each part is attempted on its own, so one that
+    fails does not take the others with it.
+    """
+
+    def text() -> None:
+        if report.failed:
+            _err(gate_report.render_text(report))
+
+    def markdown() -> None:
+        _out(gate_report.render_markdown(report).rstrip("\n"))
+
+    def annotations() -> None:
+        workspace = Path(os.environ.get("GITHUB_WORKSPACE") or ".")
+        commands = gate_report.render_annotations(report, base=Path("."), workspace=workspace)
+        if commands:
+            _out(commands)
+
+    def job_summary() -> None:
+        summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+        if not summary_file:
+            _err("note: GITHUB_STEP_SUMMARY is not set, so no job summary was written")
+        elif not gate_report.append_summary(report, Path(summary_file)):
+            _err("note: the job summary is full, so this report is only in the log")
+
+    parts = {"text": (text,), "markdown": (text, markdown), "github": (text, annotations, job_summary)}
+    report = gate_report.build_report(doc, code=code, threshold=threshold)
+    for part in parts[style]:
+        try:
+            part()
+        except Exception as exc:  # noqa: BLE001 - see the docstring
+            _err(
+                gate_report.log_line(
+                    f"warning: part of the gate report could not be written "
+                    f"({type(exc).__name__}: {exc}); the exit code is not affected"
+                )
+            )
+
+
+def _print_unusable(argv: list[str] | None, reason: str) -> None:
+    """Under `--report github`, annotate a gate that could not reach a verdict (exit 3 or 4), so it
+    does not look like a defect in the artifact.
+
+    Reads raw argv, like `_argv_requests_gate`, because it also serves the
+    failures that happen before the arguments are parsed."""
+    if _argv_requests_gate(argv) and _argv_requests_github_report(argv):
+        _out(
+            gate_report.error_command(
+                gate_report.issue_line(reason), title="The critique gate could not reach a verdict"
+            )
+        )
+
+
+def _usage_error(argv: list[str] | None, reason: str) -> int:
+    """Report a failure to run at all, and return its exit code: 4 under --gate, 1 otherwise."""
+    _err(gate_report.issue_line(f"usage error: {reason}"))
+    _print_unusable(argv, reason)
+    return 4 if _argv_requests_gate(argv) else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -980,13 +1121,21 @@ def main(argv: list[str] | None = None) -> int:
     Wraps `_main` so a missing third-party dependency is reported as one
     actionable line rather than an import traceback, using the same exit-code
     convention every other environment error here uses (4 under --gate, 1
-    otherwise).
+    otherwise). So is any other exception. A document can be built to raise
+    one, for example with deep nesting or a number too large to convert, and
+    a traceback exits 1, which --gate reserves for a severity-4 finding.
     """
+    _use_utf8_output()
     try:
         return _main(argv)
     except MissingDependencyError as exc:
-        print(str(exc), file=sys.stderr)
+        _err(str(exc))
+        _print_unusable(argv, "the 'jsonschema' package is not installed; the log has the command to install it")
         return 4 if _argv_requests_gate(argv) else 1
+    except RecursionError:
+        return _usage_error(argv, "the document is nested too deeply to check")
+    except Exception as exc:  # noqa: BLE001 - see the docstring
+        return _usage_error(argv, f"the document could not be checked ({type(exc).__name__}: {exc})")
 
 
 def _main(argv: list[str] | None = None) -> int:
@@ -994,71 +1143,84 @@ def _main(argv: list[str] | None = None) -> int:
     try:
         args = parser.parse_args(argv)
     except _UsageError as exc:
-        print(f"usage error: {exc}", file=sys.stderr)
-        return 4 if _argv_requests_gate(argv) else 1
+        return _usage_error(argv, str(exc))
 
     if args.threshold is not None and args.threshold < 0:
         # severity_3_threshold is a count, minimum 0, in the schema. A
         # negative override is not "stricter than clean": it would fail a
         # run with zero severity-3 findings, which no policy can mean.
-        print(
-            f"usage error: --threshold must be 0 or greater, got {args.threshold}",
-            file=sys.stderr,
-        )
-        return 4 if args.gate else 1
+        return _usage_error(argv, f"--threshold must be 0 or greater, got {args.threshold}")
+
+    if args.report is not None and not args.gate:
+        return _usage_error(argv, "--report needs --gate")
 
     try:
         doc = load_document(args.file)
     except OSError as exc:
-        print(f"usage error: cannot read '{args.file}': {exc}", file=sys.stderr)
-        return 4 if args.gate else 1
+        return _usage_error(argv, f"cannot read '{args.file}': {exc}")
     except UnicodeDecodeError as exc:
         # Before E87 this escaped as a traceback and Python's exit code 1,
         # which --gate reserves for "a severity-4 finding". A file saved by
         # Windows PowerShell 5.1's `>` redirect is UTF-16 and lands here.
-        print(
-            f"usage error: '{args.file}' is not UTF-8 text, or UTF-16 with a byte-order mark "
+        return _usage_error(
+            argv,
+            f"'{args.file}' is not UTF-8 text, or UTF-16 with a byte-order mark "
             f"({exc.reason} at byte {exc.start})",
-            file=sys.stderr,
         )
-        return 4 if args.gate else 1
     except json.JSONDecodeError as exc:
-        print(f"usage error: '{args.file}' is not valid JSON: {exc}", file=sys.stderr)
-        return 4 if args.gate else 1
+        return _usage_error(argv, f"'{args.file}' is not valid JSON: {exc}")
 
     result = validate_document(doc)
     if args.strict:
         result = result.with_strict()
 
     if not result.ok:
+        # An issue can quote the document, so it is printed as one safe line.
         for issue in result.errors:
-            print(str(issue), file=sys.stderr)
+            _err(gate_report.issue_line(str(issue)))
+        more = len(result.errors) - 1
+        _print_unusable(
+            argv,
+            f"'{args.file}' was not accepted: {result.errors[0]}"
+            + (f" ({more} more in the log)" if more else ""),
+        )
         return 3 if args.gate else 1
 
     for issue in result.warnings:
-        print(f"warning: {issue}", file=sys.stderr)
+        _err(gate_report.issue_line(f"warning: {issue}"))
 
     if not args.gate:
-        print("valid")
+        _out("valid")
         return 0
 
     summary = doc.get("summary") if isinstance(doc, dict) else None
     if not isinstance(summary, dict):
-        print(
-            "usage error: --gate requires a run envelope with a 'summary' object",
-            file=sys.stderr,
-        )
-        return 4
+        return _usage_error(argv, "--gate requires a run envelope with a 'summary' object")
 
-    print("valid")
-    return gate_exit_code(summary, threshold=args.threshold)
+    code = gate_exit_code(summary, threshold=args.threshold)
+    if args.report != "markdown":
+        _out("valid")
+    _print_gate_report(doc, code, args.threshold, args.report or "text")
+    return code
 
 
 def _argv_requests_gate(argv: list[str] | None) -> bool:
     """Best-effort check for --gate in raw argv, used only to pick the
     right exit code when argument parsing itself has already failed."""
     tokens = argv if argv is not None else sys.argv[1:]
-    return "--gate" in tokens
+    return any(_is_option(token, "--gate") for token in tokens)
+
+
+def _is_option(token: str, name: str) -> bool:
+    """Whether argparse would read `token` as `name`, which it also does for a prefix."""
+    return len(token) > 2 and name.startswith(token)
+
+
+def _argv_requests_github_report(argv: list[str] | None) -> bool:
+    """The same best-effort check for `--report github` or `--report=github`."""
+    tokens = argv if argv is not None else sys.argv[1:]
+    joined = [token.split("=", 1) for token in tokens if "=" in token] + list(zip(tokens, tokens[1:]))
+    return any(_is_option(name, "--report") and value == "github" for name, value in joined)
 
 
 if __name__ == "__main__":
