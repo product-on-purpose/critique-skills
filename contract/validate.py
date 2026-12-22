@@ -21,17 +21,24 @@ CLI usage:
 
     python -m contract.validate <file.json>
     python -m contract.validate <file.json> --gate [--threshold N] [--strict]
+                                            [--report text|markdown|github]
 
 Without --gate the CLI exits 0 when the document is valid and 1 when it
 is not. With --gate it exits 0 (clean), 1 (any severity 4), 2 (severity-3
 count above the threshold), 3 (not a contract-valid document), or 4
 (usage error: bad arguments, unreadable or unparseable file).
+
+A gate that exits 1 or 2 also says which findings failed it, on stderr, so
+stdout stays the single line `valid`. `--report` adds a second form; see
+contract/report.py. No report, and no failure to write one, changes an exit
+code.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from dataclasses import dataclass, field
@@ -40,6 +47,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterator
 
+from contract import report as gate_report
 from contract.textio import read_document_text
 
 SCHEMA_PATH = Path(__file__).resolve().parent / "critique-contract.schema.json"
@@ -971,7 +979,78 @@ def _build_parser() -> _ArgumentParser:
             "to errors."
         ),
     )
+    parser.add_argument(
+        "--report",
+        choices=("text", "markdown", "github"),
+        default=None,
+        help=(
+            "With --gate, how to report the findings that failed it. 'text' (the default) lists "
+            "them on stderr. 'markdown' also prints Markdown to stdout in place of 'valid'. "
+            "'github' also prints GitHub Actions error annotations to stdout and appends the "
+            "Markdown to the job summary file that $GITHUB_STEP_SUMMARY names."
+        ),
+    )
     return parser
+
+
+def _use_utf8_output() -> None:
+    """Make both streams able to print any finding.
+
+    A report quotes the artifact, and a character the platform's code page
+    lacks, or a lone surrogate, would otherwise raise UnicodeEncodeError
+    out of main(): Python's exit code 1, which --gate reserves for "a
+    severity-4 finding" (the E84 and E87 defects).
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            reconfigure(encoding="utf-8", errors="backslashreplace")
+        except (ValueError, OSError):
+            pass  # A stream that cannot be reconfigured is left as it was.
+
+
+def _print_gate_report(doc: dict[str, Any], code: int, threshold: int | None, style: str) -> None:
+    """Print the report for a gate verdict that has already been decided.
+
+    Never raises. The exit code is the gate; the report explains it, and an
+    explanation that fails must not turn a pass into a failure or change
+    which failure it was.
+    """
+    try:
+        report = gate_report.build_report(doc, code=code, threshold=threshold)
+        if report.failed:
+            print(gate_report.render_text(report), file=sys.stderr)
+        if style == "markdown":
+            print(gate_report.render_markdown(report), end="")
+        if style == "github":
+            workspace = Path(os.environ.get("GITHUB_WORKSPACE") or ".")
+            annotations = gate_report.render_annotations(report, base=Path("."), workspace=workspace)
+            if annotations:
+                print(annotations)
+            summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+            if not summary_file:
+                print("note: GITHUB_STEP_SUMMARY is not set, so no job summary was written", file=sys.stderr)
+            elif not gate_report.append_summary(report, Path(summary_file)):
+                print("note: the job summary is full, so this report is only in the log", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001 - see the docstring
+        print(
+            f"warning: the gate report could not be completed "
+            f"({type(exc).__name__}: {gate_report.log_line(str(exc))}); the exit code is not affected",
+            file=sys.stderr,
+        )
+
+
+def _print_unusable(args: argparse.Namespace, reason: str) -> None:
+    """Under `--report github`, annotate a gate that could not reach a verdict (exit 3 or 4), so it
+    does not look like a defect in the artifact."""
+    if args.gate and args.report == "github":
+        print(
+            gate_report.error_command(
+                gate_report.one_line(reason), title="The critique gate could not reach a verdict"
+            )
+        )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1007,10 +1086,17 @@ def _main(argv: list[str] | None = None) -> int:
         )
         return 4 if args.gate else 1
 
+    if args.report is not None and not args.gate:
+        print("usage error: --report needs --gate", file=sys.stderr)
+        return 1
+
+    _use_utf8_output()
+
     try:
         doc = load_document(args.file)
     except OSError as exc:
         print(f"usage error: cannot read '{args.file}': {exc}", file=sys.stderr)
+        _print_unusable(args, f"cannot read '{args.file}'")
         return 4 if args.gate else 1
     except UnicodeDecodeError as exc:
         # Before E87 this escaped as a traceback and Python's exit code 1,
@@ -1021,9 +1107,11 @@ def _main(argv: list[str] | None = None) -> int:
             f"({exc.reason} at byte {exc.start})",
             file=sys.stderr,
         )
+        _print_unusable(args, f"'{args.file}' is not UTF-8 text")
         return 4 if args.gate else 1
     except json.JSONDecodeError as exc:
         print(f"usage error: '{args.file}' is not valid JSON: {exc}", file=sys.stderr)
+        _print_unusable(args, f"'{args.file}' is not valid JSON: {exc}")
         return 4 if args.gate else 1
 
     result = validate_document(doc)
@@ -1031,12 +1119,19 @@ def _main(argv: list[str] | None = None) -> int:
         result = result.with_strict()
 
     if not result.ok:
+        # An issue can quote the document, so it is printed as one safe line.
         for issue in result.errors:
-            print(str(issue), file=sys.stderr)
+            print(gate_report.log_line(str(issue)), file=sys.stderr)
+        more = len(result.errors) - 1
+        _print_unusable(
+            args,
+            f"'{args.file}' was not accepted: {result.errors[0]}"
+            + (f" ({more} more in the log)" if more else ""),
+        )
         return 3 if args.gate else 1
 
     for issue in result.warnings:
-        print(f"warning: {issue}", file=sys.stderr)
+        print(gate_report.log_line(f"warning: {issue}"), file=sys.stderr)
 
     if not args.gate:
         print("valid")
@@ -1048,10 +1143,15 @@ def _main(argv: list[str] | None = None) -> int:
             "usage error: --gate requires a run envelope with a 'summary' object",
             file=sys.stderr,
         )
+        _print_unusable(args, f"'{args.file}' is not a run envelope")
         return 4
 
-    print("valid")
-    return gate_exit_code(summary, threshold=args.threshold)
+    code = gate_exit_code(summary, threshold=args.threshold)
+    if args.report != "markdown":
+        # Flushed so a log that merges both streams shows it before the report, not after.
+        print("valid", flush=True)
+    _print_gate_report(doc, code, args.threshold, args.report or "text")
+    return code
 
 
 def _argv_requests_gate(argv: list[str] | None) -> bool:

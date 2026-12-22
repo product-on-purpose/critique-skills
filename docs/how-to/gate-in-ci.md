@@ -38,8 +38,53 @@ Exit 1 takes precedence over exit 2, so a run with both a severity-4 finding and
 severity-3 count exits 1. Without `--gate` the CLI exits 0 for a valid document and 1 for an invalid
 one; pointing `--gate` at a disposition log is a usage error (exit 4), since a disposition log has
 no `summary` and therefore no gate verdict to report. A GitHub Actions `run:` step already fails on
-any nonzero exit code, so wiring the gate needs nothing beyond running the command; the table above
-is for reading the job log afterward.
+any nonzero exit code, so wiring the gate needs nothing beyond running the command.
+
+`valid` on stdout means the envelope is well formed, not that the artifact passed. The exit code is
+the verdict.
+
+## Reading a failed gate
+
+A gate that exits 1 or 2 lists the findings that failed it on stderr, so they appear in the job log.
+Each one names the rule, the severity, where the problem is, the evidence, and the fix:
+
+```
+$ python -m contract.validate critique/checkout-help-envelope.json --gate --threshold 0
+valid
+gate failed (exit 1): 1 severity-4 finding, 0 severity-3 findings; 0 severity-3 allowed
+  docs/checkout-help.html, checked by critique-accessibility 0.1.1
+
+  1. severity 4  WCAG-1.1.1  (F-001)
+     where:    "html > body > main > button > img", <img> element, line 12
+     evidence: <img src="/icons/arrow-right.svg">
+     problem:  No text alternative is present and the element is not marked decorative. [...]
+     fix:      Add alt="" to the icon and aria-label="Complete purchase" to the enclosing button, [...]
+```
+
+`--report` adds a second form:
+
+| Flag | What it adds |
+|---|---|
+| `--report text` | Nothing. This is the default shown above |
+| `--report markdown` | Prints the same findings as Markdown on stdout, in place of `valid`, to redirect into a file or a comment |
+| `--report github` | Prints a GitHub Actions error annotation for each finding, and appends the Markdown to the job summary |
+
+What to expect from `--report github`:
+
+- **An annotation lands on a line only when it can be trusted.** The finding must name one line or one
+  line range, and the file in the checkout must be byte for byte the version that was critiqued.
+  Otherwise the annotation names the file alone, or no file when the envelope's path is not in the
+  checkout. A line-ending conversion at checkout is enough to change the bytes.
+- **GitHub shows ten error annotations per step.** When more findings failed the gate, the tenth
+  annotation says how many are left. The log and the job summary list up to 50. The limit covers the
+  whole step, so a loop over several envelopes shares it.
+- **Exits 3 and 4 get an annotation too**, which says the gate could not reach a verdict, so a broken
+  envelope does not look like a defect in the artifact.
+
+No form of the report changes an exit code, and neither does a failure to write one. Evidence quotes
+the artifact, which a pull request's author may control. Every report therefore shows line breaks,
+control characters and hidden formatting characters as visible escapes, and disarms anything that
+GitHub would read as a workflow command or as Markdown.
 
 ## A worked GitHub Actions example
 
@@ -141,7 +186,7 @@ python -c "import json, sys; json.dump(json.load(open(sys.argv[1], encoding='utf
 python -m contract.validate sample-envelope.json --gate
 ```
 
-That sample carries one severity-3 finding, so the gate prints `valid` and exits 2.
+That sample carries one severity-3 finding, so the gate prints `valid`, lists the finding, and exits 2.
 
 ## Threshold configuration
 
@@ -163,6 +208,8 @@ valid
 $ echo $?
 0
 ```
+
+The list of failing findings that the first command also prints is left out here.
 
 **`summary.severity_3_threshold`**, stored on the envelope itself, is what the exit code falls back
 to when `--threshold` is not given. Storing it there is what keeps the exit code computable from

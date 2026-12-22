@@ -183,13 +183,24 @@ $ echo $?
 
 $ python -m contract.validate critique/checkout-help-envelope.json --gate --threshold 0
 valid
+gate failed (exit 1): 1 severity-4 finding, 0 severity-3 findings; 0 severity-3 allowed
+  docs/checkout-help.html, checked by critique-accessibility 0.1.1
+
+  1. severity 4  WCAG-1.1.1  (F-001)
+     where:    "html > body > main > button > img", <img> element, line 12
+     evidence: <img src="/icons/arrow-right.svg">
+     problem:  No text alternative is present and the element is not marked decorative. This image is the only content of the page's one order-submission control, so its missing name leaves that control fully unidentifiable to a screen reader.
+     fix:      Add alt="" to the icon and aria-label="Complete purchase" to the enclosing button, or replace the icon with visible button text.
 $ echo $?
 1
 ```
 
 Exit 1: any severity-4 finding fails the build regardless of the threshold
 ([Gate in CI](../../docs/how-to/gate-in-ci.md#exit-codes)). The CI job's `run:` step fails on this exit
-code with no further wiring needed, and the pull request is blocked.
+code with no further wiring needed, and the pull request is blocked. The lines after `valid` are the
+gate's own report, so the job log says what to fix. `--report github` also puts the finding in the
+job summary and in an annotation
+([Reading a failed gate](../../docs/how-to/gate-in-ci.md#reading-a-failed-gate)).
 
 ## The fix
 
