@@ -5,6 +5,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **The site tree's new high-severity advisories are cleared, with no audit exception.** Three advisories published on 2026-12-22 failed the `audit` job on every branch: GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr against `domutils` 3.2.2, and GHSA-mc5p-3gj7-h877 against `es-toolkit` 1.51.0. Both packages reach only the documentation site, through Astro and Mermaid. `es-toolkit` moves to 1.54.0 inside Mermaid's range. `domutils` is fixed only from 4.1.0, and no released `svgo` asks for a `css-select` that uses it. So `site/package.json` overrides `css-select` to `^7.0.0`, which brings `domutils` 4.1.2. The built site has the same 55 pages, and only the diagram library's scripts differ. Remove the override once `svgo` depends on `css-select` 7 itself.
+
 ### Changed
 
 - **The README's install section now says the marketplace pins `v0.4.0`.** The `product-on-purpose` registry re-pinned `critique-skills` to `v0.4.0` (`9d7f31f`) at registry 1.139.0 ([agent-plugins PR 168](https://github.com/product-on-purpose/agent-plugins/pull/168)) on the day it was released, and the line had named `v0.3.3`. The registry's listing description did not move, because it names no skill version.
