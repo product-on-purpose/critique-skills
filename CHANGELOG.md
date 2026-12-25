@@ -5,6 +5,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **The site tree's new high-severity advisories are cleared, with no audit exception.** Three advisories published on 2026-12-22 failed the `audit` job on every branch: GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr against `domutils` 3.2.2, and GHSA-mc5p-3gj7-h877 against `es-toolkit` 1.51.0. Both packages reach only the documentation site, through Astro and Mermaid. `es-toolkit` moves to 1.54.0 inside Mermaid's range. `domutils` is fixed only from 4.1.0, and no released `svgo` asks for a `css-select` that uses it. So `site/package.json` overrides `css-select` to `^7.0.0`, which brings `domutils` 4.1.2. The built site has the same 55 pages, and only the diagram library's scripts differ. Remove the override once `svgo` depends on `css-select` 7 itself.
+
 ### Changed
 
 - **The plugin no longer declares a tier.** `agent-skills-toolkit` is retiring its Bronze, Silver and Gold tiers, so the `tier` fields are gone from `library.json` and from two component headers, and the badge and the pages that named the tier are reworded. CI still checks the plugin against the toolkit's 13 core rules, with U4 (a skill's name matches its folder) as an error. `askit.config.json` also switches on five house rules by name: S3 and S8 (the components index and the disk agree), S4 (permitted calls between components), S5 (workflow steps) and G4 (generated files are current), which is new here. Eight house rules of the old tier no longer run: U1 (library manifest), U2 (root agent guide), U5 (description score), U16 (header placement), S1 (agent targets), S2 (name prefix), S6 (a manifest per agent) and S7 (command mapping). No skill instruction, criterion or published figure changed.
