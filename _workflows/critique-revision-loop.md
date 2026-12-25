@@ -3,7 +3,6 @@ name: critique-revision-loop
 description: "Runs the revision loop over one artifact: critique it with a critique-<domain> skill, record the person's accept, reject, or defer decisions, then either stop or pause with a revision brief of the accepted findings; on a second invocation with the revised artifact, re-critique it and compare the two runs. Stops when no finding at severity 3 or above remains, or after the third iteration. Never edits the artifact. Use when the user wants to iterate a document, interface, or piece of writing to convergence against a rubric, asks to re-review a revised draft against an earlier critique, or wants a revision brief to act on."
 metadata:
   version: 0.1.0
-  tier: convergent
   status: active
   agent-targets:
     - claude

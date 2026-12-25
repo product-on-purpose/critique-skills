@@ -99,7 +99,7 @@ by design; every triggering signal has to come from `description`, never from th
 **This rule has no exceptions, including for fixtures and experiments.** It is enforced twice, by two
 independent implementations: `scripts/skill-selftest.py` (`frontmatter-name-mismatch`,
 `frontmatter-name-invalid`) and the family conformance gate's own U4 `name-matches-dir` and S2
-`prefix` checks. The family gate's U4 finding is a hard error that blocks the Universal tier outright,
+`prefix` checks. `askit.config.json` sets the family gate's U4 finding to an error,
 so a directory named anything else does not merely warn: it fails `npm run check`, and with it the CI
 `conformance` job.
 
@@ -949,7 +949,7 @@ not by this self-test.
     `skills/*/scripts/tests`, so no edit is needed there. What this step catches is a test module
     basename colliding with another skill's, and steps 14 and 15 if either was skipped.
 17. Register the skill in `library.json` under `components.skills` (`name`, `path`, `version`,
-    `tier`, `status`, matching the existing entries), run `npm run gen` to regenerate
+    `status`, matching the existing entries), run `npm run gen` to regenerate
     `.claude-plugin/plugin.json` and `INDEX.md` from it and `npm run gen:catalog` to regenerate the
     README's skill catalog table, then run the family conformance gate,
     `npm run check` (`AGENTS.md`, "Checks"). This is where U4 (`name-matches-dir`), U5 (description

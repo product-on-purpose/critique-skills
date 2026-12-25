@@ -31,7 +31,7 @@ truth for what this plugin actually ships.
 
 Naming the fixture directory itself `_template-fixture` (or anything else outside the
 `critique-<domain>` pattern) was tried first and does not work: the family gate raises a U4
-`name-matches-dir` error against it, which blocks the Universal tier outright.
+`name-matches-dir` error against it, which fails the check.
 
 ## Running it
 

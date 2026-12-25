@@ -17,7 +17,7 @@
 // contract/critique-contract.schema.json's contract_version is deliberately NOT listed here: it is
 // versioned independently of the plugin (contract/README.md "Versioning and extension", ADR 0013),
 // and release version-bump tooling must never touch it. .codex-plugin/plugin.json is not listed
-// either, because this plugin does not ship a Codex native manifest at Universal tier (see
+// either, because this plugin does not ship a Codex native manifest (see
 // scripts/gen-plugin-manifest.mjs); add it here the day that manifest is generated.
 //
 // examples/recipes/gate-in-ci.md's "skill_version": "0.1.1" and "contract_version": "1.0.0" lines

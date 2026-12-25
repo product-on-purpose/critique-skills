@@ -154,8 +154,9 @@ Standard, and the pin means an upstream change cannot silently move this reposit
 properties are load-bearing; the cost is that adopting an upstream fix is an explicit commit here.
 
 One thing to keep in view when reading a green gate: the toolkit tags every check with a
-`provenance` of `vendor-cited`, `objective`, or `house`, and the Silver and Gold tiers are entirely
-`house`. A clean gate at Convergent is a statement about family conventions. It is not a statement
+`provenance` of `vendor-cited`, `objective`, or `house`. This repository runs the toolkit's 13 core
+rules, none of which is `house`, and five house rules it chose in `askit.config.json`. A clean gate
+is a statement about those rules. It is not a statement
 that a fresh `/plugin install` works, which is a different question with a different answer, and one
 this repository learned the hard way.
 

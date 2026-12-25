@@ -10,7 +10,7 @@ Every skill operationalizes a published external standard, cites a permanent cri
   <img src="https://img.shields.io/badge/status-pre--release-orange?style=flat-square" alt="Status: pre-release">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC--BY--4.0-blue?style=flat-square" alt="License: Apache-2.0 (code) / CC-BY-4.0 (corpus)"></a>
   <a href="https://github.com/product-on-purpose/critique-skills/releases/latest"><img src="https://img.shields.io/github/v/release/product-on-purpose/critique-skills?style=flat-square" alt="Latest release"></a>
-  <a href="https://product-on-purpose.github.io/critique-skills/contributing/"><img src="https://img.shields.io/badge/tier-convergent%20(Silver)-C0C0C0?style=flat-square" alt="Conformance tier: convergent (Silver)"></a>
+  <a href="https://product-on-purpose.github.io/critique-skills/contributing/"><img src="https://img.shields.io/badge/checked%20by-agent--skills--toolkit-6b4fa8?style=flat-square" alt="Checked in CI by agent-skills-toolkit"></a>
   <a href="#-the-shelf"><img src="https://img.shields.io/badge/skills-7-brightgreen?style=flat-square" alt="Skills: 7"></a>
   <a href="https://product-on-purpose.github.io/critique-skills/reference/criteria/"><img src="https://img.shields.io/badge/criteria-125-brightgreen?style=flat-square" alt="Criteria: 125"></a>
   <a href="#-the-scoreboard"><img src="https://img.shields.io/badge/run%20envelopes-2074-purple?style=flat-square" alt="Run envelopes: 2074"></a>
@@ -313,7 +313,7 @@ Everything on the site is a rendering of something in this repo. Nothing lives o
 | **Criteria** | 125 (61 scripted, 64 judged), each with a permanent ID |
 | **Subagents** | 1 (`critique-critic`, clean-context) |
 | **Workflows** | 1 (`critique-revision-loop`) |
-| **Conformance** | convergent (Silver), 0 errors / 0 warnings; reproduce with `node scripts/check.mjs` |
+| **Structure check** | Checked in CI by agent-skills-toolkit, 0 errors: its 13 core rules, plus the house rules S3, S4, S5, S8 and G4. Reproduce with `node scripts/check.mjs` |
 | **Measurement** | 2074 committed run envelopes, k=5, two pinned model tiers, 30-artifact seeded corpus |
 | **Tests** | 2884 Python, 209 Node; reproduce with `python -m pytest -q` and `npm test` |
 | **License** | [Apache-2.0](LICENSE) (code) / CC-BY-4.0 (corpus) |

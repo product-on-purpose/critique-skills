@@ -12,7 +12,7 @@ This is a public statement of sequence, not a schedule. It says what shipped, wh
 
 **Where the numbers live.** Nothing on this page overrides the measured results. `bench/results/README.md` is the source of truth for what the library actually catches; this page only sequences the work that produces future measurements.
 
-**Standards watch.** This plugin is graded against the Advanced Skill Library Standard version pinned in `library.json`. When the Standard publishes a new minor version, the next release of this plugin adopts it, or its release notes say why not.
+**Standards watch.** This plugin is checked against the Advanced Skill Library Standard version pinned in `library.json`. When the Standard publishes a new minor version, the next release of this plugin adopts it, or its release notes say why not.
 
 ---
 
@@ -28,7 +28,7 @@ v0.3.1 carried three Windows fixes, gate exit codes that no longer mistake a usa
 
 v0.3.0 makes the revision loop an invokable workflow, `critique-revision-loop`, and moves the finding contract to 1.1.0. The merge step now runs each skill's scripted checks itself, `critique-accessibility` checks 27 of the 55 WCAG 2.2 Level A and AA criteria, and every skill was re-measured on both pinned tiers before its version moved. `CHANGELOG.md` carries the detail.
 
-Shipped: seven measured critique skills (`critique-accessibility`, `critique-argument`, `critique-clarity`, `critique-docs`, `critique-forms`, `critique-microcopy`, `critique-usability`), the `critique-revision-loop` workflow, a documentation site generated from this repository, the Critique Contract 1.1.0 (finding schema, run envelope, disposition log, revision brief) with a JSON Schema and validator, the `critique-critic` clean-context subagent, a deterministic seeded-defect benchmark with 2074 committed run envelopes across two pinned model tiers, `--gate` mode for CI, and Convergent (Silver) conformance with 0 errors and 0 warnings.
+Shipped: seven measured critique skills (`critique-accessibility`, `critique-argument`, `critique-clarity`, `critique-docs`, `critique-forms`, `critique-microcopy`, `critique-usability`), the `critique-revision-loop` workflow, a documentation site generated from this repository, the Critique Contract 1.1.0 (finding schema, run envelope, disposition log, revision brief) with a JSON Schema and validator, the `critique-critic` clean-context subagent, a deterministic seeded-defect benchmark with 2074 committed run envelopes across two pinned model tiers, `--gate` mode for CI, and a structure check by agent-skills-toolkit in CI with 0 errors.
 
 Full detail: [`CHANGELOG.md`](CHANGELOG.md) and [`RELEASE-NOTES.md`](RELEASE-NOTES.md). Measured numbers: [`bench/results/README.md`](bench/results/README.md).
 
@@ -165,7 +165,7 @@ v1.0 is a claim about **contract and criterion-registry stability**, not catalog
 
 - Every shipped skill has survived a public benchmark cycle and a disposition-telemetry pruning pass.
 - The survey-derived candidate slate is fully triaged: every candidate is shipped, deferred, or rejected with a recorded reason.
-- Convergent (Silver) conformance is stable across two consecutive minor releases.
+- The structure check by agent-skills-toolkit stays at 0 errors across two consecutive minor releases.
 - At least one external consumer, a repository or workflow not owned by this project, gates in CI on a critique-skills finding contract.
 
 At v1.0, the finding schema and the criterion ID registry freeze. A breaking change to either after that point is a v2 event, not a minor release. Adding a seventh skill, an eighth, or a fortieth is not what v1.0 is waiting on.

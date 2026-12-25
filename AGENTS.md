@@ -4,15 +4,15 @@ Agent navigation entrypoint for this plugin.
 
 ## What this is
 
-`critique-skills` is an Advanced Skill Library Standard plugin (`tier: convergent` at v0.1.0) of
+`critique-skills` is an Advanced Skill Library Standard plugin of
 rubric-cited, machine-parseable critique skills: structured review of interfaces, documents, and
 writing that reports measured, evidence-graded findings against a defect rubric instead of
-freeform opinion. See `library.json` for the authoritative name, version, and tier.
+freeform opinion. See `library.json` for the authoritative name and version.
 
 ## Canonical facts
 
 - **Plugin identity and component index:** `library.json` (root). The single source of truth for
-  name, version, tier, prefix, and the components inventory. `.claude-plugin/plugin.json` is
+  name, version, prefix, and the components inventory. `.claude-plugin/plugin.json` is
   generated from it; never hand-edit the generated file.
 - **Decisions log (locked scope, naming, architecture choices):** `docs/internal/decisions/`
   (MADR-format ADRs) and, for the originating planning session, `_local/initial-plan/00-README.md`

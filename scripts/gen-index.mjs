@@ -23,7 +23,7 @@
 // sections can list paths that do not exist in a consuming repo like this one.
 // lib/gen-index-filter.mjs's dropPhantomRows() strips any bullet-list link whose target does not
 // exist on disk, so INDEX.md never asserts a path this repo does not have. Everything above those
-// two sections (title, tier line, Skills/Subagents/Commands) is already correctly data-driven
+// two sections (title, version line, Skills/Subagents/Commands) is already correctly data-driven
 // from library.json and component frontmatter and passes through unchanged. See
 // docs/internal/upstream-gen-index-boilerplate.md for the upstream finding writeup.
 import { spawnSync } from "node:child_process";
