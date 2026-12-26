@@ -5,6 +5,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **The README's install section now says the marketplace pins `v0.4.1`.** The `product-on-purpose` registry re-pinned `critique-skills` to `v0.4.1` (`87b2d67`) at registry 1.144.0.
+
 ## [0.4.1] - 2026-12-25
 
 ### Fixed
