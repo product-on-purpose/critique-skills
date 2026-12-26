@@ -23,8 +23,8 @@
 //
 // Usage:  node scripts/gen-plugin-manifest.mjs [--target=claude|codex|resolved|all]
 //         node scripts/gen-plugin-manifest.mjs --check
-// Defaults to --target=claude (the only native manifest this plugin ships at Universal tier; Codex
-// targeting is a Convergent+ concern, Standard sec 5.1 S1/S6). Without --check, always writes.
+// Defaults to --target=claude (the only native manifest this plugin ships; it has no Codex manifest).
+// Without --check, always writes.
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";

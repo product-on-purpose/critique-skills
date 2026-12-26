@@ -1,4 +1,4 @@
-"""Execute every case in evals/*.eval.json (N4 decisions D6 and D8; Gold check G3).
+"""Execute every case in evals/*.eval.json (N4 decisions D6 and D8; house rule G3).
 
 The toolkit's G3 check confirms only that each chain edge in agents/_chain-permitted.yaml has an
 eval set naming it. It never runs the cases. This file does, in the existing unit-python job, so an
