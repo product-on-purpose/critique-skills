@@ -105,7 +105,7 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**21 items depend on nothing and can start today.** Derived from each item's own
+**22 items depend on nothing and can start today.** Derived from each item's own
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80 closed on
 2026-12-20 after its paid re-measure, and E109 (argument's Haiku consistency) closed on 2026-12-21.
 A fix whose benchmark output is unchanged ships with a version move that carries its predecessor's
@@ -120,6 +120,7 @@ measurement needs a paid run.
 | E49 | Write one real tutorial for the empty Diataxis Tutorials quadrant | M | unscheduled |
 | E51 | Give the precision and corpus-provenance limitations a retirement path or an explicit 'accepted' | S | unscheduled |
 | E59 | Verify what the marketplace consumes the homepage field for | S | unscheduled |
+| E69 | Revisit ADR 0011's npm option now that the toolkit ships on npm | S | unscheduled |
 | E79 | Decide whether SKILL.md's top-level checks and rubric_sources keys should move for portability | M | unscheduled |
 | E91 | Move the code the seven scripted lanes copy into skills/_shared | M | unscheduled |
 | E94 | Band the false-positive rate on clean artifacts | M | unscheduled |
