@@ -1122,9 +1122,10 @@ TRIGGER_PHRASES = (
 # necessary for a >= 0.7 U5 score (S-04 spec AC-6) but nowhere near
 # sufficient, and the scorer itself stays in `agent-skills-toolkit`
 # (docs/internal/decisions/0011-gate-wiring-toolkit-wrapper.md: wrap the
-# toolkit, never vendor its checks). Kept here only so a pipeline agent
-# learns about the miss from its own self-test rather than from a
-# conformance-gate warning after the fact.
+# toolkit, never vendor its checks). Kept here so a pipeline agent learns
+# about the miss from its own self-test: the default conformance gate does
+# not run U5, so nothing else reports it unless someone runs
+# `npm run check -- --profile house`.
 USE_WHEN_OPENERS = (
     "use when",
     "use this when",
@@ -1145,9 +1146,9 @@ USE_WHEN_OPENERS = (
 
 def check_description_quality_advisory(frontmatter: dict[str, Any]) -> list[Issue]:
     """Not the family's U5 description-quality scorer (that scorer lives
-    in the sibling `agent-skills-toolkit` repository and runs as part of
-    the family conformance gate, `node scripts/check.mjs`; S-04 spec
-    AC-6 is measured there, not here). These are cheap, template-local,
+    in the sibling `agent-skills-toolkit` repository and runs only when
+    you ask for the house rules, `node scripts/check.mjs --profile house`;
+    S-04 spec AC-6 is measured there, not here). These are cheap, template-local,
     non-blocking sanity checks on the two things a critique-<domain>
     description most often gets wrong: no everyday trigger phrasing at
     all, and a trigger clause phrased as "Use for ..." rather than the
