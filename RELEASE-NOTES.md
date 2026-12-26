@@ -6,6 +6,29 @@ Curated, user-facing highlights. For the full technical history, see `CHANGELOG.
 
 Nothing yet.
 
+## 0.4.1 - 2026-12-25
+
+**The plugin no longer carries a "Silver" label, and every critique works as before.**
+
+This is a patch release. No skill version, criterion or published figure moves, so there is no hurry to update.
+
+### What was removed
+
+`agent-skills-toolkit`, the tool that checks how this plugin is built, used to sort plugins into Bronze, Silver and Gold tiers. It is retiring those tiers, so the badge, the `tier` fields in `library.json` and two component headers, and the wording that named the tier are gone. A script that reads `tier` from `library.json` needs to stop doing so.
+
+### What is still checked
+
+Every change must pass the toolkit's 13 core rules with 0 errors before it is merged. The new `askit.config.json` also names six rules, and a defect in any of them blocks a merge:
+
+- **U4:** a skill's name matches its folder. This is a core rule that would otherwise only warn.
+- **S3:** the component list in `library.json` matches the files.
+- **S8:** a status in a skill's or the subagent's own file matches `library.json`.
+- **S4:** one component calls another only where that is permitted.
+- **S5:** every workflow step names a skill that exists.
+- **G4:** the generated `INDEX.md` is up to date. CI's drift job already checked this, and the conformance gate now checks it too.
+
+`library.json` now declares Standard 0.18, the edition that makes the tier optional.
+
 ## 0.4.0 - 2026-12-22
 
 **A failed gate now tells you what failed, and a dash in your document no longer breaks a critique.**

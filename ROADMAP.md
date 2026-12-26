@@ -16,9 +16,11 @@ This is a public statement of sequence, not a schedule. It says what shipped, wh
 
 ---
 
-## Now: v0.4.0
+## Now: v0.4.1
 
-v0.4.0 is a minor release. A failed gate now lists the findings that failed it, on the command line, as GitHub Actions annotations and in the job summary (E97). It also fixes a defect that stopped a critique on any document with an em dash or en dash in a flagged sentence. No skill version or published figure moves.
+v0.4.1 is a patch release. The plugin no longer declares a quality tier, because `agent-skills-toolkit` is retiring its tiers. `askit.config.json` names the rules that CI still runs besides the core rules, and the Standard pin moves to 0.18. No skill version or published figure moves.
+
+v0.4.0 was a minor release. A failed gate now lists the findings that failed it, on the command line, as GitHub Actions annotations and in the job summary (E97). It also fixes a defect that stopped a critique on any document with an em dash or en dash in a flagged sentence. No skill version or published figure moves.
 
 v0.3.3 was a patch release that ships E80: below severity 3, scripted findings fill at most three of the five places a critique keeps, and the model's findings fill the rest. Every skill's version moved with a paid re-measure on both pinned tiers, so every published figure is measured at the shipped version. The consistency floors were re-derived to 0.409 on Sonnet and 0.323 on Haiku.
 
