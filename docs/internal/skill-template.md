@@ -59,12 +59,14 @@ skills/critique-<domain>/
 ```
 
 Nothing outside this shape. A pipeline that needs somewhere to put working notes uses `_local/`
-(gitignored), never a stray file inside the skill directory itself; the family conformance gate and
-`scripts/skill-selftest.py` both assume this shape exactly.
+(gitignored), never a stray file inside the skill directory itself. `scripts/skill-selftest.py` fails
+when most of these files are missing, but neither it nor the family conformance gate reports an extra
+file, so the author and the reviewer have to check for one.
 
-**Every skill folder carries a `README.md`, by convention.** Neither `skill-selftest.py` nor
+**Every registered skill folder must carry a `README.md`.** Neither `skill-selftest.py` nor
 `npm run check` looks for one, because the gate no longer runs the Standard's G8 folder-readme rule.
-Every shipped skill's README
+`python -m pytest` (the CI `unit-python` job) does: it fails unless the README exists and states
+`Version x.y.z` exactly once, matching `metadata.version`. Every shipped skill's README
 has YAML frontmatter carrying only `title: critique-<domain>`, an H1 of the skill name, a paragraph
 naming what it reviews and against what sources, the version, and an `## Inventory` list of the
 directories above. `skills/critique-clarity/README.md` is 20-odd lines and a fair model.
@@ -100,8 +102,10 @@ by design; every triggering signal has to come from `description`, never from th
 enforces all of it (`frontmatter-name-mismatch`, `frontmatter-name-invalid`). The family conformance
 gate's U4 `name-matches-dir` check enforces one half of it independently: the `name` must equal the
 folder name. `askit.config.json` sets U4 to an error, so a mismatch fails `npm run check`, and with
-it the CI `conformance` job. The gate no longer runs the S2 `prefix` check, so only the self-test
-looks for the `critique-` prefix.
+it the CI `conformance` job. The gate no longer runs the S2 `prefix` check. The self-test looks for
+the `critique-` prefix, but CI runs it only on `skills/critique-*`, so run it by hand on a new skill
+folder. For a registered skill, `npm test` also fails without the prefix, because
+`scripts/tests/gen-site.test.mjs` requires every skill page to be named `critique-*.md`.
 
 ### Where a skill directory may live
 
@@ -206,8 +210,9 @@ license: Apache-2.0
 
 Standard sec 3.7 places it there. This repository moved to that placement when it adopted Standard
 0.17 ([E62 (Standard version pin)](backlog/enhancements.md)). The toolkit's U16 check rejects a
-top-level `version`, but this plugin's gate no longer runs U16. Two scripts in this repository still
-refuse one: `skill-selftest.py` reports it as `frontmatter-version-misplaced`, and
+top-level `version`, but this plugin's gate no longer runs U16. Three scripts in this repository still
+refuse one: `scripts/gen-site.mjs` stops the docs-site build on it, `skill-selftest.py` reports it as
+`frontmatter-version-misplaced`, and
 `skills/_shared/merge.py`'s `read_skill_version()`, which both the critic's envelope assembly and
 `bench/run_bench.py` use, refuses it by name. The same number is written twice more, as the
 `library.json` entry and as `scripts/checks.py`'s `skill_version=` argument, and a version bump
@@ -924,7 +929,7 @@ not by this self-test.
 11. Write `bench/generator/domains/<domain>.py` per "Corpus module obligation" and register it.
 12. Run `python scripts/skill-selftest.py skills/critique-<domain>` until it exits 0, warnings
     included. A warning does not fail the run, but `description-missing-use-when-advisory` predicts an
-    AC-6 failure at step 17, so clear it here rather than there.
+    AC-6 (U5) miss that the default gate at step 17 will not report, so clear it here.
 13. Run `python -m bench.generator validate --domain <domain>`, `build`, `verify`, `leak-check`.
 14. **Add the skill to `evals/joint-routing.eval.json`. This step costs every other skill something,
     and it is the one most likely to be left until CI fails.** `scripts/tests/test_joint_routing_eval.py`

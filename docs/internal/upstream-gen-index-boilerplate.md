@@ -4,6 +4,10 @@ title: Upstream findings for agent-skills-toolkit
 
 # Upstream findings for agent-skills-toolkit
 
+> **Note, 2026-12-25:** this write-up describes 2026-08-03, when the plugin declared the Convergent (Silver)
+> tier and an `INDEX.md` finding did not affect the exit code. The plugin now declares no tier and runs G4
+> (index current) as an error through `askit.config.json`. Its current `INDEX.md` passes that check.
+
 Two findings surfaced while fixing the INDEX.md phantom-path defect in this repo (see this
 task's report for the full root-cause writeup and fix). Neither is ours to patch here per the
 wrap-don't-vendor rule (docs/internal/decisions/0011-gate-wiring-toolkit-wrapper.md); both should
