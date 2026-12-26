@@ -18,7 +18,7 @@ This is a public statement of sequence, not a schedule. It says what shipped, wh
 
 ## Now: v0.4.1
 
-v0.4.1 is a patch release. The plugin no longer declares a quality tier, because `agent-skills-toolkit` is retiring its tiers. `askit.config.json` names the rules that CI still runs besides the core rules, and the Standard pin moves to 0.18. No skill version or published figure moves.
+v0.4.1 is a patch release. It changes how the plugin's structure is checked and described: CI runs the 13 core rules of `agent-skills-toolkit`, plus the rules that `askit.config.json` names. The Standard pin moves to 0.18. No skill version or published figure moves.
 
 v0.4.0 was a minor release. A failed gate now lists the findings that failed it, on the command line, as GitHub Actions annotations and in the job summary (E97). It also fixes a defect that stopped a critique on any document with an em dash or en dash in a flagged sentence. No skill version or published figure moves.
 
