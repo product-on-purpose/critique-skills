@@ -62,9 +62,9 @@ Nothing outside this shape. A pipeline that needs somewhere to put working notes
 (gitignored), never a stray file inside the skill directory itself; the family conformance gate and
 `scripts/skill-selftest.py` both assume this shape exactly.
 
-**`README.md` is required by the family gate, not by `skill-selftest.py`.** The Standard's G8
-folder-readme rule wants a README in every component folder, and the self-test does not look for
-one, so a skill that passes its self-test still fails `npm run check`. Every shipped skill's README
+**Every skill folder carries a `README.md`, by convention.** Neither `skill-selftest.py` nor
+`npm run check` looks for one, because the gate no longer runs the Standard's G8 folder-readme rule.
+Every shipped skill's README
 has YAML frontmatter carrying only `title: critique-<domain>`, an H1 of the skill name, a paragraph
 naming what it reviews and against what sources, the version, and an `## Inventory` list of the
 directories above. `skills/critique-clarity/README.md` is 20-odd lines and a fair model.
@@ -96,12 +96,12 @@ module obligation" below.
 hyphen-separated, no `critique-` inside it a second time. The prefix carries zero triggering weight
 by design; every triggering signal has to come from `description`, never from the name.
 
-**This rule has no exceptions, including for fixtures and experiments.** It is enforced twice, by two
-independent implementations: `scripts/skill-selftest.py` (`frontmatter-name-mismatch`,
-`frontmatter-name-invalid`) and the family conformance gate's own U4 `name-matches-dir` and S2
-`prefix` checks. `askit.config.json` sets the family gate's U4 finding to an error,
-so a directory named anything else does not merely warn: it fails `npm run check`, and with it the CI
-`conformance` job.
+**This rule has no exceptions, including for fixtures and experiments.** `scripts/skill-selftest.py`
+enforces all of it (`frontmatter-name-mismatch`, `frontmatter-name-invalid`). The family conformance
+gate's U4 `name-matches-dir` check enforces one half of it independently: the `name` must equal the
+folder name. `askit.config.json` sets U4 to an error, so a mismatch fails `npm run check`, and with
+it the CI `conformance` job. The gate no longer runs the S2 `prefix` check, so only the self-test
+looks for the `critique-` prefix.
 
 ### Where a skill directory may live
 
@@ -204,10 +204,10 @@ metadata:
 license: Apache-2.0
 ```
 
-Standard sec 3.7 places it there, and the toolkit's U16 check makes a top-level `version` an error
-from Standard 0.14 onwards. This repository moved to that placement when it adopted Standard 0.17
-([E62 (Standard version pin)](backlog/enhancements.md)). A top-level `version` is not ignored
-anywhere in this repository: `skill-selftest.py` reports it as `frontmatter-version-misplaced`, and
+Standard sec 3.7 places it there. This repository moved to that placement when it adopted Standard
+0.17 ([E62 (Standard version pin)](backlog/enhancements.md)). The toolkit's U16 check rejects a
+top-level `version`, but this plugin's gate no longer runs U16. Two scripts in this repository still
+refuse one: `skill-selftest.py` reports it as `frontmatter-version-misplaced`, and
 `skills/_shared/merge.py`'s `read_skill_version()`, which both the critic's envelope assembly and
 `bench/run_bench.py` use, refuses it by name. The same number is written twice more, as the
 `library.json` entry and as `scripts/checks.py`'s `skill_version=` argument, and a version bump
@@ -226,9 +226,11 @@ only restates `critique-<domain>` in prose will not trigger on the language peop
 description that uses none of them.
 
 The family's U5 description-quality rubric is what actually scores this (S-04 spec AC-6, threshold
-0.7); it lives in the sibling `agent-skills-toolkit` repository and runs as part of the family
-conformance gate (`node scripts/check.mjs`, `AGENTS.md` "Checks"). `scripts/skill-selftest.py` does
-not implement U5 itself; see "Self-test" for exactly what it checks instead and why.
+0.7). It lives in the sibling `agent-skills-toolkit` repository, and this plugin's gate no longer runs
+it by default. To score a description, run `npm run check -- --profile house`. It prints a U5 warning
+for each description that scores below 0.7, and nothing for the others.
+`scripts/skill-selftest.py` does not implement U5 itself; see "Self-test" for exactly what it checks
+instead and why.
 
 ### The four rules that decide the score
 
@@ -877,10 +879,10 @@ Two description checks are reported as **warnings** and do not fail the run:
 
 Both are cheap, template-local sanity checks, explicitly **not** the family's U5 description-quality
 scorer that S-04 spec AC-6 measures against (that scorer lives in the sibling `agent-skills-toolkit`
-repository and runs as part of `node scripts/check.mjs`, per `AGENTS.md`, "Checks"; wrapping the
+repository and runs only when you ask for the house rules; wrapping the
 toolkit rather than vendoring its checks is [ADR 0011](decisions/0011-gate-wiring-toolkit-wrapper.md)).
-A skill that passes `skill-selftest.py` cleanly has not yet been scored on U5; run the family gate for
-that. Clearing the second warning is necessary for a passing U5 score and nowhere near sufficient.
+A skill that passes `skill-selftest.py` cleanly has not yet been scored on U5; run
+`npm run check -- --profile house` for that. Clearing the second warning is necessary for a passing U5 score and nowhere near sufficient.
 
 ### What it does not check
 
@@ -934,8 +936,8 @@ not by this self-test.
     - **Edits to the existing skills' descriptions, not only the new one's.**
       `test_contested_pairs_name_each_other_in_their_descriptions` requires both descriptions in every
       contested pair to carry a boundary clause naming the other. Each edited description changes
-      that skill's routing and its U5 description score, so re-run the family gate for the whole
-      plugin, not just the new skill.
+      that skill's routing and its U5 description score, so run `npm run check -- --profile house`
+      for the whole plugin and look for U5 warnings on every skill, not only the new one.
     - **A hand-scored run on both pinned tiers**: `python scripts/run-joint-routing.py --model sonnet
       --k 3`, then again with `--model haiku`, committing both results files. CI checks the fixture's
       structure and deliberately does not score routing (`evals/README.md` says why), so nothing
@@ -952,10 +954,10 @@ not by this self-test.
     `status`, matching the existing entries), run `npm run gen` to regenerate
     `.claude-plugin/plugin.json` and `INDEX.md` from it and `npm run gen:catalog` to regenerate the
     README's skill catalog table, then run the family conformance gate,
-    `npm run check` (`AGENTS.md`, "Checks"). This is where U4 (`name-matches-dir`), U5 (description
-    score, AC-6's 0.7 threshold), U13 (skill registered in `library.json`) and G8 (the folder
-    `README.md` from step 10) are decided; `skill-selftest.py` checks none of them the way the gate
-    does.
+    `npm run check` (`AGENTS.md`, "Checks"). This is where U4 (`name-matches-dir`) and U13 (skill
+    registered in `library.json`) are decided; `skill-selftest.py` checks neither of them the way the
+    gate does. The gate no longer runs U5 (description score, AC-6's 0.7 threshold) or G8 (the folder
+    `README.md` from step 10). To see both, run `npm run check -- --profile house`.
 
 ## See also
 
