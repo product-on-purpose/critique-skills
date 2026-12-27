@@ -2,7 +2,7 @@
 title: "v0.4.0 execution plan: ship the Windows fixes, correct the skills, re-measure once, then adoption tools"
 type: release-plan
 created: 2026-11-29
-status: in progress (P1 done and v0.3.1 cut 2026-11-30; E82, E85 and E86 shipped to main 2026-12-18 under ADR 0044; v0.3.2 cut 2026-12-18; E80 re-measured and merged 2026-12-20; v0.3.3 cut 2026-12-21; v0.4.0 cut 2026-12-22 with E97; E99 moved to the next release)
+status: in progress (P1 done and v0.3.1 cut 2026-11-30; E82, E85 and E86 shipped to main 2026-12-18 under ADR 0044; v0.3.2 cut 2026-12-18; E80 re-measured and merged 2026-12-20; v0.3.3 cut 2026-12-21; v0.4.0 cut 2026-12-22 with E97; v0.4.1 cut 2026-12-25, dropping the tier and clearing the docs site's advisories; E99 still to come)
 base: main at 470409f
 owner: the maintainer (rulings, paid runs, releases); an agent session (everything else)
 ---
@@ -182,7 +182,7 @@ Standing rules:
 | **G5** | E92 and E93 (the HTML location scorer) and E110 (the markdown scorer's line ranges): may a rescore with no new model run move published figures? | Recommendation: yes, with every delta stated in the PR and in `bench/results/README.md`. | P6's E92, E93 and E110 |
 | **G6** | E79 (frontmatter portability for claude.ai) | Rule yes or no. If yes, it becomes a build that rides P3's version moves. | Nothing else |
 | **G7** | Why-gate rulings on N6 to N10, and the N5 report review | One walk. Recommendation order: N6 (`/critique` command) first, then N7 (`critique-requirements`). | Any new component |
-| **G8** | E45 Provisional rulings (BYOR) and the agent-skills-toolkit tier decision (E69) | Carried over from earlier sessions, and still waiting. | E45, E69 |
+| **G8** | E45 Provisional rulings (BYOR) and the agent-skills-toolkit tier decision (E69) | **The tier half was settled on 2026-12-25**: the toolkit is retiring its tiers, and this plugin dropped its own in v0.4.1 ([PR 230](https://github.com/product-on-purpose/critique-skills/pull/230)). E69 no longer waits on it. The E45 rulings carry over from earlier sessions and are still waiting. | E45 |
 
 ## Work packages
 
