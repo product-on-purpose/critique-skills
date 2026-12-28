@@ -5,6 +5,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **The HTML checks no longer raise five false alarms that ordinary pages set off (E112), shipped as `critique-accessibility` 0.2.3 and `critique-usability` 0.1.3.** `critique-accessibility` no longer reports a submit, button or reset input as unlabelled when its `value` names it, or an image button when its `alt` does. It reads an `<svg role="img">`'s own `<title>` as its text alternative. It ignores a trailing ellipsis, and an SVG's `<title>`, when it compares a visible label with the accessible name. It skips a table the markup shows is layout: one with `role="presentation"` or `none`, one holding another table, or a form laid out in rows, whose first row holds a field to fill in. It skips a field whose own class is `hidden`, `hide`, `is-hidden` or `d-none`. `critique-usability` skips a field hidden by its own `hidden` attribute or by one of those classes, and names an input button by its `value`. A `visually-hidden` field, a field shown again at another width, a field in a hidden container, and a data table with no header cells are all still reported. `critique-forms` already skipped hidden fields and did not change. Neither skill's scripted output changed on the documents its figures were measured on, so both carry their figures forward ([ADR 0044](docs/internal/decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)).
+
 ### Changed
 
 - **The README's install section now says the marketplace pins `v0.4.1`.** The `product-on-purpose` registry re-pinned `critique-skills` to `v0.4.1` (`87b2d67`) at registry 1.144.0.

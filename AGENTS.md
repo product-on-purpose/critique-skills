@@ -24,11 +24,12 @@ freeform opinion. See `library.json` for the authoritative name and version.
 
 ## Components
 
-- **Skills:** `critique-accessibility` (v0.2.2, 27 of WCAG 2.2's 55 A and AA criteria after E67;
+- **Skills:** `critique-accessibility` (v0.2.3, 27 of WCAG 2.2's 55 A and AA criteria after E67;
   calibrated at v0.1.1 after P3 measurement, see ADR 0027 and ADR 0028), `critique-argument`,
-  `critique-clarity` and `critique-microcopy` (v0.1.3 each), `critique-docs`, `critique-forms` and
-  `critique-usability` (v0.1.2 each) (all `skills/critique-*`, `active`). Every version was measured
-  at itself in run set `bench-2026-12-19`, E80's re-measure, so none carries figures under ADR 0044.
+  `critique-clarity`, `critique-microcopy` and `critique-usability` (v0.1.3 each), `critique-docs` and
+  `critique-forms` (v0.1.2 each) (all `skills/critique-*`, `active`). Run set `bench-2026-12-19`,
+  E80's re-measure, measured every skill. Accessibility and usability have since moved a version for
+  E112 (false alarms in the HTML checks) and carry their 0.2.2 and 0.1.2 figures under ADR 0044.
   `critique-forms` was registered `experimental` until its ship verdict and moved to `active` on
   2026-10-06 (see [ADR 0036](docs/internal/decisions/0036-experimental-status-until-ship-verdict.md)
   and [ADR 0037](docs/internal/decisions/0037-critique-forms-ship-verdict.md)). A skill added after

@@ -167,6 +167,31 @@ def test_descriptive_alt_text_is_not_flagged():
     assert findings == []
 
 
+def test_svg_named_by_its_title_child_is_not_flagged():
+    """E112: an SVG's own <title> is its accessible name (SVG-AAM)."""
+    html = '<svg role="img"><title>Sales by month, rising from March</title><path d="M0 0"/></svg>'
+    assert _by_criterion(checks.check(_artifact(html)), "WCAG-1.1.1") == []
+
+
+@pytest.mark.parametrize("html", [
+    '<svg role="img"><path d="M0 0"/></svg>',
+    '<svg role="img"><title> </title></svg>',
+    '<svg role="img"><g><title>One bar, not the chart</title></g></svg>',
+    '<div role="img"><title>Not an svg</title></div>',
+])
+def test_role_img_with_no_title_of_its_own_is_still_flagged(html):
+    findings = _by_criterion(checks.check(_artifact(html)), "WCAG-1.1.1")
+    assert len(findings) == 1
+    assert "No text alternative" in findings[0].violation
+
+
+def test_svg_with_a_placeholder_title_is_still_flagged():
+    html = '<svg role="img"><title>Icon</title></svg>'
+    findings = _by_criterion(checks.check(_artifact(html)), "WCAG-1.1.1")
+    assert len(findings) == 1
+    assert "generic placeholder" in findings[0].violation
+
+
 # ---------------------------------------------------------------------------
 # WCAG-1.3.1: heading-level skips and table headers
 # ---------------------------------------------------------------------------
@@ -255,6 +280,46 @@ def test_single_row_table_is_not_flagged():
     html = "<table><tr><td>Only</td><td>Row</td></tr></table>"
     findings = _by_criterion(checks.check(_artifact(html)), "WCAG-1.3.1")
     assert findings == []
+
+
+_TWO_BY_TWO = "<tr><td>Region</td><td>Q1</td></tr><tr><td>North</td><td>12</td></tr>"
+
+
+@pytest.mark.parametrize("html", [
+    f'<table role="presentation">{_TWO_BY_TWO}</table>',
+    f'<table role="none">{_TWO_BY_TWO}</table>',
+    # A table inside a cell: the outer one is arranging blocks.
+    "<table><tr><td>Menu</td><td><table><tr><td>Story</td></tr></table></td></tr>"
+    "<tr><td>About</td><td>Contact</td></tr></table>",
+    # Every row pairs a caption with a form control: a form laid out in rows.
+    '<table><tr><td><label for="u">User</label></td><td><input id="u"></td></tr>'
+    '<tr><td><label for="p">Password</label></td><td><input id="p" type="password"></td></tr></table>',
+    '<table><tr><td><label for="u">User</label></td><td><input id="u"></td></tr>'
+    '<tr><td></td><td><input type="submit" value="Sign in"></td></tr></table>',
+])
+def test_layout_table_with_no_header_cells_is_not_flagged(html):
+    """E112: a table that arranges a page has no headers to mark."""
+    assert _by_criterion(checks.check(_artifact(html)), "WCAG-1.3.1") == []
+
+
+@pytest.mark.parametrize("html", [
+    # An editable data table: its unmarked header row holds no control.
+    '<table><tr><td>Item</td><td>Quantity</td></tr><tr><td>Pens</td><td><input aria-label="Pens"></td></tr></table>',
+    # A caption, or a table role, says this is data even with a table inside.
+    f"<table><caption>Sales</caption><tr><td>North</td><td><table>{_TWO_BY_TWO}</table></td></tr>"
+    '<tr><td>South</td><td>9</td></tr></table>',
+    # A list with a select-all box, or sort buttons, in its unmarked header row.
+    '<table><tr><td><input type="checkbox" aria-label="All"></td><td>Name</td></tr>'
+    '<tr><td><input type="checkbox" aria-label="Pens"></td><td>Pens</td></tr></table>',
+    "<table><tr><td><button>Name</button></td><td>Action</td></tr>"
+    "<tr><td>Pens</td><td><button>Edit</button></td></tr></table>",
+    # A hidden input is not a control anyone fills in.
+    '<table><tr><td>Plan</td><td>Price<input type="hidden" name="a"></td></tr>'
+    '<tr><td>Pro</td><td>$9<input type="hidden" name="b"></td></tr></table>',
+])
+def test_data_table_resembling_a_layout_table_is_still_flagged(html):
+    findings = _by_criterion(checks.check(_artifact(html)), "WCAG-1.3.1")
+    assert findings and all("data table" in f.violation for f in findings)
 
 
 # ---------------------------------------------------------------------------
@@ -1021,6 +1086,23 @@ def test_multiple_mismatches_escalate_to_severity_3():
     assert all(f.severity == 3 for f in findings)
 
 
+@pytest.mark.parametrize("html", [
+    '<a href="/r" aria-label="See all HTML references">See all...</a>',
+    '<a href="/r" aria-label="See all HTML references">See all\u2026</a>',
+    '<button aria-label="Save as">Save as ...</button>',
+    '<button aria-label="More options">\u2026</button>',  # a symbol, not a text label
+    '<button aria-label="Close"><svg><title>Cross</title></svg></button>',  # an svg title is not drawn
+])
+def test_label_that_matches_apart_from_an_ellipsis_is_not_flagged(html):
+    """E112: nobody speaks an ellipsis, so it is not part of the label."""
+    assert _by_criterion(checks.check(_artifact(html)), "WCAG-2.5.3") == []
+
+
+def test_ellipsis_does_not_hide_a_real_mismatch():
+    html = '<a href="/r" aria-label="HTML references">See all...</a>'
+    assert len(_by_criterion(checks.check(_artifact(html)), "WCAG-2.5.3")) == 1
+
+
 # ---------------------------------------------------------------------------
 # WCAG-3.1.1: language of page
 # ---------------------------------------------------------------------------
@@ -1122,6 +1204,53 @@ def test_disabled_input_is_not_flagged():
     html = '<form><input id="promo" type="text" disabled></form>'
     findings = _by_criterion(checks.check(_artifact(html)), "WCAG-3.3.2")
     assert findings == []
+
+
+@pytest.mark.parametrize("control", [
+    '<input type="submit" value="Sign in">',
+    '<input type="button" value="Add another">',
+    '<input type="reset" value="Start again">',
+    '<input type="submit">',  # the browser names these two itself
+    '<input type="reset">',
+    '<input type="image" src="go.png" alt="Search">',
+])
+def test_button_input_that_names_itself_is_not_flagged(control):
+    """E112: a button input's name is its value (or alt), not a label."""
+    assert _by_criterion(checks.check(_artifact(f"<form>{control}</form>")), "WCAG-3.3.2") == []
+
+
+@pytest.mark.parametrize("control", [
+    '<input type="submit" value="">',
+    '<input type="button">',
+    '<input type="button" value=" ">',
+    '<input type="image" src="go.png">',
+    '<input type="text" value="Sign in">',  # a text field's value is its content, not its name
+])
+def test_input_with_no_name_of_its_own_is_still_flagged(control):
+    assert len(_by_criterion(checks.check(_artifact(f"<form>{control}</form>")), "WCAG-3.3.2")) == 1
+
+
+@pytest.mark.parametrize("criterion", ["WCAG-3.3.2", "WCAG-1.3.5"])
+@pytest.mark.parametrize("classes", ["hidden", "field hidden", "d-none", "is-hidden", "Hide"])
+def test_field_hidden_by_its_own_class_is_not_flagged(classes, criterion):
+    html = f'<form><input type="text" name="email" class="{classes}"></form>'
+    assert _by_criterion(checks.check(_artifact(html)), criterion) == []
+
+
+@pytest.mark.parametrize("html", [
+    # Off screen, but still announced by a screen reader.
+    '<form><input type="text" name="email" class="visually-hidden"></form>',
+    '<form><input type="text" name="email" class="sr-only"></form>',
+    # Hidden at one width, shown at another.
+    '<form><input type="text" name="email" class="hidden md:block"></form>',
+    '<form><input type="text" name="email" class="d-none d-md-inline-block"></form>',
+    # A hidden container is usually a panel that a click reveals.
+    '<form><div class="hidden"><input type="text" name="email"></div></form>',
+])
+def test_field_someone_can_still_reach_is_still_flagged(html):
+    findings = checks.check(_artifact(html))
+    assert len(_by_criterion(findings, "WCAG-3.3.2")) == 1
+    assert len(_by_criterion(findings, "WCAG-1.3.5")) == 1
 
 
 # ---------------------------------------------------------------------------
