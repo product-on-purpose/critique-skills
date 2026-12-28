@@ -2977,7 +2977,11 @@ December's (19% against 18%) and read 0.367.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. If scripted output on the corpus is unchanged, the versions move with
   carried figures (ADR 0044).
-- **Rank at intake:** 1 (added 2026-12-22). **Status:** open.
+- **Rank at intake:** 1 (added 2026-12-22). **Status:** built 2026-12-27 (PR 235), shipped as
+  `critique-accessibility` 0.2.3 and `critique-usability` 0.1.3 with carried figures. `critique-forms`
+  needed no change: it already skipped a field hidden by its own attribute or class.
+- **Left open:** the rubric rows still state the wider test. E126 (rubric rows and the HTML checks)
+  tracks that.
 
 ## E113 - Make the clarity gate one that good writing can pass
 
@@ -3198,3 +3202,21 @@ December's (19% against 18%) and read 0.367.
 - **Depends on:** Nothing. The rule itself is the maintainer's to accept, because it governs published
   figures.
 - **Rank at intake:** 18 (added 2026-12-22). **Status:** open.
+
+## E126 - Bring the rubric rows into line with what the HTML checks now skip
+
+- **Target:** `skills/critique-accessibility/references/WCAG.md` (rows 1.1.1, 1.3.1, 2.5.3 and 3.3.2) and
+  `skills/critique-usability/references/NNG-HEURISTICS.md` (row NNG-H6-LABELED)
+- **Change:** Done: each row's Operational test states the exceptions its script applies, and the notes on the
+  difference in each `scripts/checks.py` are gone.
+- **Why:** E112 (false alarms in the HTML checks) fixed the scripts and left the rows alone, so the model
+  is still told to flag the patterns the scripts now skip.
+- **Evidence:** The docstring of `skills/critique-accessibility/scripts/checks.py` lists each difference.
+  How often the model raises one of these patterns has not been measured.
+- **Derives from:** E112, built 2026-12-27.
+- **Size:** S, plus a paid re-measure, because the rows are part of what the model is given and changing
+  them breaks ADR 0044's condition 2. **Release:** unscheduled. **Category:** skills.
+  **Confidence:** high on the difference, unknown on its effect.
+- **Blocks:** Nothing
+- **Depends on:** The next measured version move of each skill. It is not worth a paid run of its own.
+- **Rank at intake:** 18 (added 2026-12-27). **Status:** open.

@@ -46,7 +46,19 @@ auto-closed the way a browser would close it). Every check below also
 skips hidden content (a `hidden` attribute, `aria-hidden="true"`, or an
 inline `display: none` / `visibility: hidden`, on the element or an
 ancestor): a screen-reader user does not encounter it either, so it is
-not a finding location a reader can navigate to.
+not a finding location a reader can navigate to. The two field checks
+(WCAG-3.3.2, WCAG-1.3.5) also skip a field whose own class says it is
+hidden (`_has_hidden_class`).
+
+Where this file reports less than a row's Operational test says (E112,
+false alarms on ordinary pages). Each is a case the row's words reach and
+its intent does not, so the script stays silent:
+
+  - WCAG-1.1.1: an `<svg role="img">` is named by its own `<title>` child.
+  - WCAG-1.3.1: a layout table has no headers to mark (`_is_layout_table`).
+  - WCAG-2.5.3: a trailing ellipsis is not part of a visible label, and
+    neither is an svg `<title>`, which is never drawn as text.
+  - WCAG-3.3.2: a button input names itself (`_is_self_named_button`).
 
 Severity policy (methodology section 6, and this skill's own
 `references/severity-anchors.md`, "Frequency and persistence pull
@@ -800,6 +812,44 @@ def _is_hidden(node):
     return False
 
 
+# Class names that remove an element from the page. `visually-hidden` and
+# `sr-only` are deliberately absent, unlike in critique-forms: they move an
+# element off screen and leave it announced, so it still needs a name.
+_HIDDEN_CLASSES = frozenset({"hidden", "hide", "is-hidden", "d-none"})
+# A utility class that shows the element again under some condition:
+# Tailwind's `md:block` (or `md:!block`, marked important), Bootstrap's
+# `d-md-block`.
+_SHOWN_AGAIN_CLASS_RE = re.compile(
+    r"^(?:\S+:!?(?:block|inline|flex|grid|table|contents|list-item|flow-root)|d-(?:sm|md|lg|xl|xxl|print)-(?!none$))", re.I
+)
+
+
+def _has_hidden_class(node):
+    """Whether this element's own class hides it at every width. Read on
+    the element itself only, as critique-forms does: on a field the class
+    marks a decoy, while on a container it usually marks a panel that a
+    click reveals, whose fields are real."""
+    classes = (node.attrs.get("class") or "").split()
+    return any(c.lower() in _HIDDEN_CLASSES for c in classes) and not any(
+        _SHOWN_AGAIN_CLASS_RE.match(c) for c in classes
+    )
+
+
+def _input_type(node):
+    return (node.attrs.get("type") or "text").strip().lower()
+
+
+def _svg_title(node):
+    """The text of an <svg>'s own <title> child, or None. A <title> deeper
+    in the drawing names that part of it, not the whole."""
+    if node.tag != "svg":
+        return None
+    for child in node.children:
+        if isinstance(child, Node) and child.tag == "title":
+            return _normalize_ws(child.text_content()) or None
+    return None
+
+
 def _is_full_page(tree):
     return any(n.tag in ("html", "body") for n in tree.iter())
 
@@ -849,6 +899,8 @@ def _check_alt_text(tree):
                 continue
             text = node.attrs.get("aria-label")
             if text is None:
+                text = _svg_title(node)
+            if text is None:
                 violations.append((node, "missing", None))
                 continue
 
@@ -879,6 +931,41 @@ def _check_alt_text(tree):
 # ---------------------------------------------------------------------------
 # WCAG-1.3.1: info and relationships (heading-level skips, table headers)
 # ---------------------------------------------------------------------------
+
+
+def _is_layout_table(table, rows):
+    """Whether the markup shows this table arranges a page rather than
+    relating data, so it has no header cells to mark. Only positive
+    evidence counts, and a table with none is still read as data:
+
+    - its role is presentation or none;
+    - it holds another table, unless a caption, a thead or a table role
+      declares it data; or
+    - its first row holds a field someone fills in and every other row holds
+      a control, which is a form laid out in rows. A data table's unmarked
+      header row holds no such field, only text, a select-all checkbox or
+      sort buttons, so that table is still checked.
+    """
+    role = (table.attrs.get("role") or "").strip().lower()
+    if role in ("presentation", "none"):
+        return True
+    inside = [n for n in table.iter() if n is not table]
+    declared_data = role in ("table", "grid", "treegrid") or any(n.tag in ("caption", "thead") for n in inside)
+    if declared_data:
+        return False
+    if any(n.tag == "table" for n in inside):
+        return True
+
+    def holds(row, not_counted):
+        return any(
+            n.tag in ("select", "textarea")
+            or (n.tag == "button" and "button" not in not_counted)
+            or (n.tag == "input" and _input_type(n) not in not_counted)
+            for n in row.iter()
+        )
+
+    not_filled_in = ("hidden", "checkbox", "radio", "button", "submit", "reset", "image")
+    return holds(rows[0], not_filled_in) and all(holds(row, ("hidden",)) for row in rows)
 
 
 def _check_structure(tree):
@@ -924,7 +1011,7 @@ def _check_structure(tree):
         if col_count < 2:
             continue
         has_headers = any(n.tag == "th" or "scope" in n.attrs or "headers" in n.attrs for n in table.iter())
-        if has_headers:
+        if has_headers or _is_layout_table(table, rows):
             continue
         # Not count-based: a whole unmarked, multi-row, multi-column
         # table is the structural failure the anchor row describes
@@ -1333,6 +1420,28 @@ def _check_link_purpose(tree):
 # ---------------------------------------------------------------------------
 
 
+_TRAILING_ELLIPSIS_RE = re.compile(r"\s*(?:\.{3,}|\u2026)$")
+
+
+def _visible_label(node):
+    """The text a person sees on this control and would say to activate it:
+    an input's value, or the element's text without any svg <title>, which
+    a browser never draws as text."""
+    if node.tag == "input":
+        return node.attrs.get("value") or ""
+    parts = []
+
+    def walk(n):
+        for c in n.children:
+            if isinstance(c, str):
+                parts.append(c)
+            elif c.tag != "title":
+                walk(c)
+
+    walk(node)
+    return "".join(parts)
+
+
 def _check_label_in_name(tree):
     candidates = []
     for node in tree.iter():
@@ -1351,8 +1460,10 @@ def _check_label_in_name(tree):
         if not aria_label:
             continue
 
-        visible_text = node.attrs.get("value") if node.tag == "input" else node.text_content()
-        visible_norm = _normalize_ws(visible_text).lower()
+        visible_text = _visible_label(node)
+        # Nobody speaks a trailing ellipsis. A label that is only one is a
+        # symbol rather than text, so nothing is left to compare.
+        visible_norm = _TRAILING_ELLIPSIS_RE.sub("", _normalize_ws(visible_text).lower())
         if not visible_norm:
             continue
         aria_norm = _normalize_ws(aria_label).lower()
@@ -1448,6 +1559,23 @@ def _has_label_ancestor(node):
     return False
 
 
+def _is_self_named_button(node):
+    """An input that is a button carries its own name: its value, or an
+    image button's alt. A browser names a submit or reset button that has no
+    value attribute at all; an empty value leaves it blank."""
+    if node.tag != "input":
+        return False
+    kind = _input_type(node)
+    if kind == "image":
+        return bool((node.attrs.get("alt") or "").strip())
+    if kind not in ("submit", "reset", "button"):
+        return False
+    value = node.attrs.get("value")
+    if value is None:
+        return kind != "button"
+    return bool(value.strip())
+
+
 def _check_form_labels(tree):
     labels_by_for = {}
     for node in tree.iter():
@@ -1464,9 +1592,9 @@ def _check_form_labels(tree):
             continue
         if node.tag == "input" and (node.attrs.get("type") or "text").strip().lower() == "hidden":
             continue
-        if "disabled" in node.attrs:
+        if "disabled" in node.attrs or _is_self_named_button(node):
             continue
-        if _is_hidden(node):
+        if _is_hidden(node) or _has_hidden_class(node):
             continue
 
         control_id = node.attrs.get("id")
@@ -1841,7 +1969,7 @@ def _check_input_purpose(tree):
             continue
         if _is_excluded_from_input_purpose(node):
             continue
-        if _is_hidden(node):
+        if _is_hidden(node) or _has_hidden_class(node):
             continue
 
         token = _input_purpose_token(node)
@@ -1919,7 +2047,7 @@ def check(artifact):
 def main(argv=None):
     return run_scripted_lane(
         skill_name="critique-accessibility",
-        skill_version="0.2.2",
+        skill_version="0.2.3",
         rubrics=["WCAG"],
         check_fn=check,
         argv=argv,

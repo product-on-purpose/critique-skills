@@ -3,7 +3,7 @@
 Local-first, version-controlled backlogs (Standard sec 7.1). Two files, plus this index:
 
 - **[enhancements.md](enhancements.md)** - features, fixes and refinements to components that already
-  exist. 125 items, `E1` through `E125`.
+  exist. 126 items, `E1` through `E126`.
 - **[new-components.md](new-components.md)** - proposals to ADD a skill, command, subagent, hook or
   chain. 10 items, `N1` through `N10`, each with a recorded why-gate verdict or, for N6 to N10, a
   verdict waiting on the maintainer.
@@ -105,9 +105,10 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**22 items depend on nothing and can start today.** Derived from each item's own
+**21 items depend on nothing and can start today.** Derived from each item's own
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80 closed on
-2026-12-20 after its paid re-measure, and E109 (argument's Haiku consistency) closed on 2026-12-21.
+2026-12-20 after its paid re-measure, E109 (argument's Haiku consistency) closed on 2026-12-21,
+and E112 (false alarms in the HTML checks) was built on 2026-12-27.
 A fix whose benchmark output is unchanged ships with a version move that carries its predecessor's
 figures instead
 ([ADR 0044](../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)). E94's
@@ -128,7 +129,6 @@ measurement needs a paid run.
 | E102 | Measure whether a no-model "template tell" detector scores on the corpus | M | unscheduled |
 | E104 | A composite GitHub Action that runs the scripted lanes in CI | M | unscheduled |
 | E105 | A baseline (ratchet) gate that fails only on new scripted findings | M | unscheduled |
-| E112 | Fix the false alarms the HTML checks raise on ordinary pages | S | unscheduled |
 | E114 | Measure the scripted checks on real documents, judged by hand | M | unscheduled |
 | E115 | Show which findings two or more runs agree on | M | unscheduled |
 | E116 | Remove the dead ends from a new user's first hour | S | unscheduled |
@@ -144,7 +144,8 @@ and E92 and E93 (the HTML scorer's anchors) and E110 (the markdown scorer's line
 that a rescore may move published figures. E111 (one form for a judged location) waits on E110.
 E113 (a passable clarity gate) waits on E114 and a paid run, E118 (grouping repeats) on a paid run, E121
 (remembering rejections) on E99, E122 (coverage statement) on E89, and E119 (introducing the library from
-its siblings) on the maintainer's yes.
+its siblings) on the maintainer's yes. E126 (rubric rows and the HTML checks) waits on the next measured
+version move.
 E100 (a Windows CI leg) became ready on 2026-11-29, when E87 and E88 closed, and was done on 2026-11-30.
 
 With S-07's AC-4 closed, every criterion in that spec passes and

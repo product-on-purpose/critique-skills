@@ -35,6 +35,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pytest
+
 from skills._shared.artifact import Artifact
 
 _CHECKS_PATH = Path(__file__).resolve().parents[1] / "checks.py"
@@ -608,6 +610,33 @@ def test_labeled_html_hidden_and_submit_inputs_are_not_treated_as_fields():
     """
     findings = checks.check(_artifact(text))
     assert "NNG-H6-LABELED" not in _criteria(findings)
+
+
+@pytest.mark.parametrize("control", [
+    '<input type="text" name="trap" hidden>',
+    '<input type="text" name="trap" class="hidden">',
+    '<select class="field d-none"></select>',
+    '<input type="submit" role="button" value="Sign in">',
+    '<input type="submit" role="button">',
+])
+def test_labeled_html_hidden_fields_and_self_named_buttons_are_not_flagged(control):
+    """E112: nobody is shown a hidden field, and an input button is named
+    on screen by its value."""
+    assert _only(checks.check(_artifact(f"<html><body><form>{control}</form></body></html>")), "NNG-H6-LABELED") == []
+
+
+@pytest.mark.parametrize("control", [
+    '<input type="text" class="hidden md:block">',
+    '<input type="text" class="hidden md:!block">',
+    '<input type="text" class="hidden md:block!">',
+    '<input type="text" class="hidden lg:list-item">',
+    '<div class="hidden"><input type="text"></div>',
+    '<section hidden><input type="text"></section>',  # a later step of the flow
+    '<input type="button" role="button">',
+])
+def test_labeled_html_control_a_user_can_still_reach_is_flagged(control):
+    findings = _only(checks.check(_artifact(f"<html><body><form>{control}</form></body></html>")), "NNG-H6-LABELED")
+    assert len(findings) == 1
 
 
 def test_labeled_html_repeated_icon_buttons_are_grouped_by_signature():

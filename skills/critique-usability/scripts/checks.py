@@ -43,7 +43,8 @@ test_resolve_html.py):
     pair; an `aria-label` alone does not save a field from this stricter
     test, matching the severity-3 anchor in references/NNG-HEURISTICS.md
     ("only placeholder text, so ... nothing on screen names what any field
-    holds"). Alt text on a wrapped `<img>` is deliberately not read as an
+    holds"). A field hidden by its own `hidden` attribute or class is
+    skipped, and an `<input>` button with a role is named by its value. Alt text on a wrapped `<img>` is deliberately not read as an
     accessible name here: whether AT can reach a name is
     critique-accessibility's claim (WCAG-*), not this skill's ("Boundaries
     with sibling skills" in references/NNG-HEURISTICS.md).
@@ -710,6 +711,43 @@ def _has_accessible_name(node):
     return False
 
 
+# Class names that remove an element from the page, and utility classes that
+# show it again under some condition (`md:block`, `d-md-block`).
+_HIDDEN_CLASSES = frozenset({"hidden", "hide", "is-hidden", "d-none"})
+_SHOWN_AGAIN_CLASS_RE = re.compile(
+    r"^(?:\S+:!?(?:block|inline|flex|grid|table|contents|list-item|flow-root)|d-(?:sm|md|lg|xl|xxl|print)-(?!none$))", re.IGNORECASE
+)
+
+
+def _is_hidden_field(node):
+    """Whether a field is hidden by its own `hidden` attribute or class, so
+    no user is shown it (E112). A hidden container is not enough: it is
+    usually a later state of the flow, and a user who gets there sees its
+    fields."""
+    if node.tag not in _FIELD_TAGS:
+        return False
+    if "hidden" in node.attrs:
+        return True
+    classes = (node.attrs.get("class") or "").split()
+    return any(c.lower() in _HIDDEN_CLASSES for c in classes) and not any(
+        _SHOWN_AGAIN_CLASS_RE.match(c) for c in classes
+    )
+
+
+def _button_input_text(node):
+    """The words an `<input>` button shows: its value, or the browser's own
+    word when a submit or reset button declares no value."""
+    if node.tag != "input":
+        return ""
+    itype = (node.attrs.get("type") or "").strip().lower()
+    if itype not in ("submit", "button", "reset"):
+        return ""
+    value = node.attrs.get("value")
+    if value is None:
+        return "" if itype == "button" else itype
+    return value.strip()
+
+
 def _is_field(node):
     if node.tag not in _FIELD_TAGS:
         return False
@@ -791,8 +829,10 @@ def _check_labeled_html(elements):
 
     candidates = []
     for node in elements:
+        if _is_hidden_field(node):
+            continue
         if _is_generic_interactive(node):
-            named = bool(node.text()) or _has_accessible_name(node)
+            named = bool(node.text() or _button_input_text(node)) or _has_accessible_name(node)
             candidates.append((node, named))
         elif _is_field(node):
             named = _has_associated_label(node, label_text_by_for_id)
@@ -943,7 +983,7 @@ def check(artifact):
 def main(argv=None):
     return run_scripted_lane(
         skill_name="critique-usability",
-        skill_version="0.1.2",
+        skill_version="0.1.3",
         rubrics=["NNG"],
         check_fn=check,
         argv=argv,
