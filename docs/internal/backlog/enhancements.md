@@ -2977,7 +2977,7 @@ December's (19% against 18%) and read 0.367.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. If scripted output on the corpus is unchanged, the versions move with
   carried figures (ADR 0044).
-- **Rank at intake:** 1 (added 2026-12-22). **Status:** built 2026-12-27, shipped as
+- **Rank at intake:** 1 (added 2026-12-22). **Status:** built 2026-12-27 (PR 235), shipped as
   `critique-accessibility` 0.2.3 and `critique-usability` 0.1.3 with carried figures. `critique-forms`
   needed no change: it already skipped a field hidden by its own attribute or class.
 - **Left open:** the rubric rows still state the wider test. E126 (rubric rows and the HTML checks)
