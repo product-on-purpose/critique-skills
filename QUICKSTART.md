@@ -1,8 +1,12 @@
 # QUICKSTART
 
 One path, no branches beyond how you installed: install, run one critique against a file, read
-what comes back, record one decision on it. Five minutes, inside a single Claude Code session. No
-separate API key: critique runs as a skill in the session you already have open.
+what comes back, record one decision on it. About ten minutes, some of them waiting for the
+critique, inside a single Claude Code session. No separate API key: critique runs as a skill in the
+session you already have open.
+
+To see first what is sent to a model, or which skill fits your own file, read
+[Before you run a critique](docs/reference/running-a-critique.md).
 
 ## 1. Install
 
@@ -36,9 +40,10 @@ Wherever this walkthrough gives a path relative to the plugin's own files, a rep
 has that path relative to its own root; the checkout-specific notes below say where that shortcut
 applies.
 
-**One prerequisite either way.** Step 4 runs `contract/validate.py` to check a disposition log; its
-only runtime dependency is `jsonschema`, and `/plugin install` does not install it, that command
-sets up the skill, not a Python environment for it. Install it once:
+**One prerequisite either way, needed before step 2.** Every critique runs a Python script, and that
+script needs the `jsonschema` package. `/plugin install` does not install Python packages, so without
+this one the first critique stops with a message that names it. The project is tested on
+Python 3.12 and 3.14. Install the package once:
 
 ```
 pip install "jsonschema>=4.20,<5"
@@ -89,15 +94,17 @@ parts:
 - **`summary`** - counts by severity, how many findings were suppressed below the output bound,
   and a `gate` verdict (`pass` or `fail`).
 
-On this example, expect four findings, all severity 2, `gate: pass` (nothing reaches severity 3),
-along the lines of:
+On this example, expect these three scripted findings, all severity 2:
 
 | id | criterion | severity | location |
 |---|---|---|---|
 | F-001 | `PLAIN-ACTIVE` | 2 | Current Status, paragraph 1 |
 | F-002 | `PLAIN-ACTIVE` | 2 | Current Status, paragraph 1 |
 | F-003 | `PLAIN-NOMINALIZATION` | 2 | Current Status, paragraph 2 |
-| F-004 | `PLAIN-TRANSITIONS` | 2 | Current Status, paragraph 2 |
+
+The script finds a fourth, `PLAIN-TRANSITIONS`, and does not list it. Below severity 3 an envelope
+lists at most three scripted findings and counts the rest, so `summary.suppressed_count` is at least 1.
+The model may add findings of its own, with `lane: judged`, and then the ids can shift.
 
 One finding in full, so you can see every field at once:
 
@@ -115,12 +122,9 @@ One finding in full, so you can see every field at once:
 }
 ```
 
-Your run's exact wording may not match this one letter for letter (a fresh judged-lane pass can
-phrase a violation or a fix slightly differently), but which criteria the four findings sit under,
-and `gate: pass`, should not vary. If your result differs in kind rather than in wording, that
-itself is worth noting: `bench/results/README.md` publishes exactly how much this skill's output
-varies run to run, and it is not zero. The full committed reference is
-[`skills/critique-clarity/examples/golden-01.json`](skills/critique-clarity/examples/golden-01.json).
+The three scripted findings should be the same on every run. The model's findings can differ from run
+to run, and a severity-3 one would turn `gate` from `pass` to `fail`. `bench/results/README.md`
+publishes how much this skill's output varies, and it is not zero.
 The field contracts behind every one of these keys, what a schema can check and what only a human
 reviewer can, are in `docs/reference/critique-contract.md`.
 
@@ -165,11 +169,22 @@ python -m contract.validate disposition.json
 ```
 
 **Repo checkout:** run that command from the repo root; `contract` resolves with no extra setup.
-**Plugin install:** `contract` is not on your Python path by default, since only the skill was
-installed, not a package. Ask Claude to run the validator instead of invoking it yourself:
+**Plugin install:** that command alone fails with `No module named 'contract'`, because Python does not
+know where the plugin is. Ask Claude to run it for you:
 
-> Validate `disposition.json` against the critique contract, using `contract/validate.py` from the
-> installed `critique-skills` plugin.
+> Validate `disposition.json` with `python -m contract.validate`, with `PYTHONPATH` set to the
+> installed `critique-skills` plugin's folder.
+
+Or run it yourself, with the plugin's own folder (the one that holds `library.json`) in place of
+`<plugin folder>`:
+
+```bash
+PYTHONPATH="<plugin folder>" python -m contract.validate disposition.json
+```
+
+```powershell
+$env:PYTHONPATH = "<plugin folder>"; python -m contract.validate disposition.json
+```
 
 `valid` means the document holds together as a disposition log. It does not mean the disposition
 you recorded was the right call; that judgment is yours, which is the whole point of Section 10.
@@ -178,4 +193,4 @@ That is the complete loop this library exists to support: critique, disposition.
 edited your document. Only you decided what changes.
 
 Want more worked examples before pointing this at your own files? `examples/README.md` indexes
-seven skill walkthroughs and three cross-cutting recipes, organized by task.
+seven skill walkthroughs and four cross-cutting recipes, organized by task.

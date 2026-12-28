@@ -3057,7 +3057,9 @@ December's (19% against 18%) and read 0.367.
 - **Size:** S. **Release:** unscheduled. **Category:** docs. **Confidence:** high.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** 5 (added 2026-12-22). **Status:** open.
+- **Rank at intake:** 5 (added 2026-12-22). **Status:** built 2026-12-27. It also corrected the sample
+  result in `QUICKSTART.md` and removed the README's `npx skills add` command, and it filed E127 (a
+  skill folder installed alone) and E128 (out-of-date sample envelopes).
 
 ## E117 - Accept a file whose name contains an em dash or en dash
 
@@ -3219,4 +3221,39 @@ December's (19% against 18%) and read 0.367.
   **Confidence:** high on the difference, unknown on its effect.
 - **Blocks:** Nothing
 - **Depends on:** The next measured version move of each skill. It is not worth a paid run of its own.
+- **Rank at intake:** 18 (added 2026-12-27). **Status:** open.
+
+## E127 - Make a skill work when its folder is installed alone
+
+- **Target:** `skills/critique-*/scripts/checks.py` and `merge.py` (`_find_repo_root`), `skills/_shared/`,
+  `contract/`, `README.md`
+- **Change:** Done: a skill folder copied without the rest of the repository runs its checks and assembles
+  an envelope; or, if that costs too much, it stops with one line that says to install the whole plugin.
+- **Why:** Tools that install one skill folder at a time, such as `npx skills add`, are how people who use
+  agents other than Claude Code get skills. The README offered that command until 2026-12-27.
+- **Evidence:** Reproduced on 2026-12-27: `skills/critique-clarity` copied alone ends `checks.py` with a
+  `RuntimeError` traceback, because no `library.json` is above it. The tool's own source copies the
+  skill's folder and nothing beside it. The tool itself was not run.
+- **Derives from:** E116 (first-run fixes).
+- **Size:** S for the message, M for a folder that works alone. **Release:** unscheduled.
+  **Category:** skills. **Confidence:** high.
+- **Blocks:** Nothing
+- **Depends on:** Nothing. Free. Related to E91 (one copy of the shared code), which pulls the other way.
+- **Rank at intake:** 5 (added 2026-12-27). **Status:** open.
+
+## E128 - Refresh the sample envelopes that expect output the scripts no longer give
+
+- **Target:** `skills/critique-accessibility/examples/golden-01.json`,
+  `skills/critique-clarity/examples/golden-01.json` and `golden-05.json`,
+  `skills/critique-forms/examples/golden-01.json` and `golden-03.json`
+- **Change:** Done: each of these matches what its skill's script prints, and a test compares every
+  script-only sample with a real run.
+- **Why:** E80 (separate slots for each lane) lists at most three scripted findings below severity 3.
+  These five samples still list more, and `QUICKSTART.md` promised a new user one of them.
+- **Evidence:** Reproduced on 2026-12-27 by running each script on its sample: five of the 18
+  script-only samples differ.
+- **Derives from:** E116 (first-run fixes).
+- **Size:** S. **Release:** unscheduled. **Category:** skills. **Confidence:** high.
+- **Blocks:** Nothing
+- **Depends on:** Nothing. Free.
 - **Rank at intake:** 18 (added 2026-12-27). **Status:** open.

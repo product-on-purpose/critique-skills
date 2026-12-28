@@ -3,7 +3,7 @@
 Local-first, version-controlled backlogs (Standard sec 7.1). Two files, plus this index:
 
 - **[enhancements.md](enhancements.md)** - features, fixes and refinements to components that already
-  exist. 126 items, `E1` through `E126`.
+  exist. 128 items, `E1` through `E128`.
 - **[new-components.md](new-components.md)** - proposals to ADD a skill, command, subagent, hook or
   chain. 10 items, `N1` through `N10`, each with a recorded why-gate verdict or, for N6 to N10, a
   verdict waiting on the maintainer.
@@ -105,10 +105,10 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**21 items depend on nothing and can start today.** Derived from each item's own
+**22 items depend on nothing and can start today.** Derived from each item's own
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80 closed on
 2026-12-20 after its paid re-measure, E109 (argument's Haiku consistency) closed on 2026-12-21,
-and E112 (false alarms in the HTML checks) was built on 2026-12-27.
+and E112 (false alarms in the HTML checks) and E116 (first-run fixes) were built on 2026-12-27.
 A fix whose benchmark output is unchanged ships with a version move that carries its predecessor's
 figures instead
 ([ADR 0044](../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)). E94's
@@ -131,12 +131,13 @@ measurement needs a paid run.
 | E105 | A baseline (ratchet) gate that fails only on new scripted findings | M | unscheduled |
 | E114 | Measure the scripted checks on real documents, judged by hand | M | unscheduled |
 | E115 | Show which findings two or more runs agree on | M | unscheduled |
-| E116 | Remove the dead ends from a new user's first hour | S | unscheduled |
 | E117 | Accept a file whose name contains an em dash or en dash | S | unscheduled |
 | E120 | Turn accepted findings into a checklist or issues | S | unscheduled |
 | E123 | Judge the findings the benchmark counts as wrong | S | unscheduled |
 | E124 | Keep the HTML checks quick, and working, on large or deep pages | S | unscheduled |
 | E125 | Make a re-measure cheaper by reusing what did not change | S | unscheduled |
+| E127 | Make a skill work when its folder is installed alone | S to M | unscheduled |
+| E128 | Refresh the sample envelopes that expect output the scripts no longer give | S | unscheduled |
 
 Not ready, and why: E103 (held-out corpus) waits on E102. E104 (a GitHub Action) became ready on
 2026-12-22, when E97 (readable gate report) shipped in v0.4.0. E89 (a lane passes the gate on input it never assessed) needs a contract ruling,

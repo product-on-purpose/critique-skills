@@ -11,6 +11,8 @@ Information-oriented technical descriptions: manifest schema, severity scale, co
 
 ## Inventory
 
+- [`running-a-critique.md`](running-a-critique.md) - Which skill fits which file, what is sent to a
+  model, and how long a run takes.
 - [`critique-contract.md`](critique-contract.md) - Human commentary on the finding, envelope,
   and disposition log schema.
 - [`severity-scale.md`](severity-scale.md) - The shared 0-4 severity scale, its weighing order,

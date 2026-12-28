@@ -64,9 +64,9 @@ def build_parser(skill_name: str) -> argparse.ArgumentParser:
         "--repo-root",
         default=None,
         help=(
-            "Repository root the artifact path is relativized against. "
-            "Defaults to the current working directory; override only "
-            "when checks.py is not being run from the repository root."
+            "A folder that contains the artifact. The path recorded in the "
+            "envelope is relative to it. Defaults to the current folder; "
+            "needed only when the artifact is somewhere else."
         ),
     )
     return parser
