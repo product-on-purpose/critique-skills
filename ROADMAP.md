@@ -16,9 +16,11 @@ This is a public statement of sequence, not a schedule. It says what shipped, wh
 
 ---
 
-## Now: v0.4.1
+## Now: v0.4.2
 
-v0.4.1 is a patch release. It changes how the plugin's structure is checked and described: CI runs the 13 core rules of `agent-skills-toolkit`, plus the rules that `askit.config.json` names. The Standard pin moves to 0.18. No skill version or published figure moves.
+v0.4.2 is a patch release. The scripted HTML checks no longer raise five false alarms that ordinary pages set off (E112), which ships as `critique-accessibility` 0.2.3 and `critique-usability` 0.1.3, and a new user can follow the pages from install to a first critique (E116). Both skills show the figures measured on their previous versions, labelled as such, because their scripted output on every benchmark document is unchanged. The Standard pin stays at 0.18: edition 0.19 was published on the day of this release, and adopting it is its own change.
+
+v0.4.1 was a patch release. It changed how the plugin's structure is checked and described: CI runs the 13 core rules of `agent-skills-toolkit`, plus the rules that `askit.config.json` names. The Standard pin moved to 0.18. No skill version or published figure moves.
 
 v0.4.0 was a minor release. A failed gate now lists the findings that failed it, on the command line, as GitHub Actions annotations and in the job summary (E97). It also fixes a defect that stopped a critique on any document with an em dash or en dash in a flagged sentence. No skill version or published figure moves.
 
