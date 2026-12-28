@@ -2,7 +2,7 @@
 title: "v0.4.0 execution plan: ship the Windows fixes, correct the skills, re-measure once, then adoption tools"
 type: release-plan
 created: 2026-11-29
-status: in progress (P1 done and v0.3.1 cut 2026-11-30; E82, E85 and E86 shipped to main 2026-12-18 under ADR 0044; v0.3.2 cut 2026-12-18; E80 re-measured and merged 2026-12-20; v0.3.3 cut 2026-12-21; v0.4.0 cut 2026-12-22 with E97; v0.4.1 cut 2026-12-25, dropping the tier and clearing the docs site's advisories; E99 still to come)
+status: in progress (P1 done and v0.3.1 cut 2026-11-30; E82, E85 and E86 shipped to main 2026-12-18 under ADR 0044; v0.3.2 cut 2026-12-18; E80 re-measured and merged 2026-12-20; v0.3.3 cut 2026-12-21; v0.4.0 cut 2026-12-22 with E97; v0.4.1 cut 2026-12-25, dropping the tier and clearing the docs site's advisories; v0.4.2 cut 2026-12-27 with E112 and E116; E99 still to come)
 base: main at 470409f
 owner: the maintainer (rulings, paid runs, releases); an agent session (everything else)
 ---

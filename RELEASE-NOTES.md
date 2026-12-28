@@ -6,6 +6,41 @@ Curated, user-facing highlights. For the full technical history, see `CHANGELOG.
 
 Nothing yet.
 
+## 0.4.2 - 2026-12-27
+
+**The HTML checks stop flagging ordinary markup, and the first critique is easier to reach.**
+
+This is a patch release. `critique-accessibility` moves to 0.2.3 and `critique-usability` to 0.1.3. No criterion was added.
+
+### Five false alarms are gone
+
+The scripted HTML checks reported these as defects, and no longer do:
+
+- a submit, button or reset input named by its `value`, or an image button named by its `alt`
+- an `<svg role="img">` named by its own `<title>`
+- a visible label and accessible name that differ only by a trailing ellipsis, or by an SVG's `<title>`
+- a table used for layout, which the check read as a data table with no headers
+- a form field that is hidden, by its own `hidden` attribute or by a class such as `hidden` or `d-none`
+
+If you gate a build on these checks, a page can pass now that failed before.
+
+### The first critique is easier to reach
+
+- `QUICKSTART.md` says that the first critique needs the `jsonschema` package, shows the result a run gives today, and gives a validator command that works after a plugin install.
+- A file outside the current folder is still refused, and the message now prints the option to add.
+- [Before you run a critique](docs/reference/running-a-critique.md) is a new page. It says which skill fits which file, what is sent to a model, and how long a run takes.
+- [Gate in CI](docs/how-to/gate-in-ci.md) shows two ways to produce the file the gate reads. It also warns that the gate does not notice when a page has changed since its critique, so critique the page again after each change.
+
+### If you installed with `npx skills add`
+
+The README no longer offers that command. By its source code it copies one skill folder at a time, and the checks do not run from a skill folder copied on its own. Install the plugin, or clone the whole repository.
+
+### What did not change
+
+The published figures for `critique-accessibility` and `critique-usability` were measured on their previous versions, and the scoreboard labels them that way. The scripted output on every benchmark document is unchanged, so the figures carry forward ([ADR 0044](docs/internal/decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)).
+
+`library.json` still declares Standard 0.18. Edition 0.19 was published on the day of this release, with a new major version of `agent-skills-toolkit`. Moving to it is a change to how this plugin is checked, so it gets its own pull request instead of delaying these fixes.
+
 ## 0.4.1 - 2026-12-25
 
 **The plugin no longer carries a "Silver" label, and every critique works as before.**
