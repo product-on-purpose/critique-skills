@@ -83,9 +83,10 @@ def load_artifact(path: str, *, repo_root: str | Path | None = None) -> Artifact
     try:
         relative = disk_path.relative_to(root)
     except ValueError as exc:
+        where = "current" if repo_root is None else "--repo-root"
         raise ArtifactError(
-            f"artifact '{disk_path}' is not inside repo root '{root}'; "
-            "pass --repo-root to override which root paths are relativized against"
+            f"artifact '{disk_path}' is outside the {where} folder '{root}'. To check it, run the "
+            f'same command with --repo-root "{disk_path.parent}", or any other folder that contains it'
         ) from exc
 
     recorded_path = PurePosixPath(*relative.parts).as_posix()

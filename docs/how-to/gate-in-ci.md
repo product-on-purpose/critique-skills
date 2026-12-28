@@ -16,10 +16,33 @@ CI (see `AGENTS.md` for that). It shows how to fail a build on severity findings
 
 Gating needs a run envelope: JSON conforming to `#/$defs/envelope` in
 `critique-contract.schema.json`, produced by running a `critique-<domain>` skill (or the
-`critique-critic` subagent) against your artifact and saving its output. This page starts from the
-point where that file already exists at a known path in your workspace, for example
-`critique/prd-envelope.json`. How it gets there, committed, produced by an earlier job step, or
-fetched from an artifact store, is a decision for your own pipeline.
+`critique-critic` subagent) against your artifact and saving its output. The examples below read it from
+a path such as `critique/prd-envelope.json`. There are two ways to put it there.
+
+**Run the scripted checks in the job.** This calls no model and needs no key. It covers only the
+criteria a script can decide, not the ones a model judges. In the worked example below, add this step
+after the `jsonschema` install, then point the gate step at the file it writes:
+
+```yaml
+      - name: Run the scripted checks
+        run: |
+          mkdir -p critique
+          python .critique-skills/skills/critique-accessibility/scripts/checks.py docs/checkout-help.html > critique/checkout-help-envelope.json
+```
+
+Leave `--gate` off this step, so that a finding does not stop the job before the gate step can report
+it. The commands were run against v0.4.1 under bash with GitHub Actions' default `-eo pipefail` flags.
+
+**Run the full critique in your own session, and commit the envelope.** This includes the judged
+criteria. Ask your agent, for example:
+
+> Critique `docs/checkout-help.html` for accessibility, and save the envelope it returns, unedited, as
+> `critique/checkout-help-envelope.json`.
+
+Critique the file again after each change to it. **The gate does not check that the envelope matches the
+current file**, so an old envelope can pass a page that has since changed.
+
+An envelope quotes the file it critiqued, so treat it as you would treat that file.
 
 ## Exit codes
 

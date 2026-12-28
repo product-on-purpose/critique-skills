@@ -59,16 +59,30 @@ The `product-on-purpose` marketplace pins `critique-skills` to the `v0.4.1` rele
 /plugin marketplace add product-on-purpose/agent-plugins
 /plugin install critique-skills@product-on-purpose
 
-# Cross-agent: Cursor, Copilot, Cline, and others via the open skills CLI
-npx skills add product-on-purpose/critique-skills
-
-# Or just clone it
+# Any other agent: clone it, then point your agent at skills/<skill name>/SKILL.md
 git clone https://github.com/product-on-purpose/critique-skills.git
+
+# Either way, install the one Python package the checks need
+pip install "jsonschema>=4.20,<5"
 ```
+
+Install the whole repository, not a single skill folder. The skills share code outside their own folders, so the checks do not run from a skill folder copied on its own.
 
 There is no separate CLI. Describe what you want in plain language and the matching skill triggers on its own description; every card below carries a prompt you can paste. You get back findings, each with a criterion ID, a severity on a shared 0-4 scale, a navigable location, quoted or measured evidence, and an actionable fix. You dispose them; nothing edits your artifact.
 
-> 📖 One run start to finish: [`QUICKSTART.md`](QUICKSTART.md) · [Full getting-started guide](https://product-on-purpose.github.io/critique-skills/getting-started/)
+Here is one finding, from `critique-accessibility` on [a sample page](examples/accessibility/artifact.html), with its `id` and `lane` fields left out:
+
+| Field | Value |
+|---|---|
+| `criterion` | `WCAG-1.4.4` |
+| `severity` | 3 |
+| `location` | `"html > head > meta:nth-of-type(2)", <meta> viewport element, line 5` |
+| `evidence` | `<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">` |
+| `violation` | The viewport meta tag sets user-scalable=no, disabling browser zoom entirely. |
+| `fix` | Remove user-scalable=no so readers can zoom the page. |
+| `confidence` | `high` |
+
+> 📖 One run start to finish: [`QUICKSTART.md`](QUICKSTART.md) · [Full getting-started guide](https://product-on-purpose.github.io/critique-skills/getting-started/) · What is sent to a model, how long a run takes, and which skill to use: [Before you run a critique](docs/reference/running-a-critique.md)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

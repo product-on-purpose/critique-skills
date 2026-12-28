@@ -102,6 +102,10 @@ $ echo $?
 
 This exact document was validated against this repository's schema before writing this page.
 
+The command works as written from a checkout of this repository. From any other folder, including after
+a plugin install, `PYTHONPATH` has to name the plugin's folder first:
+[QUICKSTART, step 4](../../QUICKSTART.md#4-record-one-disposition) shows how.
+
 ## What the validator does and does not check
 
 Running `python -m contract.validate <file>` on a disposition log checks the schema shape (required
