@@ -3057,7 +3057,7 @@ December's (19% against 18%) and read 0.367.
 - **Size:** S. **Release:** unscheduled. **Category:** docs. **Confidence:** high.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** 5 (added 2026-12-22). **Status:** built 2026-12-27. It also corrected the sample
+- **Rank at intake:** 5 (added 2026-12-22). **Status:** built 2026-12-27 (PR 236). It also corrected the sample
   result in `QUICKSTART.md` and removed the README's `npx skills add` command, and it filed E127 (a
   skill folder installed alone) and E128 (out-of-date sample envelopes).
 
