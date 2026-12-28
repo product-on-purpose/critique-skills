@@ -627,6 +627,9 @@ def test_labeled_html_hidden_fields_and_self_named_buttons_are_not_flagged(contr
 
 @pytest.mark.parametrize("control", [
     '<input type="text" class="hidden md:block">',
+    '<input type="text" class="hidden md:!block">',
+    '<input type="text" class="hidden md:block!">',
+    '<input type="text" class="hidden lg:list-item">',
     '<div class="hidden"><input type="text"></div>',
     '<section hidden><input type="text"></section>',  # a later step of the flow
     '<input type="button" role="button">',

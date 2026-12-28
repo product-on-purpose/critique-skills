@@ -817,9 +817,10 @@ def _is_hidden(node):
 # element off screen and leave it announced, so it still needs a name.
 _HIDDEN_CLASSES = frozenset({"hidden", "hide", "is-hidden", "d-none"})
 # A utility class that shows the element again under some condition:
-# Tailwind's `md:block`, Bootstrap's `d-md-block`.
+# Tailwind's `md:block` (or `md:!block`, marked important), Bootstrap's
+# `d-md-block`.
 _SHOWN_AGAIN_CLASS_RE = re.compile(
-    r"^(?:\S+:(?:block|inline|flex|grid|table|contents)|d-(?:sm|md|lg|xl|xxl|print)-(?!none$))", re.I
+    r"^(?:\S+:!?(?:block|inline|flex|grid|table|contents|list-item|flow-root)|d-(?:sm|md|lg|xl|xxl|print)-(?!none$))", re.I
 )
 
 

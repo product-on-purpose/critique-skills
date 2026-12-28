@@ -1243,6 +1243,9 @@ def test_field_hidden_by_its_own_class_is_not_flagged(classes, criterion):
     '<form><input type="text" name="email" class="sr-only"></form>',
     # Hidden at one width, shown at another.
     '<form><input type="text" name="email" class="hidden md:block"></form>',
+    '<form><input type="text" name="email" class="hidden md:!block"></form>',
+    '<form><input type="text" name="email" class="hidden md:block!"></form>',
+    '<form><input type="text" name="email" class="hidden lg:list-item"></form>',
     '<form><input type="text" name="email" class="d-none d-md-inline-block"></form>',
     # A hidden container is usually a panel that a click reveals.
     '<form><div class="hidden"><input type="text" name="email"></div></form>',

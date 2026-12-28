@@ -715,7 +715,7 @@ def _has_accessible_name(node):
 # show it again under some condition (`md:block`, `d-md-block`).
 _HIDDEN_CLASSES = frozenset({"hidden", "hide", "is-hidden", "d-none"})
 _SHOWN_AGAIN_CLASS_RE = re.compile(
-    r"^(?:\S+:(?:block|inline|flex|grid|table|contents)|d-(?:sm|md|lg|xl|xxl|print)-(?!none$))", re.IGNORECASE
+    r"^(?:\S+:!?(?:block|inline|flex|grid|table|contents|list-item|flow-root)|d-(?:sm|md|lg|xl|xxl|print)-(?!none$))", re.IGNORECASE
 )
 
 
