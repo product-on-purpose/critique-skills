@@ -3257,3 +3257,36 @@ December's (19% against 18%) and read 0.367.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. Free.
 - **Rank at intake:** 18 (added 2026-12-27). **Status:** open.
+
+## E129 - Make the first use short, plain and free of JSON
+
+- **Target:** `README.md`, `QUICKSTART.md`, `docs/tutorials/`, `docs/how-to/dispositions.md`,
+  `site/src/content/docs/index.mdx`
+- **Change:** Done: a new user installs, runs one critique, reads a plain result and has the findings
+  they chose fixed, without meeting JSON, a hash or `PYTHONPATH`. The eight small errors the plan lists
+  are corrected.
+- **Why:** The pages say how to start a critique, then hand the reader a data record and ask them to
+  write another by hand.
+- **Evidence:** The reader test of 2026-12-29, with its limits, in [the first-use and examples plan](../release-plans/_unassigned/E129_first-use-and-examples/plan.md).
+- **Derives from:** the maintainer's request of 2026-12-29.
+- **Size:** M. **Release:** unscheduled. **Category:** docs. **Confidence:** high for the defects,
+  medium for the effect on readers.
+- **Blocks:** Nothing
+- **Depends on:** Decisions D1 to D3 and D5 in the plan. The small errors depend on nothing.
+- **Rank at intake:** 1 (added 2026-12-29, chosen by the maintainer for the next session). **Status:** open.
+
+## E130 - Build a library of examples that show input, prompt, result and what changed
+
+- **Target:** `examples/`, `scripts/tests/test_worked_examples.py`
+- **Change:** Done: each skill's example answers those four questions on its first screen, works from an
+  installed plugin, and has a corrected document beside it. The library also has a clean result, one
+  form seen by three skills, and a realistic memo.
+- **Why:** The examples are thorough and slow. A reader deciding whether to install cannot see the
+  plugin at work.
+- **Evidence:** Part 2 of [the first-use and examples plan](../release-plans/_unassigned/E129_first-use-and-examples/plan.md).
+- **Derives from:** the maintainer's request of 2026-12-29. It extends E83 (best-in-class examples),
+  which keeps the live flagship runs.
+- **Size:** L. **Release:** unscheduled. **Category:** docs. **Confidence:** high.
+- **Blocks:** Nothing
+- **Depends on:** Decisions D4 and D5 in the plan. Do E128 (stale sample envelopes) with it.
+- **Rank at intake:** 2 (added 2026-12-29, chosen by the maintainer for the next session). **Status:** open.
