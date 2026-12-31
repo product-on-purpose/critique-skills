@@ -67,17 +67,16 @@ A log need not cover every finding in its envelope; an undecided finding is simp
    reject.
 4. Validate it.
 
-Using the canonical worked example from
-[Critique contract](../reference/critique-contract.md#envelope-walkthrough) (finding `F-007`,
-criterion `WCAG-1.4.3`, from a `critique-clarity` run against `docs/prd.md`):
+Here is a log for an invented run: `critique-accessibility` read a page called `pricing.html` and
+reported finding `F-007`, on criterion `WCAG-1.4.3` (contrast):
 
 ```json
 {
   "contract_version": "1.0.0",
   "envelope": {
-    "skill": "critique-clarity",
-    "skill_version": "1.2.0",
-    "artifact": "docs/prd.md",
+    "skill": "critique-accessibility",
+    "skill_version": "0.2.3",
+    "artifact": "pricing.html",
     "artifact_sha256": "3f9a1c0000000000000000000000000000000000000000000000000000000000",
     "timestamp": "2026-07-17T14:22:03Z"
   },
@@ -121,7 +120,7 @@ when you call the validator library directly, with the envelope loaded:
 from contract.validate import load_document, validate_document
 
 log = load_document("disposition-log.json")
-envelope = load_document("prd-envelope.json")
+envelope = load_document("pricing-envelope.json")
 result = validate_document(log, referenced_envelope=envelope)
 ```
 

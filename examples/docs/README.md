@@ -59,7 +59,7 @@ From the repository root:
 python skills/critique-docs/scripts/checks.py examples/docs/artifact.md
 ```
 
-This is what that command printed on 2026-12-19, at skill version 0.1.2 and contract 1.1.0:
+This is what that command printed on 2026-12-31, at skill version 0.1.2 and contract 1.1.0:
 
 ```json
 {
@@ -84,7 +84,7 @@ This is what that command printed on 2026-12-19, at skill version 0.1.2 and cont
     "rubrics": ["DIATAXIS"],
     "skill": "critique-docs",
     "skill_version": "0.1.2",
-    "timestamp": "2026-08-04T04:29:59Z"
+    "timestamp": "2026-12-31T20:38:13Z"
   },
   "summary": {
     "by_severity": {"0": 0, "1": 0, "2": 1, "3": 0, "4": 0},

@@ -3272,7 +3272,8 @@ December's (19% against 18%) and read 0.367.
 - **Size:** M. **Release:** unscheduled. **Category:** docs. **Confidence:** high for the defects,
   medium for the effect on readers.
 - **Blocks:** Nothing
-- **Depends on:** Nothing. Decisions D1 to D3 and D5 in the plan were ruled on 2026-12-31.
+- **Depends on:** A second yes under D5 for more recorded runs. D1 to D5 were ruled on the maintainer's
+  delegation on 2026-12-31. The small errors are fixed.
 - **Rank at intake:** 1 (added 2026-12-29, chosen by the maintainer for the next session). **Status:** open.
 
 ## E130 - Build a library of examples that show input, prompt, result and what changed
@@ -3289,7 +3290,7 @@ December's (19% against 18%) and read 0.367.
 - **Size:** L. **Release:** unscheduled. **Category:** docs. **Confidence:** high.
 - **Blocks:** Nothing
 - **Depends on:** A yes for its model runs, which D5 in the plan leaves for later. D4 was ruled on
-  2026-12-31. Do E128 (stale sample envelopes) with it.
+  the maintainer's delegation on 2026-12-31. Step 3 is done. Do E128 (stale sample envelopes) with it.
 - **Rank at intake:** 2 (added 2026-12-29, chosen by the maintainer for the next session). **Status:** open.
 
 ## E131 - Have a skill print a readable summary beside its envelope
@@ -3300,7 +3301,7 @@ December's (19% against 18%) and read 0.367.
 - **Why:** The skills are told to return an envelope. A new user therefore depends on a second prompt to get
   something they can read.
 - **Evidence:** Decision D3 in [the first-use and examples plan](../release-plans/_unassigned/E129_first-use-and-examples/plan.md),
-  ruled "not yet" on 2026-12-31.
+  ruled "not yet" on the maintainer's delegation on 2026-12-31.
 - **Derives from:** E129 (a plain first use).
 - **Size:** M. **Release:** unscheduled. **Category:** skills. **Confidence:** medium.
 - **Blocks:** Nothing

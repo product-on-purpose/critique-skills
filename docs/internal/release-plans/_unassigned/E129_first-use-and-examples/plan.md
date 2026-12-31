@@ -34,13 +34,23 @@ files, except where a line says otherwise.
 
 Step 1 of Part 1 ran on 2026-12-31, and [the whole exchange is here](first-run.md). **The first reply opened
 with a readable table and put the JSON below it, without being asked.** So a new user may get a readable
-result at once, which is better than this plan assumed. Three things follow:
+result at once, which is better than this plan assumed. Four things follow:
 
 - **Defect 1 is smaller than it looked, but the pages are still wrong.** `QUICKSTART.md` tells the reader to
   expect "not a paragraph of prose", and never mentions a table.
 - **The follow-up prompt stays, as a fallback.** No skill asks for the table, and one skill page says to
   return the output verbatim. One run cannot show that the table always appears.
+- **A live run can find more than the example page shows.** This one returned seven findings: the six
+  scripted ones, and one judged finding at severity 3 on `WCAG-2.4.5`. A page that tells a new user what
+  to expect must promise only the scripted ones.
 - **E131 (a skill that prints its own summary) becomes a question of reliability,** not of a missing feature.
+
+**The rewrite waits for more runs.** This was one run, with no screen, on one model, and Claude chose to
+add the table itself. The quickstart, the README's "Try it" block and the tutorial would all quote that
+behaviour, so they wait for a second yes under D5.
+
+**Done on 2026-12-31, with no model run:** the eight small errors, a ninth in `docs/tutorials/README.md`,
+and Part 2 step 3 (the `forms` and `microcopy` counts, and their test).
 
 ## What already works, and stays
 

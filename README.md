@@ -93,7 +93,7 @@ Here is one finding, from `critique-accessibility` on [a sample page](examples/a
 Every figure below is location-level, both pinned model tiers, k=5, against a seeded-defect corpus. `beats baseline` means the skill located more seeded defects than a rubric-free "critique this" prompt at equal-or-better precision, same artifacts, same model.
 
 <!-- skill-shelf:start -->
-<!-- Hand-authored cards: name, rubric, version, one-line scope, a prompt to try, and the boundary against the sibling skill. NO MEASURED FIGURES LIVE HERE. They are in the generated scoreboard above and on each skill's own page, and a third hand-typed copy is exactly the drift this README is being rebuilt to remove. The real generated skill-catalog pair is kept below, collapsed. -->
+<!-- Hand-authored cards: name, rubric, version, one-line scope, a prompt to try, and the boundary against the sibling skill. NO MEASURED FIGURES LIVE HERE. They are in the generated scoreboard below and on each skill's own page, and a third hand-typed copy is exactly the drift this README is being rebuilt to remove. The real generated skill-catalog pair is kept below, collapsed. -->
 
 ### `critique-accessibility` · WCAG 2.2 AA · v0.2.3
 
@@ -297,7 +297,7 @@ One worked example of that chain: [a `pm-skills` PRD critiqued by `critique-clar
 
 ## 📖 Documentation
 
-**[The documentation site](https://product-on-purpose.github.io/critique-skills/)** carries the full set: the [seven skill pages](https://product-on-purpose.github.io/critique-skills/skills/), the [criteria explorer](https://product-on-purpose.github.io/critique-skills/reference/criteria/) for all 96 IDs, the [receipts explorer](https://product-on-purpose.github.io/critique-skills/receipts/), [the methodology](https://product-on-purpose.github.io/critique-skills/explanation/methodology/), and [the bar a change has to clear](https://product-on-purpose.github.io/critique-skills/contributing/).
+**[The documentation site](https://product-on-purpose.github.io/critique-skills/)** carries the full set: the [seven skill pages](https://product-on-purpose.github.io/critique-skills/skills/), the [criteria explorer](https://product-on-purpose.github.io/critique-skills/reference/criteria/) for all 125 IDs, the [receipts explorer](https://product-on-purpose.github.io/critique-skills/receipts/), [the methodology](https://product-on-purpose.github.io/critique-skills/explanation/methodology/), and [the bar a change has to clear](https://product-on-purpose.github.io/critique-skills/contributing/).
 
 Everything on the site is a rendering of something in this repo. Nothing lives only there.
 

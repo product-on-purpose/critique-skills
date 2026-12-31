@@ -68,7 +68,8 @@ Claude Code delegates that to the `critique-critic` subagent (`SKILL.md`, "Deleg
 runs the full four-pass protocol, scripted lane and judged lane both, in a clean context that has
 never seen this page being written, and returns one contract-valid run envelope. For this
 particular artifact, per the validated golden fixture, the judged lane turns up nothing that
-clears the reporting bar, so a full run's findings match the six scripted-lane findings below. A
+clears the reporting bar, so its findings match the six scripted-lane findings below. A live run can
+add to them: one recorded on 2026-12-31 also reported a judged finding on `WCAG-2.4.5`. A
 different artifact would not necessarily be that clean on the judged side; see
 [`skills/critique-accessibility/examples/golden-05.json`](../../skills/critique-accessibility/examples/golden-05.json)
 for a fixture that carries judged findings on four separate criteria, alongside two scripted

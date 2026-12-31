@@ -13,8 +13,8 @@ The two replies below are unedited. They are everything Claude said to the user.
 
 **What it does not show.** One run cannot show how often this happens. An interactive session also shows
 progress lines and may ask for permission, and this one did neither. The plugin's own folder holds the
-expected findings for this page. The transcript shows the critic listing the skill's files, and no
-command that opened an expected-findings file.
+expected findings for this page. The critic listed the skill's files, and no command in the full
+transcript opened one that holds expected findings.
 
 ## Prompt 1
 
