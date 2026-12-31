@@ -4,7 +4,7 @@ title: "A first use anyone can follow, and a library of examples"
 type: plan
 status: draft
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 linked-effort: docs/internal/backlog/enhancements.md
 linked-release: null
 requires-human-review: true
@@ -15,7 +15,7 @@ requires-human-review: true
 **The documentation is complete enough, but it is not easy enough.** A new user can find how to install
 the plugin and how to start a critique. The pages then hand them JSON, and ask them to write more JSON by
 hand. This plan makes the first use short and plain (E129), and then builds examples that show the
-plugin at work (E130). The maintainer asked for both on 2026-12-29. The five decisions below are open.
+plugin at work (E130). The maintainer asked for both on 2026-12-29. The five decisions below were ruled on 2026-12-31.
 
 ## How the pages were reviewed
 
@@ -29,6 +29,18 @@ files, except where a line says otherwise.
 | A product manager with a memo to improve | 600 to the install command, 1,100 to a prompt | Unlikely. They get a data record and no plain-English route |
 | A developer with a sign-up form | 600 to the install command, 1,250 to a prompt | Probably. Each finding names a place and a fix |
 | Someone deciding in five minutes | 800 to the sample finding | Mostly. They see one finding's fields, not what appears on screen |
+
+## What the recorded run changed
+
+Step 1 of Part 1 ran on 2026-12-31, and [the whole exchange is here](first-run.md). **The first reply opened
+with a readable table and put the JSON below it, without being asked.** So a new user may get a readable
+result at once, which is better than this plan assumed. Three things follow:
+
+- **Defect 1 is smaller than it looked, but the pages are still wrong.** `QUICKSTART.md` tells the reader to
+  expect "not a paragraph of prose", and never mentions a table.
+- **The follow-up prompt stays, as a fallback.** No skill asks for the table, and one skill page says to
+  return the output verbatim. One run cannot show that the table always appears.
+- **E131 (a skill that prints its own summary) becomes a question of reliability,** not of a missing feature.
 
 ## What already works, and stays
 
@@ -116,7 +128,12 @@ and what changed.
 from sibling libraries where one exists, flagships sit beside the walkthroughs, and the maintainer
 decides on the findings and is named.
 
-## Decisions for the maintainer
+## Decisions
+
+**All five were ruled A on 2026-12-31, on the maintainer's delegation.** The maintainer read the options and
+the recommendations, and asked the agent to proceed on its best judgment. The maintainer did not rule on
+each one separately, so any of them can be reopened. D3's later change is filed as E131 (a skill that
+prints its own readable summary). D5 allows one recorded run of two prompts, and nothing after it.
 
 **D1. How much of the README changes?** A: keep its structure and the three doors, and put a short "Try
 it" block above them. B: restructure the page. C: change only the install block. **Recommendation: A**,
@@ -165,7 +182,8 @@ The prompt, to be reused as it stands:
 
 ## What this plan does not know
 
-- What a live run shows on screen today, and whether each suggested prompt starts the right skill.
+- How often a run opens with a readable table. It did in the one run recorded.
+- Whether each suggested prompt starts the right skill. The accessibility prompt did.
 - Whether the install steps work on a machine that has never had Python.
 - The accessibility, argument and usability example pages were not read whole in this review.
 - Whether real users stop where the model readers did. Nobody has reported it.
