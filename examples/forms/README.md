@@ -35,8 +35,8 @@ four are built to exercise the scripted lane only.
 Two different things are true about the findings below, and this page keeps them apart:
 
 - **Scripted lane, bit for bit reproducible.** Eight findings come from `scripts/checks.py`, a
-  deterministic script. Run the exact command below yourself and you get the exact JSON below,
-  every time, on any machine. This was verified by actually running the command against the copy of
+  deterministic script. Run the exact command below yourself and you get the same result every
+  time, on any machine: seven of the eight listed, and the eighth counted. This was verified by actually running the command against the copy of
   the artifact in this folder, not typed from memory.
 - **Judged lane, curated from a validated golden fixture.** One finding, the touch-target finding on
   the "View details" button, comes from a model reading the form's declared CSS against
@@ -64,11 +64,12 @@ python skills/critique-forms/scripts/checks.py examples/forms/artifact.html
 This is the deterministic half of the skill: eighteen mechanical checks (`checks.scripted` in
 [`SKILL.md`](../../skills/critique-forms/SKILL.md)) run directly against the markup and declared CSS
 as text, no model call involved. We ran this exact command against this exact file before writing
-this page. It produced eight findings and a failing gate, matching the eight scripted findings in
-`envelope.json` in this folder field for field: same criteria, severities, locations, evidence, and
-fixes. The only differences were `run.artifact` (it echoed the path we pointed it at),
+this page. It lists seven findings and counts one more, and its gate fails. Below severity 3 a run
+lists at most three scripted findings, so the fourth, `FORMS-SPLIT-ENTITY`, appears only in
+`summary.suppressed_count`. The seven match their entries in `envelope.json` in this folder field for
+field: same criteria, severities, locations, evidence, and fixes. The only differences were `run.artifact` (it echoed the path we pointed it at),
 `run.timestamp` (the moment we ran it), and the `id` values, because the scripted lane numbers
-findings within its own eight-finding run while the full envelope numbers all nine findings, both
+findings within its own run while the full envelope numbers all nine findings, both
 lanes, together, after ranking by severity. Content, not the label or the number, is the
 reproducible part.
 

@@ -27,7 +27,7 @@ matters:
 
 - **Scripted-lane findings are bit-for-bit reproducible.** They come from
   `scripts/checks.py`, a deterministic script with no model in the loop. Run the
-  exact command below on `artifact.md` and you get the same eight findings, the
+  exact command below on `artifact.md` and you get the same seven findings, the
   same severities, the same evidence strings, every time, on any machine.
 - **Judged-lane findings are curated illustration**, taken from this skill's
   validated golden fixture, not generated live by this walkthrough. They show
@@ -50,12 +50,13 @@ From a repo checkout, at the repo root:
 python skills/critique-microcopy/scripts/checks.py examples/microcopy/artifact.md
 ```
 
-This reproduces 8 of the 10 findings in `envelope.json`: the six scripted
-criteria this skill implements (`NNG-EM-CONSTRUCTIVE` three times,
-`NNG-EM-TIMING`, `NNG-EM-NEUTRAL-TONE`, `NNG-EM-NOT-COLOR-ONLY`,
-`NNG-EM-PLAIN-LANGUAGE`, `NNG-EM-PRESERVE-INPUT`) at identical criteria,
-severities, locations, evidence, violations, and fixes. Finding IDs differ
-(`F-001` through `F-008` here, interleaved with the two judged findings as
+It lists seven findings and counts one more. The seven are
+`NNG-EM-CONSTRUCTIVE` three times, `NNG-EM-TIMING`, `NNG-EM-NEUTRAL-TONE`,
+`NNG-EM-NOT-COLOR-ONLY` and `NNG-EM-PLAIN-LANGUAGE`, with the same criteria,
+severities, locations, evidence, violations, and fixes as in `envelope.json`.
+Below severity 3 a run lists at most three scripted findings, so the fourth,
+`NNG-EM-PRESERVE-INPUT`, appears only in `summary.suppressed_count`. Finding IDs differ
+(`F-001` through `F-007` here, interleaved with the two judged findings as
 `F-001` through `F-010` in `envelope.json`), because the scripted lane run
 alone has no judged findings to interleave with; that is a numbering artifact
 of running one lane in isolation, not a content difference. The two judged
@@ -67,7 +68,7 @@ the judged lane is for.
 this folder as part of building this example, and its `run.artifact_sha256`
 matched the golden fixture's `f8df984e8ac086ed...cc283` exactly, confirming
 the copy is byte-identical to the source. The scripted findings it produced
-matched `envelope.json`'s eight scripted-lane findings field for field. See
+matched their entries in `envelope.json` field for field. See
 "Full envelope" below for the two additional judged findings that only a full
 critique run adds.
 

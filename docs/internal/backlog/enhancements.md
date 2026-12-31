@@ -3257,3 +3257,54 @@ December's (19% against 18%) and read 0.367.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. Free.
 - **Rank at intake:** 18 (added 2026-12-27). **Status:** open.
+
+## E129 - Make the first use short, plain and free of JSON
+
+- **Target:** `README.md`, `QUICKSTART.md`, `docs/tutorials/`, `docs/how-to/dispositions.md`,
+  `site/src/content/docs/index.mdx`
+- **Change:** Done: a new user installs, runs one critique, reads a plain result and has the findings
+  they chose fixed, without meeting JSON, a hash or `PYTHONPATH`. The eight small errors the plan lists
+  are corrected.
+- **Why:** The pages say how to start a critique, then hand the reader a data record and ask them to
+  write another by hand.
+- **Evidence:** The reader test of 2026-12-29, with its limits, in [the first-use and examples plan](../release-plans/_unassigned/E129_first-use-and-examples/plan.md).
+- **Derives from:** the maintainer's request of 2026-12-29.
+- **Size:** M. **Release:** unscheduled. **Category:** docs. **Confidence:** high for the defects,
+  medium for the effect on readers.
+- **Blocks:** Nothing
+- **Depends on:** A second yes under D5 for more recorded runs. D1 to D5 were ruled on the maintainer's
+  delegation on 2026-12-31. The small errors are fixed.
+- **Rank at intake:** 1 (added 2026-12-29, chosen by the maintainer for the next session). **Status:** open.
+
+## E130 - Build a library of examples that show input, prompt, result and what changed
+
+- **Target:** `examples/`, `scripts/tests/test_worked_examples.py`
+- **Change:** Done: each skill's example answers those four questions on its first screen, works from an
+  installed plugin, and has a corrected document beside it. The library also has a clean result, one
+  form seen by three skills, and a realistic memo.
+- **Why:** The examples are thorough and slow. A reader deciding whether to install cannot see the
+  plugin at work.
+- **Evidence:** Part 2 of [the first-use and examples plan](../release-plans/_unassigned/E129_first-use-and-examples/plan.md).
+- **Derives from:** the maintainer's request of 2026-12-29. It extends E83 (best-in-class examples),
+  which keeps the live flagship runs.
+- **Size:** L. **Release:** unscheduled. **Category:** docs. **Confidence:** high.
+- **Blocks:** Nothing
+- **Depends on:** A yes for its model runs, which D5 in the plan leaves for later. D4 was ruled on
+  the maintainer's delegation on 2026-12-31. Step 3 is done. Do E128 (stale sample envelopes) with it.
+- **Rank at intake:** 2 (added 2026-12-29, chosen by the maintainer for the next session). **Status:** open.
+
+## E131 - Have a skill print a readable summary beside its envelope
+
+- **Target:** the seven `skills/critique-*/SKILL.md` files, `agents/critique-critic.md`
+- **Change:** Done: a person who runs a skill sees a short table of findings without asking for one, and a
+  program that reads the envelope still gets exactly what it gets today.
+- **Why:** The skills are told to return an envelope. A new user therefore depends on a second prompt to get
+  something they can read.
+- **Evidence:** Decision D3 in [the first-use and examples plan](../release-plans/_unassigned/E129_first-use-and-examples/plan.md),
+  ruled "not yet" on the maintainer's delegation on 2026-12-31.
+- **Derives from:** E129 (a plain first use).
+- **Size:** M. **Release:** unscheduled. **Category:** skills. **Confidence:** medium.
+- **Blocks:** Nothing
+- **Depends on:** A ruling on measurement, because it changes what the model is told
+  ([ADR 0044](../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)).
+- **Rank at intake:** 6 (added 2026-12-31). **Status:** open.

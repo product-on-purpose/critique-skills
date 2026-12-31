@@ -143,6 +143,47 @@ def _printed_scripted_runs() -> list[tuple[Path, str, str, dict]]:
     return out
 
 
+# A page that does not print the output states its counts in this one form, so a test can read them.
+WORDS = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve".split())}
+STATED_RE = re.compile(r"\b(?:It|This)\s+(?:produced|produces|lists)\s+(\w+)\s+findings?(?:\s+and\s+counts\s+(\w+)\s+more)?")
+
+
+def _unprinted_scripted_runs() -> list[tuple[Path, str, str]]:
+    """Every README that gives a scripted command but does not print that command's output."""
+    printed = {readme for readme, *_ in _printed_scripted_runs()}
+    out = []
+    for readme in sorted(EXAMPLES.glob("*/README.md")):
+        m = COMMAND_RE.search(readme.read_text(encoding="utf-8"))
+        if m and readme not in printed:
+            out.append((readme, m.group(1), m.group(2)))
+    return out
+
+
+def test_every_domain_page_is_covered() -> None:
+    covered = {r[0].parent for r in _printed_scripted_runs()} | {r[0].parent for r in _unprinted_scripted_runs()}
+    assert covered == set(DOMAINS)
+
+
+@pytest.mark.parametrize("readme,script,artifact", _unprinted_scripted_runs(),
+                         ids=lambda v: v.parent.name if isinstance(v, Path) else "")
+def test_readme_states_the_count_the_command_gives(readme: Path, script: str, artifact: str) -> None:
+    stated = STATED_RE.findall(readme.read_text(encoding="utf-8"))
+    assert len(stated) == 1, (
+        f"{_rel(readme)} must say once how many findings its command gives, as "
+        f"'It lists seven findings and counts one more'; found {len(stated)}"
+    )
+    proc = subprocess.run([sys.executable, script, artifact], cwd=REPO_ROOT, capture_output=True,
+                          text=True, encoding="utf-8")
+    assert proc.returncode in (0, 1, 2), proc.stderr
+    live = json.loads(proc.stdout)
+    listed, more = stated[0]
+    assert (WORDS[listed], WORDS[more or "zero"]) == (
+        len(live["findings"]), live["summary"]["suppressed_count"]), (
+        f"{_rel(readme)} states a count that `python {script} {artifact}` no longer gives"
+    )
+
+
 def test_printed_runs_are_discoverable() -> None:
     assert len(_printed_scripted_runs()) >= 3
 

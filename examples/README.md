@@ -76,5 +76,5 @@ shared framing before picking one.
   format used in every walkthrough above.
 - [Severity scale](../docs/reference/severity-scale.md), the 0-4 scale every finding's severity
   comes from.
-- `QUICKSTART.md`, the five-minute path if you have not run a critique in this repository at all
+- [QUICKSTART](../QUICKSTART.md), the ten-minute path if you have not run a critique in this repository at all
   yet.

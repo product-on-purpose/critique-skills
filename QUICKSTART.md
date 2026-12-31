@@ -126,7 +126,7 @@ The three scripted findings should be the same on every run. The model's finding
 to run, and a severity-3 one would turn `gate` from `pass` to `fail`. `bench/results/README.md`
 publishes how much this skill's output varies, and it is not zero.
 The field contracts behind every one of these keys, what a schema can check and what only a human
-reviewer can, are in `docs/reference/critique-contract.md`.
+reviewer can, are in [the critique contract](docs/reference/critique-contract.md).
 
 ## 4. Record one disposition
 
@@ -134,7 +134,7 @@ Critique never edits your artifact. A human decides what happens to each finding
 or defer (`docs/explanation/methodology.md`, Section 10, "Human-in-the-loop by contract"). Pick
 one finding, F-001 above, and record a decision on it. Full logging conventions, including where a
 running log lives and how acceptance rate feeds back into the library, are in
-`docs/how-to/dispositions.md`; the minimum a single decision needs is this shape, saved anywhere
+[Dispositions](docs/how-to/dispositions.md); the minimum a single decision needs is this shape, saved anywhere
 convenient (`disposition.json` in your working directory is fine):
 
 ```json
@@ -192,5 +192,5 @@ you recorded was the right call; that judgment is yours, which is the whole poin
 That is the complete loop this library exists to support: critique, disposition. Nothing above
 edited your document. Only you decided what changes.
 
-Want more worked examples before pointing this at your own files? `examples/README.md` indexes
+Want more worked examples before pointing this at your own files? [The examples page](examples/README.md) indexes
 seven skill walkthroughs and four cross-cutting recipes, organized by task.

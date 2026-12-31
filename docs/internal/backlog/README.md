@@ -3,7 +3,7 @@
 Local-first, version-controlled backlogs (Standard sec 7.1). Two files, plus this index:
 
 - **[enhancements.md](enhancements.md)** - features, fixes and refinements to components that already
-  exist. 128 items, `E1` through `E128`.
+  exist. 131 items, `E1` through `E131`.
 - **[new-components.md](new-components.md)** - proposals to ADD a skill, command, subagent, hook or
   chain. 10 items, `N1` through `N10`, each with a recorded why-gate verdict or, for N6 to N10, a
   verdict waiting on the maintainer.
@@ -138,6 +138,9 @@ measurement needs a paid run.
 | E125 | Make a re-measure cheaper by reusing what did not change | S | unscheduled |
 | E127 | Make a skill work when its folder is installed alone | S to M | unscheduled |
 | E128 | Refresh the sample envelopes that expect output the scripts no longer give | S | unscheduled |
+| E129 | Make the first use short, plain and free of JSON | M | unscheduled |
+| E130 | Build a library of examples that show input, prompt, result and what changed | L | unscheduled |
+| E131 | Have a skill print a readable summary beside its envelope | M | unscheduled |
 
 Not ready, and why: E103 (held-out corpus) waits on E102. E104 (a GitHub Action) became ready on
 2026-12-22, when E97 (readable gate report) shipped in v0.4.0. E89 (a lane passes the gate on input it never assessed) needs a contract ruling,
