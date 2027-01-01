@@ -69,7 +69,7 @@ runs the full four-pass protocol, scripted lane and judged lane both, in a clean
 never seen this page being written, and returns one contract-valid run envelope. For this
 particular artifact, per the validated golden fixture, the judged lane turns up nothing that
 clears the reporting bar, so its findings match the six scripted-lane findings below. A live run can
-add to them: one recorded on 2026-12-31 also reported a judged finding on `WCAG-2.4.5`. A
+add to them: each of four recorded on 2026-12-31 also reported a judged finding on `WCAG-2.4.5`. A
 different artifact would not necessarily be that clean on the judged side; see
 [`skills/critique-accessibility/examples/golden-05.json`](../../skills/critique-accessibility/examples/golden-05.json)
 for a fixture that carries judged findings on four separate criteria, alongside two scripted
@@ -206,6 +206,9 @@ reviewer might reasonably have made the other way.
   validated with `python -m contract.validate envelope.json` (`valid`).
 - `dispositions.json`, the disposition log tabulated above, validated the same way and resolved
   against `envelope.json`.
+
+[`fixed.html`](fixed.html) is the same page with all six corrected. The scripted lane reports nothing on it.
+[Fix one page from start to finish](../../docs/tutorials/fix-one-page.md) walks through the edits.
 
 ## See also
 

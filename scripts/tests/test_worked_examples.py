@@ -201,3 +201,20 @@ def test_readme_prints_what_the_command_prints(readme: Path, script: str, artifa
         f"{_rel(readme)} prints scripted output the command no longer produces; re-run "
         f"`python {script} {artifact}` and update the printed block"
     )
+
+
+def test_quickstart_page_is_the_accessibility_artifact() -> None:
+    """The quickstart promises six findings by line number, so its page must be the one they came from."""
+    block = re.search(r"```html\n(.*?)\n```", (REPO_ROOT / "QUICKSTART.md").read_text(encoding="utf-8"), re.S)
+    assert block, "QUICKSTART.md no longer carries its sample page"
+    assert block.group(1) == (EXAMPLES / "accessibility" / "artifact.html").read_text(encoding="utf-8").rstrip("\n")
+
+
+def test_corrected_accessibility_page_has_no_scripted_findings() -> None:
+    """The tutorial ends on this page and says the script reports nothing on it."""
+    proc = subprocess.run(
+        [sys.executable, "skills/critique-accessibility/scripts/checks.py", "examples/accessibility/fixed.html"],
+        cwd=REPO_ROOT, capture_output=True, text=True, encoding="utf-8")
+    assert proc.returncode == 0, proc.stderr
+    summary = json.loads(proc.stdout)["summary"]
+    assert (sum(summary["by_severity"].values()), summary["gate"]) == (0, "pass")

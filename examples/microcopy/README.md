@@ -34,8 +34,8 @@ matters:
   what a careful judged-lane pass looks like on this artifact, following the same
   four-pass protocol `SKILL.md` defines, but a fresh judged pass can phrase a
   violation or a fix slightly differently even when it lands on the same
-  criterion and severity (this is stated plainly in `QUICKSTART.md` too: wording
-  varies, gate and criteria should not).
+  criterion and severity. [The benchmark results](../../bench/results/README.md)
+  publish how much runs differ.
 
 `envelope.json` carries both lanes together, and each finding's `lane` field
 says which is which. Nothing in this walkthrough is presented as a live run

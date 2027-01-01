@@ -13,6 +13,9 @@ A disposition is the human accountable for an artifact deciding, per finding, wh
 how to author and validate one, and why the library requires it rather than treating disposition as
 optional.
 
+**A first use does not need a log.** Telling Claude which findings to fix is enough. Keep a log when a team,
+an audit or a revision loop needs a record of who decided what.
+
 ## Why the log exists
 
 Critique never auto-applies fixes; this is a contract, not a default setting (see
@@ -102,8 +105,21 @@ $ echo $?
 This exact document was validated against this repository's schema before writing this page.
 
 The command works as written from a checkout of this repository. From any other folder, including after
-a plugin install, `PYTHONPATH` has to name the plugin's folder first:
-[QUICKSTART, step 4](../../QUICKSTART.md#4-record-one-disposition) shows how.
+a plugin install, it fails with `No module named 'contract'`, because Python does not know where the
+plugin is. Ask Claude to run it for you:
+
+> Validate `disposition-log.json` with `python -m contract.validate`, with `PYTHONPATH` set to the
+> installed `critique-skills` plugin's folder.
+
+Or run it yourself, with the folder that holds the plugin's `library.json` in place of `<plugin folder>`:
+
+```bash
+PYTHONPATH="<plugin folder>" python -m contract.validate disposition-log.json
+```
+
+```powershell
+$env:PYTHONPATH = "<plugin folder>"; python -m contract.validate disposition-log.json
+```
 
 ## What the validator does and does not check
 

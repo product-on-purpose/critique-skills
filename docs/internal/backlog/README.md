@@ -109,6 +109,7 @@ One consequence worth naming: because Option C's skill must be measured on both 
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80 closed on
 2026-12-20 after its paid re-measure, E109 (argument's Haiku consistency) closed on 2026-12-21,
 and E112 (false alarms in the HTML checks) and E116 (first-run fixes) were built on 2026-12-27.
+E49 (a first tutorial) was written on 2026-12-31.
 A fix whose benchmark output is unchanged ships with a version move that carries its predecessor's
 figures instead
 ([ADR 0044](../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)). E94's
@@ -118,7 +119,6 @@ measurement needs a paid run.
 |---|---|---|---|
 | E38 | Measure critique-accessibility's location fix on id-poor markup | S | unscheduled |
 | E42 | Reconcile 'frozen with a JSON Schema' against 'freezes at v1.0' | S | unscheduled |
-| E49 | Write one real tutorial for the empty Diataxis Tutorials quadrant | M | unscheduled |
 | E51 | Give the precision and corpus-provenance limitations a retirement path or an explicit 'accepted' | S | unscheduled |
 | E59 | Verify what the marketplace consumes the homepage field for | S | unscheduled |
 | E69 | Revisit ADR 0011's npm option now that the toolkit ships on npm | S | unscheduled |
