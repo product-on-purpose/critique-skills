@@ -1224,7 +1224,8 @@ and the repository did not have.
   and that ruling was made on 2026-11-04 (Option A), as
   [E83's plan](../release-plans/_unassigned/E83_best-in-class-examples/plan.md) records under D7.
   Corrected 2026-11-29; until then this field still called the ruling open.
-- **Rank at intake:** 52 of 64. **Status:** backlog (recorded 2026-09-11).
+- **Rank at intake:** 52 of 64. **Status:** done 2026-12-31, as part of E129 (a plain first
+  use). The tutorial is `docs/tutorials/fix-one-page.md`. It leaves the envelope and the log out on purpose.
 - **Ruled 2026-10-15 by the maintainer:** moves to v0.3.0 at the v0.2.0 cut. The v0.2.0 exit gate,
   re-cut on 2026-09-14, never named this item, and the release does not wait on it.
 
@@ -3272,8 +3273,8 @@ December's (19% against 18%) and read 0.367.
 - **Size:** M. **Release:** unscheduled. **Category:** docs. **Confidence:** high for the defects,
   medium for the effect on readers.
 - **Blocks:** Nothing
-- **Depends on:** A second yes under D5 for more recorded runs. D1 to D5 were ruled on the maintainer's
-  delegation on 2026-12-31. The small errors are fixed.
+- **Depends on:** Nothing. D1 to D5 were ruled on the maintainer's delegation on 2026-12-31. The pages are
+  rewritten. Still to do: the glossary, the reader test, and one person who is new to the plugin.
 - **Rank at intake:** 1 (added 2026-12-29, chosen by the maintainer for the next session). **Status:** open.
 
 ## E130 - Build a library of examples that show input, prompt, result and what changed

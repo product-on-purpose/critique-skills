@@ -13,7 +13,7 @@ on each finding. Four are recipes: how the pieces of this library click together
 pipeline, a multi-round revision, the clean-context subagent every skill delegates to, and a
 sibling library's output. Start
 with whichever row below matches what you are actually trying to do; the seven walkthroughs assume
-nothing beyond QUICKSTART.md, and the four recipes assume you have already read at least one of
+you have done the [QUICKSTART](../QUICKSTART.md), and each one explains the JSON files it uses. The four recipes assume you have already read at least one of
 them.
 
 ## Honesty labeling, explained once

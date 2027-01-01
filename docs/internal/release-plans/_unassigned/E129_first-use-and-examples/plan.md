@@ -45,9 +45,13 @@ result at once, which is better than this plan assumed. Four things follow:
   to expect must promise only the scripted ones.
 - **E131 (a skill that prints its own summary) becomes a question of reliability,** not of a missing feature.
 
-**The rewrite waits for more runs.** This was one run, with no screen, on one model, and Claude chose to
-add the table itself. The quickstart, the README's "Try it" block and the tutorial would all quote that
-behaviour, so they wait for a second yes under D5.
+**Three more runs followed the same day, on the maintainer's yes** ([recorded here](three-more-runs.md)). Every
+first reply was readable before any JSON, in four of four runs. Its layout varied, and the second prompt gave
+a plain table every time. So the pages promise a readable summary, and teach the second prompt for a table.
+
+**Part 1 is written on that basis:** the quickstart, the README's "Try it" block and install steps, and the
+tutorial. Step 6, the glossary, is not written. The reader test has not been run again. No run has recorded
+the fix and the second review, and the tutorial warns that the second review may still fail on `WCAG-2.4.5`.
 
 **Done on 2026-12-31, with no model run:** the eight small errors, a ninth in `docs/tutorials/README.md`,
 and Part 2 step 3 (the `forms` and `microcopy` counts, and their test).

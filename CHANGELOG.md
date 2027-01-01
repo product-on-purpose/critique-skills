@@ -5,8 +5,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **[Fix one page from start to finish](docs/tutorials/fix-one-page.md), the first tutorial (E49, E129).** It ends on a corrected page, `examples/accessibility/fixed.html`, and a test keeps that page free of scripted findings.
+
+### Fixed
+
+- **The `forms` and `microcopy` example pages promised eight scripted findings, and each script lists seven and counts one more (E130).** A test now compares the count each example page states with what its script gives.
+- **Nine small errors in the user pages (E129).** The site's front page now names all seven domains and gives 0.201 as the worst overall consistency.
+
 ### Changed
 
+- **A first use no longer asks anyone to read or write JSON (E129).** `QUICKSTART.md` now reviews a small web page with `critique-accessibility`, teaches a prompt that gives a plain table, and has Claude fix the findings the reader picks. The steps for a decision log moved to `docs/how-to/dispositions.md`. The README opens with a "Try it" block, and its install steps say where to type each command. Four recorded first runs back what the pages promise.
 - **The README's install section now says the marketplace pins `v0.4.2`.** The `product-on-purpose` registry re-pinned `critique-skills` to `v0.4.2` (`cee7125`) at registry 1.150.0.
 
 ## [0.4.2] - 2026-12-27

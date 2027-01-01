@@ -19,6 +19,29 @@ Every skill operationalizes a published external standard, cites a permanent cri
 
 ---
 
+### Try it
+
+In Claude Code, install the plugin:
+
+```
+/plugin marketplace add product-on-purpose/agent-plugins
+/plugin install critique-skills@product-on-purpose
+```
+
+Then point it at a file of yours:
+
+> Critique signup.html for accessibility.
+
+You get a list of problems, each with a place and a fix. These three are shortened from a recorded run on a sample page:
+
+| What is wrong | Where | How to fix it |
+|---|---|---|
+| Readers can't zoom the page | Viewport `<meta>` tag, line 5 | Remove `user-scalable=no` |
+| The page language is set to `englandshire`, which isn't a valid language tag | `<html>` tag, line 2 | Change it to `lang="en"` |
+| The button's border is too faint: 2.38:1 contrast, minimum 3:1 | `<button>`, line 29 | Darken the border |
+
+Nothing edits your file. You choose what to fix, and tell Claude. The checks need Python and one package: [the quickstart](QUICKSTART.md) has the full steps and takes about ten minutes.
+
 ### Start here
 
 | You want to | Start at | Then |
@@ -54,16 +77,23 @@ Ask a general-purpose model to critique your work and you get fluent, confident,
 
 The `product-on-purpose` marketplace pins `critique-skills` to the `v0.4.2` release tag, so `/plugin install` gives you exactly that commit rather than whatever `main` happens to hold. The skill versions on this page describe `main`, and they reach an install at the next release.
 
-```bash
-# Claude Code (recommended)
+**1. Install the plugin.** In Claude Code, type these two lines, one at a time:
+
+```
 /plugin marketplace add product-on-purpose/agent-plugins
 /plugin install critique-skills@product-on-purpose
+```
 
-# Any other agent: clone it, then point your agent at skills/<skill name>/SKILL.md
-git clone https://github.com/product-on-purpose/critique-skills.git
+**2. Install the one package the checks need.** You need Python. In a terminal, run:
 
-# Either way, install the one Python package the checks need
+```bash
 pip install "jsonschema>=4.20,<5"
+```
+
+**Using another agent?** In place of step 1, clone the repository in a terminal. Then point your agent at `skills/<skill name>/SKILL.md`.
+
+```bash
+git clone https://github.com/product-on-purpose/critique-skills.git
 ```
 
 Install the whole repository, not a single skill folder. The skills share code outside their own folders, so the checks do not run from a skill folder copied on its own.

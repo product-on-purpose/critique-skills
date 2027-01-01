@@ -111,7 +111,7 @@ export const EXTRA_ROUTES = {
   "QUICKSTART.md": {
     route: "/getting-started/",
     title: "Getting started",
-    description: "Install one skill, run it against a real artifact, and read the envelope it returns.",
+    description: "Install the plugin, review one small web page, and fix what you agree with.",
   },
   "CONTRIBUTING.md": {
     route: "/contributing/",
