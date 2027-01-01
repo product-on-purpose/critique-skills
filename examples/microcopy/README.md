@@ -7,6 +7,32 @@ level: beginner
 
 # critique-microcopy worked example
 
+## At a glance
+
+**What went in:** [`artifact.md`](artifact.md), three error messages from a sign-up and checkout flow. To try it, save
+[the raw file](https://raw.githubusercontent.com/product-on-purpose/critique-skills/main/examples/microcopy/artifact.md)
+as `artifact.md` in an empty folder, and open Claude Code there with the plugin installed.
+
+**What to type:**
+
+> Critique artifact.md with critique-microcopy.
+
+**What came back, and what changed:**
+
+| Problem | Found by | Decision | Change |
+|---|---|---|---|
+| "Something went wrong. Try again." does not say what went wrong | model | Fix | "Your card was declined. Check the card number and expiry date, or use another card." |
+| "You failed to match the passwords. Error code: 004." blames the reader and shows a code | script | Fix | "The passwords do not match. Enter the same password in both fields." |
+| The password message appears while the reader is still typing | script | Fix | It appears when they leave the field |
+| The password rule gives no reason | model | Turn down | Nothing. Most readers expect this rule |
+| A failed checkout clears the form | script | Later | Nothing yet. It needs a change on the server |
+
+The full result has ten findings, and these rows cover six of them. Rows marked **model** come from the expected answer in this skill's tests, not from a live run. A live run can word them differently, or differ in what it finds.
+
+**After the changes:** on [`fixed.md`](fixed.md), the script reports one finding. What is left is the cleared form, which the reviewer put off.
+
+The decisions are an illustration, written for this page. The rest of the page explains each part in full.
+
 This is a walkthrough, not a tool. It shows one artifact going through
 `critique-microcopy` end to end: run it, read what comes back, and decide what to
 do with each finding. If you are a PM, designer, or writer deciding whether to trust

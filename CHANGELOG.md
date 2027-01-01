@@ -8,6 +8,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - **[Fix one page from start to finish](docs/tutorials/fix-one-page.md), the first tutorial (E49, E129).** It ends on a corrected page, `examples/accessibility/fixed.html`, and a test keeps that page free of scripted findings.
+- **Each of the seven example pages now opens with "At a glance" (E130):** what went in, what to type, what came back, and what changed. Each has a corrected document beside it, and a test checks what the page says about it.
 
 ### Fixed
 

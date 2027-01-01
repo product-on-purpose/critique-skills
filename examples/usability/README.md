@@ -7,6 +7,30 @@ level: beginner
 
 # critique-usability, worked example
 
+## At a glance
+
+**What went in:** [`artifact.md`](artifact.md), a written spec for a workspace settings screen. To try it, save
+[the raw file](https://raw.githubusercontent.com/product-on-purpose/critique-skills/main/examples/usability/artifact.md)
+as `artifact.md` in an empty folder, and open Claude Code there with the plugin installed.
+
+**What to type:**
+
+> Critique artifact.md for usability.
+
+**What came back, and what changed:**
+
+| Problem | Found by | Decision | Change |
+|---|---|---|---|
+| One click deletes the workspace, with no confirmation and no undo | model | Fix | A dialog names the workspace and asks first |
+| One control is listed only as "Button" | script | Fix | It is now "Resend invitation button" |
+| A failed import does not say which rows failed | model | Later | Nothing yet. That screen is being replaced |
+
+Rows marked **model** come from the expected answer in this skill's tests, not from a live run. A live run can word them differently, or differ in what it finds.
+
+**After the changes:** on [`fixed.md`](fixed.md), the script reports nothing. A clean script result does not mean that everything is done. The import problem is still there, and only the model can see it.
+
+The decisions are an illustration, written for this page. The rest of the page explains each part in full.
+
 This is one complete pass through `critique-usability`: an artifact, a critique of it, and the human
 decisions that came after. If you are a PM, a designer, or a technical writer deciding whether to
 trust this skill on your own work, this page is the place to see what it actually produces before

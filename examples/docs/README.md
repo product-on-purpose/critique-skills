@@ -7,6 +7,29 @@ level: beginner
 
 # critique-docs worked example
 
+## At a glance
+
+**What went in:** [`artifact.md`](artifact.md), a how-to page for resetting a password. To try it, save
+[the raw file](https://raw.githubusercontent.com/product-on-purpose/critique-skills/main/examples/docs/artifact.md)
+as `artifact.md` in an empty folder, and open Claude Code there with the plugin installed.
+
+**What to type:**
+
+> Critique artifact.md with critique-docs.
+
+**What came back, and what changed:**
+
+| Problem | Found by | Decision | Change |
+|---|---|---|---|
+| Step 2 makes the reader set up two-factor authentication, which is a different task | model | Fix | Step 2 is gone, and belongs on its own page |
+| One sentence explains why, on a page that should only say how | script | Later | It went when Step 2 went |
+
+Rows marked **model** come from the expected answer in this skill's tests, not from a live run. A live run can word them differently, or differ in what it finds.
+
+**After the changes:** on [`fixed.md`](fixed.md), the script reports nothing. One fix cleared both findings, because both were about Step 2.
+
+The decisions are an illustration, written for this page. The rest of the page explains each part in full.
+
 This is one complete pass through `critique-docs`: an artifact, a critique of it, and the human
 decisions that came after. If you are a PM, a technical writer, or anyone deciding whether to trust
 this skill before pointing it at your own documentation set, this page is the place to see what it

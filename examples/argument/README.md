@@ -7,6 +7,30 @@ level: beginner
 
 # Worked example: critique-argument
 
+## At a glance
+
+**What went in:** [`artifact.md`](artifact.md), a one-page memo about a two-month pilot. To try it, save
+[the raw file](https://raw.githubusercontent.com/product-on-purpose/critique-skills/main/examples/argument/artifact.md)
+as `artifact.md` in an empty folder, and open Claude Code there with the plugin installed.
+
+**What to type:**
+
+> Critique artifact.md with critique-argument.
+
+**What came back, and what changed:**
+
+| Problem | Found by | Decision | Change |
+|---|---|---|---|
+| The memo never picks a conclusion: roll out, or wait? | model | Fix | It now recommends waiting for a second group |
+| No phrase tells the reader which sentence is the conclusion | script | Fix | That sentence now opens with "We recommend" |
+| 6 of 10 sentences hedge ("might", "could", "possibly") | script | Turn down | Nothing on purpose. The pilot was small, so the caution is earned |
+
+Rows marked **model** come from the expected answer in this skill's tests, not from a live run. A live run can word them differently, or differ in what it finds.
+
+**After the changes:** on [`fixed.md`](fixed.md), the script reports one finding. What is left is the hedging, which the reviewer chose to keep.
+
+The decisions are an illustration, written for this page. The rest of the page explains each part in full.
+
 This is a complete, self-contained walkthrough of running `critique-argument` against one real
 artifact: the command you can re-run yourself, the full findings, and a human's actual decisions on
 those findings. Everything in this folder is either something you can reproduce bit-for-bit on your

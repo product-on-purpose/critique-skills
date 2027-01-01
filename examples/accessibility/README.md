@@ -7,6 +7,33 @@ level: beginner
 
 # Worked example: critique-accessibility
 
+## At a glance
+
+**What went in:** [`artifact.html`](artifact.html), a small status page for storm crews. To try it, save
+[the raw file](https://raw.githubusercontent.com/product-on-purpose/critique-skills/main/examples/accessibility/artifact.html)
+as `artifact.html` in an empty folder, and open Claude Code there with the plugin installed.
+
+**What to type:**
+
+> Critique artifact.html for accessibility.
+
+**What came back, and what changed:**
+
+| Problem | Found by | Decision | Change |
+|---|---|---|---|
+| Readers cannot zoom the page | script | Fix | Removed `user-scalable=no` |
+| There is no way to skip to the main content | script | Fix | Wrapped the content in `<main>` |
+| The page language is not a real language | script | Fix | `englandshire` became `en` |
+| The button's border is too faint | script | Fix | `#a8a8a8` became `#767676` |
+| A fixed width forces sideways scrolling | script | Later | `width` became `max-width` |
+| Text is cut off when a reader widens the spacing | script | Turn down | `height` became `min-height` |
+
+Four live runs on 2026-12-31 each found these six. Each also added a seventh, from the model: the menu is the only way to find other pages.
+
+**After the changes:** on [`fixed.html`](fixed.html), the script reports nothing. The corrected page goes further than the reviewer did. It also fixes the two problems that the decision log puts off or turns down, so that [the tutorial](../../docs/tutorials/fix-one-page.md) can end on a page with nothing left for the script to find.
+
+The decisions are an illustration, written for this page. The rest of the page explains each part in full.
+
 This walks through one complete pass of `critique-accessibility` against a real (if fictional)
 HTML page: what the tool actually outputs, what each finding means in plain language, and how a
 human reviewer disposed of each one. It exists so a PM, designer, or writer can decide whether to
@@ -206,9 +233,6 @@ reviewer might reasonably have made the other way.
   validated with `python -m contract.validate envelope.json` (`valid`).
 - `dispositions.json`, the disposition log tabulated above, validated the same way and resolved
   against `envelope.json`.
-
-[`fixed.html`](fixed.html) is the same page with all six corrected. The scripted lane reports nothing on it.
-[Fix one page from start to finish](../../docs/tutorials/fix-one-page.md) walks through the edits.
 
 ## See also
 

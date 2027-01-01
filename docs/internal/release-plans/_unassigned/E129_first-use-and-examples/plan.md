@@ -54,7 +54,9 @@ tutorial. Step 6, the glossary, is not written. The reader test has not been run
 the fix and the second review, and the tutorial warns that the second review may still fail on `WCAG-2.4.5`.
 
 **Done on 2026-12-31, with no model run:** the eight small errors, a ninth in `docs/tutorials/README.md`,
-and Part 2 step 3 (the `forms` and `microcopy` counts, and their test).
+and Part 2 steps 1 to 4. Each example page opens with "At a glance", carries a prompt that needs no checkout,
+and has a corrected document that follows its decision log. Only the accessibility prompt has been confirmed by a
+live run, on the same page saved under another name.
 
 ## What already works, and stays
 
