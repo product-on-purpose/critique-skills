@@ -67,28 +67,6 @@
         "location": "#card, <input> field, label 'Library card number *', line 19",
         "severity": 2,
         "violation": "This account number is a text field without the numeric input mode, so a phone shows the full keyboard for digits."
-      },
-      {
-        "confidence": "high",
-        "criterion": "FORMS-REQUIRED-OPTIONAL",
-        "evidence": "<input id=\"username\" class=\"entry\" name=\"username\" autocomplete=\"username\" required>",
-        "fix": "Explain the asterisk in text before the first field, or mark optional fields in words instead.",
-        "id": "F-006",
-        "lane": "scripted",
-        "location": "#username, <input> field, label 'Username *', line 15",
-        "severity": 2,
-        "violation": "Labels carry an asterisk, but nothing in the form says what the asterisk means."
-      },
-      {
-        "confidence": "high",
-        "criterion": "FORMS-SPLIT-ENTITY",
-        "evidence": "<input id=\"code-1\" name=\"code_1\" maxlength=\"1\" inputmode=\"numeric\" aria-label=\"Code digit 1\"> <input id=\"code-2\" name=\"code_2\" maxlength=\"1\" inputmode=\"numeric\" aria-label=\"Code digit 2\"> <input id=\"code-3\" name=\"code_3\" maxlength=\"1\" inputmode=\"numeric\" aria-label=\"Code digit 3\"> <input id=\"code...",
-        "fix": "Collect the one-time code in one field.",
-        "id": "F-007",
-        "lane": "scripted",
-        "location": "#code-1, <input> field, label 'Code digit 1', line 27",
-        "severity": 2,
-        "violation": "One one-time code is split across 4 fields, so the person moves between boxes for a single value."
       }
     ],
     "run": {
@@ -113,8 +91,8 @@
       },
       "gate": "fail",
       "severity_3_threshold": 0,
-      "suppressed_count": 0
+      "suppressed_count": 2
     }
   },
-  "note": "golden-03.html is a library sign-in form exercising the CSS-reading criteria and an instance list. One stylesheet rule sizes three inputs at 14 pixels, so FORMS-INPUT-FONT-SIZE reports one finding with the other two fields as instances, at severity 2 because 14 is not below 12. The email field declares size 15, under the 20 an email needs, so FORMS-FIELD-WIDTH is the narrow branch at 3. The library card number is a text field without the numeric input mode (FORMS-NUMERIC-INPUTMODE, 2), and its rule Must be 10 digits lives only in the placeholder (FORMS-PLACEHOLDER-INSTRUCTION, the rule branch at 3). Labels carry an asterisk nothing explains (FORMS-REQUIRED-OPTIONAL, 2). The username leaves autocorrect and auto-capitalization on (FORMS-AUTOCORRECT, one field, 2). Four one-character boxes split the code (FORMS-SPLIT-ENTITY, one split value, 2)."
+  "note": "golden-03.html is a library sign-in form exercising the CSS-reading criteria and an instance list. One stylesheet rule sizes three inputs at 14 pixels, so FORMS-INPUT-FONT-SIZE reports one finding with the other two fields as instances, at severity 2 because 14 is not below 12. The email field declares size 15, under the 20 an email needs, so FORMS-FIELD-WIDTH is the narrow branch at 3. The library card number is a text field without the numeric input mode (FORMS-NUMERIC-INPUTMODE, 2), and its rule Must be 10 digits lives only in the placeholder (FORMS-PLACEHOLDER-INSTRUCTION, the rule branch at 3). Labels carry an asterisk nothing explains (FORMS-REQUIRED-OPTIONAL, 2). The username leaves autocorrect and auto-capitalization on (FORMS-AUTOCORRECT, one field, 2). Four one-character boxes split the code (FORMS-SPLIT-ENTITY, one split value, 2). Below severity 3 a run lists at most three scripted findings, so FORMS-REQUIRED-OPTIONAL and FORMS-SPLIT-ENTITY are counted in summary.suppressed_count and not listed."
 }

@@ -858,8 +858,16 @@ def test_golden_05_matches_the_scripted_lane():
         )
     )
     expected = golden["expected_envelope"]["findings"]
+    # check() returns every finding. The sample lists what a run shows, which below severity 3 is three
+    # scripted findings, and counts the rest, so the one it does not list is named here (E128).
+    unlisted = [(
+        "PLAIN-TRANSITIONS",
+        "Export Release Update, paragraph 8",
+        "The platform group will review the first week of results and share...",
+    )]
+    assert golden["expected_envelope"]["summary"]["suppressed_count"] == len(unlisted)
     assert sorted((f.criterion, f.location, f.evidence) for f in result) == sorted(
-        (f["criterion"], f["location"], f["evidence"]) for f in expected
+        [(f["criterion"], f["location"], f["evidence"]) for f in expected] + unlisted
     )
     # The constructs the fixture holds must stay silent: every finding sits in a paragraph of the
     # prose around them, none in the table, list, fence, front matter, comment, link definition or rule.

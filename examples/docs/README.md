@@ -24,7 +24,7 @@ as `artifact.md` in an empty folder, and open Claude Code there with the plugin 
 | Step 2 makes the reader set up two-factor authentication, which is a different task | model | Fix | Step 2 is gone, and belongs on its own page |
 | One sentence explains why, on a page that should only say how | script | Later | It went when Step 2 went |
 
-Rows marked **model** come from the expected answer in this skill's tests, not from a live run. A live run can word them differently, or differ in what it finds.
+Rows marked **model** show the expected answer from this skill's tests. One live run on 2026-12-31 found the same two, and nothing else.
 
 **After the changes:** on [`fixed.md`](fixed.md), the script reports nothing. One fix cleared both findings, because both were about Step 2.
 
@@ -68,8 +68,8 @@ Two different things are true about the findings below, and this page keeps them
   follows. It is not something this page ran live and pasted in; it is copied verbatim from this
   skill's own golden envelope (`skills/critique-docs/examples/golden-02.json`), a fixture that
   passed `python -m contract.validate` before it was accepted into the skill's test suite. A live
-  judged-lane run against the same artifact should land on the same criterion and severity, but the
-  exact wording of `violation` and `fix` can vary run to run, the way any model output does.
+  judged-lane run against the same artifact should find the same main problems. It can rate them differently, word them differently, and add
+  others, as the live run described under "At a glance" shows.
 
 Nothing on this page is authored content presented as a live run. Where a claim is reproducible, the
 command to reproduce it is given. Where it is curated, that is stated plainly, right next to it.
@@ -154,8 +154,7 @@ Either phrasing matches this skill's own trigger description, so it fires withou
 framing about it, sweeps all nine criteria in fixed order, runs `scripts/checks.py` itself for the
 scripted lane, and returns one contract-valid run envelope, the same shape as `envelope.json` in
 this folder. Unlike the command above, this step calls a model, so it is not bit for bit
-reproducible; expect the same criterion and severity on the judged finding, not always identical
-wording.
+reproducible; the severity and wording of the judged finding can change, and a run can add others.
 
 ## Findings tour
 

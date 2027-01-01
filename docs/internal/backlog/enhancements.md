@@ -3257,7 +3257,8 @@ December's (19% against 18%) and read 0.367.
 - **Size:** S. **Release:** unscheduled. **Category:** skills. **Confidence:** high.
 - **Blocks:** Nothing
 - **Depends on:** Nothing. Free.
-- **Rank at intake:** 18 (added 2026-12-27). **Status:** open.
+- **Rank at intake:** 18 (added 2026-12-27). **Status:** done 2026-12-31. `scripts/tests/test_golden_samples_match_scripts.py`
+  compares all 18 script-only samples with a real run.
 
 ## E129 - Make the first use short, plain and free of JSON
 
@@ -3291,8 +3292,8 @@ December's (19% against 18%) and read 0.367.
 - **Size:** L. **Release:** unscheduled. **Category:** docs. **Confidence:** high.
 - **Blocks:** Nothing
 - **Depends on:** A yes for its model runs, which D5 in the plan leaves for later. D4 was ruled on
-  the maintainer's delegation on 2026-12-31. Steps 1 to 4 are done
-  except the live run that would confirm each prompt. Do E128 (stale sample envelopes) with it.
+  the maintainer's delegation on 2026-12-31. Steps 1 to 4 are done,
+  and a live run has confirmed each prompt. Steps 5 to 8 remain. Do E128 (stale sample envelopes) with it.
 - **Rank at intake:** 2 (added 2026-12-29, chosen by the maintainer for the next session). **Status:** open.
 
 ## E131 - Have a skill print a readable summary beside its envelope
@@ -3302,7 +3303,8 @@ December's (19% against 18%) and read 0.367.
   program that reads the envelope still gets exactly what it gets today.
 - **Why:** The skills are told to return an envelope. A new user therefore depends on a second prompt to get
   something they can read.
-- **Evidence:** Decision D3 in [the first-use and examples plan](../release-plans/_unassigned/E129_first-use-and-examples/plan.md),
+- **Evidence:** In ten recorded first runs, nine replies were readable without the JSON, and one was not
+  ([the six later runs](../release-plans/_unassigned/E129_first-use-and-examples/example-prompt-runs.md)). Decision D3 in [the first-use and examples plan](../release-plans/_unassigned/E129_first-use-and-examples/plan.md),
   ruled "not yet" on the maintainer's delegation on 2026-12-31.
 - **Derives from:** E129 (a plain first use).
 - **Size:** M. **Release:** unscheduled. **Category:** skills. **Confidence:** medium.

@@ -78,11 +78,11 @@ critique-accessibility on dashboard.html." Claude may ask for permission to read
 
 ## 3. Read what comes back
 
-You get a short summary of the problems. The layout changes from run to run: it may be a table or a list.
-A block of JSON may follow it. **You can ignore the JSON.** It is the same result in a form that other
-programs can read.
+You usually get a short summary of the problems. The layout changes from run to run: it may be a table or
+a list. A block of JSON may follow it. **You can ignore the JSON.** It is the same result in a form that
+other programs can read.
 
-To get a plain table, ask for one:
+**If you see mostly JSON, or want a plain table, ask for one:**
 
 > Show me the findings as a plain table, worst first: what is wrong, where it is, and how to fix it.
 

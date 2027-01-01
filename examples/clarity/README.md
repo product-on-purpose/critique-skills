@@ -26,7 +26,7 @@ as `artifact.md` in an empty folder, and open Claude Code there with the plugin 
 | Three items sit in a sentence and not in a list | script | Turn down | Nothing. A list is too much for three short tasks |
 | The sentences jump from one subject to another | model | Later | Nothing yet. The new opening may settle it |
 
-Rows marked **model** come from the expected answer in this skill's tests, not from a live run. A live run can word them differently, or differ in what it finds.
+Rows marked **model** show the expected answer from this skill's tests. One live run on 2026-12-31 found all four, and added one: the manual, the report and the log are never named.
 
 **After the changes:** on [`fixed.md`](fixed.md), the script reports one finding. What is left is the list, which the reviewer turned down.
 
@@ -50,8 +50,7 @@ meaning). Everything below labeled `lane: scripted` is exactly what the printed 
 labeled `lane: judged` cannot come from that command; it is curated from this skill's validated
 golden fixture (a run recorded and checked into the skill's own test suite), shown here as an
 illustration of what the judged lane looks like, not as something the printed command reproduces.
-A fresh judged-lane pass can phrase a violation or a fix slightly differently in its own wording;
-only which criteria fire, and the severity, are expected to hold steady.
+A fresh judged-lane pass can word a finding differently, rate it differently, or add others.
 
 ## The artifact
 

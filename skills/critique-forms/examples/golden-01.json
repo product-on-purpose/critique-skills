@@ -35,28 +35,6 @@
         "location": "#email, <input> field, label 'Email address', line 17",
         "severity": 2,
         "violation": "This email field is type text, so a phone does not show the keyboard built for it."
-      },
-      {
-        "confidence": "high",
-        "criterion": "FORMS-OPTION-CONTROL",
-        "evidence": "<select id=\"squad\" name=\"squad\" required>",
-        "fix": "Offer the options as visible radio buttons.",
-        "id": "F-004",
-        "lane": "scripted",
-        "location": "#squad, <select> field, label 'Squad', line 21",
-        "severity": 2,
-        "violation": "A single choice among 3 options sits in a drop-down, so the person must open it to see them."
-      },
-      {
-        "confidence": "high",
-        "criterion": "FORMS-PASSWORD-RULES",
-        "evidence": "<input id=\"password\" name=\"password\" type=\"password\" autocomplete=\"new-password\" minlength=\"6\" required>",
-        "fix": "Require at least eight characters and remove the pattern and any maximum length.",
-        "id": "F-005",
-        "lane": "scripted",
-        "location": "#password, <input> field, label 'Create a password', line 30",
-        "severity": 2,
-        "violation": "On this new-password field, the minimum length is only 6."
       }
     ],
     "run": {
@@ -81,8 +59,8 @@
       },
       "gate": "pass",
       "severity_3_threshold": 0,
-      "suppressed_count": 0
+      "suppressed_count": 2
     }
   },
-  "note": "golden-01.html is a club sign-up form that plants five single-occurrence defects, each graded at severity 2 because each adds work without blocking completion. The email field declares the text type, so a phone opens the full keyboard (FORMS-INPUT-TYPE, one field, so the lesser recurrence grade). The squad choice offers three real options in a drop-down, not counting its empty-valued prompt (FORMS-OPTION-CONTROL). The new password allows six characters, below the eight the operational test sets (FORMS-PASSWORD-RULES, the minlength branch). A Confirm password field repeats it (FORMS-CONFIRM-PASSWORD, fixed at 2). The only button reads Submit (FORMS-ACTION-LABEL, fixed at 2). Every other field carries its autofill token and switches autocorrect off, so no other criterion fires."
+  "note": "golden-01.html is a club sign-up form that plants five single-occurrence defects, each graded at severity 2 because each adds work without blocking completion. The email field declares the text type, so a phone opens the full keyboard (FORMS-INPUT-TYPE, one field, so the lesser recurrence grade). The squad choice offers three real options in a drop-down, not counting its empty-valued prompt (FORMS-OPTION-CONTROL). The new password allows six characters, below the eight the operational test sets (FORMS-PASSWORD-RULES, the minlength branch). A Confirm password field repeats it (FORMS-CONFIRM-PASSWORD, fixed at 2). The only button reads Submit (FORMS-ACTION-LABEL, fixed at 2). Every other field carries its autofill token and switches autocorrect off, so no other criterion fires. Below severity 3 a run lists at most three scripted findings, so FORMS-OPTION-CONTROL and FORMS-PASSWORD-RULES are counted in summary.suppressed_count and not listed."
 }

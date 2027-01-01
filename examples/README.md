@@ -19,6 +19,8 @@ them.
 Each walkthrough opens with **At a glance**: what went in, what to type, what came back, and what changed.
 Read that part first. The rest of each page is there when you want the detail.
 
+If Claude answers with mostly JSON, type: "Show me the findings as a plain table, worst first."
+
 ## Honesty labeling, explained once
 
 Every page in this folder keeps two different kinds of content visibly apart, and restates which is
@@ -33,8 +35,8 @@ which at the point it matters, not only here:
   call live and pasted in the result; each one is copied verbatim from the skill's own golden
   envelope, a fixture checked into that skill's test suite and validated with
   `python -m contract.validate` before it was accepted. A fresh judged-lane run against the same
-  artifact should land on the same criteria and severities; the exact wording of a `violation` or
-  `fix` can vary run to run, the way any model output does. Because of this, every golden envelope
+  artifact should find the same main problems, but it can rate them differently, word them differently,
+  and add others. Each page says what one live run of its prompt found. Because of this, every golden envelope
   that carries a judged-lane finding reads `run.model: "illustrative"`: no measured model run ever
   produced these bytes, and that sentinel says so in the field itself rather than only in this
   prose. The one exception is the cross-library recipe, whose envelope is the unedited output of

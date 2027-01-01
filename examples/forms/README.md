@@ -28,7 +28,7 @@ as `artifact.html` in an empty folder, and open Claude Code there with the plugi
 | The "View details" button is too small to tap | model | Fix | It is now at least 44 pixels each way |
 | First and last name are two fields | script | Turn down | Nothing. An identity check needs them apart |
 
-The full result has nine findings, and these are six of them. Rows marked **model** come from the expected answer in this skill's tests, not from a live run. A live run can word them differently, or differ in what it finds.
+The full result has nine findings, and these are six of them. Rows marked **model** show the expected answer from this skill's tests. One live run on 2026-12-31 found all nine and added four, such as asking for a company website to open an account. It rated the small button less serious than this page does, so that one was counted and not listed.
 
 **After the changes:** on [`fixed.html`](fixed.html), the script reports two findings. What is left is the split name, which the reviewer turned down, and a drop-down that the reviewer put off.
 
@@ -74,8 +74,8 @@ Two different things are true about the findings below, and this page keeps them
   a fixture that passed `python -m contract.validate` before it was accepted into the skill's test
   suite, and that golden's own note names the eight committed benchmark runs (of ten) whose judged
   lane independently converged on this same finding. A live judged-lane run against the same
-  artifact should land on the same criterion and severity, but the exact wording of `violation` and
-  `fix` can vary run to run, the way any model output does.
+  artifact should find the same main problems. It can rate them differently, word them differently, and add
+  others, as the live run described under "At a glance" shows.
 
 Nothing on this page is authored content presented as a live run. Where a claim is reproducible, the
 command to reproduce it is given. Where it is curated, that is stated plainly, right next to it.
@@ -117,8 +117,8 @@ Claude Code delegates that to the `critique-critic` subagent (`SKILL.md`, "Deleg
 the full four-pass protocol, scripted lane and judged lane both, in a clean context that has never
 seen this page being written, and returns one contract-valid run envelope, the same shape as
 `envelope.json` in this folder. Unlike the command above, this step calls a model, so it is not bit
-for bit reproducible; expect the same criterion and severity on the touch-target finding, not always
-identical wording.
+for bit reproducible; the severity and wording of the touch-target finding can change, and a run can add
+others.
 
 ## Findings tour
 
