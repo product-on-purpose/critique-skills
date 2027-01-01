@@ -105,7 +105,7 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**22 items depend on nothing and can start today.** Derived from each item's own
+**23 items depend on nothing and can start today.** Derived from each item's own
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80 closed on
 2026-12-20 after its paid re-measure, E109 (argument's Haiku consistency) closed on 2026-12-21,
 and E112 (false alarms in the HTML checks) and E116 (first-run fixes) were built on 2026-12-27.
@@ -140,7 +140,6 @@ measurement needs a paid run.
 | E128 | Refresh the sample envelopes that expect output the scripts no longer give | S | unscheduled |
 | E129 | Make the first use short, plain and free of JSON | M | unscheduled |
 | E130 | Build a library of examples that show input, prompt, result and what changed | L | unscheduled |
-| E131 | Have a skill print a readable summary beside its envelope | M | unscheduled |
 
 Not ready, and why: E103 (held-out corpus) waits on E102. E104 (a GitHub Action) became ready on
 2026-12-22, when E97 (readable gate report) shipped in v0.4.0. E89 (a lane passes the gate on input it never assessed) needs a contract ruling,
@@ -148,7 +147,8 @@ and E92 and E93 (the HTML scorer's anchors) and E110 (the markdown scorer's line
 that a rescore may move published figures. E111 (one form for a judged location) waits on E110.
 E113 (a passable clarity gate) waits on E114 and a paid run, E118 (grouping repeats) on a paid run, E121
 (remembering rejections) on E99, E122 (coverage statement) on E89, and E119 (introducing the library from
-its siblings) on the maintainer's yes. E126 (rubric rows and the HTML checks) waits on the next measured
+its siblings) on the maintainer's yes. E131 (a skill that prints its own summary) waits on a ruling about
+measurement. E126 (rubric rows and the HTML checks) waits on the next measured
 version move.
 E100 (a Windows CI leg) became ready on 2026-11-29, when E87 and E88 closed, and was done on 2026-11-30.
 
