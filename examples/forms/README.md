@@ -7,6 +7,33 @@ level: beginner
 
 # critique-forms worked example
 
+## At a glance
+
+**What went in:** [`artifact.html`](artifact.html), a sign-up form with fifteen fields. To try it, save
+[the raw file](https://raw.githubusercontent.com/product-on-purpose/critique-skills/main/examples/forms/artifact.html)
+as `artifact.html` in an empty folder, and open Claude Code there with the plugin installed.
+
+**What to type:**
+
+> Critique artifact.html with critique-forms.
+
+**What came back, and what changed:**
+
+| Problem | Found by | Decision | Change |
+|---|---|---|---|
+| The phone number is required, with no reason given | script | Fix | A line under the field says why |
+| The "8 digits" rule disappears when typing starts | script | Fix | The rule moved below the field |
+| Nothing shows which field is optional | script | Fix | Its label now says "(optional)" |
+| "Clear form" sits right beside "Create account" | script | Fix | "Clear form" is gone |
+| The "View details" button is too small to tap | model | Fix | It is now at least 44 pixels each way |
+| First and last name are two fields | script | Turn down | Nothing. An identity check needs them apart |
+
+The full result has nine findings, and these are six of them. Rows marked **model** come from the expected answer in this skill's tests, not from a live run. A live run can word them differently, or differ in what it finds.
+
+**After the changes:** on [`fixed.html`](fixed.html), the script reports two findings. What is left is the split name, which the reviewer turned down, and a drop-down that the reviewer put off.
+
+The decisions are an illustration, written for this page. The rest of the page explains each part in full.
+
 This is one complete pass through `critique-forms`: an artifact, a critique of it, and the human
 decisions that came after. If you are a PM, a designer, or anyone deciding whether to trust this
 skill before pointing it at your own sign-up or checkout form, this page is the place to see what it

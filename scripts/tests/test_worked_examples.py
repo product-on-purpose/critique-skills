@@ -218,3 +218,30 @@ def test_corrected_accessibility_page_has_no_scripted_findings() -> None:
     assert proc.returncode == 0, proc.stderr
     summary = json.loads(proc.stdout)["summary"]
     assert (sum(summary["by_severity"].values()), summary["gate"]) == (0, "pass")
+
+
+LEFT_RE = re.compile(r"the script reports (nothing|one finding|two findings|three findings)\.")
+
+
+@pytest.mark.parametrize("folder", DOMAINS, ids=lambda p: p.name)
+def test_first_screen_is_true_of_the_corrected_file(folder: Path) -> None:
+    """Each page opens with 'At a glance', and what it says about its corrected file is what the script gives.
+
+    The corrected file must also follow the decision log: nothing the reviewer accepted may remain.
+    """
+    text = (folder / "README.md").read_text(encoding="utf-8")
+    assert re.findall(r"^## (.+)$", text, re.M)[0] == "At a glance"
+    fixed = next(folder.glob("fixed.*"))
+    assert f"]({fixed.name})" in text
+    proc = subprocess.run(
+        [sys.executable, f"skills/critique-{folder.name}/scripts/checks.py", _rel(fixed)],
+        cwd=REPO_ROOT, capture_output=True, text=True, encoding="utf-8")
+    assert proc.returncode in (0, 1, 2), proc.stderr
+    live = json.loads(proc.stdout)
+    total = sum(live["summary"]["by_severity"].values())
+    stated = LEFT_RE.findall(text)
+    assert len(stated) == 1, f"{_rel(folder)}/README.md must say once what the script reports on {fixed.name}"
+    assert ["nothing", "one finding", "two findings", "three findings"].index(stated[0]) == total
+    accepted = {d["criterion"] for d in _load(folder / "dispositions.json")["dispositions"]
+                if d["disposition"] == "accept"}
+    assert not accepted & {f["criterion"] for f in live["findings"]}

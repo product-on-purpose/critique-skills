@@ -3291,7 +3291,8 @@ December's (19% against 18%) and read 0.367.
 - **Size:** L. **Release:** unscheduled. **Category:** docs. **Confidence:** high.
 - **Blocks:** Nothing
 - **Depends on:** A yes for its model runs, which D5 in the plan leaves for later. D4 was ruled on
-  the maintainer's delegation on 2026-12-31. Step 3 is done. Do E128 (stale sample envelopes) with it.
+  the maintainer's delegation on 2026-12-31. Steps 1 to 4 are done
+  except the live run that would confirm each prompt. Do E128 (stale sample envelopes) with it.
 - **Rank at intake:** 2 (added 2026-12-29, chosen by the maintainer for the next session). **Status:** open.
 
 ## E131 - Have a skill print a readable summary beside its envelope
@@ -3309,3 +3310,18 @@ December's (19% against 18%) and read 0.367.
 - **Depends on:** A ruling on measurement, because it changes what the model is told
   ([ADR 0044](../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)).
 - **Rank at intake:** 6 (added 2026-12-31). **Status:** open.
+
+## E132 - Recognise more ways of saying why a form needs a phone number
+
+- **Target:** `REASON_MARKERS` in `skills/critique-forms/scripts/checks.py`
+- **Change:** Done: `FORMS-PHONE-REASON` does not fire on a field whose hint gives a reason in ordinary words.
+- **Why:** The check looks for a fixed list of phrases, such as "we will" and "only use". A reason in other words
+  is reported as missing, at severity 3, which fails the gate.
+- **Evidence:** Reproduced on 2026-12-31 while writing `examples/forms/fixed.html`. The hint "We use this number
+  only to confirm a shipment." was flagged. "We will use this number only to confirm your shipment." was not.
+- **Derives from:** E130 (the library of examples).
+- **Size:** S. **Release:** unscheduled. **Category:** skills. **Confidence:** verified.
+- **Blocks:** Nothing
+- **Depends on:** Nothing. Free. It moves a skill version, under
+  [ADR 0044](../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md).
+- **Rank at intake:** 12 (added 2026-12-31). **Status:** open.

@@ -7,6 +7,31 @@ level: beginner
 
 # critique-clarity worked example
 
+## At a glance
+
+**What went in:** [`artifact.md`](artifact.md), two short paragraphs from an onboarding page. To try it, save
+[the raw file](https://raw.githubusercontent.com/product-on-purpose/critique-skills/main/examples/clarity/artifact.md)
+as `artifact.md` in an empty folder, and open Claude Code there with the plugin installed.
+
+**What to type:**
+
+> Critique artifact.md for clarity.
+
+**What came back, and what changed:**
+
+| Problem | Found by | Decision | Change |
+|---|---|---|---|
+| The second paragraph's first sentence does not say what the paragraph is about | script | Fix | It now opens with the ticket and the engineer |
+| "Filing the report, to review the log, and closing the ticket" mixes forms | script | Fix | "Filing, reviewing, closing" |
+| Three items sit in a sentence and not in a list | script | Turn down | Nothing. A list is too much for three short tasks |
+| The sentences jump from one subject to another | model | Later | Nothing yet. The new opening may settle it |
+
+Rows marked **model** come from the expected answer in this skill's tests, not from a live run. A live run can word them differently, or differ in what it finds.
+
+**After the changes:** on [`fixed.md`](fixed.md), the script reports one finding. What is left is the list, which the reviewer turned down.
+
+The decisions are an illustration, written for this page. The rest of the page explains each part in full.
+
 This folder is a self-contained example of `critique-clarity` reviewing a short prose document: the
 artifact, the run's findings, and a human's decisions on those findings, all in one place. It exists
 so you can decide whether to trust this skill before you point it at your own document.

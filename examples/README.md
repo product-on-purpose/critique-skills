@@ -16,6 +16,9 @@ with whichever row below matches what you are actually trying to do; the seven w
 you have done the [QUICKSTART](../QUICKSTART.md), and each one explains the JSON files it uses. The four recipes assume you have already read at least one of
 them.
 
+Each walkthrough opens with **At a glance**: what went in, what to type, what came back, and what changed.
+Read that part first. The rest of each page is there when you want the detail.
+
 ## Honesty labeling, explained once
 
 Every page in this folder keeps two different kinds of content visibly apart, and restates which is
