@@ -13,6 +13,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - **The `forms` and `microcopy` example pages promised eight scripted findings, and each script lists seven and counts one more (E130).** A test now compares the count each example page states with what its script gives.
+- **Five sample envelopes listed findings that the scripts now count without listing (E128).** A test compares every script-only sample with a real run.
+- **The example pages no longer promise that a live run gives the same severities (E130).** One live run of each prompt showed that it may not.
 - **Nine small errors in the user pages (E129).** The site's front page now names all seven domains and gives 0.201 as the worst overall consistency.
 
 ### Changed

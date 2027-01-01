@@ -25,7 +25,7 @@ as `artifact.md` in an empty folder, and open Claude Code there with the plugin 
 | One control is listed only as "Button" | script | Fix | It is now "Resend invitation button" |
 | A failed import does not say which rows failed | model | Later | Nothing yet. That screen is being replaced |
 
-Rows marked **model** come from the expected answer in this skill's tests, not from a live run. A live run can word them differently, or differ in what it finds.
+Rows marked **model** show the expected answer from this skill's tests. One live run on 2026-12-31 found all three and added seven, such as no undo for removing a member. It rated the failed import more serious than this page does.
 
 **After the changes:** on [`fixed.md`](fixed.md), the script reports nothing. A clean script result does not mean that everything is done. The import problem is still there, and only the model can see it.
 
@@ -63,8 +63,8 @@ Two different things are true about the findings below, and this page keeps them
   These are not something this page ran live and pasted in; they are copied verbatim from this
   skill's own golden envelope (`skills/critique-usability/examples/golden-02.json`), a fixture that
   passed `python -m contract.validate` before it was accepted into the skill's test suite. A live
-  judged-lane run against the same artifact should land on the same criteria and the same severities,
-  but the exact wording of `violation` and `fix` can vary run to run, the way any model output does.
+  judged-lane run against the same artifact should find the same main problems. It can rate them differently, word them differently, and add
+  others, as the live run described under "At a glance" shows.
 
 Nothing on this page is authored content presented as a live run. Where a claim is reproducible, the
 command to reproduce it is given. Where it is curated, that is stated plainly, right next to it.
@@ -142,7 +142,7 @@ the `critique-critic` subagent, which runs in a fresh context that has never see
 framing about the artifact, sweeps every criterion in fixed order, runs `scripts/checks.py` itself
 for the scripted lane, and returns one contract-valid run envelope, the same shape as `envelope.json`
 in this folder. Unlike the command above, this step calls a model, so it is not bit-for-bit
-reproducible; expect the same criteria and severities, not always identical wording.
+reproducible; severities and wording can change, and a run can add findings.
 
 ## Findings tour
 

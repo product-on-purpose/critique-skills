@@ -27,7 +27,7 @@ as `artifact.md` in an empty folder, and open Claude Code there with the plugin 
 | The password rule gives no reason | model | Turn down | Nothing. Most readers expect this rule |
 | A failed checkout clears the form | script | Later | Nothing yet. It needs a change on the server |
 
-The full result has ten findings, and these rows cover six of them. Rows marked **model** come from the expected answer in this skill's tests, not from a live run. A live run can word them differently, or differ in what it finds.
+The full result has ten findings, and these rows cover six of them. Rows marked **model** show the expected answer from this skill's tests. One live run on 2026-12-31 found all ten, and added one.
 
 **After the changes:** on [`fixed.md`](fixed.md), the script reports one finding. What is left is the cleared form, which the reviewer put off.
 

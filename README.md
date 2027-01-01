@@ -40,7 +40,7 @@ You get a list of problems, each with a place and a fix. These three are shorten
 | The page language is set to `englandshire`, which isn't a valid language tag | `<html>` tag, line 2 | Change it to `lang="en"` |
 | The button's border is too faint: 2.38:1 contrast, minimum 3:1 | `<button>`, line 29 | Darken the border |
 
-Nothing edits your file. You choose what to fix, and tell Claude. The checks need Python and one package: [the quickstart](QUICKSTART.md) has the full steps and takes about ten minutes.
+If Claude answers with mostly JSON, ask it for a plain table. Nothing edits your file. You choose what to fix, and tell Claude. The checks need Python and one package: [the quickstart](QUICKSTART.md) has the full steps and takes about ten minutes.
 
 ### Start here
 

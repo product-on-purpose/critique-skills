@@ -105,11 +105,11 @@ One consequence worth naming: because Option C's skill must be measured on both 
 
 ## Ready now
 
-**24 items depend on nothing and can start today.** Derived from each item's own
+**23 items depend on nothing and can start today.** Derived from each item's own
 `Depends on` field rather than asserted, and regenerated whenever an item closes. E80 closed on
 2026-12-20 after its paid re-measure, E109 (argument's Haiku consistency) closed on 2026-12-21,
 and E112 (false alarms in the HTML checks) and E116 (first-run fixes) were built on 2026-12-27.
-E49 (a first tutorial) was written on 2026-12-31.
+E49 (a first tutorial) was written and E128 (stale sample envelopes) fixed on 2026-12-31.
 A fix whose benchmark output is unchanged ships with a version move that carries its predecessor's
 figures instead
 ([ADR 0044](../decisions/0044-carry-scores-forward-when-the-benchmark-sees-no-change.md)). E94's
@@ -137,7 +137,6 @@ measurement needs a paid run.
 | E124 | Keep the HTML checks quick, and working, on large or deep pages | S | unscheduled |
 | E125 | Make a re-measure cheaper by reusing what did not change | S | unscheduled |
 | E127 | Make a skill work when its folder is installed alone | S to M | unscheduled |
-| E128 | Refresh the sample envelopes that expect output the scripts no longer give | S | unscheduled |
 | E129 | Make the first use short, plain and free of JSON | M | unscheduled |
 | E130 | Build a library of examples that show input, prompt, result and what changed | L | unscheduled |
 | E132 | Recognise more ways of saying why a form needs a phone number | S | unscheduled |

@@ -55,8 +55,9 @@ the fix and the second review, and the tutorial warns that the second review may
 
 **Done on 2026-12-31, with no model run:** the eight small errors, a ninth in `docs/tutorials/README.md`,
 and Part 2 steps 1 to 4. Each example page opens with "At a glance", carries a prompt that needs no checkout,
-and has a corrected document that follows its decision log. Only the accessibility prompt has been confirmed by a
-live run, on the same page saved under another name.
+and has a corrected document that follows its decision log. A live run has now confirmed
+each prompt ([recorded here](example-prompt-runs.md)). One of the ten recorded first replies was mostly JSON, so the
+pages now say what to type when that happens.
 
 ## What already works, and stays
 

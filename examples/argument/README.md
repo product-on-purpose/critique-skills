@@ -25,7 +25,7 @@ as `artifact.md` in an empty folder, and open Claude Code there with the plugin 
 | No phrase tells the reader which sentence is the conclusion | script | Fix | That sentence now opens with "We recommend" |
 | 6 of 10 sentences hedge ("might", "could", "possibly") | script | Turn down | Nothing on purpose. The pilot was small, so the caution is earned |
 
-Rows marked **model** come from the expected answer in this skill's tests, not from a live run. A live run can word them differently, or differ in what it finds.
+Rows marked **model** show the expected answer from this skill's tests. One live run on 2026-12-31 found all three, and added five smaller points about the memo's evidence and limits.
 
 **After the changes:** on [`fixed.md`](fixed.md), the script reports one finding. What is left is the hedging, which the reviewer chose to keep.
 
